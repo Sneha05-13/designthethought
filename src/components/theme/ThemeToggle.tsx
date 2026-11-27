@@ -13,7 +13,7 @@ export default function ThemeToggle() {
 
   if (!mounted) {
     return (
-      <div className="w-9 h-9 rounded-lg border border-gray-200 dark:border-gray-800 bg-gray-100/50 dark:bg-gray-800/50" />
+      <div className="w-8 h-8 rounded-xs border border-neutral-200 dark:border-neutral-800 bg-neutral-100/50 dark:bg-neutral-800/50" />
     );
   }
 
@@ -21,7 +21,7 @@ export default function ThemeToggle() {
     <button
       onClick={toggleTheme}
       type="button"
-      className="relative p-2 rounded-lg text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800/80 border border-gray-200 dark:border-gray-800 transition-colors focus:outline-hidden focus:ring-2 focus:ring-indigo-500"
+      className="relative p-1.5 rounded-xs text-neutral-600 dark:text-neutral-300 hover:text-neutral-950 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 border border-neutral-200 dark:border-neutral-800 transition-colors focus:outline-hidden focus:ring-1 focus:ring-neutral-400 cursor-pointer"
       aria-label={`Switch to ${resolvedTheme === "dark" ? "light" : "dark"} mode`}
       title={`Switch to ${resolvedTheme === "dark" ? "light" : "dark"} mode`}
     >

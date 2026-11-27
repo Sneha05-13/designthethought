@@ -1,6 +1,5 @@
 import React from "react";
 import Link from "next/link";
-import { siteConfig } from "@/lib/siteConfig";
 
 export default function Footer() {
   return (

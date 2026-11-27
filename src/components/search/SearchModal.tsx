@@ -65,13 +65,13 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
       onClick={handleClose}
     >
       <div
-        className="w-full max-w-2xl bg-white dark:bg-[#111827] rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-800 overflow-hidden flex flex-col max-h-[80vh] animate-in fade-in zoom-in-95 duration-150"
+        className="w-full max-w-2xl bg-white dark:bg-[#0E111A] border border-neutral-200 dark:border-neutral-800 shadow-2xl overflow-hidden flex flex-col max-h-[80vh] animate-in fade-in zoom-in-95 duration-150"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Search Input Bar */}
-        <div className="flex items-center px-4 py-3.5 border-b border-gray-200 dark:border-gray-800">
+        <div className="flex items-center px-4 py-3.5 border-b border-neutral-200 dark:border-neutral-800">
           <svg
-            className="w-5 h-5 text-gray-400 dark:text-gray-500 mr-3 shrink-0"
+            className="w-4 h-4 text-neutral-400 mr-3 shrink-0"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -88,20 +88,20 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search AI, startups, business, design guides..."
-            className="w-full bg-transparent text-sm sm:text-base text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-hidden"
+            placeholder="Search AI, startups, business models, design systems..."
+            className="w-full bg-transparent text-sm text-neutral-900 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-500 focus:outline-hidden font-sans"
           />
           {query && (
             <button
               onClick={() => setQuery("")}
-              className="text-xs text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 px-2 py-1"
+              className="text-xs font-mono text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 px-2 py-1 cursor-pointer"
             >
               Clear
             </button>
           )}
           <button
             onClick={handleClose}
-            className="ml-2 text-xs font-medium px-2 py-1 rounded-md bg-gray-100 dark:bg-gray-800 text-gray-500 hover:text-gray-900 dark:hover:text-white"
+            className="ml-2 text-[10px] font-mono px-2 py-1 bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white border border-neutral-200 dark:border-neutral-700 cursor-pointer"
           >
             ESC
           </button>
@@ -110,75 +110,75 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
         {/* Results Area */}
         <div className="flex-1 overflow-y-auto p-4 space-y-2">
           {query.trim() === "" ? (
-            <div className="py-10 text-center text-gray-400 dark:text-gray-500 text-sm">
-              <p className="font-medium text-gray-700 dark:text-gray-300 mb-1">
+            <div className="py-12 text-center text-neutral-400 dark:text-neutral-500 text-sm">
+              <p className="font-serif text-base text-neutral-800 dark:text-neutral-200 mb-1">
                 Search Design The Thought
               </p>
-              <p className="text-xs">
-                Try searching for &quot;prompting&quot;, &quot;Canva&quot;, &quot;Pinterest&quot;, &quot;micro-saas&quot;, or &quot;agents&quot;.
+              <p className="text-xs font-mono text-neutral-500">
+                Try searching for &quot;prompting&quot;, &quot;CAC&quot;, &quot;Pinterest&quot;, &quot;PMF&quot;, or &quot;agents&quot;.
               </p>
             </div>
           ) : results.length > 0 ? (
-            <div className="space-y-2">
-              <p className="text-xs uppercase font-bold tracking-wider text-gray-400 dark:text-gray-500 px-2 mb-2">
-                {results.length} Matching {results.length === 1 ? "Article" : "Articles"}
+            <div className="space-y-1.5">
+              <p className="text-[11px] font-mono uppercase tracking-widest text-neutral-400 px-2 mb-2">
+                {results.length} Matching {results.length === 1 ? "Dispatch" : "Dispatches"}
               </p>
               {results.map((article) => (
                 <Link
                   key={article.slug}
                   href={`/articles/${article.slug}`}
                   onClick={handleClose}
-                  className="block p-3 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-800/60 border border-transparent hover:border-gray-200 dark:hover:border-gray-700/60 transition-colors group"
+                  className="block p-3 hover:bg-neutral-50 dark:hover:bg-neutral-900/60 border border-transparent hover:border-neutral-200 dark:hover:border-neutral-800 transition-colors group"
                 >
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 border border-indigo-200/50 dark:border-indigo-800/40">
+                    <span className="text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 border border-neutral-200 dark:border-neutral-700">
                       {article.category}
                     </span>
-                    <span className="text-xs text-gray-400 dark:text-gray-500">
+                    <span className="text-xs font-mono text-neutral-400">
                       • {article.readTime}
                     </span>
                   </div>
-                  <h4 className="text-sm sm:text-base font-semibold text-gray-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                  <h4 className="font-serif text-base font-normal text-neutral-900 dark:text-white group-hover:underline underline-offset-2 transition-colors">
                     {article.title}
                   </h4>
-                  <p className="text-xs text-gray-500 dark:text-gray-400 line-clamp-1 mt-0.5">
+                  <p className="text-xs text-neutral-500 dark:text-neutral-400 line-clamp-1 mt-0.5 font-sans">
                     {article.excerpt}
                   </p>
                 </Link>
               ))}
             </div>
           ) : (
-            <div className="py-12 text-center text-gray-500 dark:text-gray-400">
-              <p className="text-sm font-semibold mb-1">
-                No articles found matching &quot;{query}&quot;
+            <div className="py-12 text-center text-neutral-500 dark:text-neutral-400">
+              <p className="font-serif text-base text-neutral-800 dark:text-neutral-200 mb-1">
+                No dispatches found matching &quot;{query}&quot;
               </p>
-              <p className="text-xs text-gray-400 dark:text-gray-500">
-                Check your spelling or browse our{" "}
+              <p className="text-xs text-neutral-400">
+                Verify query or browse our{" "}
                 <Link
                   href="/ai-tech"
                   onClick={handleClose}
-                  className="text-indigo-600 dark:text-indigo-400 underline underline-offset-2"
+                  className="text-neutral-900 dark:text-white underline underline-offset-2"
                 >
                   AI &amp; Tech
                 </Link>{" "}
                 or{" "}
                 <Link
-                  href="/design-growth"
+                  href="/startups-biz"
                   onClick={handleClose}
-                  className="text-indigo-600 dark:text-indigo-400 underline underline-offset-2"
+                  className="text-neutral-900 dark:text-white underline underline-offset-2"
                 >
-                  Design &amp; Growth
+                  Startups &amp; Biz
                 </Link>{" "}
-                sections.
+                desks.
               </p>
             </div>
           )}
         </div>
 
         {/* Footer info in Modal */}
-        <div className="px-4 py-2.5 bg-gray-50 dark:bg-[#0B0F19]/50 border-t border-gray-200 dark:border-gray-800 flex items-center justify-between text-xs text-gray-400">
-          <span>Search articles across all categories</span>
-          <span className="hidden sm:inline">Press ESC to close</span>
+        <div className="px-4 py-2.5 bg-neutral-50 dark:bg-neutral-900/80 border-t border-neutral-200 dark:border-neutral-800 flex items-center justify-between text-xs font-mono text-neutral-500">
+          <span>Search articles across all editorial desks</span>
+          <span className="hidden sm:inline">Press ESC to dismiss</span>
         </div>
       </div>
     </div>

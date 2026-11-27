@@ -39,10 +39,29 @@ export const siteConfig = {
   ],
   navLinks: [
     { label: "Home", href: "/" },
-    { label: "AI & Tech", href: "/ai-tech" },
-    { label: "Startups & Biz", href: "/startups-biz" },
-    { label: "Design & Growth", href: "/design-growth" },
+    {
+      label: "Explore",
+      href: "/#explore",
+      children: [
+        {
+          label: "AI & Tech",
+          href: "/ai-tech",
+          description: "Practical answers, LLMs, AI agents & emerging tech"
+        },
+        {
+          label: "Design & Growth",
+          href: "/design-growth",
+          description: "Visual systems, Canva, Pinterest & digital branding"
+        },
+        {
+          label: "Startups & Biz",
+          href: "/startups-biz",
+          description: "Founder frameworks, unit economics & venture strategy"
+        },
+      ],
+    },
     { label: "AI Hub", href: "/ai-hub" },
+    { label: "About", href: "/about" },
   ],
   footerLinks: {
     editorial: [

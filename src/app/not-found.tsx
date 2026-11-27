@@ -5,36 +5,36 @@ import Footer from "@/components/layout/Footer";
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#F9FAFB] dark:bg-[#0B0F19] text-[#111827] dark:text-[#F9FAFB] transition-colors">
+    <div className="min-h-screen flex flex-col bg-[#FAFAFA] dark:bg-[#0B0D13] text-neutral-900 dark:text-neutral-100 transition-colors">
       <Navbar />
 
-      <main className="flex-1 flex items-center justify-center py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-md w-full text-center">
+      <main className="flex-1 flex items-center justify-center py-24 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-lg w-full text-center">
           
-          <span className="text-xs uppercase tracking-widest font-bold text-indigo-600 dark:text-indigo-400 mb-3 inline-block">
-            404 Error
+          <span className="text-[11px] font-mono uppercase tracking-[0.2em] font-semibold text-neutral-500 dark:text-neutral-400 mb-3 inline-block">
+            Status 404 • Missing Dispatch
           </span>
 
-          <h1 className="text-4xl sm:text-5xl font-black text-gray-900 dark:text-white tracking-tight mb-4">
-            Page Not Found
+          <h1 className="font-serif text-4xl sm:text-5xl font-medium text-neutral-950 dark:text-neutral-50 tracking-tight mb-4">
+            Story or Resource Not Found
           </h1>
 
-          <p className="text-base text-gray-600 dark:text-gray-400 font-normal leading-relaxed mb-8">
-            The story or resource you requested does not exist, has been moved, or is no longer available.
+          <p className="font-serif italic text-base sm:text-lg text-neutral-600 dark:text-neutral-400 leading-relaxed mb-8 max-w-md mx-auto">
+            The dispatch or directory entry you requested does not exist, has been archived, or was relocated.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link
               href="/"
-              className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-xs"
+              className="w-full sm:w-auto px-6 py-3 bg-neutral-950 dark:bg-white text-white dark:text-neutral-950 text-xs font-mono uppercase tracking-wider font-semibold hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors"
             >
-              Return Home
+              Return to Homepage
             </Link>
             <Link
               href="/ai-hub"
-              className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-white dark:bg-[#111827] border border-gray-200 dark:border-gray-800 hover:border-indigo-500 text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 text-xs font-bold uppercase tracking-wider transition-colors"
+              className="w-full sm:w-auto px-6 py-3 border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-[#0E111A] text-neutral-900 dark:text-neutral-100 text-xs font-mono uppercase tracking-wider font-semibold hover:border-neutral-950 dark:hover:border-neutral-300 transition-colors"
             >
-              Explore AI Hub
+              Explore AI Hub Directory
             </Link>
           </div>
 

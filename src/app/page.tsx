@@ -1,22 +1,53 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ArticleCard from "@/components/editorial/ArticleCard";
 import NewsletterSignup from "@/components/editorial/NewsletterSignup";
-import { 
-  editorialArticles, 
-  getArticlesByCategory, 
+import { siteConfig } from "@/lib/siteConfig";
+import {
+  editorialArticles,
+  getArticlesByCategory,
   getFeaturedArticles,
-  getTrendingArticles,
-  getRecentArticles 
+  getTrendingArticles
 } from "@/data/editorialArticles";
+
+export const metadata: Metadata = {
+  title: "Design The Thought — Ideas. Innovation. Growth.",
+  description: "A modern digital publication exploring frontier artificial intelligence, lean startup architecture, unit economics, and digital product craft.",
+  alternates: {
+    canonical: siteConfig.url,
+  },
+  openGraph: {
+    title: "Design The Thought — Ideas. Innovation. Growth.",
+    description: "A modern digital publication exploring frontier artificial intelligence, lean startup architecture, unit economics, and digital product craft.",
+    url: siteConfig.url,
+    siteName: siteConfig.name,
+    type: "website",
+    images: [
+      {
+        url: `${siteConfig.url}/opengraph-image`,
+        width: 1200,
+        height: 630,
+        alt: "Design The Thought — Ideas. Innovation. Growth.",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Design The Thought — Ideas. Innovation. Growth.",
+    description: "A modern digital publication exploring frontier artificial intelligence, lean startup architecture, unit economics, and digital product craft.",
+    creator: siteConfig.twitterHandle,
+    images: [`${siteConfig.url}/opengraph-image`],
+  },
+};
 
 export default function Home() {
   const featuredArticles = getFeaturedArticles();
   const leadArticle = featuredArticles[0] || editorialArticles[0];
   const briefingArticles = editorialArticles.filter(a => a.slug !== leadArticle.slug).slice(0, 3);
-  
+
   const aiTechArticles = getArticlesByCategory("ai-tech");
   const startupsBizArticles = getArticlesByCategory("startups-biz");
   const designGrowthArticles = getArticlesByCategory("design-growth");
@@ -27,7 +58,7 @@ export default function Home() {
       <Navbar />
 
       <main className="flex-1">
-        
+
         {/* Section 1: Editorial Masthead Hero Intro */}
         <section className="pt-12 sm:pt-16 pb-12 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#0E111A] transition-colors">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -75,7 +106,7 @@ export default function Home() {
 
             {/* Section 2: Top Magazine Spread (Lead Story + The Briefing) */}
             <div className="pt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-              
+
               {/* Left Column: Lead Feature (8 Cols) */}
               <div className="lg:col-span-8">
                 <div className="flex items-center gap-2 mb-4">
@@ -103,10 +134,10 @@ export default function Home() {
 
                   <div className="space-y-6">
                     {briefingArticles.map((article, idx) => (
-                      <ArticleCard 
-                        key={article.slug} 
-                        article={article} 
-                        variant="horizontal" 
+                      <ArticleCard
+                        key={article.slug}
+                        article={article}
+                        variant="horizontal"
                         index={idx}
                       />
                     ))}
@@ -241,11 +272,11 @@ export default function Home() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
               {trendingArticles.map((article, idx) => (
-                <ArticleCard 
-                  key={article.slug} 
-                  article={article} 
-                  variant="minimal" 
-                  index={idx} 
+                <ArticleCard
+                  key={article.slug}
+                  article={article}
+                  variant="minimal"
+                  index={idx}
                 />
               ))}
             </div>

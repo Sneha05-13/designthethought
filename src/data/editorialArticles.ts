@@ -108,6 +108,20 @@ export const editorialArticles: EditorialArticle[] = [
           "To keep your visual assets fresh, establish an idiosyncratic brand kit: choose distinctive serif and sans-serif typography, limit your color palette to warm earthy neutrals with a purposeful accent, and incorporate custom editorial photography or bespoke abstract textures."
         ]
       }
+    ],
+    faqs: [
+      {
+        question: "Is Canva Magic Studio worth the subscription for independent creators?",
+        answer: "For solopreneurs, educators, and content publishers who need multi-format visual collateral quickly, Magic Studio easily justifies its cost by eliminating tedious manual resizing and asset isolation. However, serious brand designers still need external typography and art direction to prevent template saturation."
+      },
+      {
+        question: "How do you avoid the recognizable 'Canva look'?",
+        answer: "Avoid default templates without modification. Establish custom brand typography with authentic serif and sans-serif pairings, limit your color palette to warm earthy neutrals with a singular accent, and use bespoke photography or custom textures instead of generic 3D illustrations."
+      },
+      {
+        question: "What is the most useful feature in Canva Magic Studio for daily publishing?",
+        answer: "Magic Switch is widely considered the highest-leverage feature, as it automates transforming a presentation or horizontal document into vertical Pinterest pins, Instagram carousels, and blog graphics with preserved text hierarchies."
+      }
     ]
   },
   {
@@ -148,6 +162,20 @@ export const editorialArticles: EditorialArticle[] = [
           "2. Typographic Contrast: Pair a high-contrast bold header for your primary keyword with a clean, legible sans-serif for secondary context.",
           "3. Focal Point Hierarchy: One visual subject only. Do not crowd five tiny product photos onto one pin. Let one strong hero asset breathe."
         ]
+      }
+    ],
+    faqs: [
+      {
+        question: "What are the optimal pin dimensions for Pinterest?",
+        answer: "The recommended aspect ratio is 2:3, typically 1000 × 1500 pixels. Square (1:1) or wide (16:9) formats are visually compressed by Pinterest's multi-column feed algorithm, resulting in reduced impressions and click-through rates."
+      },
+      {
+        question: "Why do clean typographic pins outperform decorative graphics?",
+        answer: "Users scan Pinterest rapidly on mobile screens. If the primary value proposition cannot be parsed within 1.5 seconds, the user will scroll past. High-contrast headlines with clear negative space communicate utility instantly."
+      },
+      {
+        question: "How many pin variations should you design for a single article?",
+        answer: "Creating 2 to 4 distinct design angles per article—varying the headline focus, color emphasis, and visual layout—enables testing different search intents without producing spam."
       }
     ]
   },
@@ -191,6 +219,16 @@ export const editorialArticles: EditorialArticle[] = [
           "Step 4: Manually review contrast, mobile legibility, and cross-platform consistency."
         ]
       }
+    ],
+    faqs: [
+      {
+        question: "Can generative AI replace human art direction?",
+        answer: "No. Generative AI tools dramatically lower the cost of raw visual synthesis, but they lack editorial taste, contextual restraint, and brand judgment. Human art direction remains the deciding factor between generic imagery and compelling brand identity."
+      },
+      {
+        question: "How do you maintain visual consistency across multiple AI-generated images?",
+        answer: "Lock in strict prompt tokens for lighting, lens focal length, grain, and color palette. More importantly, post-process all raw generations through a shared Figma or Photoshop grading preset to ensure uniform tone and texture."
+      }
     ]
   },
   {
@@ -231,6 +269,16 @@ export const editorialArticles: EditorialArticle[] = [
           "3. Grid & Spacing Scale: Uniform margins (e.g., 16px, 24px, 32px) so every graphic feels proportional.",
           "4. Graphic Asset Rules: Consistent photographic color grading or monochromatic vector styling."
         ]
+      }
+    ],
+    faqs: [
+      {
+        question: "What is a personal design system?",
+        answer: "A personal design system is a codified set of reusable constraints—including a defined typography pair, a 3-color palette, consistent grid margins, and layout templates—used across all articles, social graphics, and digital products."
+      },
+      {
+        question: "Why should independent creators build a design system?",
+        answer: "Visual consistency reduces cognitive friction for your audience, reinforces professional credibility, and dramatically speeds up content production by eliminating decision fatigue for every new asset."
       }
     ]
   }

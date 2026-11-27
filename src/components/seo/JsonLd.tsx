@@ -47,6 +47,10 @@ export function buildWebSiteSchema(siteUrl: string, siteName: string, descriptio
         image: {
           "@id": `${siteUrl}/#logo`,
         },
+        sameAs: [
+          "https://twitter.com/designthethought",
+          "https://github.com/designthethought",
+        ],
       },
     ],
   };
@@ -100,14 +104,14 @@ export function buildArticleSchema({
 }) {
   return {
     "@context": "https://schema.org",
-    "@type": "BlogPosting",
+    "@type": "Article",
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": url,
     },
     headline: title,
     description: description,
-    image: imageUrl || `${siteUrl}/icons/icon-512x512.png`,
+    image: imageUrl || `${siteUrl}/opengraph-image`,
     datePublished: publishedAt,
     dateModified: modifiedAt || publishedAt,
     articleSection: category,
@@ -116,31 +120,18 @@ export function buildArticleSchema({
       "@type": "Person",
       name: authorName,
       jobTitle: authorRole || "Editorial Staff",
+      url: `${siteUrl}/about`,
     },
     publisher: {
       "@type": "Organization",
       "@id": `${siteUrl}/#organization`,
       name: siteName,
+      url: siteUrl,
       logo: {
         "@type": "ImageObject",
+        "@id": `${siteUrl}/#logo`,
         url: `${siteUrl}/icons/icon-512x512.png`,
       },
     },
   };
 }
-
-export function buildFaqSchema(faqs: Array<{ question: string; answer: string }>) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((faq) => ({
-      "@type": "Question",
-      name: faq.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: faq.answer,
-      },
-    })),
-  };
-}
-

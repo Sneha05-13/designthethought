@@ -6,7 +6,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ArticleCard from "@/components/editorial/ArticleCard";
 import NewsletterSignup from "@/components/editorial/NewsletterSignup";
-import JsonLd, { buildArticleSchema, buildBreadcrumbSchema, buildFaqSchema } from "@/components/seo/JsonLd";
+import JsonLd, { buildArticleSchema, buildBreadcrumbSchema } from "@/components/seo/JsonLd";
 import { 
   editorialArticles, 
   getArticleBySlug 
@@ -182,9 +182,6 @@ export default async function ArticleDetailPage({
     <div className="min-h-screen flex flex-col bg-[#FAFAFA] dark:bg-[#0B0D13] text-neutral-900 dark:text-neutral-100 transition-colors">
       <JsonLd data={articleSchema} />
       <JsonLd data={breadcrumbsSchema} />
-      {article.faqs && article.faqs.length > 0 && (
-        <JsonLd data={buildFaqSchema(article.faqs)} />
-      )}
       
       <Navbar />
 

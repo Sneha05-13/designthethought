@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { siteConfig } from "@/lib/siteConfig";
@@ -9,13 +9,50 @@ import SearchModal from "@/components/search/SearchModal";
 
 export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isExploreOpen, setIsExploreOpen] = useState(false);
+  const [isMobileExploreOpen, setIsMobileExploreOpen] = useState(true);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
+
+  const isCategoryActive =
+    pathname.startsWith("/ai-tech") ||
+    pathname.startsWith("/startups-biz") ||
+    pathname.startsWith("/design-growth");
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
     return pathname.startsWith(href);
   };
+
+  // Close dropdown on click outside or Esc key
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsExploreOpen(false);
+      }
+    }
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setIsExploreOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
+
+  // Close menus on route change
+  useEffect(() => {
+    setIsExploreOpen(false);
+    setIsMobileMenuOpen(false);
+  }, [pathname]);
+
+  const exploreItem = siteConfig.navLinks.find((l) => l.label === "Explore");
+  const regularLinks = siteConfig.navLinks.filter((l) => l.label !== "Explore");
 
   return (
     <>
@@ -30,8 +67,8 @@ export default function Navbar() {
             <span>Independent Technology, Venture &amp; Design Publication</span>
           </div>
           <div className="flex items-center gap-4">
-            <Link 
-              href="/ai-hub" 
+            <Link
+              href="/ai-hub"
               className="hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors flex items-center gap-1 font-semibold text-neutral-700 dark:text-neutral-300"
             >
               <span>Explore AI Hub Directory</span>
@@ -44,11 +81,11 @@ export default function Navbar() {
       <header className="sticky top-0 z-40 w-full bg-white/95 dark:bg-[#0B0D13]/95 backdrop-blur-md border-b border-neutral-200 dark:border-neutral-800 transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex h-17 items-center justify-between">
-            
+
             {/* Brand Logo - Editorial Masthead */}
             <div className="flex items-center gap-3">
-              <Link 
-                href="/" 
+              <Link
+                href="/"
                 className="flex items-center gap-3 group"
               >
                 <div className="w-7 h-7 rounded-xs bg-neutral-900 dark:bg-neutral-100 text-white dark:text-neutral-900 font-black text-xs flex items-center justify-center tracking-tighter transition-transform group-hover:scale-105">
@@ -67,25 +104,113 @@ export default function Navbar() {
 
             {/* Desktop Navigation */}
             <nav className="hidden md:flex items-center gap-6 lg:gap-8 text-[13px] uppercase tracking-wider font-semibold text-neutral-600 dark:text-neutral-300">
-              {siteConfig.navLinks.map((link) => {
-                const active = isActive(link.href);
-                return (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className={`transition-colors py-1 relative ${
-                      active 
-                        ? "text-neutral-950 dark:text-white font-bold" 
+              {/* Home */}
+              <Link
+                href="/"
+                className={`transition-colors py-1 relative ${
+                  pathname === "/"
+                    ? "text-neutral-950 dark:text-white font-bold"
+                    : "hover:text-neutral-950 dark:hover:text-white"
+                }`}
+              >
+                Home
+                {pathname === "/" && (
+                  <span className="absolute -bottom-1 left-0 right-0 h-[2px] bg-neutral-900 dark:bg-neutral-100" />
+                )}
+              </Link>
+
+              {/* Explore Dropdown */}
+              {exploreItem && (
+                <div
+                  ref={dropdownRef}
+                  className="relative"
+                  onMouseEnter={() => setIsExploreOpen(true)}
+                  onMouseLeave={() => setIsExploreOpen(false)}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setIsExploreOpen(!isExploreOpen)}
+                    aria-expanded={isExploreOpen}
+                    aria-haspopup="true"
+                    className={`flex items-center gap-1.5 transition-colors py-1 relative cursor-pointer ${
+                      isCategoryActive
+                        ? "text-neutral-950 dark:text-white font-bold"
                         : "hover:text-neutral-950 dark:hover:text-white"
                     }`}
                   >
-                    {link.label}
-                    {active && (
+                    <span>Explore</span>
+                    <svg
+                      className={`w-3.5 h-3.5 transition-transform duration-200 ${isExploreOpen ? "rotate-180" : ""}`}
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                    </svg>
+                    {isCategoryActive && (
                       <span className="absolute -bottom-1 left-0 right-0 h-[2px] bg-neutral-900 dark:bg-neutral-100" />
                     )}
-                  </Link>
-                );
-              })}
+                  </button>
+
+                  {/* Dropdown Menu */}
+                  {isExploreOpen && (
+                    <div className="absolute top-full left-0 mt-2 w-72 bg-white dark:bg-[#0E111A] border border-neutral-200 dark:border-neutral-800 shadow-xl py-2 z-50">
+                      <div className="px-4 py-2 border-b border-neutral-100 dark:border-neutral-800/80">
+                        <span className="text-[10px] font-mono uppercase tracking-[0.2em] font-bold text-neutral-400 dark:text-neutral-500">
+                          Editorial Desks
+                        </span>
+                      </div>
+                      {exploreItem.children?.map((subLink) => {
+                        const active = pathname.startsWith(subLink.href);
+                        return (
+                          <Link
+                            key={subLink.href}
+                            href={subLink.href}
+                            onClick={() => setIsExploreOpen(false)}
+                            className={`block px-4 py-3 transition-colors ${
+                              active
+                                ? "bg-neutral-100 dark:bg-neutral-800/80 text-neutral-950 dark:text-white"
+                                : "hover:bg-neutral-50 dark:hover:bg-neutral-900/60 text-neutral-800 dark:text-neutral-200"
+                            }`}
+                          >
+                            <div className="text-xs font-bold uppercase tracking-wider text-neutral-900 dark:text-white mb-0.5">
+                              {subLink.label}
+                            </div>
+                            {subLink.description && (
+                              <p className="text-[11px] normal-case tracking-normal text-neutral-500 dark:text-neutral-400 line-clamp-1">
+                                {subLink.description}
+                              </p>
+                            )}
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* AI Hub & About */}
+              {regularLinks
+                .filter((l) => l.href !== "/")
+                .map((link) => {
+                  const active = isActive(link.href);
+                  return (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      className={`transition-colors py-1 relative ${
+                        active
+                          ? "text-neutral-950 dark:text-white font-bold"
+                          : "hover:text-neutral-950 dark:hover:text-white"
+                      }`}
+                    >
+                      {link.label}
+                      {active && (
+                        <span className="absolute -bottom-1 left-0 right-0 h-[2px] bg-neutral-900 dark:bg-neutral-100" />
+                      )}
+                    </Link>
+                  );
+                })}
             </nav>
 
             {/* Right Desktop Utilities: Search & Theme Toggle */}
@@ -151,23 +276,87 @@ export default function Navbar() {
             <p className="text-[10px] uppercase font-mono tracking-widest text-neutral-400 dark:text-neutral-500 font-bold px-3 pb-1">
               Publication Navigation
             </p>
-            {siteConfig.navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setIsMobileMenuOpen(false)}
-                className={`block px-3 py-2.5 rounded-sm text-sm font-semibold tracking-wide ${
-                  isActive(link.href)
-                    ? "bg-neutral-100 dark:bg-neutral-900 text-neutral-950 dark:text-white font-bold"
-                    : "text-neutral-700 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-neutral-900/60"
-                }`}
+
+            {/* Home */}
+            <Link
+              href="/"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className={`block px-3 py-2.5 rounded-sm text-sm font-semibold tracking-wide ${
+                pathname === "/"
+                  ? "bg-neutral-100 dark:bg-neutral-900 text-neutral-950 dark:text-white font-bold"
+                  : "text-neutral-700 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-neutral-900/60"
+              }`}
+            >
+              Home
+            </Link>
+
+            {/* Explore Group */}
+            <div className="py-1">
+              <button
+                type="button"
+                onClick={() => setIsMobileExploreOpen(!isMobileExploreOpen)}
+                className="w-full flex items-center justify-between px-3 py-2 text-xs font-mono uppercase tracking-widest font-bold text-neutral-500 dark:text-neutral-400"
               >
-                {link.label}
-              </Link>
-            ))}
+                <span>Explore Desks</span>
+                <svg
+                  className={`w-3.5 h-3.5 transition-transform duration-200 ${isMobileExploreOpen ? "rotate-180" : ""}`}
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+
+              {isMobileExploreOpen && (
+                <div className="pl-3 pr-1 py-1 space-y-1">
+                  {exploreItem?.children?.map((subLink) => (
+                    <Link
+                      key={subLink.href}
+                      href={subLink.href}
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      className={`block px-3 py-2 rounded-sm text-sm font-medium ${
+                        pathname.startsWith(subLink.href)
+                          ? "bg-neutral-100 dark:bg-neutral-900 text-neutral-950 dark:text-white font-bold"
+                          : "text-neutral-600 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-neutral-900/40"
+                      }`}
+                    >
+                      {subLink.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* AI Hub */}
+            <Link
+              href="/ai-hub"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className={`block px-3 py-2.5 rounded-sm text-sm font-semibold tracking-wide ${
+                pathname.startsWith("/ai-hub")
+                  ? "bg-neutral-100 dark:bg-neutral-900 text-neutral-950 dark:text-white font-bold"
+                  : "text-neutral-700 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-neutral-900/60"
+              }`}
+            >
+              AI Hub
+            </Link>
+
+            {/* About */}
+            <Link
+              href="/about"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className={`block px-3 py-2.5 rounded-sm text-sm font-semibold tracking-wide ${
+                pathname === "/about"
+                  ? "bg-neutral-100 dark:bg-neutral-900 text-neutral-950 dark:text-white font-bold"
+                  : "text-neutral-700 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-neutral-900/60"
+              }`}
+            >
+              About
+            </Link>
 
             <div className="pt-3 border-t border-neutral-200 dark:border-neutral-800">
               <button
+                type="button"
                 onClick={() => {
                   setIsMobileMenuOpen(false);
                   setIsSearchOpen(true);
