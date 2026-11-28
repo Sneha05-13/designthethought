@@ -61,6 +61,7 @@ export const siteConfig = {
       ],
     },
     { label: "AI Hub", href: "/ai-hub" },
+    { label: "Store", href: "/store" },
     { label: "About", href: "/about" },
   ],
   footerLinks: {
@@ -71,6 +72,7 @@ export const siteConfig = {
       { label: "All Articles", href: "/#articles" },
     ],
     publication: [
+      { label: "Digital Store", href: "/store" },
       { label: "About Us", href: "/about" },
       { label: "Contact", href: "/contact" },
       { label: "AI Hub", href: "/ai-hub" },

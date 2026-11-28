@@ -133,6 +133,11 @@ export default function Footer() {
             </h3>
             <ul className="flex flex-col gap-2.5 text-sm font-medium">
               <li>
+                <Link href="/store" className="text-neutral-950 dark:text-white font-semibold hover:underline transition-all">
+                  Digital Products Store &rarr;
+                </Link>
+              </li>
+              <li>
                 <Link href="/about" className="text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors">
                   About the Publication
                 </Link>

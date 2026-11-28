@@ -4,6 +4,7 @@ import { aiBasics } from "@/data/aiBasics";
 import { guides } from "@/data/guides";
 import { aiExperiences } from "@/data/aiExperiences";
 import { editorialArticles } from "@/data/editorialArticles";
+import { digitalProducts } from "@/data/products";
 import { siteConfig } from "@/lib/siteConfig";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -65,6 +66,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: buildDate,
       changeFrequency: "weekly",
       priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/store`,
+      lastModified: buildDate,
+      changeFrequency: "weekly",
+      priority: 0.85,
     },
     {
       url: `${baseUrl}/about`,
@@ -162,6 +169,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     };
   });
 
+  // Digital Products Store routes
+  const productRoutes: MetadataRoute.Sitemap = digitalProducts.map((product) => ({
+    url: `${baseUrl}/store/${product.slug}`,
+    lastModified: buildDate,
+    changeFrequency: "weekly",
+    priority: 0.8,
+  }));
+
   return [
     ...staticRoutes,
     ...articleRoutes,
@@ -169,5 +184,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...toolsRoutes,
     ...guidesRoutes,
     ...experiencesRoutes,
+    ...productRoutes,
   ];
 }

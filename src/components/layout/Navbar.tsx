@@ -189,22 +189,28 @@ export default function Navbar() {
                 </div>
               )}
 
-              {/* AI Hub & About */}
+              {/* Navigation Links: AI Hub, Store, About */}
               {regularLinks
                 .filter((l) => l.href !== "/")
                 .map((link) => {
                   const active = isActive(link.href);
+                  const isStore = link.href === "/store";
                   return (
                     <Link
                       key={link.href}
                       href={link.href}
-                      className={`transition-colors py-1 relative ${
+                      className={`transition-colors py-1 relative flex items-center gap-1.5 ${
                         active
                           ? "text-neutral-950 dark:text-white font-bold"
-                          : "hover:text-neutral-950 dark:hover:text-white"
+                          : isStore
+                            ? "text-neutral-900 dark:text-neutral-100 font-semibold hover:text-neutral-950 dark:hover:text-white"
+                            : "hover:text-neutral-950 dark:hover:text-white"
                       }`}
                     >
-                      {link.label}
+                      <span>{link.label}</span>
+                      {isStore && (
+                        <span className="w-1.5 h-1.5 rounded-full bg-amber-600 dark:bg-amber-400 shrink-0" title="Digital Products Store" />
+                      )}
                       {active && (
                         <span className="absolute -bottom-1 left-0 right-0 h-[2px] bg-neutral-900 dark:bg-neutral-100" />
                       )}
@@ -339,6 +345,20 @@ export default function Navbar() {
               }`}
             >
               AI Hub
+            </Link>
+
+            {/* Store */}
+            <Link
+              href="/store"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className={`flex items-center justify-between px-3 py-2.5 rounded-sm text-sm font-semibold tracking-wide ${
+                pathname.startsWith("/store")
+                  ? "bg-neutral-100 dark:bg-neutral-900 text-neutral-950 dark:text-white font-bold"
+                  : "text-neutral-900 dark:text-neutral-100 hover:bg-neutral-50 dark:hover:bg-neutral-900/60"
+              }`}
+            >
+              <span>Store</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-amber-600 dark:bg-amber-400 shrink-0" />
             </Link>
 
             {/* About */}
