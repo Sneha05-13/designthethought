@@ -3,10 +3,22 @@
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import Link from "next/link";
 import { editorialArticles } from "@/data/editorialArticles";
+import { learnGuides, learnCategories } from "@/data/learnData";
+import { aiTools } from "@/data/aiTools";
+import { digitalProducts } from "@/data/products";
 
 interface SearchModalProps {
   isOpen: boolean;
   onClose: () => void;
+}
+
+interface SearchResultItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  badge: string;
+  badgeColor: string;
+  url: string;
 }
 
 export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
@@ -35,18 +47,104 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen, onClose]);
 
-  // Derive search results directly during render without cascading useEffect renders
+  // Derive comprehensive search results across Learn, AI Hub, Store, and Articles
   const results = useMemo(() => {
     const trimmed = query.trim().toLowerCase();
     if (!trimmed) return [];
-    return editorialArticles.filter((art) => {
-      return (
+
+    const items: SearchResultItem[] = [];
+
+    // 1. Learn Guides
+    learnGuides.forEach((g) => {
+      if (
+        g.title.toLowerCase().includes(trimmed) ||
+        g.subtitle.toLowerCase().includes(trimmed) ||
+        g.tags.some((t) => t.toLowerCase().includes(trimmed))
+      ) {
+        items.push({
+          id: `learn-guide-${g.slug}`,
+          title: g.title,
+          subtitle: g.subtitle,
+          badge: "Learn Guide",
+          badgeColor: "bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300 border-blue-200 dark:border-blue-900",
+          url: `/learn/${g.categorySlug}/${g.slug}`,
+        });
+      }
+    });
+
+    // 2. Learn Categories
+    learnCategories.forEach((c) => {
+      if (
+        c.title.toLowerCase().includes(trimmed) ||
+        c.subtitle.toLowerCase().includes(trimmed) ||
+        c.keyTopics.some((t) => t.toLowerCase().includes(trimmed))
+      ) {
+        items.push({
+          id: `learn-cat-${c.slug}`,
+          title: `${c.title} (Track)`,
+          subtitle: c.subtitle,
+          badge: "Learn Track",
+          badgeColor: "bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300 border-blue-200 dark:border-blue-900",
+          url: `/learn/${c.slug}`,
+        });
+      }
+    });
+
+    // 3. AI Tools
+    aiTools.forEach((t) => {
+      if (
+        t.name.toLowerCase().includes(trimmed) ||
+        t.description.toLowerCase().includes(trimmed) ||
+        t.category.toLowerCase().includes(trimmed)
+      ) {
+        items.push({
+          id: `ai-tool-${t.slug}`,
+          title: t.name,
+          subtitle: t.description,
+          badge: "AI Tool",
+          badgeColor: "bg-purple-50 text-purple-700 dark:bg-purple-950/40 dark:text-purple-300 border-purple-200 dark:border-purple-900",
+          url: `/ai-hub/tools/${t.slug}`,
+        });
+      }
+    });
+
+    // 4. Digital Store Products
+    digitalProducts.forEach((p) => {
+      if (
+        p.title.toLowerCase().includes(trimmed) ||
+        p.subtitle.toLowerCase().includes(trimmed) ||
+        p.category.toLowerCase().includes(trimmed)
+      ) {
+        items.push({
+          id: `product-${p.slug}`,
+          title: p.title,
+          subtitle: p.subtitle,
+          badge: "Store Product",
+          badgeColor: "bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300 border-amber-200 dark:border-amber-900",
+          url: `/store/${p.slug}`,
+        });
+      }
+    });
+
+    // 5. Existing Articles
+    editorialArticles.forEach((art) => {
+      if (
         art.title.toLowerCase().includes(trimmed) ||
         art.subtitle.toLowerCase().includes(trimmed) ||
-        art.excerpt.toLowerCase().includes(trimmed) ||
-        art.category.toLowerCase().includes(trimmed)
-      );
+        art.excerpt.toLowerCase().includes(trimmed)
+      ) {
+        items.push({
+          id: `article-${art.slug}`,
+          title: art.title,
+          subtitle: art.subtitle || art.excerpt,
+          badge: "Article",
+          badgeColor: "bg-neutral-100 text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300 border-neutral-200 dark:border-neutral-700",
+          url: `/articles/${art.slug}`,
+        });
+      }
     });
+
+    return items;
   }, [query]);
 
   const handleClose = () => {
@@ -60,7 +158,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Search articles"
+      aria-label="Search platform"
       className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4 bg-black/60 backdrop-blur-xs transition-opacity"
       onClick={handleClose}
     >
@@ -88,7 +186,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search AI, startups, business models, design systems..."
+            placeholder="Search AI tools, web dev tutorials, career guides, or products..."
             className="w-full bg-transparent text-sm text-neutral-900 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-500 focus:outline-hidden font-sans"
           />
           {query && (
@@ -115,70 +213,47 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                 Search Design The Thought
               </p>
               <p className="text-xs font-mono text-neutral-500">
-                Try searching for &quot;prompting&quot;, &quot;CAC&quot;, &quot;Pinterest&quot;, &quot;PMF&quot;, or &quot;agents&quot;.
+                Try searching for &quot;React&quot;, &quot;Next.js&quot;, &quot;Claude&quot;, &quot;Cursor&quot;, &quot;Notion&quot;, or &quot;freelancing&quot;.
               </p>
             </div>
           ) : results.length > 0 ? (
             <div className="space-y-1.5">
               <p className="text-[11px] font-mono uppercase tracking-widest text-neutral-400 px-2 mb-2">
-                {results.length} Matching {results.length === 1 ? "Dispatch" : "Dispatches"}
+                {results.length} Matching {results.length === 1 ? "Result" : "Results"}
               </p>
-              {results.map((article) => (
+              {results.map((item) => (
                 <Link
-                  key={article.slug}
-                  href={`/articles/${article.slug}`}
+                  key={item.id}
+                  href={item.url}
                   onClick={handleClose}
                   className="block p-3 hover:bg-neutral-50 dark:hover:bg-neutral-900/60 border border-transparent hover:border-neutral-200 dark:hover:border-neutral-800 transition-colors group"
                 >
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 border border-neutral-200 dark:border-neutral-700">
-                      {article.category}
-                    </span>
-                    <span className="text-xs font-mono text-neutral-400">
-                      • {article.readTime}
+                    <span className={`text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 border ${item.badgeColor}`}>
+                      {item.badge}
                     </span>
                   </div>
-                  <h4 className="font-serif text-base font-normal text-neutral-900 dark:text-white group-hover:underline underline-offset-2 transition-colors">
-                    {article.title}
+                  <h4 className="font-serif text-base font-bold text-neutral-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                    {item.title}
                   </h4>
-                  <p className="text-xs text-neutral-500 dark:text-neutral-400 line-clamp-1 mt-0.5 font-sans">
-                    {article.excerpt}
+                  <p className="text-xs text-neutral-500 dark:text-neutral-400 line-clamp-1 mt-0.5">
+                    {item.subtitle}
                   </p>
                 </Link>
               ))}
             </div>
           ) : (
-            <div className="py-12 text-center text-neutral-500 dark:text-neutral-400">
-              <p className="font-serif text-base text-neutral-800 dark:text-neutral-200 mb-1">
-                No dispatches found matching &quot;{query}&quot;
-              </p>
-              <p className="text-xs text-neutral-400">
-                Verify query or browse our{" "}
-                <Link
-                  href="/ai-tech"
-                  onClick={handleClose}
-                  className="text-neutral-900 dark:text-white underline underline-offset-2"
-                >
-                  AI &amp; Tech
-                </Link>{" "}
-                or{" "}
-                <Link
-                  href="/startups-biz"
-                  onClick={handleClose}
-                  className="text-neutral-900 dark:text-white underline underline-offset-2"
-                >
-                  Startups &amp; Biz
-                </Link>{" "}
-                desks.
-              </p>
+            <div className="py-12 text-center text-neutral-400 dark:text-neutral-500">
+              <p className="font-serif text-base mb-1">No results found for &ldquo;{query}&rdquo;</p>
+              <p className="text-xs font-mono">Check spelling or search for broader keywords.</p>
             </div>
           )}
         </div>
 
-        {/* Footer info in Modal */}
-        <div className="px-4 py-2.5 bg-neutral-50 dark:bg-neutral-900/80 border-t border-neutral-200 dark:border-neutral-800 flex items-center justify-between text-xs font-mono text-neutral-500">
-          <span>Search articles across all editorial desks</span>
-          <span className="hidden sm:inline">Press ESC to dismiss</span>
+        {/* Footer info */}
+        <div className="px-4 py-2.5 bg-neutral-50 dark:bg-neutral-900/40 border-t border-neutral-200 dark:border-neutral-800 flex items-center justify-between text-2xs font-mono text-neutral-400">
+          <span>AI Hub • Learn Library • Digital Store</span>
+          <span>Press ESC to close</span>
         </div>
       </div>
     </div>

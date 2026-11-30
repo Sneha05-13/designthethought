@@ -5,13 +5,13 @@ export default function Footer() {
   return (
     <footer className="bg-white dark:bg-[#07090F] border-t border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400 pt-16 pb-12 mt-auto transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-12 mb-14">
-          
+
           {/* Brand Colophon */}
           <div className="lg:col-span-2 flex flex-col gap-4 max-w-md">
-            <Link 
-              href="/" 
+            <Link
+              href="/"
               className="flex items-center gap-3 text-2xl font-bold tracking-tight text-neutral-950 dark:text-white group"
             >
               <div className="w-7 h-7 rounded-xs bg-neutral-900 dark:bg-neutral-100 text-white dark:text-neutral-900 font-black text-xs flex items-center justify-center tracking-tighter">
@@ -21,13 +21,13 @@ export default function Footer() {
                 Design The Thought
               </span>
             </Link>
-            
+
             <p className="text-2xs font-mono uppercase tracking-widest font-bold text-neutral-500 dark:text-neutral-400">
-              Ideas. Innovation. Growth.
+              Discover AI. Master Modern Skills. Build Digital Independence.
             </p>
-            
+
             <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed pr-4 font-normal">
-              An independent digital publication investigating frontier artificial intelligence, venture architecture, lean business models, and visual design craft.
+              A modern digital platform for frontier AI discovery, practical technical learning resources, and publication-grade digital toolkits for creators and founders.
             </p>
 
             {/* Social Media Links */}
@@ -68,68 +68,81 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Editorial Desks */}
+          {/* Learn Library */}
           <div className="flex flex-col gap-3.5">
-            <h3 className="text-2xs font-mono uppercase tracking-widest font-bold text-neutral-900 dark:text-white">
-              Editorial Desks
+            <h3 className="text-2xs font-mono uppercase tracking-widest font-bold text-neutral-900 dark:text-white flex items-center gap-1.5">
+              <span>Learn Library</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-blue-400" />
             </h3>
             <ul className="flex flex-col gap-2.5 text-sm font-medium">
               <li>
-                <Link href="/ai-tech" className="text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors">
-                  AI &amp; Tech (20 Inquiries)
+                <Link href="/learn/web-development" className="text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors">
+                  Web Development
                 </Link>
               </li>
               <li>
-                <Link href="/startups-biz" className="text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors">
-                  Startups &amp; Biz (16 Guides)
+                <Link href="/learn/tech-careers" className="text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors">
+                  Tech Careers &amp; Portfolios
                 </Link>
               </li>
               <li>
-                <Link href="/design-growth" className="text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors">
-                  Design &amp; Growth (4 Systems)
+                <Link href="/learn/build-projects" className="text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors">
+                  Build Projects
                 </Link>
               </li>
               <li>
-                <Link href="/#newsletter" className="text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors">
-                  Weekly Dispatch
+                <Link href="/learn/digital-skills" className="text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors">
+                  Digital Skills &amp; Design
+                </Link>
+              </li>
+              <li>
+                <Link href="/learn/online-earning" className="text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors">
+                  Online Earning &amp; Freelancing
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Education & Directory */}
+          {/* AI Hub Directory */}
           <div className="flex flex-col gap-3.5">
-            <h3 className="text-2xs font-mono uppercase tracking-widest font-bold text-neutral-900 dark:text-white">
-              Reference &amp; Directory
+            <h3 className="text-2xs font-mono uppercase tracking-widest font-bold text-neutral-900 dark:text-white flex items-center gap-1.5">
+              <span>AI Hub</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-purple-600 dark:bg-purple-400" />
             </h3>
             <ul className="flex flex-col gap-2.5 text-sm font-medium">
               <li>
-                <Link href="/ai-hub" className="text-neutral-950 dark:text-white font-semibold hover:underline transition-all">
-                  AI Hub Directory &rarr;
+                <Link href="/ai-hub/tools" className="text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors">
+                  AI Tools Directory
                 </Link>
               </li>
               <li>
                 <Link href="/ai-hub/basics" className="text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors">
-                  AI Educational Basics
-                </Link>
-              </li>
-              <li>
-                <Link href="/ai-hub/tools" className="text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors">
-                  AI Tool Directory
+                  AI Basics &amp; LLMs
                 </Link>
               </li>
               <li>
                 <Link href="/ai-hub/guides" className="text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors">
-                  Implementation Guides
+                  Prompting Guides
+                </Link>
+              </li>
+              <li>
+                <Link href="/ai-hub/experiences" className="text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors">
+                  Real AI Experiments
+                </Link>
+              </li>
+              <li>
+                <Link href="/ai-hub" className="text-neutral-950 dark:text-white font-semibold hover:underline transition-all">
+                  Browse AI Hub &rarr;
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Publication Info & Legal */}
+          {/* Digital Store & Platform */}
           <div className="flex flex-col gap-3.5">
-            <h3 className="text-2xs font-mono uppercase tracking-widest font-bold text-neutral-900 dark:text-white">
-              Publication &amp; Legal
+            <h3 className="text-2xs font-mono uppercase tracking-widest font-bold text-neutral-900 dark:text-white flex items-center gap-1.5">
+              <span>Store &amp; Platform</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-amber-600 dark:bg-amber-400" />
             </h3>
             <ul className="flex flex-col gap-2.5 text-sm font-medium">
               <li>
@@ -139,12 +152,12 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/about" className="text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors">
-                  About the Publication
+                  About Platform
                 </Link>
               </li>
               <li>
                 <Link href="/contact" className="text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors">
-                  Editorial Contact &amp; Pitches
+                  Contact Desk
                 </Link>
               </li>
               <li>
@@ -159,7 +172,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/disclosure" className="text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors">
-                  Editorial Disclosure
+                  Affiliate Disclosure
                 </Link>
               </li>
             </ul>
@@ -181,7 +194,7 @@ export default function Footer() {
               Robots.txt
             </Link>
             <span>•</span>
-            <span>Canonical Domain: designthethought.com</span>
+            <span>designthethought.com</span>
           </div>
         </div>
 

@@ -5,6 +5,7 @@ import { guides } from "@/data/guides";
 import { aiExperiences } from "@/data/aiExperiences";
 import { editorialArticles } from "@/data/editorialArticles";
 import { digitalProducts } from "@/data/products";
+import { learnCategories, learnGuides } from "@/data/learnData";
 import { siteConfig } from "@/lib/siteConfig";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -20,28 +21,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1.0,
     },
     {
-      url: `${baseUrl}/ai-tech`,
-      lastModified: buildDate,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/startups-biz`,
-      lastModified: buildDate,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/design-growth`,
-      lastModified: buildDate,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
       url: `${baseUrl}/ai-hub`,
       lastModified: buildDate,
       changeFrequency: "weekly",
-      priority: 0.85,
+      priority: 0.9,
     },
     {
       url: `${baseUrl}/ai-hub/basics`,
@@ -53,7 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${baseUrl}/ai-hub/tools`,
       lastModified: buildDate,
       changeFrequency: "weekly",
-      priority: 0.8,
+      priority: 0.85,
     },
     {
       url: `${baseUrl}/ai-hub/guides`,
@@ -68,10 +51,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${baseUrl}/learn`,
+      lastModified: buildDate,
+      changeFrequency: "daily",
+      priority: 0.95,
+    },
+    {
       url: `${baseUrl}/store`,
       lastModified: buildDate,
       changeFrequency: "weekly",
-      priority: 0.85,
+      priority: 0.9,
     },
     {
       url: `${baseUrl}/about`,
@@ -105,7 +94,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  // Design The Thought editorial articles
+  // Learn categories
+  const learnCategoryRoutes: MetadataRoute.Sitemap = learnCategories.map((cat) => ({
+    url: `${baseUrl}/learn/${cat.slug}`,
+    lastModified: buildDate,
+    changeFrequency: "weekly",
+    priority: 0.85,
+  }));
+
+  // Learn guide tutorials
+  const learnGuideRoutes: MetadataRoute.Sitemap = learnGuides.map((g) => ({
+    url: `${baseUrl}/learn/${g.categorySlug}/${g.slug}`,
+    lastModified: buildDate,
+    changeFrequency: "weekly",
+    priority: 0.8,
+  }));
+
+  // Design The Thought editorial articles (preserved for SEO & external links)
   const articleRoutes: MetadataRoute.Sitemap = editorialArticles.map((article) => {
     let parsedDate = buildDate;
     try {
@@ -121,7 +126,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${baseUrl}/articles/${article.slug}`,
       lastModified: parsedDate,
       changeFrequency: "monthly",
-      priority: article.featured ? 0.9 : 0.8,
+      priority: article.featured ? 0.85 : 0.75,
     };
   });
 
@@ -138,7 +143,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${baseUrl}/ai-hub/tools/${tool.slug}`,
     lastModified: buildDate,
     changeFrequency: "monthly",
-    priority: 0.75,
+    priority: 0.8,
   }));
 
   // AI Hub: AI Guides detail pages
@@ -174,11 +179,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${baseUrl}/store/${product.slug}`,
     lastModified: buildDate,
     changeFrequency: "weekly",
-    priority: 0.8,
+    priority: 0.85,
   }));
 
   return [
     ...staticRoutes,
+    ...learnCategoryRoutes,
+    ...learnGuideRoutes,
     ...articleRoutes,
     ...basicsRoutes,
     ...toolsRoutes,
