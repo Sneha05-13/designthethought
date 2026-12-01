@@ -4,11 +4,10 @@ import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ProductCard from "@/components/store/ProductCard";
-import LearnCategoryCard from "@/components/learn/LearnCategoryCard";
-import LearnGuideCard from "@/components/learn/LearnGuideCard";
+import SubjectCard from "@/components/learn/SubjectCard";
 import NewsletterSignup from "@/components/editorial/NewsletterSignup";
 import { siteConfig } from "@/lib/siteConfig";
-import { learnCategories, getFeaturedGuides } from "@/data/learnData";
+import { getPrimarySubjects, allSubjects } from "@/data/learn";
 import { getFeaturedProducts } from "@/data/products";
 import { aiTools } from "@/data/aiTools";
 
@@ -43,7 +42,7 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
-  const featuredGuides = getFeaturedGuides().slice(0, 3);
+  const primarySubjects = getPrimarySubjects();
   const featuredProducts = getFeaturedProducts().slice(0, 3);
   const topAiTools = aiTools.slice(0, 4);
 
@@ -191,45 +190,60 @@ export default function Home() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-4 mb-8 border-b border-neutral-200 dark:border-neutral-800">
             <div>
               <span className="text-2xs font-mono uppercase tracking-widest font-bold text-blue-600 dark:text-blue-400 block mb-1">
-                Practical Learning Tracks
+                Technical Knowledge Library • 18 Subjects
               </span>
               <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-neutral-950 dark:text-white tracking-tight">
-                Master Modern Web &amp; Digital Craft
+                Computer Science, AI &amp; Web Systems
               </h2>
               <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 mt-1 max-w-xl font-normal">
-                Structured roadmaps, real code walkthroughs, career strategy, and digital business blueprints.
+                Multi-chapter technical curricula covering Cloud Architecture, Machine Learning, Web Development, and Systems Engineering.
               </p>
             </div>
             <Link
               href="/learn"
               className="mt-4 sm:mt-0 text-xs font-mono uppercase tracking-wider font-bold text-neutral-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors flex items-center gap-1.5"
             >
-              <span>Explore All 5 Tracks</span>
+              <span>Explore All {allSubjects.length} Subjects</span>
               <span>&rarr;</span>
             </Link>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-            {learnCategories.slice(0, 3).map((category, index) => (
-              <LearnCategoryCard key={category.slug} category={category} index={index} />
+            {primarySubjects.map((subject) => (
+              <SubjectCard key={subject.slug} subject={subject} featured={true} />
             ))}
           </div>
 
-          {/* Featured Guides Row */}
-          <div className="mt-12 pt-10 border-t border-neutral-200/80 dark:border-neutral-800/80">
-            <div className="flex items-center justify-between mb-6">
-              <span className="text-2xs font-mono uppercase tracking-widest font-bold text-neutral-500">
-                Latest Learning Guides
-              </span>
-              <Link href="/learn" className="text-xs font-mono text-neutral-500 hover:text-neutral-950 dark:hover:text-white">
-                View All Guides &rarr;
-              </Link>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {featuredGuides.map((guide) => (
-                <LearnGuideCard key={guide.slug} guide={guide} />
-              ))}
-            </div>
+          {/* Quick Domain Jump Links */}
+          <div className="mt-12 pt-8 border-t border-neutral-200/80 dark:border-neutral-800/80 grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs font-mono">
+            <Link
+              href="/learn#cs-systems"
+              className="p-3 border border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/30 hover:border-neutral-400 transition-colors"
+            >
+              <span className="text-blue-600 dark:text-blue-400 font-bold block mb-0.5">TRACK 01</span>
+              <span className="font-semibold text-neutral-900 dark:text-white">CS &amp; Systems &rarr;</span>
+            </Link>
+            <Link
+              href="/learn#ai-data"
+              className="p-3 border border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/30 hover:border-neutral-400 transition-colors"
+            >
+              <span className="text-purple-600 dark:text-purple-400 font-bold block mb-0.5">TRACK 02</span>
+              <span className="font-semibold text-neutral-900 dark:text-white">AI &amp; Data &rarr;</span>
+            </Link>
+            <Link
+              href="/learn#software-dev"
+              className="p-3 border border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/30 hover:border-neutral-400 transition-colors"
+            >
+              <span className="text-emerald-600 dark:text-emerald-400 font-bold block mb-0.5">TRACK 03</span>
+              <span className="font-semibold text-neutral-900 dark:text-white">Web &amp; Software &rarr;</span>
+            </Link>
+            <Link
+              href="/learn#applied-careers"
+              className="p-3 border border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/30 hover:border-neutral-400 transition-colors"
+            >
+              <span className="text-amber-600 dark:text-amber-400 font-bold block mb-0.5">TRACK 04</span>
+              <span className="font-semibold text-neutral-900 dark:text-white">Careers &amp; Projects &rarr;</span>
+            </Link>
           </div>
         </section>
 

@@ -3,9 +3,10 @@
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import Link from "next/link";
 import { editorialArticles } from "@/data/editorialArticles";
-import { learnGuides, learnCategories } from "@/data/learnData";
+import { allSubjects } from "@/data/learn";
 import { aiTools } from "@/data/aiTools";
 import { digitalProducts } from "@/data/products";
+import { renderInlineFormatting } from "@/components/learn/RichText";
 
 interface SearchModalProps {
   isOpen: boolean;
@@ -47,50 +48,51 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen, onClose]);
 
-  // Derive comprehensive search results across Learn, AI Hub, Store, and Articles
+  // Derive comprehensive search results across Subjects, Chapters, AI Hub, Store, and Articles
   const results = useMemo(() => {
     const trimmed = query.trim().toLowerCase();
     if (!trimmed) return [];
 
     const items: SearchResultItem[] = [];
 
-    // 1. Learn Guides
-    learnGuides.forEach((g) => {
+    // 1. Learn Subjects (All 18 Subjects)
+    allSubjects.forEach((s) => {
       if (
-        g.title.toLowerCase().includes(trimmed) ||
-        g.subtitle.toLowerCase().includes(trimmed) ||
-        g.tags.some((t) => t.toLowerCase().includes(trimmed))
+        s.title.toLowerCase().includes(trimmed) ||
+        s.shortTitle.toLowerCase().includes(trimmed) ||
+        s.tagline.toLowerCase().includes(trimmed) ||
+        s.description.toLowerCase().includes(trimmed)
       ) {
         items.push({
-          id: `learn-guide-${g.slug}`,
-          title: g.title,
-          subtitle: g.subtitle,
-          badge: "Learn Guide",
+          id: `subject-${s.slug}`,
+          title: s.title,
+          subtitle: s.tagline || s.description,
+          badge: s.domain,
           badgeColor: "bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300 border-blue-200 dark:border-blue-900",
-          url: `/learn/${g.categorySlug}/${g.slug}`,
+          url: `/learn/${s.slug}`,
         });
       }
+
+      // Check chapters inside this subject
+      s.chapters.forEach((c) => {
+        if (
+          c.title.toLowerCase().includes(trimmed) ||
+          c.subtitle.toLowerCase().includes(trimmed) ||
+          c.summary.toLowerCase().includes(trimmed)
+        ) {
+          items.push({
+            id: `chapter-${s.slug}-${c.slug}`,
+            title: `${c.title} (${s.shortTitle} Ch. ${c.chapterNumber})`,
+            subtitle: c.summary || c.subtitle,
+            badge: "Chapter",
+            badgeColor: "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border-emerald-200 dark:border-emerald-900",
+            url: `/learn/${s.slug}/${c.slug}`,
+          });
+        }
+      });
     });
 
-    // 2. Learn Categories
-    learnCategories.forEach((c) => {
-      if (
-        c.title.toLowerCase().includes(trimmed) ||
-        c.subtitle.toLowerCase().includes(trimmed) ||
-        c.keyTopics.some((t) => t.toLowerCase().includes(trimmed))
-      ) {
-        items.push({
-          id: `learn-cat-${c.slug}`,
-          title: `${c.title} (Track)`,
-          subtitle: c.subtitle,
-          badge: "Learn Track",
-          badgeColor: "bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300 border-blue-200 dark:border-blue-900",
-          url: `/learn/${c.slug}`,
-        });
-      }
-    });
-
-    // 3. AI Tools
+    // 2. AI Tools
     aiTools.forEach((t) => {
       if (
         t.name.toLowerCase().includes(trimmed) ||
@@ -108,7 +110,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
       }
     });
 
-    // 4. Digital Store Products
+    // 3. Digital Store Products
     digitalProducts.forEach((p) => {
       if (
         p.title.toLowerCase().includes(trimmed) ||
@@ -126,7 +128,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
       }
     });
 
-    // 5. Existing Articles
+    // 4. Published Editorial Articles
     editorialArticles.forEach((art) => {
       if (
         art.title.toLowerCase().includes(trimmed) ||
@@ -186,7 +188,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search AI tools, web dev tutorials, career guides, or products..."
+            placeholder="Search Cloud, Machine Learning, Web Dev, AI tools, or products..."
             className="w-full bg-transparent text-sm text-neutral-900 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-500 focus:outline-hidden font-sans"
           />
           {query && (
@@ -213,7 +215,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                 Search Design The Thought
               </p>
               <p className="text-xs font-mono text-neutral-500">
-                Try searching for &quot;React&quot;, &quot;Next.js&quot;, &quot;Claude&quot;, &quot;Cursor&quot;, &quot;Notion&quot;, or &quot;freelancing&quot;.
+                Try searching for &quot;Cloud&quot;, &quot;Gradient Descent&quot;, &quot;Next.js&quot;, &quot;Claude&quot;, or &quot;Notion&quot;.
               </p>
             </div>
           ) : results.length > 0 ? (
@@ -233,11 +235,11 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                       {item.badge}
                     </span>
                   </div>
-                  <h4 className="font-serif text-base font-bold text-neutral-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                  <h4 className="font-serif text-base font-bold text-neutral-950 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                     {item.title}
                   </h4>
                   <p className="text-xs text-neutral-500 dark:text-neutral-400 line-clamp-1 mt-0.5">
-                    {item.subtitle}
+                    {renderInlineFormatting(item.subtitle)}
                   </p>
                 </Link>
               ))}

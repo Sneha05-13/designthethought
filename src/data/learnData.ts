@@ -1,7 +1,9 @@
 /**
  * Learn Data Hub for Design The Thought
- * Practical learning library covering Web Development, Tech Careers, Build Projects, Digital Skills, and Online Earning.
+ * Practical learning library covering Computer Science, Software Engineering, AI, and Digital Skills.
  */
+
+export * from "./learn";
 
 export interface LearnTopic {
   title: string;
@@ -552,8 +554,8 @@ console.log(formattedCategories); // ["WEB DEV", "CAREERS", "PROJECTS"]`,
         heading: "2. Asynchronous JavaScript: Async / Await and Fetch API",
         id: "async-await",
         content: [
-          "JavaScript is single-threaded, meaning it can only execute one operation at a time. To prevent long network requests from freezing the entire user interface, the browser uses an asynchronous event loop.",
-          "The modern standard for fetching network data is `async/await` syntax paired with the native `fetch()` API. It reads like synchronous code while handling network promises non-blockingly."
+          "JavaScript runs one command at a time (we call this single-threaded). If a slow network request forced the whole browser tab to freeze while waiting for a reply, clicking buttons or scrolling would lock up completely.",
+          "To stay responsive, the browser handles waiting in the background using an asynchronous event loop. Writing `async` and `await` with the native `fetch()` function lets your code pause calmly for data while the rest of the screen stays smooth and responsive."
         ],
         codeSnippet: {
           language: "javascript",
@@ -598,8 +600,8 @@ console.log(formattedCategories); // ["WEB DEV", "CAREERS", "PROJECTS"]`,
         heading: "1. The Component-Driven Mental Model",
         id: "component-model",
         content: [
-          "Before React, web pages were often built by writing monolithic HTML documents and manipulating elements individually with jQuery or vanilla JavaScript scripts. When applications grew in complexity, keeping the user interface in sync with application data became fragile.",
-          "React revolutionized frontend engineering by introducing declarative, component-driven design. You break your user interface into independent, reusable pieces (e.g. Navbar, Card, Button), and React ensures that when your underlying data changes, only the relevant parts of the screen re-render."
+          "Before React existed, updating a busy webpage often meant writing huge HTML files and manually reaching into individual boxes with jQuery or plain JavaScript whenever anything changed. Once an app grew beyond a few screens, keeping data and visuals in sync broke constantly.",
+          "React simplified frontend work by turning interfaces into small, reusable building blocks called components (such as `<Navbar />`, `<Card />`, or `<Button />`). Whenever your underlying data updates, React automatically refreshes only the specific pieces on screen that changed."
         ],
       },
       {
@@ -865,8 +867,8 @@ npm run dev`,
         heading: "1. Systematizing Your Visual Presence",
         id: "systematizing-presence",
         content: [
-          "A personal brand is not a logo. It is the immediate cognitive feeling someone experiences when they encounter your writing, projects, and online profiles.",
-          "By treating your visual identity as a software design system, you eliminate decision fatigue. When creating a new graphic or slide, you simply apply pre-selected tokens for font family, font weight, background tint, and border radius."
+          "A personal brand is not a fancy logo. It is simply the impression people get whenever they read your articles, try your projects, or check your online profiles.",
+          "Treating your visual style like a simple checklist of repeatable rules (called **design tokens**) saves you from redesigning from scratch every time. Pick one font pairing, two main colors, and consistent spacing—then reuse them across slides, social headers, and your website."
         ],
       },
     ],
@@ -934,8 +936,8 @@ npm run dev`,
         heading: "1. What Makes Digital Products Sell",
         id: "digital-product-value",
         content: [
-          "People do not buy digital products for the number of pages or file size. They buy to save time and reduce cognitive load. A Notion workspace that solves sprint planning or calculates unit economics saves a founder 40 hours of trial and error.",
-          "Focus on clarity and immediate usability. When a customer downloads your product, they should be able to get value within the first 5 minutes of opening the file."
+          "People do not buy digital templates because a file has fifty pages. They buy them to save hours of trial and error and walk away with a clear, working setup right away.",
+          "Focus on clarity and fast setup. When someone opens your Notion board or starter template, they should understand how to use it within the first five minutes."
         ],
       },
     ],

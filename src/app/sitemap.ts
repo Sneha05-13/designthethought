@@ -5,7 +5,7 @@ import { guides } from "@/data/guides";
 import { aiExperiences } from "@/data/aiExperiences";
 import { editorialArticles } from "@/data/editorialArticles";
 import { digitalProducts } from "@/data/products";
-import { learnCategories, learnGuides } from "@/data/learnData";
+import { allSubjects } from "@/data/learn";
 import { siteConfig } from "@/lib/siteConfig";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -94,21 +94,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  // Learn categories
-  const learnCategoryRoutes: MetadataRoute.Sitemap = learnCategories.map((cat) => ({
-    url: `${baseUrl}/learn/${cat.slug}`,
+  // Learn Subject routes
+  const learnSubjectRoutes: MetadataRoute.Sitemap = allSubjects.map((s) => ({
+    url: `${baseUrl}/learn/${s.slug}`,
     lastModified: buildDate,
     changeFrequency: "weekly",
-    priority: 0.85,
+    priority: s.badge === "Primary Guide" ? 0.95 : 0.85,
   }));
 
-  // Learn guide tutorials
-  const learnGuideRoutes: MetadataRoute.Sitemap = learnGuides.map((g) => ({
-    url: `${baseUrl}/learn/${g.categorySlug}/${g.slug}`,
-    lastModified: buildDate,
-    changeFrequency: "weekly",
-    priority: 0.8,
-  }));
+  // Learn Chapter routes
+  const learnChapterRoutes: MetadataRoute.Sitemap = [];
+  allSubjects.forEach((s) => {
+    s.chapters.forEach((c) => {
+      learnChapterRoutes.push({
+        url: `${baseUrl}/learn/${s.slug}/${c.slug}`,
+        lastModified: buildDate,
+        changeFrequency: "weekly",
+        priority: 0.8,
+      });
+    });
+  });
 
   // Design The Thought editorial articles (preserved for SEO & external links)
   const articleRoutes: MetadataRoute.Sitemap = editorialArticles.map((article) => {
@@ -184,8 +189,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...staticRoutes,
-    ...learnCategoryRoutes,
-    ...learnGuideRoutes,
+    ...learnSubjectRoutes,
+    ...learnChapterRoutes,
     ...articleRoutes,
     ...basicsRoutes,
     ...toolsRoutes,

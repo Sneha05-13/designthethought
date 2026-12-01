@@ -76,28 +76,28 @@ export default function Footer() {
             </h3>
             <ul className="flex flex-col gap-2.5 text-sm font-medium">
               <li>
+                <Link href="/learn/cloud-computing" className="text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors">
+                  Cloud Computing
+                </Link>
+              </li>
+              <li>
+                <Link href="/learn/machine-learning" className="text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors">
+                  Machine Learning
+                </Link>
+              </li>
+              <li>
                 <Link href="/learn/web-development" className="text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors">
                   Web Development
                 </Link>
               </li>
               <li>
-                <Link href="/learn/tech-careers" className="text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors">
-                  Tech Careers &amp; Portfolios
+                <Link href="/learn#cs-systems" className="text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors">
+                  Computer Science &amp; Systems
                 </Link>
               </li>
               <li>
-                <Link href="/learn/build-projects" className="text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors">
-                  Build Projects
-                </Link>
-              </li>
-              <li>
-                <Link href="/learn/digital-skills" className="text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors">
-                  Digital Skills &amp; Design
-                </Link>
-              </li>
-              <li>
-                <Link href="/learn/online-earning" className="text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors">
-                  Online Earning &amp; Freelancing
+                <Link href="/learn" className="text-neutral-900 dark:text-white font-semibold hover:underline transition-all">
+                  All 18 Subjects &rarr;
                 </Link>
               </li>
             </ul>

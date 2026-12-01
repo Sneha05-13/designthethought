@@ -4,8 +4,15 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import ChapterReadingView from "@/components/learn/ChapterReadingView";
+import { RichContentBlocks, renderInlineFormatting } from "@/components/learn/RichText";
 import NewsletterSignup from "@/components/editorial/NewsletterSignup";
 import JsonLd, { buildBreadcrumbSchema } from "@/components/seo/JsonLd";
+import {
+  allSubjects,
+  getSubjectBySlug,
+  getChapterBySlug
+} from "@/data/learn";
 import {
   learnGuides,
   getGuideBySlug,
@@ -15,10 +22,30 @@ import {
 import { siteConfig } from "@/lib/siteConfig";
 
 export async function generateStaticParams() {
-  return learnGuides.map((guide) => ({
-    category: guide.categorySlug,
-    slug: guide.slug,
-  }));
+  const params: { category: string; slug: string }[] = [];
+
+  // 1. All chapters across all subjects
+  allSubjects.forEach((subject) => {
+    subject.chapters.forEach((chapter) => {
+      params.push({
+        category: subject.slug,
+        slug: chapter.slug,
+      });
+    });
+  });
+
+  // 2. All learn guides (for backward compatibility)
+  learnGuides.forEach((guide) => {
+    // Avoid duplicates if a guide slug matches a chapter
+    if (!params.some((p) => p.category === guide.categorySlug && p.slug === guide.slug)) {
+      params.push({
+        category: guide.categorySlug,
+        slug: guide.slug,
+      });
+    }
+  });
+
+  return params;
 }
 
 export async function generateMetadata({
@@ -26,7 +53,48 @@ export async function generateMetadata({
 }: {
   params: Promise<{ category: string; slug: string }>
 }): Promise<Metadata> {
-  const { slug } = await params;
+  const { category: catSlug, slug } = await params;
+
+  // Check if it's a Subject Chapter first
+  const chapter = getChapterBySlug(catSlug, slug);
+  const subject = getSubjectBySlug(catSlug);
+
+  if (chapter && subject) {
+    const url = `${siteConfig.url}/learn/${subject.slug}/${chapter.slug}`;
+    const ogImageUrl = `${siteConfig.url}/opengraph-image`;
+
+    return {
+      title: `${chapter.title} — ${subject.shortTitle} Ch. ${chapter.chapterNumber}`,
+      description: chapter.summary || chapter.subtitle,
+      alternates: {
+        canonical: url,
+      },
+      openGraph: {
+        title: `${chapter.title} | ${siteConfig.name} Learn`,
+        description: chapter.summary || chapter.subtitle,
+        url,
+        type: "article",
+        siteName: siteConfig.name,
+        images: [
+          {
+            url: ogImageUrl,
+            width: 1200,
+            height: 630,
+            alt: chapter.title,
+          },
+        ],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: `${chapter.title} | ${siteConfig.name} Learn`,
+        description: chapter.summary || chapter.subtitle,
+        creator: siteConfig.twitterHandle,
+        images: [ogImageUrl],
+      },
+    };
+  }
+
+  // Fallback to Guide
   const guide = getGuideBySlug(slug);
   if (!guide) return {};
 
@@ -64,14 +132,54 @@ export async function generateMetadata({
   };
 }
 
-export default async function LearnGuideDetailPage({
+export default async function LearnReadingPage({
   params
 }: {
   params: Promise<{ category: string; slug: string }>
 }) {
-  const { category: categorySlug, slug } = await params;
+  const { category: catSlug, slug } = await params;
+
+  // Case A: Subject Chapter
+  const subject = getSubjectBySlug(catSlug);
+  const chapter = getChapterBySlug(catSlug, slug);
+
+  if (subject && chapter) {
+    const chapterIndex = subject.chapters.findIndex((c) => c.slug === chapter.slug);
+    const prevChapter = chapterIndex > 0 ? subject.chapters[chapterIndex - 1] : undefined;
+    const nextChapter = chapterIndex < subject.chapters.length - 1 ? subject.chapters[chapterIndex + 1] : undefined;
+
+    const breadcrumbsSchema = buildBreadcrumbSchema(
+      [
+        { name: "Home", url: "/" },
+        { name: "Learn", url: "/learn" },
+        { name: subject.title, url: `/learn/${subject.slug}` },
+        { name: chapter.title, url: `/learn/${subject.slug}/${chapter.slug}` },
+      ],
+      siteConfig.url
+    );
+
+    return (
+      <div className="min-h-screen flex flex-col bg-[#FAFAFA] dark:bg-[#0B0D13] text-[#12141A] dark:text-[#F3F4F6] transition-colors">
+        <JsonLd data={breadcrumbsSchema} />
+        <Navbar />
+
+        <main className="flex-1">
+          <ChapterReadingView
+            subject={subject}
+            chapter={chapter}
+            prevChapter={prevChapter}
+            nextChapter={nextChapter}
+          />
+        </main>
+
+        <Footer />
+      </div>
+    );
+  }
+
+  // Case B: Legacy Guide Reading View
   const guide = getGuideBySlug(slug);
-  const category = getCategoryBySlug(categorySlug);
+  const category = getCategoryBySlug(catSlug);
 
   if (!guide || !category || guide.categorySlug !== category.slug) {
     notFound();
@@ -104,7 +212,7 @@ export default async function LearnGuideDetailPage({
 
             {/* Breadcrumb Navigation */}
             <nav className="flex items-center gap-2 text-2xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400 mb-6" aria-label="Breadcrumb">
-              <Link href="/" className="hover:text-neutral-900 dark:hover:text-white transition-colors">Dispatch</Link>
+              <Link href="/" className="hover:text-neutral-900 dark:hover:text-white transition-colors">Home</Link>
               <span className="text-neutral-300 dark:text-neutral-700">/</span>
               <Link href="/learn" className="hover:text-neutral-900 dark:hover:text-white transition-colors">Learn</Link>
               <span className="text-neutral-300 dark:text-neutral-700">/</span>
@@ -116,7 +224,7 @@ export default async function LearnGuideDetailPage({
             <div className="flex items-center gap-2 mb-3">
               <span className="w-1.5 h-1.5 bg-blue-600 dark:bg-blue-400" />
               <span className="text-2xs font-mono uppercase tracking-widest font-bold text-blue-600 dark:text-blue-400">
-                {category.title} • Tutorial Guide
+                {category.title} • Technical Guide
               </span>
             </div>
 
@@ -125,7 +233,7 @@ export default async function LearnGuideDetailPage({
             </h1>
 
             <p className="text-base sm:text-lg text-neutral-600 dark:text-neutral-300 leading-relaxed font-normal mb-6">
-              {guide.subtitle}
+              {renderInlineFormatting(guide.subtitle)}
             </p>
 
             {/* Meta Strip */}
@@ -154,7 +262,7 @@ export default async function LearnGuideDetailPage({
               {guide.whatYouWillLearn.map((item, i) => (
                 <li key={i} className="flex items-start gap-3">
                   <span className="text-blue-600 dark:text-blue-400 font-mono text-xs mt-1">✓</span>
-                  <span>{item}</span>
+                  <span>{renderInlineFormatting(item)}</span>
                 </li>
               ))}
             </ul>
@@ -174,11 +282,7 @@ export default async function LearnGuideDetailPage({
                   {section.heading}
                 </h2>
 
-                <div className="space-y-4 text-base sm:text-lg text-neutral-700 dark:text-neutral-300 leading-relaxed font-normal">
-                  {section.content.map((p, i) => (
-                    <p key={i}>{p}</p>
-                  ))}
-                </div>
+                <RichContentBlocks blocks={section.content} />
 
                 {/* Code Snippet */}
                 {section.codeSnippet && (
@@ -205,7 +309,7 @@ export default async function LearnGuideDetailPage({
                       {section.tips.map((tip, i) => (
                         <li key={i} className="flex items-start gap-2">
                           <span className="text-blue-600 font-mono text-xs mt-0.5">•</span>
-                          <span>{tip}</span>
+                          <span>{renderInlineFormatting(tip)}</span>
                         </li>
                       ))}
                     </ul>
