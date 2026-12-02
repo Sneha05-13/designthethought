@@ -12,46 +12,41 @@ export default function SubjectCard({ subject, featured = false }: SubjectCardPr
   const isPrimary = subject.badge === "Primary Guide" || featured;
 
   return (
-    <article className={`group flex flex-col justify-between border border-neutral-200/90 dark:border-neutral-800/80 bg-white dark:bg-[#11141E] p-6 sm:p-7 hover:border-neutral-400 dark:hover:border-neutral-600 transition-all duration-300 ${isPrimary ? "ring-1 ring-neutral-200/60 dark:ring-neutral-800/60" : ""}`}>
+    <article
+      className={`group flex flex-col justify-between border border-[#E7E3DB] dark:border-[#2B2924] bg-[#FFFFFF] dark:bg-[#1B1A17] p-6 sm:p-7 hover:border-[#C87550] transition-colors ${
+        isPrimary ? "border-t-2 border-t-[#C87550]" : ""
+      }`}
+    >
       <div>
-        {/* Top Kicker & Domain */}
-        <div className="flex flex-wrap items-center justify-between gap-2 text-2xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400 mb-3">
-          <span className="flex items-center gap-1.5 font-bold text-neutral-800 dark:text-neutral-200">
-            <span className="w-1.5 h-1.5 bg-blue-600 dark:bg-blue-400" />
+        <div className="flex flex-wrap items-center justify-between gap-2 font-heading text-[11px] uppercase tracking-[0.08em] text-[#77746D] dark:text-[#A6A299] mb-3">
+          <span className="flex items-center gap-1.5 font-medium text-[#C87550]">
             {subject.domain}
           </span>
           {subject.badge && (
-            <span className={`px-2 py-0.5 border text-[10px] font-bold ${
-              subject.badge === "Primary Guide"
-                ? "border-amber-300 dark:border-amber-700/60 bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300"
-                : "border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-300"
-            }`}>
+            <span className="px-2 py-0.5 border border-[#E7E3DB] dark:border-[#2B2924] bg-[#F8F7F3] dark:bg-[#141412] text-[10px] font-medium text-[#77746D] dark:text-[#A6A299]">
               {subject.badge}
             </span>
           )}
         </div>
 
-        {/* Title */}
-        <h3 className="font-serif text-2xl font-bold tracking-tight text-neutral-950 dark:text-white mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+        <h3 className="font-heading text-xl sm:text-2xl font-medium tracking-tight text-[#252522] dark:text-[#F2EFE9] mb-2 group-hover:text-[#C87550] transition-colors leading-snug">
           <Link href={`/learn/${subject.slug}`}>
             {subject.title}
           </Link>
         </h3>
 
-        {/* Tagline / Subtitle */}
-        <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed mb-4 font-normal">
+        <p className="text-sm text-[#77746D] dark:text-[#A6A299] leading-relaxed mb-4 font-normal">
           {renderInlineFormatting(subject.tagline || subject.description)}
         </p>
 
-        {/* Highlights / Learning Scope */}
-        <div className="pt-3 border-t border-neutral-100 dark:border-neutral-800/80 mb-4">
-          <span className="text-[10px] font-mono uppercase tracking-widest text-neutral-400 block mb-2">
+        <div className="pt-3 border-t border-[#E7E3DB] dark:border-[#2B2924] mb-4">
+          <span className="font-heading text-[11px] uppercase tracking-[0.08em] text-[#77746D] block mb-2">
             What You Will Cover
           </span>
-          <ul className="space-y-1.5 text-xs text-neutral-700 dark:text-neutral-300 font-sans">
+          <ul className="space-y-1.5 text-xs text-[#252522]/85 dark:text-[#F2EFE9]/85 font-sans">
             {subject.whatYouWillLearn.slice(0, 3).map((item, i) => (
               <li key={i} className="flex items-start gap-2">
-                <span className="text-blue-600 dark:text-blue-400 font-mono text-[11px] mt-0.5">✓</span>
+                <span className="text-[#C87550] text-[11px] mt-0.5">•</span>
                 <span className="line-clamp-1">{renderInlineFormatting(item)}</span>
               </li>
             ))}
@@ -59,14 +54,13 @@ export default function SubjectCard({ subject, featured = false }: SubjectCardPr
         </div>
       </div>
 
-      {/* Footer Info */}
-      <div className="pt-4 border-t border-neutral-100 dark:border-neutral-800/80 flex items-center justify-between text-2xs font-mono">
-        <span className="text-neutral-500">
-          {subject.totalChapters} {subject.totalChapters === 1 ? "Chapter" : "Chapters"} • {subject.estimatedPace.split("•")[0].trim()}
+      <div className="pt-4 border-t border-[#E7E3DB] dark:border-[#2B2924] flex items-center justify-between text-xs font-heading">
+        <span className="text-[#77746D] dark:text-[#A6A299]">
+          {subject.totalChapters} {subject.totalChapters === 1 ? "Chapter" : "Chapters"} · {subject.estimatedPace.split("•")[0].trim()}
         </span>
         <Link
           href={`/learn/${subject.slug}`}
-          className="uppercase tracking-wider font-bold text-neutral-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 flex items-center gap-1 transition-colors"
+          className="font-medium text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] flex items-center gap-1 transition-colors"
         >
           <span>Study Guide</span>
           <span>&rarr;</span>

@@ -59,7 +59,7 @@ const GuideContent = ({ slug }: { slug: string }) => {
           <p>AI coding tools (like Cursor, GitHub Copilot) act as intelligent programming assistants. They can autocomplete code, explain complex algorithms, find bugs, and even write entire functions based on plain English instructions.</p>
           
           <h2>Where beginners can start</h2>
-          <div className="bg-indigo-50 dark:bg-indigo-900/20 p-6 sm:p-8 rounded-2xl border border-indigo-100 dark:border-indigo-500/20 my-8">
+          <div className="bg-[#EEEAE2] dark:bg-indigo-900/20 p-6 sm:p-8 rounded-[4px] border border-[#E7E3DB] dark:border-indigo-500/20 my-8">
             <h3 className="text-indigo-900 dark:text-indigo-300 font-bold text-xl mb-4">Quick Start Checklist</h3>
             <ul className="mb-0 [&>li]:text-indigo-900 dark:[&>li]:text-indigo-200">
               <li><strong>Play around:</strong> Open a free tool like ChatGPT and try asking it to explain a complex topic simply.</li>
@@ -95,11 +95,11 @@ const GuideContent = ({ slug }: { slug: string }) => {
 
           <h2>Bad prompt vs Better prompt</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-8">
-            <div className="bg-red-50 dark:bg-red-900/10 p-6 rounded-2xl border border-red-100 dark:border-red-500/20">
+            <div className="bg-red-50 dark:bg-red-900/10 p-6 rounded-[4px] border border-red-100 dark:border-red-500/20">
               <h3 className="text-red-800 dark:text-red-400 font-bold text-lg mb-3">Bad Prompt ❌</h3>
               <p className="text-red-900 dark:text-red-200 italic mb-0">"Write a post about productivity."</p>
             </div>
-            <div className="bg-green-50 dark:bg-green-900/10 p-6 rounded-2xl border border-green-100 dark:border-green-500/20">
+            <div className="bg-green-50 dark:bg-green-900/10 p-6 rounded-[4px] border border-green-100 dark:border-green-500/20">
               <h3 className="text-green-800 dark:text-green-400 font-bold text-lg mb-3">Better Prompt ✅</h3>
               <p className="text-green-900 dark:text-green-200 italic mb-0">"Act as a time-management expert. Write a short LinkedIn post (under 150 words) sharing 3 practical tips for avoiding afternoon burnout. Use an encouraging tone."</p>
             </div>
@@ -134,7 +134,7 @@ const GuideContent = ({ slug }: { slug: string }) => {
           <h2>Social media content</h2>
           <p>Once your core piece of content (like a blog post) is finished, ask the AI to repurpose it into 5 tweets, a LinkedIn post, and an Instagram caption, maintaining the core message but adapting to the format of each platform.</p>
           
-          <div className="bg-amber-50 dark:bg-amber-900/10 p-6 sm:p-8 rounded-2xl border border-amber-100 dark:border-amber-500/20 my-8">
+          <div className="bg-amber-50 dark:bg-amber-900/10 p-6 sm:p-8 rounded-[4px] border border-amber-100 dark:border-amber-500/20 my-8">
             <h3 className="text-amber-900 dark:text-amber-300 font-bold text-xl mb-3">Crucial Step: Human Review</h3>
             <p className="text-amber-900 dark:text-amber-200 mb-0">Never publish raw AI output. AI lacks your unique voice, lived experiences, and nuanced judgment. Edit heavily, inject your personality, and ensure the content truly serves your audience.</p>
           </div>
@@ -165,7 +165,7 @@ const GuideContent = ({ slug }: { slug: string }) => {
             <li><strong>The Ideation Workflow:</strong> Start every new project with a 5-minute AI brainstorming session to explore 20 different approaches before committing to one.</li>
           </ul>
           
-          <div className="bg-blue-50 dark:bg-blue-900/10 p-6 sm:p-8 rounded-2xl border border-blue-100 dark:border-blue-500/20 my-8">
+          <div className="bg-blue-50 dark:bg-blue-900/10 p-6 sm:p-8 rounded-[4px] border border-blue-100 dark:border-blue-500/20 my-8">
             <h3 className="text-blue-900 dark:text-blue-300 font-bold text-xl mb-3">Human Review is Non-Negotiable</h3>
             <p className="text-blue-900 dark:text-blue-200 mb-0">Your clients are paying for your expertise and judgment, not raw AI generation. AI is your assistant; you are the creative director. Always review, refine, and put your stamp on the final deliverable.</p>
           </div>
@@ -190,7 +190,7 @@ const GuideContent = ({ slug }: { slug: string }) => {
           <h2>Coding practice</h2>
           <p>For computer science students, AI is invaluable. Don't ask it to write the code for you—ask it to find the bug in your code, or explain why a specific algorithm is more efficient than another.</p>
           
-          <div className="bg-rose-50 dark:bg-rose-900/10 p-6 sm:p-8 rounded-2xl border border-rose-100 dark:border-rose-500/20 my-8">
+          <div className="bg-rose-50 dark:bg-rose-900/10 p-6 sm:p-8 rounded-[4px] border border-rose-100 dark:border-rose-500/20 my-8">
             <h3 className="text-rose-900 dark:text-rose-300 font-bold text-xl mb-3">Responsible Academic Use</h3>
             <p className="text-rose-900 dark:text-rose-200 mb-0">Do not use AI to write your essays or take your tests. Not only is this academic misconduct that can get you expelled, but it robs you of the actual learning process. Use AI to understand the material, not to bypass the work.</p>
           </div>
@@ -215,7 +215,7 @@ const GuideContent = ({ slug }: { slug: string }) => {
           <h2>4. Improve results</h2>
           <p>Treat your workflow as a living process. As AI models improve and you learn better prompting techniques, continually update your prompts to yield higher quality results with less human intervention.</p>
           
-          <div className="bg-purple-50 dark:bg-purple-900/10 p-6 sm:p-8 rounded-2xl border border-purple-100 dark:border-purple-500/20 my-8">
+          <div className="bg-purple-50 dark:bg-purple-900/10 p-6 sm:p-8 rounded-[4px] border border-purple-100 dark:border-purple-500/20 my-8">
             <h3 className="text-purple-900 dark:text-purple-300 font-bold text-xl mb-4">Example: Content Creation Workflow</h3>
             <ol className="mb-0 [&>li]:text-purple-900 dark:[&>li]:text-purple-200">
               <li><strong>Step 1 (Idea):</strong> Prompt AI for 5 blog post angles based on industry news.</li>
@@ -252,7 +252,7 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-zinc-50 dark:bg-[#0B0F19] text-[#111827] dark:text-[#F9FAFB] transition-colors">
+    <div className="min-h-screen flex flex-col bg-[#F8F7F3] dark:bg-[#141412] text-[#111827] dark:text-[#F9FAFB] transition-colors">
       <JsonLd data={breadcrumbsSchema} />
       <Navbar />
       <AIHubSubnav />
@@ -265,15 +265,15 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
           </Link>
           
           <nav className="flex flex-wrap items-center text-sm text-gray-500 dark:text-gray-400 font-medium mb-8" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+            <Link href="/" className="hover:text-[#C87550] dark:hover:text-indigo-400 transition-colors">
               Design The Thought
             </Link>
             <ChevronRight className="w-4 h-4 mx-2 text-gray-400" />
-            <Link href="/ai-hub" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+            <Link href="/ai-hub" className="hover:text-[#C87550] dark:hover:text-indigo-400 transition-colors">
               AI Hub
             </Link>
             <ChevronRight className="w-4 h-4 mx-2 text-gray-400" />
-            <Link href="/ai-hub/guides" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+            <Link href="/ai-hub/guides" className="hover:text-[#C87550] dark:hover:text-indigo-400 transition-colors">
               AI Guides
             </Link>
             <ChevronRight className="w-4 h-4 mx-2 text-gray-400" />
@@ -281,9 +281,9 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
           </nav>
 
           {/* Article Header */}
-          <div className="mb-10 border-b border-zinc-200/60 dark:border-white/10 pb-10">
+          <div className="mb-10 border-b border-[#E7E3DB] dark:border-white/10 pb-10">
             <div className="flex items-center gap-4 mb-6">
-              <span className="inline-block px-3 py-1 rounded-full text-xs font-bold border border-indigo-200 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-500/10">
+              <span className="inline-block px-3 py-1 rounded-full text-xs font-bold border border-[#E7E3DB] dark:border-indigo-500/20 text-[#C87550] dark:text-[#D88A66] bg-[#EEEAE2] dark:bg-[#EEEAE2]0/10">
                 {guide.category}
               </span>
               <span className="flex items-center gap-1 text-xs font-medium text-zinc-500 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded-md">
@@ -306,7 +306,7 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
         </div>
 
         {/* CTA */}
-        <section className="py-20 bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-indigo-950/20 dark:to-purple-950/20 border-y border-zinc-200/50 dark:border-white/5">
+        <section className="py-20 bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-indigo-950/20 dark:to-purple-950/20 border-y border-[#E7E3DB]/50 dark:border-white/5">
           <div className="max-w-4xl mx-auto px-4 text-center">
             <h2 className="text-3xl font-bold text-zinc-900 dark:text-white mb-6">Discover AI Tools</h2>
             <p className="text-lg text-zinc-600 dark:text-zinc-400 mb-8">

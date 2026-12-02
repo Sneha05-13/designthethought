@@ -1,42 +1,39 @@
 import React from "react";
 import Link from "next/link";
+import { siteConfig } from "@/lib/siteConfig";
 
 export default function Footer() {
   return (
-    <footer className="bg-white dark:bg-[#07090F] border-t border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400 pt-16 pb-12 mt-auto transition-colors">
+    <footer className="bg-[#FFFFFF] dark:bg-[#1B1A17] border-t border-[#E7E3DB] dark:border-[#2B2924] text-[#77746D] dark:text-[#A6A299] pt-14 pb-10 mt-auto transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-12 mb-14">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[#E7E3DB] dark:border-[#2B2924]">
 
-          {/* Brand Colophon */}
-          <div className="lg:col-span-2 flex flex-col gap-4 max-w-md">
+          {/* Publication Name & Short Description */}
+          <div className="md:col-span-6 flex flex-col gap-3.5 max-w-md">
             <Link
               href="/"
-              className="flex items-center gap-3 text-2xl font-bold tracking-tight text-neutral-950 dark:text-white group"
+              className="inline-flex items-center gap-2.5 text-[#252522] dark:text-[#F2EFE9]"
             >
-              <div className="w-7 h-7 rounded-xs bg-neutral-900 dark:bg-neutral-100 text-white dark:text-neutral-900 font-black text-xs flex items-center justify-center tracking-tighter">
+              <span className="w-7 h-7 rounded-[3px] bg-[#252522] dark:bg-[#F2EFE9] text-[#F8F7F3] dark:text-[#141412] font-heading font-semibold text-[11px] flex items-center justify-center tracking-tight">
                 DT
-              </div>
-              <span className="font-serif font-bold text-xl sm:text-2xl">
+              </span>
+              <span className="font-heading font-medium text-lg tracking-tight">
                 Design The Thought
               </span>
             </Link>
 
-            <p className="text-2xs font-mono uppercase tracking-widest font-bold text-neutral-500 dark:text-neutral-400">
-              Discover AI. Master Modern Skills. Build Digital Independence.
+            <p className="text-sm text-[#77746D] dark:text-[#A6A299] leading-relaxed">
+              An independent digital publication exploring artificial intelligence, modern software engineering, and honest notes from building in public.
             </p>
 
-            <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed pr-4 font-normal">
-              A modern digital platform for frontier AI discovery, practical technical learning resources, and publication-grade digital toolkits for creators and founders.
-            </p>
-
-            {/* Social Media Links */}
-            <div className="flex items-center gap-3 pt-2">
+            {/* Social Links */}
+            <div className="flex items-center gap-2.5 pt-1">
               <a
                 href="https://twitter.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 rounded-xs border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/60 hover:border-neutral-900 dark:hover:border-neutral-100 flex items-center justify-center text-neutral-700 dark:text-neutral-300 hover:text-neutral-950 dark:hover:text-white transition-colors"
+                className="w-8 h-8 rounded-[3px] border border-[#E7E3DB] dark:border-[#2B2924] bg-[#F8F7F3] dark:bg-[#141412] hover:border-[#C87550] flex items-center justify-center text-[#252522] dark:text-[#F2EFE9] hover:text-[#C87550] transition-colors"
                 aria-label="X / Twitter"
               >
                 <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
@@ -47,7 +44,7 @@ export default function Footer() {
                 href="https://linkedin.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 rounded-xs border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/60 hover:border-neutral-900 dark:hover:border-neutral-100 flex items-center justify-center text-neutral-700 dark:text-neutral-300 hover:text-neutral-950 dark:hover:text-white transition-colors"
+                className="w-8 h-8 rounded-[3px] border border-[#E7E3DB] dark:border-[#2B2924] bg-[#F8F7F3] dark:bg-[#141412] hover:border-[#C87550] flex items-center justify-center text-[#252522] dark:text-[#F2EFE9] hover:text-[#C87550] transition-colors"
                 aria-label="LinkedIn"
               >
                 <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
@@ -58,7 +55,7 @@ export default function Footer() {
                 href="https://github.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 rounded-xs border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/60 hover:border-neutral-900 dark:hover:border-neutral-100 flex items-center justify-center text-neutral-700 dark:text-neutral-300 hover:text-neutral-950 dark:hover:text-white transition-colors"
+                className="w-8 h-8 rounded-[3px] border border-[#E7E3DB] dark:border-[#2B2924] bg-[#F8F7F3] dark:bg-[#141412] hover:border-[#C87550] flex items-center justify-center text-[#252522] dark:text-[#F2EFE9] hover:text-[#C87550] transition-colors"
                 aria-label="GitHub"
               >
                 <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
@@ -68,132 +65,52 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Learn Library */}
-          <div className="flex flex-col gap-3.5">
-            <h3 className="text-2xs font-mono uppercase tracking-widest font-bold text-neutral-900 dark:text-white flex items-center gap-1.5">
-              <span>Learn Library</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-blue-400" />
+          {/* 4 Main Sections */}
+          <div className="md:col-span-3 flex flex-col gap-3">
+            <h3 className="font-heading text-xs uppercase tracking-[0.08em] font-medium text-[#252522] dark:text-[#F2EFE9]">
+              Sections
             </h3>
-            <ul className="flex flex-col gap-2.5 text-sm font-medium">
-              <li>
-                <Link href="/learn/cloud-computing" className="text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors">
-                  Cloud Computing
-                </Link>
-              </li>
-              <li>
-                <Link href="/learn/machine-learning" className="text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors">
-                  Machine Learning
-                </Link>
-              </li>
-              <li>
-                <Link href="/learn/web-development" className="text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors">
-                  Web Development
-                </Link>
-              </li>
-              <li>
-                <Link href="/learn#cs-systems" className="text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors">
-                  Computer Science &amp; Systems
-                </Link>
-              </li>
-              <li>
-                <Link href="/learn" className="text-neutral-900 dark:text-white font-semibold hover:underline transition-all">
-                  All 18 Subjects &rarr;
-                </Link>
-              </li>
+            <ul className="flex flex-col gap-2 text-sm">
+              {siteConfig.navLinks.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="hover:text-[#C87550] transition-colors">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* AI Hub Directory */}
-          <div className="flex flex-col gap-3.5">
-            <h3 className="text-2xs font-mono uppercase tracking-widest font-bold text-neutral-900 dark:text-white flex items-center gap-1.5">
-              <span>AI Hub</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-purple-600 dark:bg-purple-400" />
+          {/* Legal & About */}
+          <div className="md:col-span-3 flex flex-col gap-3">
+            <h3 className="font-heading text-xs uppercase tracking-[0.08em] font-medium text-[#252522] dark:text-[#F2EFE9]">
+              Information
             </h3>
-            <ul className="flex flex-col gap-2.5 text-sm font-medium">
-              <li>
-                <Link href="/ai-hub/tools" className="text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors">
-                  AI Tools Directory
-                </Link>
-              </li>
-              <li>
-                <Link href="/ai-hub/basics" className="text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors">
-                  AI Basics &amp; LLMs
-                </Link>
-              </li>
-              <li>
-                <Link href="/ai-hub/guides" className="text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors">
-                  Prompting Guides
-                </Link>
-              </li>
-              <li>
-                <Link href="/ai-hub/experiences" className="text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors">
-                  Real AI Experiments
-                </Link>
-              </li>
-              <li>
-                <Link href="/ai-hub" className="text-neutral-950 dark:text-white font-semibold hover:underline transition-all">
-                  Browse AI Hub &rarr;
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Digital Store & Platform */}
-          <div className="flex flex-col gap-3.5">
-            <h3 className="text-2xs font-mono uppercase tracking-widest font-bold text-neutral-900 dark:text-white flex items-center gap-1.5">
-              <span>Store &amp; Platform</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-amber-600 dark:bg-amber-400" />
-            </h3>
-            <ul className="flex flex-col gap-2.5 text-sm font-medium">
-              <li>
-                <Link href="/store" className="text-neutral-950 dark:text-white font-semibold hover:underline transition-all">
-                  Digital Products Store &rarr;
-                </Link>
-              </li>
-              <li>
-                <Link href="/about" className="text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors">
-                  About Platform
-                </Link>
-              </li>
-              <li>
-                <Link href="/contact" className="text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors">
-                  Contact Desk
-                </Link>
-              </li>
-              <li>
-                <Link href="/privacy" className="text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors">
-                  Privacy Policy
-                </Link>
-              </li>
-              <li>
-                <Link href="/terms" className="text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors">
-                  Terms of Service
-                </Link>
-              </li>
-              <li>
-                <Link href="/disclosure" className="text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors">
-                  Affiliate Disclosure
-                </Link>
-              </li>
+            <ul className="flex flex-col gap-2 text-sm">
+              {siteConfig.legalLinks.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="hover:text-[#C87550] transition-colors">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
         </div>
 
-        {/* Bottom Colophon Bar */}
-        <div className="pt-8 border-t border-neutral-200 dark:border-neutral-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-neutral-500 dark:text-neutral-400">
-          <p>
-            &copy; {new Date().getFullYear()} Design The Thought. All rights reserved.
-          </p>
-          <div className="flex items-center gap-4">
-            <Link href="/sitemap.xml" className="hover:text-neutral-950 dark:hover:text-white transition-colors">
+        {/* Minimal Copyright Bar */}
+        <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#77746D] dark:text-[#A6A299]">
+          <p>&copy; {new Date().getFullYear()} Design The Thought. All rights reserved.</p>
+          <div className="flex items-center gap-4 font-heading">
+            <Link href="/sitemap.xml" className="hover:text-[#252522] dark:hover:text-[#F2EFE9] transition-colors">
               Sitemap
             </Link>
-            <span>•</span>
-            <Link href="/robots.txt" className="hover:text-neutral-950 dark:hover:text-white transition-colors">
-              Robots.txt
+            <span>·</span>
+            <Link href="/robots.txt" className="hover:text-[#252522] dark:hover:text-[#F2EFE9] transition-colors">
+              Robots
             </Link>
-            <span>•</span>
+            <span>·</span>
             <span>designthethought.com</span>
           </div>
         </div>

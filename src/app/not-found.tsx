@@ -5,7 +5,7 @@ import Footer from "@/components/layout/Footer";
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAFAFA] dark:bg-[#0B0D13] text-neutral-900 dark:text-neutral-100 transition-colors">
+    <div className="min-h-screen flex flex-col bg-[#F8F7F3] dark:bg-[#141412] text-neutral-900 dark:text-neutral-100 transition-colors">
       <Navbar />
 
       <main className="flex-1 flex items-center justify-center py-24 px-4 sm:px-6 lg:px-8">
@@ -32,7 +32,7 @@ export default function NotFound() {
             </Link>
             <Link
               href="/ai-hub"
-              className="w-full sm:w-auto px-6 py-3 border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-[#0E111A] text-neutral-900 dark:text-neutral-100 text-xs font-mono uppercase tracking-wider font-semibold hover:border-neutral-950 dark:hover:border-neutral-300 transition-colors"
+              className="w-full sm:w-auto px-6 py-3 border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-[#1B1A17] text-neutral-900 dark:text-neutral-100 text-xs font-mono uppercase tracking-wider font-semibold hover:border-neutral-950 dark:hover:border-neutral-300 transition-colors"
             >
               Explore AI Hub Directory
             </Link>

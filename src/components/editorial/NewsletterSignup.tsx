@@ -11,7 +11,6 @@ export default function NewsletterSignup() {
     e.preventDefault();
     setErrorMsg("");
 
-    // Basic frontend email validation
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!email || !emailRegex.test(email.trim())) {
       setStatus("error");
@@ -21,7 +20,6 @@ export default function NewsletterSignup() {
 
     setStatus("submitting");
 
-    // Local client-side storage simulation for integration readiness
     setTimeout(() => {
       try {
         if (typeof window !== "undefined") {
@@ -32,37 +30,38 @@ export default function NewsletterSignup() {
           }
         }
       } catch {
-        // Fallback gracefully
+        // Ignore storage restrictions
       }
       setStatus("success");
       setEmail("");
-    }, 400);
+    }, 350);
   };
 
   return (
-    <section id="newsletter" className="py-20 sm:py-24 bg-neutral-100/60 dark:bg-[#0E111A] border-t border-neutral-200 dark:border-neutral-800 scroll-mt-24 transition-colors">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        
-        <span className="text-2xs font-mono uppercase tracking-widest font-bold text-neutral-500 dark:text-neutral-400 block mb-3">
-          The Weekly Dispatch
+    <section
+      id="newsletter"
+      className="py-16 sm:py-20 bg-[#EEEAE2]/70 dark:bg-[#1B1A17] border-t border-[#E7E3DB] dark:border-[#2B2924] scroll-mt-24 transition-colors"
+    >
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <span className="font-heading text-xs uppercase tracking-[0.08em] font-medium text-[#C87550] block mb-2.5">
+          Weekly Reading Notes
         </span>
-        
-        <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-neutral-950 dark:text-neutral-50 tracking-tight mb-4">
-          Thoughtful Perspectives, Delivered Weekly
+
+        <h2 className="font-heading text-2xl sm:text-3xl lg:text-[36px] font-medium text-[#252522] dark:text-[#F2EFE9] tracking-tight mb-3">
+          Stay Curious. Read Along Weekly.
         </h2>
-        
-        <p className="text-base sm:text-lg text-neutral-600 dark:text-neutral-300 max-w-2xl mx-auto mb-8 font-normal leading-relaxed">
-          Join founders, engineers, and digital operators who read our Tuesday briefing on frontier AI developments, lean business economics, and digital product craft.
+
+        <p className="text-base text-[#77746D] dark:text-[#A6A299] max-w-xl mx-auto mb-7 leading-relaxed">
+          Get thoughtful essays on technology, science discoveries, AI tools, and practical learning guides sent directly to your inbox.
         </p>
 
         {status === "success" ? (
-          <div className="p-8 border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-[#131722] text-neutral-900 dark:text-white max-w-lg mx-auto">
-            <span className="text-2xs font-mono uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-bold block mb-2">
-              Subscription Confirmed
+          <div className="p-6 border border-[#E7E3DB] dark:border-[#2B2924] bg-[#FFFFFF] dark:bg-[#141412] text-[#252522] dark:text-[#F2EFE9] max-w-md mx-auto">
+            <span className="font-heading text-xs uppercase tracking-[0.08em] text-[#C87550] font-medium block mb-1.5">
+              Subscribed
             </span>
-            <h4 className="font-serif text-xl font-bold mb-2">Welcome to Design The Thought</h4>
-            <p className="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
-              You are on the list. Check your inbox every Tuesday morning for original essays, data models, and founder playbooks.
+            <p className="text-sm text-[#77746D] dark:text-[#A6A299]">
+              Thanks for joining Design The Thought. Look out for our next issue.
             </p>
           </div>
         ) : (
@@ -75,33 +74,32 @@ export default function NewsletterSignup() {
                   setEmail(e.target.value);
                   if (status === "error") setStatus("idle");
                 }}
-                placeholder="Enter your email address..."
-                aria-label="Email address for newsletter"
+                placeholder="you@example.com"
+                aria-label="Email address"
                 required
-                className={`w-full px-4 py-3 bg-white dark:bg-[#131722] border ${
+                className={`w-full px-4 py-2.5 rounded-[4px] bg-[#FFFFFF] dark:bg-[#141412] border ${
                   status === "error"
-                    ? "border-red-500 focus:ring-red-500"
-                    : "border-neutral-300 dark:border-neutral-700 focus:border-neutral-900 dark:focus:border-neutral-100"
-                } text-neutral-900 dark:text-white placeholder:text-neutral-400 text-sm focus:outline-hidden rounded-xs transition-colors`}
+                    ? "border-red-500"
+                    : "border-[#E7E3DB] dark:border-[#2B2924] focus:border-[#C87550]"
+                } text-[#252522] dark:text-[#F2EFE9] placeholder:text-[#77746D] text-sm focus:outline-hidden`}
               />
               {status === "error" && (
-                <p className="text-xs text-red-500 mt-1 pl-1">{errorMsg}</p>
+                <p className="text-xs text-red-600 mt-1">{errorMsg}</p>
               )}
             </div>
             <button
               type="submit"
               disabled={status === "submitting"}
-              className="px-6 py-3 bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-neutral-100 dark:hover:bg-white dark:text-neutral-950 font-mono uppercase tracking-wider text-xs font-bold transition-colors disabled:opacity-50 shrink-0 cursor-pointer rounded-xs"
+              className="px-5 py-2.5 rounded-[4px] bg-[#252522] hover:bg-[#C87550] text-[#F8F7F3] dark:bg-[#F2EFE9] dark:hover:bg-[#C87550] dark:text-[#141412] dark:hover:text-white font-heading text-xs font-medium transition-colors disabled:opacity-50 shrink-0 cursor-pointer"
             >
               {status === "submitting" ? "Joining..." : "Subscribe"}
             </button>
           </form>
         )}
 
-        <p className="text-2xs font-mono uppercase tracking-wider text-neutral-400 dark:text-neutral-500 mt-4">
-          No spam • Unsubscribe anytime with one click
+        <p className="text-xs text-[#77746D] mt-4">
+          Zero spam · Unsubscribe anytime
         </p>
-
       </div>
     </section>
   );

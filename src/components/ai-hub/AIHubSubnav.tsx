@@ -3,67 +3,56 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Sparkles, BookOpen, Wrench, Compass, Award } from "lucide-react";
 
 const subnavItems = [
-  { label: "Overview", href: "/ai-hub", icon: Sparkles, exact: true },
-  { label: "AI Basics", href: "/ai-hub/basics", icon: BookOpen, exact: false },
-  { label: "AI Tools", href: "/ai-hub/tools", icon: Wrench, exact: false },
-  { label: "AI Guides", href: "/ai-hub/guides", icon: Compass, exact: false },
-  { label: "AI Experiences", href: "/ai-hub/experiences", icon: Award, exact: false },
+  { label: "Overview", href: "/ai-hub", exact: true },
+  { label: "AI Tools", href: "/ai-hub/tools", exact: false },
+  { label: "AI Explained", href: "/ai-hub/basics", exact: false },
+  { label: "Applications & Guides", href: "/ai-hub/guides", exact: false },
+  { label: "Experiments", href: "/ai-hub/experiences", exact: false },
 ];
 
 export default function AIHubSubnav() {
   const pathname = usePathname();
 
   const isActive = (href: string, exact: boolean) => {
-    if (exact) {
-      return pathname === href;
-    }
+    if (exact) return pathname === href;
     return pathname.startsWith(href);
   };
 
   return (
-    <div className="sticky top-18 z-30 w-full bg-white/90 dark:bg-[#0B0F19]/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-800 transition-colors">
+    <div className="sticky top-16 sm:top-[72px] z-30 w-full bg-[#F8F7F3]/95 dark:bg-[#141412]/95 border-b border-[#E7E3DB] dark:border-[#2B2924] transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex h-12 items-center justify-between gap-4 overflow-x-auto no-scrollbar">
-          
-          {/* Breadcrumb section badge */}
-          <div className="flex items-center gap-2 text-xs font-semibold shrink-0">
-            <Link 
+        <div className="flex h-12 items-center justify-between gap-4 overflow-x-auto">
+
+          <div className="flex items-center gap-2 font-heading text-xs shrink-0">
+            <Link
               href="/"
-              className="text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
+              className="text-[#77746D] dark:text-[#A6A299] hover:text-[#252522] dark:hover:text-[#F2EFE9]"
             >
-              Design The Thought
+              Home
             </Link>
-            <span className="text-gray-300 dark:text-gray-700">/</span>
-            <Link 
-              href="/ai-hub"
-              className="flex items-center gap-1.5 text-indigo-600 dark:text-indigo-400 font-bold"
-            >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>AI Hub</span>
+            <span className="text-[#E7E3DB] dark:text-[#2B2924]">/</span>
+            <Link href="/ai-hub" className="text-[#C87550] font-medium">
+              AI Hub
             </Link>
           </div>
 
-          {/* Subnav section pills */}
-          <nav className="flex items-center gap-1 sm:gap-2 shrink-0 py-1" aria-label="AI Hub sections">
+          <nav className="flex items-center gap-1.5 shrink-0 py-1" aria-label="AI Hub sections">
             {subnavItems.map((item) => {
               const active = isActive(item.href, item.exact);
-              const Icon = item.icon;
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all ${
+                  className={`px-3 py-1 rounded-[4px] font-heading text-xs font-medium transition-colors whitespace-nowrap ${
                     active
-                      ? "bg-indigo-600 text-white shadow-xs shadow-indigo-500/30"
-                      : "text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800/60"
+                      ? "bg-[#252522] dark:bg-[#F2EFE9] text-[#F8F7F3] dark:text-[#141412]"
+                      : "text-[#77746D] dark:text-[#A6A299] hover:text-[#252522] dark:hover:text-[#F2EFE9] hover:bg-[#EEEAE2] dark:hover:bg-[#24221E]"
                   }`}
                   aria-current={active ? "page" : undefined}
                 >
-                  <Icon className="w-3.5 h-3.5" />
-                  <span>{item.label}</span>
+                  {item.label}
                 </Link>
               );
             })}

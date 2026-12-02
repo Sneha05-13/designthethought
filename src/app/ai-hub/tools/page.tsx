@@ -1,23 +1,19 @@
-import React from "react";
-import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import AIHubSubnav from "@/components/ai-hub/AIHubSubnav";
 import Footer from "@/components/layout/Footer";
-import JsonLd, { buildBreadcrumbSchema } from "@/components/seo/JsonLd";
-import { ChevronRight } from "lucide-react";
 import AIToolGrid from "@/components/ai-hub/AIToolGrid";
+import JsonLd, { buildBreadcrumbSchema } from "@/components/seo/JsonLd";
 import { siteConfig } from "@/lib/siteConfig";
-import { Metadata } from "next";
+import Link from "next/link";
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "AI Tools Directory",
-  description: "Discover and compare top AI tools for writing, software development, design, research, and workflows.",
-  alternates: {
-    canonical: `${siteConfig.url}/ai-hub/tools`,
-  },
+  description: "Honest assessments, feature breakdowns, pricing tiers, and workflows for modern AI tools.",
+  alternates: { canonical: `${siteConfig.url}/ai-hub/tools` },
   openGraph: {
-    title: `AI Tools Directory | ${siteConfig.name} AI Hub`,
-    description: "Discover and compare top AI tools for writing, software development, design, research, and workflows.",
+    title: `AI Tools Directory | ${siteConfig.name}`,
+    description: "Honest assessments, feature breakdowns, pricing tiers, and workflows for modern AI tools.",
     url: `${siteConfig.url}/ai-hub/tools`,
     siteName: siteConfig.name,
     type: "website",
@@ -35,62 +31,47 @@ export default function AIToolsPage() {
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-zinc-50 dark:bg-[#0B0F19] text-[#111827] dark:text-[#F9FAFB] transition-colors">
+    <div className="min-h-screen flex flex-col bg-[#F8F7F3] dark:bg-[#141412] text-[#252522] dark:text-[#F2EFE9] transition-colors">
       <JsonLd data={breadcrumbsSchema} />
       <Navbar />
       <AIHubSubnav />
-      
-      <main className="flex-1">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
-          <nav className="flex items-center text-sm text-gray-500 dark:text-gray-400 font-medium" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
-              Design The Thought
-            </Link>
-            <ChevronRight className="w-4 h-4 mx-2 text-gray-400" />
-            <Link href="/ai-hub" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
-              AI Hub
-            </Link>
-            <ChevronRight className="w-4 h-4 mx-2 text-gray-400" />
-            <span className="text-gray-900 dark:text-white font-semibold">AI Tools</span>
-          </nav>
-        </div>
 
-        <section className="py-16 lg:py-20 text-center">
-          <div className="max-w-3xl mx-auto px-4">
-            <span className="inline-block mb-4 px-3 py-1 rounded-full text-xs font-bold border border-indigo-200 dark:border-indigo-800 text-indigo-600 dark:text-indigo-400 bg-white dark:bg-indigo-950/40">
-              Curated Directory &amp; In-Depth Reviews
+      <main className="flex-1">
+        <section className="pt-12 sm:pt-14 pb-10 border-b border-[#E7E3DB] dark:border-[#2B2924] bg-[#FFFFFF] dark:bg-[#1B1A17]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <nav className="flex items-center gap-2 font-heading text-xs uppercase tracking-[0.08em] text-[#77746D] dark:text-[#A6A299] mb-5" aria-label="Breadcrumb">
+              <Link href="/" className="hover:text-[#252522] dark:hover:text-[#F2EFE9]">Home</Link>
+              <span>/</span>
+              <Link href="/ai-hub" className="hover:text-[#252522] dark:hover:text-[#F2EFE9]">AI Hub</Link>
+              <span>/</span>
+              <span className="text-[#252522] dark:text-[#F2EFE9] font-medium">AI Tools</span>
+            </nav>
+
+            <span className="font-heading text-xs uppercase tracking-[0.1em] text-[#C87550] font-medium block mb-2">
+              Directory &amp; Reviews
             </span>
-            <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">
-              Discover AI Tools That Actually Deliver
+            <h1 className="font-heading text-3xl sm:text-5xl font-medium tracking-tight text-[#252522] dark:text-[#F2EFE9] leading-[1.15] mb-3">
+              AI Tools Worth Trying
             </h1>
-            <p className="text-lg md:text-xl text-gray-600 dark:text-gray-400">
-              Honest editorial assessments, feature breakdowns, and real-world workflows for modern creators and builders.
+            <p className="text-base sm:text-lg text-[#77746D] dark:text-[#A6A299] max-w-2xl">
+              Honest editorial reviews, practical strengths, limitations, and pricing tiers across writing, coding, research, and design tools.
             </p>
           </div>
         </section>
 
-        <section className="py-8 pb-16">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <AIToolGrid />
-            
-            <div className="mt-12 text-center">
-              <Link href="/ai-hub" className="inline-flex px-6 py-2.5 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white font-medium hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors text-sm">
-                &larr; Back to AI Hub Overview
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        <section className="py-16 bg-gradient-to-br from-indigo-50/60 to-sky-50/60 dark:from-indigo-950/20 dark:to-sky-950/20 border-t border-gray-200 dark:border-gray-800">
-          <div className="max-w-4xl mx-auto px-4 text-center">
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">Want to Master AI Prompting?</h2>
-            <p className="text-gray-600 dark:text-gray-400 mb-6">Learn prompt engineering techniques to get the highest quality outputs from any AI tool.</p>
-            <Link href="/ai-hub/guides/prompt-engineering" className="inline-flex px-8 py-3 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold shadow-md shadow-indigo-500/25 transition-all">
-              Read Prompting Guide
+        <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <AIToolGrid />
+          <div className="mt-12 text-center">
+            <Link
+              href="/ai-hub"
+              className="inline-flex px-5 py-2.5 rounded-[4px] border border-[#E7E3DB] dark:border-[#2B2924] bg-[#FFFFFF] dark:bg-[#1B1A17] text-xs font-heading font-medium text-[#252522] dark:text-[#F2EFE9] hover:border-[#C87550] transition-colors"
+            >
+              &larr; Back to AI Hub
             </Link>
           </div>
         </section>
       </main>
+
       <Footer />
     </div>
   );

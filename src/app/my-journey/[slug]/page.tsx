@@ -1,0 +1,157 @@
+import React from "react";
+import { notFound } from "next/navigation";
+import Link from "next/link";
+import type { Metadata } from "next";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
+import JsonLd, { buildBreadcrumbSchema } from "@/components/seo/JsonLd";
+import { journeyEntries, getJourneyEntryBySlug } from "@/data/myJourneyData";
+import { renderInlineFormatting } from "@/components/learn/RichText";
+import { siteConfig } from "@/lib/siteConfig";
+
+export async function generateStaticParams() {
+  return journeyEntries.map((entry) => ({ slug: entry.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const entry = getJourneyEntryBySlug(slug);
+  if (!entry) return {};
+
+  const url = `${siteConfig.url}/my-journey/${entry.slug}`;
+  return {
+    title: entry.title,
+    description: entry.subtitle,
+    alternates: { canonical: url },
+    openGraph: {
+      title: `${entry.title} | ${siteConfig.name}`,
+      description: entry.subtitle,
+      url,
+      type: "article",
+    },
+  };
+}
+
+export default async function MyJourneyDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const entry = getJourneyEntryBySlug(slug);
+  if (!entry) notFound();
+
+  const otherEntries = journeyEntries.filter((e) => e.slug !== entry.slug);
+
+  const breadcrumbsSchema = buildBreadcrumbSchema(
+    [
+      { name: "Home", url: "/" },
+      { name: "My Journey", url: "/my-journey" },
+      { name: entry.title, url: `/my-journey/${entry.slug}` },
+    ],
+    siteConfig.url
+  );
+
+  return (
+    <div className="min-h-screen flex flex-col bg-[#F8F7F3] dark:bg-[#141412] text-[#252522] dark:text-[#F2EFE9] transition-colors">
+      <JsonLd data={breadcrumbsSchema} />
+      <Navbar />
+
+      <main className="flex-1">
+        <header className="pt-10 sm:pt-14 pb-10 border-b border-[#E7E3DB] dark:border-[#2B2924] bg-[#FFFFFF] dark:bg-[#1B1A17]">
+          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <nav className="flex items-center gap-2 font-heading text-xs uppercase tracking-[0.08em] text-[#77746D] dark:text-[#A6A299] mb-6" aria-label="Breadcrumb">
+              <Link href="/" className="hover:text-[#252522] dark:hover:text-[#F2EFE9]">Home</Link>
+              <span>/</span>
+              <Link href="/my-journey" className="hover:text-[#252522] dark:hover:text-[#F2EFE9]">My Journey</Link>
+            </nav>
+
+            <p className="font-heading text-xs uppercase tracking-[0.1em] text-[#C87550] font-medium mb-3">
+              {entry.track} · {entry.theme} · {entry.date} · {entry.readTime}
+            </p>
+            <h1 className="font-heading text-3xl sm:text-4xl lg:text-[44px] font-medium tracking-tight text-[#252522] dark:text-[#F2EFE9] leading-[1.14] mb-4">
+              {entry.title}
+            </h1>
+            <p className="text-base sm:text-lg text-[#77746D] dark:text-[#A6A299] leading-relaxed">
+              {entry.subtitle}
+            </p>
+          </div>
+        </header>
+
+        <article className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div className="mb-10 p-5 border border-[#E7E3DB] dark:border-[#2B2924] bg-[#FFFFFF] dark:bg-[#1B1A17] flex flex-wrap items-center gap-2">
+            <span className="font-heading text-xs uppercase tracking-[0.08em] text-[#77746D] mr-2">
+              Tools Used:
+            </span>
+            {entry.toolsUsed.map((tool) => (
+              <span
+                key={tool}
+                className="text-xs px-2.5 py-1 rounded-[3px] bg-[#EEEAE2] dark:bg-[#24221E] text-[#252522] dark:text-[#F2EFE9]"
+              >
+                {tool}
+              </span>
+            ))}
+          </div>
+
+          <div className="space-y-10">
+            {entry.sections.map((section) => (
+              <section key={section.heading} className="space-y-3">
+                <h2 className="font-heading text-xl sm:text-2xl font-medium text-[#252522] dark:text-[#F2EFE9]">
+                  {section.heading}
+                </h2>
+                <p className="text-base sm:text-[17px] leading-[1.75] text-[#252522]/90 dark:text-[#F2EFE9]/90">
+                  {renderInlineFormatting(section.body)}
+                </p>
+              </section>
+            ))}
+          </div>
+
+          <div className="mt-12 pt-8 border-t border-[#E7E3DB] dark:border-[#2B2924] flex flex-wrap items-center justify-between gap-4">
+            <Link
+              href="/my-journey"
+              className="font-heading text-xs font-medium text-[#252522] dark:text-[#F2EFE9] hover:text-[#C87550]"
+            >
+              &larr; Back to My Journey
+            </Link>
+            <Link
+              href={entry.sourceUrl}
+              className="font-heading text-xs font-medium text-[#77746D] hover:text-[#C87550]"
+            >
+              View in AI Hub Experiments &rarr;
+            </Link>
+          </div>
+
+          {otherEntries.length > 0 && (
+            <div className="mt-14 pt-10 border-t border-[#E7E3DB] dark:border-[#2B2924]">
+              <h2 className="font-heading text-xl font-medium text-[#252522] dark:text-[#F2EFE9] mb-5">
+                More Notes From My Journey
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                {otherEntries.map((item) => (
+                  <Link
+                    key={item.slug}
+                    href={`/my-journey/${item.slug}`}
+                    className="p-5 bg-[#FFFFFF] dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-[#2B2924] hover:border-[#C87550] transition-colors"
+                  >
+                    <span className="font-heading text-[11px] uppercase tracking-[0.08em] text-[#C87550] block mb-1">
+                      {item.theme}
+                    </span>
+                    <h3 className="font-heading text-base font-medium text-[#252522] dark:text-[#F2EFE9] leading-snug">
+                      {item.title}
+                    </h3>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
+        </article>
+      </main>
+
+      <Footer />
+    </div>
+  );
+}

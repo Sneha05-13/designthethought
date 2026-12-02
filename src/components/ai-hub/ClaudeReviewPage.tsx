@@ -9,7 +9,7 @@ import {
 
 export default function ClaudeReviewPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-zinc-50 dark:bg-[#0a0a0a]">
+    <div className="min-h-screen flex flex-col bg-[#F8F7F3] dark:bg-[#141412]">
       <Navbar />
       
       <script
@@ -32,11 +32,11 @@ export default function ClaudeReviewPage() {
           </Link>
           
           <nav className="flex flex-wrap items-center text-sm text-zinc-500 dark:text-zinc-400 font-medium mb-8">
-            <Link href="/ai-hub" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+            <Link href="/ai-hub" className="hover:text-[#C87550] dark:hover:text-indigo-400 transition-colors">
               AI Hub
             </Link>
             <ChevronRight className="w-4 h-4 mx-2 text-zinc-400" />
-            <Link href="/ai-hub/tools" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+            <Link href="/ai-hub/tools" className="hover:text-[#C87550] dark:hover:text-indigo-400 transition-colors">
               Tools
             </Link>
             <ChevronRight className="w-4 h-4 mx-2 text-zinc-400" />
@@ -44,11 +44,11 @@ export default function ClaudeReviewPage() {
           </nav>
 
           {/* 1. HERO SECTION */}
-          <div className="mb-12 border-b border-zinc-200/60 dark:border-white/10 pb-10">
+          <div className="mb-12 border-b border-[#E7E3DB] dark:border-white/10 pb-10">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
               <div className="flex-1">
                 <div className="flex items-center gap-3 mb-6 flex-wrap">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border border-indigo-200 dark:border-indigo-500/20 text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/10">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border border-[#E7E3DB] dark:border-indigo-500/20 text-indigo-700 dark:text-indigo-300 bg-[#EEEAE2] dark:bg-[#EEEAE2]0/10">
                     AI Assistant / Writing / Coding / Research
                   </span>
                   <span className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-800 px-3 py-1 rounded-full">
@@ -92,7 +92,7 @@ export default function ClaudeReviewPage() {
                   </a>
                   <Link 
                     href="/ai-hub/tools" 
-                    className="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-900 dark:text-white font-bold transition-all text-lg"
+                    className="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-700 hover:bg-[#F8F7F3] dark:hover:bg-zinc-800 text-zinc-900 dark:text-white font-bold transition-all text-lg"
                   >
                     Back to AI Tools
                   </Link>
@@ -149,13 +149,13 @@ export default function ClaudeReviewPage() {
                     { icon: <GraduationCap className="w-5 h-5" />, title: "Learning", desc: "Break down and explain difficult academic topics.", useCase: "Understanding machine learning." },
                     { icon: <BarChart3 className="w-5 h-5" />, title: "Data/Analysis", desc: "Work with spreadsheets and structured JSON/CSV data.", useCase: "Finding trends in raw sales data." },
                   ].map((feature, i) => (
-                    <div key={i} className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5 rounded-2xl hover:border-indigo-500/50 transition-colors">
-                      <div className="flex items-center gap-3 mb-2 text-indigo-600 dark:text-indigo-400">
+                    <div key={i} className="bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-800 p-5 rounded-[4px] hover:border-indigo-500/50 transition-colors">
+                      <div className="flex items-center gap-3 mb-2 text-[#C87550] dark:text-[#D88A66]">
                         {feature.icon}
                         <h3 className="font-bold text-zinc-900 dark:text-white">{feature.title}</h3>
                       </div>
                       <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-3">{feature.desc}</p>
-                      <div className="text-xs bg-zinc-50 dark:bg-zinc-800/50 p-2 rounded-lg text-zinc-700 dark:text-zinc-300">
+                      <div className="text-xs bg-[#F8F7F3] dark:bg-zinc-800/50 p-2 rounded-lg text-zinc-700 dark:text-zinc-300">
                         <span className="font-semibold">Example:</span> {feature.useCase}
                       </div>
                     </div>
@@ -164,27 +164,27 @@ export default function ClaudeReviewPage() {
               </section>
 
               {/* CLAUDE FOR WRITING */}
-              <section className="bg-indigo-50/50 dark:bg-indigo-900/10 p-8 rounded-3xl border border-indigo-100 dark:border-indigo-800/30">
+              <section className="bg-[#EEEAE2]/70 dark:bg-indigo-900/10 p-8 rounded-[4px] border border-[#E7E3DB] dark:border-indigo-800/30">
                 <h2 className="text-2xl font-bold text-zinc-900 dark:text-white mb-4 flex items-center gap-2">
-                  <PenTool className="w-7 h-7 text-indigo-600 dark:text-indigo-400" />
+                  <PenTool className="w-7 h-7 text-[#C87550] dark:text-[#D88A66]" />
                   Claude for Writing
                 </h2>
                 <p className="text-zinc-700 dark:text-zinc-300 mb-6">
                   Claude is widely praised for its natural, nuanced writing style. Users leverage it for articles, essays, editing, rewriting, brainstorming, long-form content, tone adjustment, and outlining.
                 </p>
-                <div className="bg-white dark:bg-zinc-900 p-5 rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-sm">
+                <div className="bg-white dark:bg-[#1B1A17] p-5 rounded-[4px] border border-[#E7E3DB] dark:border-zinc-800 shadow-sm">
                   <p className="text-xs text-zinc-500 font-bold uppercase mb-2">Example Workflow</p>
                   <p className="text-sm font-medium text-zinc-900 dark:text-zinc-200 mb-4">&quot;Rewrite this article introduction for beginners.&quot;</p>
-                  <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-indigo-600 dark:text-indigo-400">
-                    <span className="bg-indigo-50 dark:bg-indigo-500/10 px-2 py-1 rounded border border-indigo-100 dark:border-indigo-500/20">Draft</span>
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#C87550] dark:text-[#D88A66]">
+                    <span className="bg-[#EEEAE2] dark:bg-[#EEEAE2]0/10 px-2 py-1 rounded border border-[#E7E3DB] dark:border-indigo-500/20">Draft</span>
                     <span>&rarr;</span>
-                    <span className="bg-indigo-50 dark:bg-indigo-500/10 px-2 py-1 rounded border border-indigo-100 dark:border-indigo-500/20">Claude reviews</span>
+                    <span className="bg-[#EEEAE2] dark:bg-[#EEEAE2]0/10 px-2 py-1 rounded border border-[#E7E3DB] dark:border-indigo-500/20">Claude reviews</span>
                     <span>&rarr;</span>
-                    <span className="bg-indigo-50 dark:bg-indigo-500/10 px-2 py-1 rounded border border-indigo-100 dark:border-indigo-500/20">Suggestions</span>
+                    <span className="bg-[#EEEAE2] dark:bg-[#EEEAE2]0/10 px-2 py-1 rounded border border-[#E7E3DB] dark:border-indigo-500/20">Suggestions</span>
                     <span>&rarr;</span>
-                    <span className="bg-indigo-50 dark:bg-indigo-500/10 px-2 py-1 rounded border border-indigo-100 dark:border-indigo-500/20">Revision</span>
+                    <span className="bg-[#EEEAE2] dark:bg-[#EEEAE2]0/10 px-2 py-1 rounded border border-[#E7E3DB] dark:border-indigo-500/20">Revision</span>
                     <span>&rarr;</span>
-                    <span className="bg-indigo-50 dark:bg-indigo-500/10 px-2 py-1 rounded border border-indigo-100 dark:border-indigo-500/20">Final draft</span>
+                    <span className="bg-[#EEEAE2] dark:bg-[#EEEAE2]0/10 px-2 py-1 rounded border border-[#E7E3DB] dark:border-indigo-500/20">Final draft</span>
                   </div>
                 </div>
               </section>
@@ -198,7 +198,7 @@ export default function ClaudeReviewPage() {
                 <p className="text-zinc-700 dark:text-zinc-300 mb-4">
                   Claude is exceptionally strong at coding tasks. It excels at debugging, code explanation, refactoring, test generation, architecture brainstorming, learning programming, reviewing existing code, and working with larger codebases.
                 </p>
-                <div className="bg-zinc-900 text-emerald-400 p-5 rounded-2xl font-mono text-sm mb-4">
+                <div className="bg-zinc-900 text-emerald-400 p-5 rounded-[4px] font-mono text-sm mb-4">
                   <span className="opacity-50 mr-2">Input:</span> &quot;Explain why this React component is re-rendering unexpectedly and suggest a clean fix.&quot;
                 </div>
                 <div className="bg-amber-50 dark:bg-amber-900/10 border-l-4 border-amber-500 p-4 rounded-r-xl">
@@ -223,7 +223,7 @@ export default function ClaudeReviewPage() {
               </section>
 
               {/* DOCUMENTS & ANALYSIS */}
-              <section className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-8 rounded-3xl shadow-sm">
+              <section className="bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-800 p-8 rounded-[4px] shadow-sm">
                 <h2 className="text-2xl font-bold text-zinc-900 dark:text-white mb-4 flex items-center gap-2">
                   <FileText className="w-7 h-7 text-orange-500" />
                   Documents & Analysis
@@ -231,10 +231,10 @@ export default function ClaudeReviewPage() {
                 <p className="text-zinc-700 dark:text-zinc-300 mb-6">
                   You can upload various files and ask Claude to read and analyze them in seconds. Supported workflows include processing reports, notes, research papers, business documents, code files, and even extracting data from charts (images).
                 </p>
-                <div className="flex flex-col sm:flex-row gap-4 bg-zinc-50 dark:bg-zinc-800/50 p-5 rounded-2xl border border-zinc-200 dark:border-zinc-700">
+                <div className="flex flex-col sm:flex-row gap-4 bg-[#F8F7F3] dark:bg-zinc-800/50 p-5 rounded-[4px] border border-[#E7E3DB] dark:border-zinc-700">
                   <div className="flex-1">
                     <strong className="block text-sm text-zinc-500 uppercase mb-1">Upload</strong>
-                    <span className="inline-flex items-center gap-1.5 bg-white dark:bg-zinc-900 px-3 py-1.5 rounded text-sm font-medium border border-zinc-200 dark:border-zinc-700">
+                    <span className="inline-flex items-center gap-1.5 bg-white dark:bg-[#1B1A17] px-3 py-1.5 rounded text-sm font-medium border border-[#E7E3DB] dark:border-zinc-700">
                       <FileText className="w-4 h-4 text-red-500" /> Medical_Study_2026.pdf (120 pages)
                     </span>
                   </div>
@@ -277,19 +277,19 @@ export default function ClaudeReviewPage() {
 
               {/* CLAUDE FOR STUDENTS & CREATORS */}
               <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="bg-zinc-100 dark:bg-zinc-800/50 p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800">
+                <div className="bg-zinc-100 dark:bg-zinc-800/50 p-6 rounded-[4px] border border-[#E7E3DB] dark:border-zinc-800">
                   <h3 className="text-lg font-bold text-zinc-900 dark:text-white mb-3 flex items-center gap-2">
                     <GraduationCap className="w-5 h-5 text-blue-500" /> For Students
                   </h3>
                   <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-4">
                     Claude can explain tough concepts, summarize notes, create quizzes, build study plans, review academic writing, and brainstorm project ideas.
                   </p>
-                  <div className="bg-white dark:bg-zinc-900 p-3 rounded-lg border border-zinc-200 dark:border-zinc-700 text-xs font-mono text-zinc-700 dark:text-zinc-300 text-center">
+                  <div className="bg-white dark:bg-[#1B1A17] p-3 rounded-lg border border-[#E7E3DB] dark:border-zinc-700 text-xs font-mono text-zinc-700 dark:text-zinc-300 text-center">
                     Learn &rarr; Ask questions &rarr; Practice &rarr; Get feedback &rarr; Review
                   </div>
                 </div>
 
-                <div className="bg-zinc-100 dark:bg-zinc-800/50 p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800">
+                <div className="bg-zinc-100 dark:bg-zinc-800/50 p-6 rounded-[4px] border border-[#E7E3DB] dark:border-zinc-800">
                   <h3 className="text-lg font-bold text-zinc-900 dark:text-white mb-3 flex items-center gap-2">
                     <PenTool className="w-5 h-5 text-pink-500" /> For Creators
                   </h3>
@@ -297,13 +297,13 @@ export default function ClaudeReviewPage() {
                     Brainstorm content ideas, generate blog outlines, write newsletters, edit drafts, and repurpose long-form videos into written posts.
                   </p>
                   <p className="text-xs text-zinc-500 italic">
-                    Design The Thought AI Hub curates focused tools and workflows for creators looking to combine AI drafting with structured editorial standards. <Link href="/ai-hub/tools" className="text-indigo-600 dark:text-indigo-400 hover:underline">Explore Curated AI Tools.</Link>
+                    Design The Thought AI Hub curates focused tools and workflows for creators looking to combine AI drafting with structured editorial standards. <Link href="/ai-hub/tools" className="text-[#C87550] dark:text-[#D88A66] hover:underline">Explore Curated AI Tools.</Link>
                   </p>
                 </div>
               </section>
 
               {/* HOW TO GET STARTED & GET BETTER RESULTS */}
-              <section className="bg-zinc-900 text-white p-8 rounded-3xl mt-12 shadow-2xl">
+              <section className="bg-zinc-900 text-white p-8 rounded-[4px] mt-12 shadow-2xl">
                 <h2 className="text-3xl font-bold mb-6">How to get started</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
                   <div>
@@ -349,26 +349,26 @@ export default function ClaudeReviewPage() {
                     <table className="w-full text-left border-collapse text-sm">
                       <thead>
                         <tr className="bg-zinc-100 dark:bg-zinc-800">
-                          <th className="p-3 border border-zinc-200 dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Dimension</th>
-                          <th className="p-3 border border-zinc-200 dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Neutral Comparison</th>
+                          <th className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Dimension</th>
+                          <th className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Neutral Comparison</th>
                         </tr>
                       </thead>
                       <tbody>
                         <tr>
-                          <td className="p-3 border border-zinc-200 dark:border-zinc-700 font-medium">Writing</td>
-                          <td className="p-3 border border-zinc-200 dark:border-zinc-700">Claude often produces more natural, less robotic text out-of-the-box.</td>
+                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">Writing</td>
+                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Claude often produces more natural, less robotic text out-of-the-box.</td>
                         </tr>
                         <tr>
-                          <td className="p-3 border border-zinc-200 dark:border-zinc-700 font-medium">General-purpose use</td>
-                          <td className="p-3 border border-zinc-200 dark:border-zinc-700">ChatGPT has broader integrations (like DALL-E imaging) baked in.</td>
+                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">General-purpose use</td>
+                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">ChatGPT has broader integrations (like DALL-E imaging) baked in.</td>
                         </tr>
                         <tr>
-                          <td className="p-3 border border-zinc-200 dark:border-zinc-700 font-medium">Coding & Projects</td>
-                          <td className="p-3 border border-zinc-200 dark:border-zinc-700">Both are excellent; Claude&apos;s Artifacts provide a unique way to view code.</td>
+                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">Coding & Projects</td>
+                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Both are excellent; Claude&apos;s Artifacts provide a unique way to view code.</td>
                         </tr>
                         <tr>
-                          <td className="p-3 border border-zinc-200 dark:border-zinc-700 font-medium">Documents</td>
-                          <td className="p-3 border border-zinc-200 dark:border-zinc-700">Claude&apos;s massive context window makes it highly reliable for analyzing long PDFs.</td>
+                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">Documents</td>
+                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Claude&apos;s massive context window makes it highly reliable for analyzing long PDFs.</td>
                         </tr>
                       </tbody>
                     </table>
@@ -381,22 +381,22 @@ export default function ClaudeReviewPage() {
                     <table className="w-full text-left border-collapse text-sm">
                       <thead>
                         <tr className="bg-zinc-100 dark:bg-zinc-800">
-                          <th className="p-3 border border-zinc-200 dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Dimension</th>
-                          <th className="p-3 border border-zinc-200 dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Neutral Comparison</th>
+                          <th className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Dimension</th>
+                          <th className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Neutral Comparison</th>
                         </tr>
                       </thead>
                       <tbody>
                         <tr>
-                          <td className="p-3 border border-zinc-200 dark:border-zinc-700 font-medium">Google ecosystem</td>
-                          <td className="p-3 border border-zinc-200 dark:border-zinc-700">Gemini natively integrates with Google Docs, Drive, and Gmail.</td>
+                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">Google ecosystem</td>
+                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Gemini natively integrates with Google Docs, Drive, and Gmail.</td>
                         </tr>
                         <tr>
-                          <td className="p-3 border border-zinc-200 dark:border-zinc-700 font-medium">Multimodal capabilities</td>
-                          <td className="p-3 border border-zinc-200 dark:border-zinc-700">Gemini is built from the ground up for video and image reasoning.</td>
+                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">Multimodal capabilities</td>
+                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Gemini is built from the ground up for video and image reasoning.</td>
                         </tr>
                         <tr>
-                          <td className="p-3 border border-zinc-200 dark:border-zinc-700 font-medium">General productivity</td>
-                          <td className="p-3 border border-zinc-200 dark:border-zinc-700">Claude is often preferred for deep, uninterrupted text and coding analysis.</td>
+                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">General productivity</td>
+                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Claude is often preferred for deep, uninterrupted text and coding analysis.</td>
                         </tr>
                       </tbody>
                     </table>
@@ -420,9 +420,9 @@ export default function ClaudeReviewPage() {
                     { task: "Rewrite a draft", prompt: "Make this email sound much more professional and polite." },
                     { task: "Explain technical concepts", prompt: "Explain Docker containers as if I'm a chef." }
                   ].map((uc, i) => (
-                    <div key={i} className="bg-white dark:bg-zinc-900 p-4 rounded-xl border border-zinc-200 dark:border-zinc-800 shadow-sm">
+                    <div key={i} className="bg-white dark:bg-[#1B1A17] p-4 rounded-xl border border-[#E7E3DB] dark:border-zinc-800 shadow-sm">
                       <h4 className="font-bold text-zinc-900 dark:text-white mb-2">{uc.task}</h4>
-                      <p className="text-sm font-mono text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/10 p-2 rounded mb-0">
+                      <p className="text-sm font-mono text-[#C87550] dark:text-[#D88A66] bg-[#EEEAE2] dark:bg-indigo-900/10 p-2 rounded mb-0">
                         &quot;{uc.prompt}&quot;
                       </p>
                     </div>
@@ -472,11 +472,11 @@ export default function ClaudeReviewPage() {
               </section>
 
               {/* SOURCES */}
-              <section className="border-t border-zinc-200 dark:border-zinc-800 pt-8 mt-12">
+              <section className="border-t border-[#E7E3DB] dark:border-zinc-800 pt-8 mt-12">
                 <h3 className="font-bold text-lg text-zinc-900 dark:text-white mb-4">Sources & Further Reading</h3>
                 <ul className="space-y-2 text-sm">
-                  <li><a href="https://www.anthropic.com/claude" target="_blank" rel="noopener noreferrer" className="text-indigo-600 dark:text-indigo-400 hover:underline inline-flex items-center">Anthropic: Introducing Claude <ExternalLink className="w-3 h-3 ml-1" /></a></li>
-                  <li><a href="https://support.anthropic.com/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 dark:text-indigo-400 hover:underline inline-flex items-center">Anthropic Help Center & Capabilities <ExternalLink className="w-3 h-3 ml-1" /></a></li>
+                  <li><a href="https://www.anthropic.com/claude" target="_blank" rel="noopener noreferrer" className="text-[#C87550] dark:text-[#D88A66] hover:underline inline-flex items-center">Anthropic: Introducing Claude <ExternalLink className="w-3 h-3 ml-1" /></a></li>
+                  <li><a href="https://support.anthropic.com/" target="_blank" rel="noopener noreferrer" className="text-[#C87550] dark:text-[#D88A66] hover:underline inline-flex items-center">Anthropic Help Center & Capabilities <ExternalLink className="w-3 h-3 ml-1" /></a></li>
                 </ul>
               </section>
 
@@ -486,7 +486,7 @@ export default function ClaudeReviewPage() {
             <div className="lg:col-span-1 space-y-8">
               
               {/* QUICK VERDICT */}
-              <div className="bg-white dark:bg-zinc-900 p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-xl shadow-indigo-500/5">
+              <div className="bg-white dark:bg-[#1B1A17] p-6 rounded-[4px] border border-[#E7E3DB] dark:border-zinc-800 shadow-xl shadow-indigo-500/5">
                 <h3 className="text-xl font-bold text-zinc-900 dark:text-white mb-4 flex items-center gap-2">
                   <Zap className="w-5 h-5 text-indigo-500" /> Quick Verdict
                 </h3>
@@ -529,7 +529,7 @@ export default function ClaudeReviewPage() {
               </div>
 
               {/* EDITORIAL TAKE */}
-              <div className="bg-indigo-50 dark:bg-indigo-900/10 p-6 rounded-3xl border border-indigo-100 dark:border-indigo-800/30">
+              <div className="bg-[#EEEAE2] dark:bg-indigo-900/10 p-6 rounded-[4px] border border-[#E7E3DB] dark:border-indigo-800/30">
                 <h3 className="text-lg font-bold text-indigo-900 dark:text-indigo-200 mb-4">Design The Thought Take</h3>
                 <div className="space-y-4 text-sm text-indigo-800 dark:text-indigo-300">
                   <div>
@@ -555,7 +555,7 @@ export default function ClaudeReviewPage() {
               </div>
 
               {/* PROS & CONS */}
-              <div className="bg-white dark:bg-zinc-900 p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800">
+              <div className="bg-white dark:bg-[#1B1A17] p-6 rounded-[4px] border border-[#E7E3DB] dark:border-zinc-800">
                 <div className="mb-6">
                   <h3 className="font-bold text-green-600 dark:text-green-400 mb-3 flex items-center gap-2">
                     <CheckCircle2 className="w-5 h-5" /> Pros
@@ -584,7 +584,7 @@ export default function ClaudeReviewPage() {
               </div>
 
               {/* PRICING */}
-              <div className="bg-white dark:bg-zinc-900 p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800">
+              <div className="bg-white dark:bg-[#1B1A17] p-6 rounded-[4px] border border-[#E7E3DB] dark:border-zinc-800">
                 <h3 className="font-bold text-zinc-900 dark:text-white mb-4">Pricing Overview</h3>
                 <ul className="space-y-3 mb-4 text-sm text-zinc-700 dark:text-zinc-300">
                   <li className="flex items-center justify-between">
@@ -609,7 +609,7 @@ export default function ClaudeReviewPage() {
               </div>
 
               {/* FINAL VERDICT */}
-              <div className="bg-zinc-900 text-white p-6 rounded-3xl border border-zinc-800 shadow-2xl">
+              <div className="bg-zinc-900 text-white p-6 rounded-[4px] border border-zinc-800 shadow-2xl">
                 <h3 className="text-xl font-bold mb-4 text-center">Is Claude Worth Using?</h3>
                 <p className="text-zinc-300 text-sm text-center mb-6">
                   Claude is a strong choice for users who value thoughtful writing, complex analysis, coding assistance and working with substantial amounts of information.
@@ -643,27 +643,27 @@ export default function ClaudeReviewPage() {
           </div>
 
           {/* RELATED CONTENT */}
-          <div className="border-t border-zinc-200 dark:border-white/10 pt-12 pb-16">
+          <div className="border-t border-[#E7E3DB] dark:border-white/10 pt-12 pb-16">
             <h2 className="text-2xl font-bold text-zinc-900 dark:text-white mb-6">Learn More</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-              <Link href="/ai-hub/basics/what-are-large-language-models" className="p-4 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl hover:border-indigo-500 transition-colors group">
-                <h4 className="font-bold text-zinc-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400">What Are LLMs?</h4>
+              <Link href="/ai-hub/basics/what-are-large-language-models" className="p-4 bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-800 rounded-xl hover:border-indigo-500 transition-colors group">
+                <h4 className="font-bold text-zinc-900 dark:text-white group-hover:text-[#C87550] dark:group-hover:text-indigo-400">What Are LLMs?</h4>
                 <p className="text-sm text-zinc-500 mt-1">Understand the technology behind Claude.</p>
               </Link>
-              <Link href="/ai-hub/basics/what-is-prompt-engineering" className="p-4 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl hover:border-indigo-500 transition-colors group">
-                <h4 className="font-bold text-zinc-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400">Prompt Engineering</h4>
+              <Link href="/ai-hub/basics/what-is-prompt-engineering" className="p-4 bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-800 rounded-xl hover:border-indigo-500 transition-colors group">
+                <h4 className="font-bold text-zinc-900 dark:text-white group-hover:text-[#C87550] dark:group-hover:text-indigo-400">Prompt Engineering</h4>
                 <p className="text-sm text-zinc-500 mt-1">Learn how to communicate with AI effectively.</p>
               </Link>
-              <Link href="/ai-hub/basics/what-is-generative-ai" className="p-4 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl hover:border-indigo-500 transition-colors group">
-                <h4 className="font-bold text-zinc-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400">Generative AI</h4>
+              <Link href="/ai-hub/basics/what-is-generative-ai" className="p-4 bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-800 rounded-xl hover:border-indigo-500 transition-colors group">
+                <h4 className="font-bold text-zinc-900 dark:text-white group-hover:text-[#C87550] dark:group-hover:text-indigo-400">Generative AI</h4>
                 <p className="text-sm text-zinc-500 mt-1">Explore the broader landscape of AI generation.</p>
               </Link>
-              <Link href="/ai-hub/basics/what-are-ai-agents" className="p-4 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl hover:border-indigo-500 transition-colors group">
-                <h4 className="font-bold text-zinc-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400">What Are AI Agents?</h4>
+              <Link href="/ai-hub/basics/what-are-ai-agents" className="p-4 bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-800 rounded-xl hover:border-indigo-500 transition-colors group">
+                <h4 className="font-bold text-zinc-900 dark:text-white group-hover:text-[#C87550] dark:group-hover:text-indigo-400">What Are AI Agents?</h4>
                 <p className="text-sm text-zinc-500 mt-1">Learn how models use tools and autonomy.</p>
               </Link>
-              <Link href="/ai-hub/basics/what-is-rag" className="p-4 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl hover:border-indigo-500 transition-colors group">
-                <h4 className="font-bold text-zinc-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400">What Is RAG?</h4>
+              <Link href="/ai-hub/basics/what-is-rag" className="p-4 bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-800 rounded-xl hover:border-indigo-500 transition-colors group">
+                <h4 className="font-bold text-zinc-900 dark:text-white group-hover:text-[#C87550] dark:group-hover:text-indigo-400">What Is RAG?</h4>
                 <p className="text-sm text-zinc-500 mt-1">How AI retrieves external data.</p>
               </Link>
             </div>

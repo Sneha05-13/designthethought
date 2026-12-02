@@ -10,7 +10,7 @@ import {
 
 export default function GammaReviewPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-zinc-50 dark:bg-[#0a0a0a]">
+    <div className="min-h-screen flex flex-col bg-[#F8F7F3] dark:bg-[#141412]">
       <Navbar />
       
       <script
@@ -33,11 +33,11 @@ export default function GammaReviewPage() {
           </Link>
           
           <nav className="flex flex-wrap items-center text-sm text-zinc-500 dark:text-zinc-400 font-medium mb-8">
-            <Link href="/ai-hub" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+            <Link href="/ai-hub" className="hover:text-[#C87550] dark:hover:text-indigo-400 transition-colors">
               AI Hub
             </Link>
             <ChevronRight className="w-4 h-4 mx-2 text-zinc-400" />
-            <Link href="/ai-hub/tools" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+            <Link href="/ai-hub/tools" className="hover:text-[#C87550] dark:hover:text-indigo-400 transition-colors">
               Tools
             </Link>
             <ChevronRight className="w-4 h-4 mx-2 text-zinc-400" />
@@ -45,7 +45,7 @@ export default function GammaReviewPage() {
           </nav>
 
           {/* HERO SECTION */}
-          <div className="mb-12 border-b border-zinc-200/60 dark:border-white/10 pb-10">
+          <div className="mb-12 border-b border-[#E7E3DB] dark:border-white/10 pb-10">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
               <div className="flex-1">
                 <div className="flex items-center gap-3 mb-6 flex-wrap">
@@ -90,7 +90,7 @@ export default function GammaReviewPage() {
                   </a>
                   <Link 
                     href="/ai-hub/tools" 
-                    className="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-900 dark:text-white font-bold transition-all text-lg"
+                    className="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-700 hover:bg-[#F8F7F3] dark:hover:bg-zinc-800 text-zinc-900 dark:text-white font-bold transition-all text-lg"
                   >
                     Back to AI Tools
                   </Link>
@@ -117,7 +117,7 @@ export default function GammaReviewPage() {
                   </p>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm font-mono mt-6">
-                  <div className="bg-zinc-100 dark:bg-zinc-800/50 p-5 rounded-2xl border border-zinc-200 dark:border-zinc-700">
+                  <div className="bg-zinc-100 dark:bg-zinc-800/50 p-5 rounded-[4px] border border-[#E7E3DB] dark:border-zinc-700">
                     <h4 className="font-bold text-zinc-900 dark:text-white mb-3 flex items-center gap-2"><Layout className="w-4 h-4"/> Traditional Workflow</h4>
                     <div className="flex flex-col gap-1 text-zinc-600 dark:text-zinc-400">
                       <span>Blank slide</span><span className="text-zinc-400">&darr;</span>
@@ -128,7 +128,7 @@ export default function GammaReviewPage() {
                       <span className="text-zinc-900 dark:text-white font-bold">Repeat</span>
                     </div>
                   </div>
-                  <div className="bg-fuchsia-50 dark:bg-fuchsia-900/10 p-5 rounded-2xl border border-fuchsia-200 dark:border-fuchsia-800/50">
+                  <div className="bg-fuchsia-50 dark:bg-fuchsia-900/10 p-5 rounded-[4px] border border-fuchsia-200 dark:border-fuchsia-800/50">
                     <h4 className="font-bold text-fuchsia-900 dark:text-fuchsia-400 mb-3 flex items-center gap-2"><Lightbulb className="w-4 h-4"/> Gamma Workflow</h4>
                     <div className="flex flex-col gap-1 text-fuchsia-800 dark:text-fuchsia-300">
                       <span>Idea / Prompt</span><span className="text-fuchsia-600/50">&darr;</span>
@@ -143,7 +143,7 @@ export default function GammaReviewPage() {
               </section>
 
               {/* WHY GAMMA IS DIFFERENT */}
-              <section className="bg-gradient-to-br from-zinc-50 to-fuchsia-50 dark:from-zinc-900 dark:to-fuchsia-900/10 p-8 rounded-3xl border border-zinc-200 dark:border-fuchsia-800/30">
+              <section className="bg-gradient-to-br from-zinc-50 to-fuchsia-50 dark:from-zinc-900 dark:to-fuchsia-900/10 p-8 rounded-[4px] border border-[#E7E3DB] dark:border-fuchsia-800/30">
                 <h2 className="text-2xl font-bold text-zinc-900 dark:text-white mb-6">Why Gamma is Different</h2>
                 <p className="text-zinc-700 dark:text-zinc-300 mb-6">
                   Gamma combines writing, structure, visual design, and publishing into one unified workflow. The main advantage is drastically reducing the manual formatting work required to turn raw information into something visually presentable.
@@ -171,11 +171,11 @@ export default function GammaReviewPage() {
               {/* HOW GAMMA WORKS */}
               <section>
                 <h2 className="text-3xl font-bold text-zinc-900 dark:text-white mb-6">How Gamma Works</h2>
-                <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-6 rounded-2xl shadow-sm mb-6">
+                <div className="bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-800 p-6 rounded-[4px] shadow-sm mb-6">
                   <p className="text-zinc-700 dark:text-zinc-300 mb-6">
                     You can start a Gamma project from a simple text prompt, a rough outline, existing raw text, a Word document, a PowerPoint file, or a URL. 
                   </p>
-                  <div className="flex flex-wrap items-center gap-2 text-xs font-mono font-bold text-zinc-600 dark:text-zinc-400 bg-zinc-50 dark:bg-zinc-800/50 p-4 rounded-xl border border-zinc-200 dark:border-zinc-700">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-mono font-bold text-zinc-600 dark:text-zinc-400 bg-[#F8F7F3] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#E7E3DB] dark:border-zinc-700">
                     <span>Idea</span> &rarr;
                     <span>Prompt / Content</span> &rarr;
                     <span>AI Structure</span> &rarr;
@@ -188,26 +188,26 @@ export default function GammaReviewPage() {
 
               {/* GENERATE / PASTE / IMPORT */}
               <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="bg-gradient-to-b from-indigo-50 to-white dark:from-indigo-900/20 dark:to-zinc-900 border border-indigo-100 dark:border-indigo-800/30 p-5 rounded-2xl h-full flex flex-col">
+                <div className="bg-gradient-to-b from-indigo-50 to-white dark:from-indigo-900/20 dark:to-zinc-900 border border-[#E7E3DB] dark:border-indigo-800/30 p-5 rounded-[4px] h-full flex flex-col">
                   <h3 className="font-bold text-indigo-900 dark:text-indigo-300 mb-2 uppercase text-sm tracking-wider flex items-center gap-2"><Zap className="w-4 h-4"/> Generate</h3>
                   <p className="text-xs font-bold text-zinc-500 mb-3">Best for: Starting from an idea.</p>
-                  <div className="text-sm font-mono bg-white dark:bg-zinc-800 p-3 rounded-lg border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 flex-grow">
+                  <div className="text-sm font-mono bg-white dark:bg-zinc-800 p-3 rounded-lg border border-[#E7E3DB] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 flex-grow">
                     &quot;Create a 10-slide presentation explaining Artificial Intelligence for college students.&quot;
                   </div>
                 </div>
                 
-                <div className="bg-gradient-to-b from-fuchsia-50 to-white dark:from-fuchsia-900/20 dark:to-zinc-900 border border-fuchsia-100 dark:border-fuchsia-800/30 p-5 rounded-2xl h-full flex flex-col">
+                <div className="bg-gradient-to-b from-fuchsia-50 to-white dark:from-fuchsia-900/20 dark:to-zinc-900 border border-fuchsia-100 dark:border-fuchsia-800/30 p-5 rounded-[4px] h-full flex flex-col">
                   <h3 className="font-bold text-fuchsia-900 dark:text-fuchsia-300 mb-2 uppercase text-sm tracking-wider flex items-center gap-2"><Layout className="w-4 h-4"/> Paste</h3>
                   <p className="text-xs font-bold text-zinc-500 mb-3">Best for: Already having content.</p>
-                  <div className="text-sm font-mono bg-white dark:bg-zinc-800 p-3 rounded-lg border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 flex-grow">
+                  <div className="text-sm font-mono bg-white dark:bg-zinc-800 p-3 rounded-lg border border-[#E7E3DB] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 flex-grow">
                     Paste your existing notes and ask Gamma to automatically structure them into a presentation layout.
                   </div>
                 </div>
 
-                <div className="bg-gradient-to-b from-emerald-50 to-white dark:from-emerald-900/20 dark:to-zinc-900 border border-emerald-100 dark:border-emerald-800/30 p-5 rounded-2xl h-full flex flex-col">
+                <div className="bg-gradient-to-b from-emerald-50 to-white dark:from-emerald-900/20 dark:to-zinc-900 border border-emerald-100 dark:border-emerald-800/30 p-5 rounded-[4px] h-full flex flex-col">
                   <h3 className="font-bold text-emerald-900 dark:text-emerald-300 mb-2 uppercase text-sm tracking-wider flex items-center gap-2"><UploadCloud className="w-4 h-4"/> Import</h3>
                   <p className="text-xs font-bold text-zinc-500 mb-3">Best for: Existing files or web links.</p>
-                  <div className="text-sm font-mono bg-white dark:bg-zinc-800 p-3 rounded-lg border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 flex-grow">
+                  <div className="text-sm font-mono bg-white dark:bg-zinc-800 p-3 rounded-lg border border-[#E7E3DB] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 flex-grow">
                     Gamma imports supported files or web content and magically transforms them into a structured visual format.
                   </div>
                 </div>
@@ -219,7 +219,7 @@ export default function GammaReviewPage() {
                 <p className="text-zinc-700 dark:text-zinc-300 mb-6 text-lg">
                   Gamma helps with both the <strong>content architecture</strong> and the <strong>visual structure</strong>.
                 </p>
-                <div className="bg-zinc-900 text-white p-6 rounded-3xl shadow-xl border border-zinc-800">
+                <div className="bg-zinc-900 text-white p-6 rounded-[4px] shadow-xl border border-zinc-800">
                   <div className="bg-zinc-800 p-4 rounded-xl mb-6 border border-zinc-700">
                     <span className="text-xs font-bold uppercase text-zinc-400 block mb-2">User Prompt:</span>
                     <p className="text-sm font-mono text-zinc-200">&quot;Create a 12-slide startup pitch deck for a student productivity app.&quot;</p>
@@ -253,12 +253,12 @@ export default function GammaReviewPage() {
                 <h2 className="text-3xl font-bold text-zinc-900 dark:text-white mb-6 flex items-center gap-3">
                   <Zap className="w-8 h-8 text-indigo-500" /> AI Agent
                 </h2>
-                <div className="bg-indigo-50 dark:bg-indigo-900/10 border border-indigo-200 dark:border-indigo-800/30 p-6 rounded-2xl mb-6">
+                <div className="bg-[#EEEAE2] dark:bg-indigo-900/10 border border-[#E7E3DB] dark:border-indigo-800/30 p-6 rounded-[4px] mb-6">
                   <p className="text-zinc-700 dark:text-zinc-300 mb-4">
                     Users can interact with Gamma&apos;s AI Agent through back-and-forth conversation while creating content. This allows you to shape the outline iteratively, provide multiple sources of context, and refine the creative direction before the final generation occurs.
                   </p>
                   
-                  <div className="bg-white dark:bg-zinc-900 p-4 rounded-xl border border-zinc-200 dark:border-zinc-700 mb-4 font-mono text-sm text-indigo-800 dark:text-indigo-300 shadow-sm">
+                  <div className="bg-white dark:bg-[#1B1A17] p-4 rounded-xl border border-[#E7E3DB] dark:border-zinc-700 mb-4 font-mono text-sm text-indigo-800 dark:text-indigo-300 shadow-sm">
                     &quot;I have a research PDF and some notes. Turn them into a clean 10-slide presentation for college students.&quot;
                   </div>
 
@@ -280,7 +280,7 @@ export default function GammaReviewPage() {
                   <p className="text-zinc-700 dark:text-zinc-300 mb-4">
                     Gamma&apos;s most well-known capability. It excels at pitch decks, product launches, sales presentations, keynotes, and business proposals. The AI assists with structure, copy, layout, and finding visuals.
                   </p>
-                  <div className="bg-zinc-100 dark:bg-zinc-800 p-3 rounded-lg text-sm font-mono text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700 mb-2">
+                  <div className="bg-zinc-100 dark:bg-zinc-800 p-3 rounded-lg text-sm font-mono text-zinc-700 dark:text-zinc-300 border border-[#E7E3DB] dark:border-zinc-700 mb-2">
                     &quot;Create a modern 8-slide presentation explaining Generative AI to beginners.&quot;
                   </div>
                   <p className="text-xs text-zinc-500">Users must still review the facts and verify the presentation quality.</p>
@@ -293,7 +293,7 @@ export default function GammaReviewPage() {
                   <p className="text-zinc-700 dark:text-zinc-300 mb-4">
                     Gamma transforms plain text into structured, visually formatted documents. This is perfect for reports, white papers, case studies, training manuals, and ebooks.
                   </p>
-                  <div className="bg-zinc-100 dark:bg-zinc-800 p-3 rounded-lg text-sm font-mono text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700">
+                  <div className="bg-zinc-100 dark:bg-zinc-800 p-3 rounded-lg text-sm font-mono text-zinc-700 dark:text-zinc-300 border border-[#E7E3DB] dark:border-zinc-700">
                     &quot;Create a beginner-friendly guide to starting a digital product business.&quot;
                   </div>
                 </div>
@@ -305,7 +305,7 @@ export default function GammaReviewPage() {
                   <p className="text-zinc-700 dark:text-zinc-300 mb-4">
                     Gamma can create highly shareable, AI-generated websites suitable for landing pages, portfolios, event pages, and lead magnets. 
                   </p>
-                  <div className="bg-zinc-100 dark:bg-zinc-800 p-3 rounded-lg text-sm font-mono text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700 mb-2">
+                  <div className="bg-zinc-100 dark:bg-zinc-800 p-3 rounded-lg text-sm font-mono text-zinc-700 dark:text-zinc-300 border border-[#E7E3DB] dark:border-zinc-700 mb-2">
                     &quot;Create a clean landing page for a student AI productivity app.&quot;
                   </div>
                   <p className="text-xs text-zinc-500 italic">
@@ -320,14 +320,14 @@ export default function GammaReviewPage() {
                   <p className="text-zinc-700 dark:text-zinc-300 mb-4">
                     Gamma supports creating platform-ready visual content, making it highly synergistic with <Link href="/ai-hub" className="text-pink-600 dark:text-pink-400 hover:underline">Design The Thought AI Hub</Link>. It can generate infographics, visual explainers, and multi-slide social campaigns.
                   </p>
-                  <div className="bg-zinc-100 dark:bg-zinc-800 p-3 rounded-lg text-sm font-mono text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700">
+                  <div className="bg-zinc-100 dark:bg-zinc-800 p-3 rounded-lg text-sm font-mono text-zinc-700 dark:text-zinc-300 border border-[#E7E3DB] dark:border-zinc-700">
                     &quot;Create a 5-post social campaign announcing a new digital planner.&quot;
                   </div>
                 </div>
               </section>
 
               {/* AI EDITING & BRANDING */}
-              <section className="bg-zinc-900 text-white p-8 rounded-3xl shadow-xl border border-zinc-800 mt-8 space-y-8">
+              <section className="bg-zinc-900 text-white p-8 rounded-[4px] shadow-xl border border-zinc-800 mt-8 space-y-8">
                 <div>
                   <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
                     <PenTool className="w-6 h-6 text-fuchsia-400" /> AI Editing
@@ -369,10 +369,10 @@ export default function GammaReviewPage() {
                     Gamma is excellent at transforming existing, boring material into visual assets through supported file or URL imports.
                   </p>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-sm font-mono font-bold text-zinc-600 dark:text-zinc-400 text-center">
-                    <div className="bg-zinc-100 dark:bg-zinc-800 p-3 rounded-lg border border-zinc-200 dark:border-zinc-700">PDF &rarr; Deck</div>
-                    <div className="bg-zinc-100 dark:bg-zinc-800 p-3 rounded-lg border border-zinc-200 dark:border-zinc-700">Notes &rarr; Doc</div>
-                    <div className="bg-zinc-100 dark:bg-zinc-800 p-3 rounded-lg border border-zinc-200 dark:border-zinc-700">URL &rarr; Site</div>
-                    <div className="bg-zinc-100 dark:bg-zinc-800 p-3 rounded-lg border border-zinc-200 dark:border-zinc-700">Deck &rarr; Polish</div>
+                    <div className="bg-zinc-100 dark:bg-zinc-800 p-3 rounded-lg border border-[#E7E3DB] dark:border-zinc-700">PDF &rarr; Deck</div>
+                    <div className="bg-zinc-100 dark:bg-zinc-800 p-3 rounded-lg border border-[#E7E3DB] dark:border-zinc-700">Notes &rarr; Doc</div>
+                    <div className="bg-zinc-100 dark:bg-zinc-800 p-3 rounded-lg border border-[#E7E3DB] dark:border-zinc-700">URL &rarr; Site</div>
+                    <div className="bg-zinc-100 dark:bg-zinc-800 p-3 rounded-lg border border-[#E7E3DB] dark:border-zinc-700">Deck &rarr; Polish</div>
                   </div>
                 </div>
 
@@ -395,7 +395,7 @@ export default function GammaReviewPage() {
                   <p className="text-zinc-700 dark:text-zinc-300 mb-2 text-sm">
                     Incredibly popular for college presentations, assignments, project summaries, visual notes, and study guides. 
                   </p>
-                  <p className="text-sm font-mono bg-zinc-100 dark:bg-zinc-800 p-3 rounded-xl text-zinc-600 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700">
+                  <p className="text-sm font-mono bg-zinc-100 dark:bg-zinc-800 p-3 rounded-xl text-zinc-600 dark:text-zinc-300 border border-[#E7E3DB] dark:border-zinc-700">
                     &quot;Create a presentation explaining the Software Development Life Cycle.&quot;
                   </p>
                 </div>
@@ -405,7 +405,7 @@ export default function GammaReviewPage() {
                   <p className="text-zinc-700 dark:text-zinc-300 mb-4 text-sm">
                     Founders and business teams use Gamma to drastically speed up the creation of pitch decks, product launches, one-pagers, sales decks, and marketing campaigns.
                   </p>
-                  <div className="flex flex-wrap items-center gap-2 text-xs font-mono bg-indigo-50 dark:bg-indigo-900/10 p-3 rounded-lg border border-indigo-200 dark:border-indigo-800/30 text-indigo-700 dark:text-indigo-400">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-mono bg-[#EEEAE2] dark:bg-indigo-900/10 p-3 rounded-lg border border-[#E7E3DB] dark:border-indigo-800/30 text-indigo-700 dark:text-[#D88A66]">
                     <span>Idea</span> &rarr; <span>Pitch deck</span> &rarr; <span>One-pager</span> &rarr; <span>Landing page</span> &rarr; <span>Social campaign</span>
                   </div>
                   <p className="text-xs text-zinc-500 mt-2">Gamma allows massive content reuse across formats.</p>
@@ -431,7 +431,7 @@ export default function GammaReviewPage() {
                     { task: "Business proposal", prompt: "Proposal for a freelance web design project.", why: "Looks polished and professional with zero design effort." },
                     { task: "Social media content", prompt: "5-slide Instagram carousel about daily habits.", why: "Automatically formats text into bite-sized visual slides." }
                   ].map((uc, i) => (
-                    <div key={i} className="bg-white dark:bg-zinc-900 p-5 rounded-xl border border-zinc-200 dark:border-zinc-800 shadow-sm flex flex-col h-full hover:border-fuchsia-500/50 transition-colors">
+                    <div key={i} className="bg-white dark:bg-[#1B1A17] p-5 rounded-xl border border-[#E7E3DB] dark:border-zinc-800 shadow-sm flex flex-col h-full hover:border-fuchsia-500/50 transition-colors">
                       <h4 className="font-bold text-zinc-900 dark:text-white mb-2 text-sm">{uc.task}</h4>
                       <p className="text-xs font-mono text-fuchsia-700 dark:text-fuchsia-400 bg-fuchsia-50 dark:bg-fuchsia-900/10 p-2 rounded mb-3 flex-grow border border-fuchsia-100 dark:border-fuchsia-800/30">
                         &quot;{uc.prompt}&quot;
@@ -448,7 +448,7 @@ export default function GammaReviewPage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-6">
                   <div>
                     <h3 className="text-lg font-bold text-zinc-900 dark:text-white mb-3">The Formula</h3>
-                    <div className="flex flex-col gap-2 font-mono text-sm text-zinc-700 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800/50 p-4 rounded-xl border border-zinc-200 dark:border-zinc-700">
+                    <div className="flex flex-col gap-2 font-mono text-sm text-zinc-700 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800/50 p-4 rounded-xl border border-[#E7E3DB] dark:border-zinc-700">
                       <span className="font-bold">Topic</span>
                       <span className="text-zinc-400">+</span>
                       <span className="font-bold">Audience</span>
@@ -474,7 +474,7 @@ export default function GammaReviewPage() {
               </section>
 
               {/* EXAMPLE WORKFLOW */}
-              <section className="bg-gradient-to-br from-indigo-50 to-fuchsia-50 dark:from-indigo-900/10 dark:to-fuchsia-900/10 p-8 rounded-3xl border border-zinc-200 dark:border-zinc-800">
+              <section className="bg-gradient-to-br from-indigo-50 to-fuchsia-50 dark:from-indigo-900/10 dark:to-fuchsia-900/10 p-8 rounded-[4px] border border-[#E7E3DB] dark:border-zinc-800">
                 <h2 className="text-2xl font-bold text-zinc-900 dark:text-white mb-6">Example Workflow: The Pitch Deck</h2>
                 <ol className="space-y-4 text-sm text-zinc-700 dark:text-zinc-300 relative border-l-2 border-fuchsia-200 dark:border-fuchsia-800 ml-3 pl-6">
                   <li className="relative">
@@ -494,15 +494,15 @@ export default function GammaReviewPage() {
                     <strong>Generate the deck.</strong> Gamma builds the visual presentation in seconds.
                   </li>
                   <li className="relative">
-                    <span className="absolute -left-[33px] top-0.5 bg-fuchsia-100 dark:bg-fuchsia-900 text-fuchsia-600 dark:text-indigo-400 font-bold w-6 h-6 rounded-full flex items-center justify-center text-xs border border-fuchsia-300 dark:border-indigo-700">5</span>
+                    <span className="absolute -left-[33px] top-0.5 bg-fuchsia-100 dark:bg-fuchsia-900 text-fuchsia-600 dark:text-[#D88A66] font-bold w-6 h-6 rounded-full flex items-center justify-center text-xs border border-fuchsia-300 dark:border-indigo-700">5</span>
                     <strong>Refine weak slides.</strong> Use inline AI editing to tweak copy or layouts.
                   </li>
                   <li className="relative">
-                    <span className="absolute -left-[33px] top-0.5 bg-fuchsia-100 dark:bg-fuchsia-900 text-fuchsia-600 dark:text-indigo-400 font-bold w-6 h-6 rounded-full flex items-center justify-center text-xs border border-fuchsia-300 dark:border-indigo-700">6</span>
+                    <span className="absolute -left-[33px] top-0.5 bg-fuchsia-100 dark:bg-fuchsia-900 text-fuchsia-600 dark:text-[#D88A66] font-bold w-6 h-6 rounded-full flex items-center justify-center text-xs border border-fuchsia-300 dark:border-indigo-700">6</span>
                     <strong>Apply branding.</strong> Adjust colors and fonts. Export or present.
                   </li>
                 </ol>
-                <p className="mt-6 text-sm font-medium text-zinc-900 dark:text-zinc-300 bg-white/60 dark:bg-zinc-900/60 p-3 rounded-lg text-center border border-zinc-200 dark:border-zinc-700">
+                <p className="mt-6 text-sm font-medium text-zinc-900 dark:text-zinc-300 bg-white/60 dark:bg-[#1B1A17] p-3 rounded-lg text-center border border-[#E7E3DB] dark:border-zinc-700">
                   AI creates the first version, but the user remains responsible for accuracy and final quality.
                 </p>
               </section>
@@ -515,26 +515,26 @@ export default function GammaReviewPage() {
                     <table className="w-full text-left border-collapse text-sm">
                       <thead>
                         <tr className="bg-zinc-100 dark:bg-zinc-800">
-                          <th className="p-3 border border-zinc-200 dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Feature</th>
-                          <th className="p-3 border border-zinc-200 dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Gamma</th>
-                          <th className="p-3 border border-zinc-200 dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Canva</th>
+                          <th className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Feature</th>
+                          <th className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Gamma</th>
+                          <th className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Canva</th>
                         </tr>
                       </thead>
                       <tbody>
                         <tr>
-                          <td className="p-3 border border-zinc-200 dark:border-zinc-700 font-medium">Core Strength</td>
-                          <td className="p-3 border border-zinc-200 dark:border-zinc-700">Content-to-presentation workflows.</td>
-                          <td className="p-3 border border-zinc-200 dark:border-zinc-700">Broad visual design and massive template ecosystem.</td>
+                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">Core Strength</td>
+                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Content-to-presentation workflows.</td>
+                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Broad visual design and massive template ecosystem.</td>
                         </tr>
                         <tr>
-                          <td className="p-3 border border-zinc-200 dark:border-zinc-700 font-medium">Format Output</td>
-                          <td className="p-3 border border-zinc-200 dark:border-zinc-700">Presentations, docs, websites, basic social content.</td>
-                          <td className="p-3 border border-zinc-200 dark:border-zinc-700">Everything from posters and video to custom merch.</td>
+                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">Format Output</td>
+                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Presentations, docs, websites, basic social content.</td>
+                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Everything from posters and video to custom merch.</td>
                         </tr>
                         <tr>
-                          <td className="p-3 border border-zinc-200 dark:border-zinc-700 font-medium">AI Generation</td>
-                          <td className="p-3 border border-zinc-200 dark:border-zinc-700">Generates entire structured documents instantly.</td>
-                          <td className="p-3 border border-zinc-200 dark:border-zinc-700">Magic Studio handles images, text, and slide design.</td>
+                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">AI Generation</td>
+                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Generates entire structured documents instantly.</td>
+                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Magic Studio handles images, text, and slide design.</td>
                         </tr>
                       </tbody>
                     </table>
@@ -547,21 +547,21 @@ export default function GammaReviewPage() {
                     <table className="w-full text-left border-collapse text-sm">
                       <thead>
                         <tr className="bg-zinc-100 dark:bg-zinc-800">
-                          <th className="p-3 border border-zinc-200 dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Workflow</th>
-                          <th className="p-3 border border-zinc-200 dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Gamma</th>
-                          <th className="p-3 border border-zinc-200 dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">PowerPoint</th>
+                          <th className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Workflow</th>
+                          <th className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Gamma</th>
+                          <th className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">PowerPoint</th>
                         </tr>
                       </thead>
                       <tbody>
                         <tr>
-                          <td className="p-3 border border-zinc-200 dark:border-zinc-700 font-medium">Philosophy</td>
-                          <td className="p-3 border border-zinc-200 dark:border-zinc-700">AI-first content-to-presentation generation.</td>
-                          <td className="p-3 border border-zinc-200 dark:border-zinc-700">Manual presentation-first software.</td>
+                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">Philosophy</td>
+                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">AI-first content-to-presentation generation.</td>
+                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Manual presentation-first software.</td>
                         </tr>
                         <tr>
-                          <td className="p-3 border border-zinc-200 dark:border-zinc-700 font-medium">Speed</td>
-                          <td className="p-3 border border-zinc-200 dark:border-zinc-700">Extremely fast drafting.</td>
-                          <td className="p-3 border border-zinc-200 dark:border-zinc-700">Slow manual formatting (unless using Copilot).</td>
+                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">Speed</td>
+                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Extremely fast drafting.</td>
+                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Slow manual formatting (unless using Copilot).</td>
                         </tr>
                       </tbody>
                     </table>
@@ -581,15 +581,15 @@ export default function GammaReviewPage() {
               </section>
 
               {/* DESIGN THE THOUGHT WORKFLOW */}
-              <section className="bg-gradient-to-r from-fuchsia-50 to-indigo-50 dark:from-fuchsia-900/10 dark:to-indigo-900/10 p-6 rounded-2xl border border-fuchsia-100 dark:border-fuchsia-800/30">
+              <section className="bg-gradient-to-r from-fuchsia-50 to-indigo-50 dark:from-fuchsia-900/10 dark:to-indigo-900/10 p-6 rounded-[4px] border border-fuchsia-100 dark:border-fuchsia-800/30">
                 <h3 className="font-bold text-fuchsia-900 dark:text-fuchsia-300 mb-4">From Content Idea to Visual Presentation</h3>
                 <p className="text-sm text-fuchsia-800 dark:text-fuchsia-300 mb-4">
                   A powerful workflow recommendation:
                 </p>
-                <div className="flex flex-wrap items-center gap-2 text-xs font-mono font-bold text-zinc-600 dark:text-zinc-400 bg-white dark:bg-zinc-900 p-4 rounded-xl border border-zinc-200 dark:border-zinc-800 mb-4 shadow-sm">
+                <div className="flex flex-wrap items-center gap-2 text-xs font-mono font-bold text-zinc-600 dark:text-zinc-400 bg-white dark:bg-[#1B1A17] p-4 rounded-xl border border-[#E7E3DB] dark:border-zinc-800 mb-4 shadow-sm">
                   <span>Idea</span> &rarr;
                   <Link href="/ai-hub/tools" className="text-fuchsia-600 dark:text-fuchsia-400 hover:underline">Design The Thought AI Hub</Link> &rarr;
-                  <span className="text-indigo-600 dark:text-indigo-400">Gamma (Visual Design)</span> &rarr;
+                  <span className="text-[#C87550] dark:text-[#D88A66]">Gamma (Visual Design)</span> &rarr;
                   <span>Publish</span>
                 </div>
                 <p className="text-xs text-zinc-500 italic">
@@ -598,7 +598,7 @@ export default function GammaReviewPage() {
               </section>
 
               {/* LIMITATIONS & RESPONSIBLE AI */}
-              <section className="bg-zinc-100 dark:bg-zinc-800/50 p-6 rounded-2xl border border-zinc-200 dark:border-zinc-700 space-y-4">
+              <section className="bg-zinc-100 dark:bg-zinc-800/50 p-6 rounded-[4px] border border-[#E7E3DB] dark:border-zinc-700 space-y-4">
                 <h2 className="text-xl font-bold text-zinc-900 dark:text-white mb-2 flex items-center gap-2">
                   <AlertTriangle className="w-5 h-5 text-amber-500" /> Limitations & Responsible AI
                 </h2>
@@ -643,7 +643,7 @@ export default function GammaReviewPage() {
               </section>
 
               {/* SOURCES */}
-              <section className="border-t border-zinc-200 dark:border-zinc-800 pt-8 mt-12">
+              <section className="border-t border-[#E7E3DB] dark:border-zinc-800 pt-8 mt-12">
                 <h3 className="font-bold text-lg text-zinc-900 dark:text-white mb-4">Sources & Further Reading</h3>
                 <ul className="space-y-2 text-sm">
                   <li><a href="https://gamma.app/" target="_blank" rel="noopener noreferrer" className="text-fuchsia-600 dark:text-fuchsia-400 hover:underline inline-flex items-center">Gamma Official Site & Overview <ExternalLink className="w-3 h-3 ml-1" /></a></li>
@@ -658,7 +658,7 @@ export default function GammaReviewPage() {
             <div className="lg:col-span-1 space-y-8">
               
               {/* QUICK VERDICT */}
-              <div className="bg-white dark:bg-zinc-900 p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-xl shadow-fuchsia-500/5 relative">
+              <div className="bg-white dark:bg-[#1B1A17] p-6 rounded-[4px] border border-[#E7E3DB] dark:border-zinc-800 shadow-xl shadow-fuchsia-500/5 relative">
                 <h3 className="text-xl font-bold text-zinc-900 dark:text-white mb-4 flex items-center gap-2">
                   <Zap className="w-5 h-5 text-fuchsia-500" /> Quick Verdict
                 </h3>
@@ -700,7 +700,7 @@ export default function GammaReviewPage() {
               </div>
 
               {/* EDITORIAL TAKE */}
-              <div className="bg-zinc-900 text-white p-6 rounded-3xl border border-zinc-800 shadow-2xl">
+              <div className="bg-zinc-900 text-white p-6 rounded-[4px] border border-zinc-800 shadow-2xl">
                 <h3 className="text-lg font-bold mb-4">Design The Thought Take</h3>
                 <p className="text-sm text-zinc-300 mb-4 italic">
                   &quot;Gamma is particularly useful when the hardest part isn&apos;t having an idea — it&apos;s turning that idea into something structured, visual and presentable.&quot;
@@ -729,7 +729,7 @@ export default function GammaReviewPage() {
               </div>
 
               {/* PROS & CONS */}
-              <div className="bg-white dark:bg-zinc-900 p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800">
+              <div className="bg-white dark:bg-[#1B1A17] p-6 rounded-[4px] border border-[#E7E3DB] dark:border-zinc-800">
                 <div className="mb-6">
                   <h3 className="font-bold text-green-600 dark:text-green-400 mb-3 flex items-center gap-2">
                     <CheckCircle2 className="w-5 h-5" /> Pros
@@ -757,7 +757,7 @@ export default function GammaReviewPage() {
               </div>
 
               {/* PRICING */}
-              <div className="bg-white dark:bg-zinc-900 p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800">
+              <div className="bg-white dark:bg-[#1B1A17] p-6 rounded-[4px] border border-[#E7E3DB] dark:border-zinc-800">
                 <h3 className="font-bold text-zinc-900 dark:text-white mb-4">Pricing Overview</h3>
                 <p className="text-zinc-700 dark:text-zinc-300 text-sm mb-4">
                   Gamma currently offers Free, Plus, Pro, Ultra, Teams, and Business tiers.
@@ -775,7 +775,7 @@ export default function GammaReviewPage() {
               </div>
 
               {/* HOW TO GET STARTED */}
-              <div className="bg-zinc-100 dark:bg-zinc-800/50 p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800">
+              <div className="bg-zinc-100 dark:bg-zinc-800/50 p-6 rounded-[4px] border border-[#E7E3DB] dark:border-zinc-800">
                 <h3 className="font-bold text-zinc-900 dark:text-white mb-4">How to Get Started</h3>
                 <ol className="space-y-3 text-sm text-zinc-700 dark:text-zinc-300 font-medium">
                   <li>1. Create a Gamma account</li>
@@ -792,19 +792,19 @@ export default function GammaReviewPage() {
           </div>
 
           {/* RELATED CONTENT */}
-          <div className="border-t border-zinc-200 dark:border-white/10 pt-12 pb-16">
+          <div className="border-t border-[#E7E3DB] dark:border-white/10 pt-12 pb-16">
             <h2 className="text-2xl font-bold text-zinc-900 dark:text-white mb-6">Related Content</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <Link href="/ai-hub/basics/what-is-generative-ai" className="p-4 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl hover:border-fuchsia-500 transition-colors group">
+              <Link href="/ai-hub/basics/what-is-generative-ai" className="p-4 bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-800 rounded-xl hover:border-fuchsia-500 transition-colors group">
                 <h4 className="font-bold text-sm text-zinc-900 dark:text-white group-hover:text-fuchsia-600 dark:group-hover:text-fuchsia-400">Generative AI</h4>
               </Link>
-              <Link href="/ai-hub/basics/what-is-prompt-engineering" className="p-4 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl hover:border-fuchsia-500 transition-colors group">
+              <Link href="/ai-hub/basics/what-is-prompt-engineering" className="p-4 bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-800 rounded-xl hover:border-fuchsia-500 transition-colors group">
                 <h4 className="font-bold text-sm text-zinc-900 dark:text-white group-hover:text-fuchsia-600 dark:group-hover:text-fuchsia-400">Prompt Engineering</h4>
               </Link>
-              <Link href="/ai-hub/tools/canva" className="p-4 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl hover:border-fuchsia-500 transition-colors group">
+              <Link href="/ai-hub/tools/canva" className="p-4 bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-800 rounded-xl hover:border-fuchsia-500 transition-colors group">
                 <h4 className="font-bold text-sm text-zinc-900 dark:text-white group-hover:text-fuchsia-600 dark:group-hover:text-fuchsia-400">Canva Review</h4>
               </Link>
-              <Link href="/ai-hub/tools/chatgpt" className="p-4 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl hover:border-fuchsia-500 transition-colors group">
+              <Link href="/ai-hub/tools/chatgpt" className="p-4 bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-800 rounded-xl hover:border-fuchsia-500 transition-colors group">
                 <h4 className="font-bold text-sm text-zinc-900 dark:text-white group-hover:text-fuchsia-600 dark:group-hover:text-fuchsia-400">ChatGPT Review</h4>
               </Link>
             </div>

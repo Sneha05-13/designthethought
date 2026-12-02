@@ -57,7 +57,7 @@ export default async function AIExperienceArticlePage({ params }: { params: Prom
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-zinc-50 dark:bg-[#0B0F19] text-[#111827] dark:text-[#F9FAFB] transition-colors">
+    <div className="min-h-screen flex flex-col bg-[#F8F7F3] dark:bg-[#141412] text-[#111827] dark:text-[#F9FAFB] transition-colors">
       <JsonLd data={breadcrumbsSchema} />
       <Navbar />
       <AIHubSubnav />
@@ -70,15 +70,15 @@ export default async function AIExperienceArticlePage({ params }: { params: Prom
           </Link>
           
           <nav className="flex flex-wrap items-center text-sm text-gray-500 dark:text-gray-400 font-medium mb-8" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+            <Link href="/" className="hover:text-[#C87550] dark:hover:text-indigo-400 transition-colors">
               Design The Thought
             </Link>
             <ChevronRight className="w-4 h-4 mx-2 text-gray-400" />
-            <Link href="/ai-hub" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+            <Link href="/ai-hub" className="hover:text-[#C87550] dark:hover:text-indigo-400 transition-colors">
               AI Hub
             </Link>
             <ChevronRight className="w-4 h-4 mx-2 text-gray-400" />
-            <Link href="/ai-hub/experiences" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+            <Link href="/ai-hub/experiences" className="hover:text-[#C87550] dark:hover:text-indigo-400 transition-colors">
               AI Experiences
             </Link>
             <ChevronRight className="w-4 h-4 mx-2 text-gray-400" />
@@ -86,9 +86,9 @@ export default async function AIExperienceArticlePage({ params }: { params: Prom
           </nav>
 
           {/* Article Header */}
-          <div className="mb-10 border-b border-zinc-200/60 dark:border-white/10 pb-10">
+          <div className="mb-10 border-b border-[#E7E3DB] dark:border-white/10 pb-10">
             <div className="flex items-center gap-4 mb-6">
-              <span className="inline-block px-3 py-1 rounded-full text-xs font-bold border border-indigo-200 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-500/10">
+              <span className="inline-block px-3 py-1 rounded-full text-xs font-bold border border-[#E7E3DB] dark:border-indigo-500/20 text-[#C87550] dark:text-[#D88A66] bg-[#EEEAE2] dark:bg-[#EEEAE2]0/10">
                 {exp.category}
               </span>
               <span className="flex items-center gap-1 text-xs font-medium text-zinc-500 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded-md">
@@ -125,7 +125,7 @@ export default async function AIExperienceArticlePage({ params }: { params: Prom
               </p>
             </section>
 
-            <section className="p-8 rounded-2xl bg-white dark:bg-zinc-900/50 border border-zinc-200/60 dark:border-white/10 shadow-sm">
+            <section className="p-8 rounded-[4px] bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-white/10 shadow-sm">
               <h2 className="text-2xl font-bold text-zinc-900 dark:text-white mb-4 flex items-center gap-2">
                 <Wrench className="w-6 h-6 text-indigo-500" /> What I Built & Tested
               </h2>
@@ -133,11 +133,11 @@ export default async function AIExperienceArticlePage({ params }: { params: Prom
                 {content.whatIBuiltTested}
               </p>
               
-              <div className="pt-6 border-t border-zinc-200/60 dark:border-white/10">
+              <div className="pt-6 border-t border-[#E7E3DB] dark:border-white/10">
                 <h3 className="text-sm font-bold text-zinc-900 dark:text-white uppercase tracking-wider mb-3">Tools Used</h3>
                 <div className="flex flex-wrap gap-2">
                   {content.toolsUsed.map((tool, i) => (
-                    <span key={i} className="px-3 py-1 rounded-full text-sm font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700">
+                    <span key={i} className="px-3 py-1 rounded-full text-sm font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-[#E7E3DB] dark:border-zinc-700">
                       {tool}
                     </span>
                   ))}
@@ -155,7 +155,7 @@ export default async function AIExperienceArticlePage({ params }: { params: Prom
             </section>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <section className="p-6 rounded-2xl bg-green-50 dark:bg-green-900/10 border border-green-200 dark:border-green-500/20">
+              <section className="p-6 rounded-[4px] bg-green-50 dark:bg-green-900/10 border border-green-200 dark:border-green-500/20">
                 <h2 className="text-xl font-bold text-green-900 dark:text-green-400 mb-3 flex items-center gap-2">
                   What Worked
                 </h2>
@@ -163,7 +163,7 @@ export default async function AIExperienceArticlePage({ params }: { params: Prom
                   {content.whatWorked}
                 </p>
               </section>
-              <section className="p-6 rounded-2xl bg-red-50 dark:bg-red-900/10 border border-red-200 dark:border-red-500/20">
+              <section className="p-6 rounded-[4px] bg-red-50 dark:bg-red-900/10 border border-red-200 dark:border-red-500/20">
                 <h2 className="text-xl font-bold text-red-900 dark:text-red-400 mb-3 flex items-center gap-2">
                   What Didn't
                 </h2>
@@ -173,7 +173,7 @@ export default async function AIExperienceArticlePage({ params }: { params: Prom
               </section>
             </div>
 
-            <section className="relative p-8 rounded-2xl bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-indigo-950/30 dark:to-purple-950/30 border border-indigo-100 dark:border-indigo-500/20">
+            <section className="relative p-8 rounded-[4px] bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-indigo-950/30 dark:to-purple-950/30 border border-[#E7E3DB] dark:border-indigo-500/20">
               <h2 className="text-2xl font-bold text-indigo-900 dark:text-indigo-300 mb-4 flex items-center gap-2">
                 <AlertCircle className="w-6 h-6 text-indigo-500" /> Lessons Learned
               </h2>
@@ -195,7 +195,7 @@ export default async function AIExperienceArticlePage({ params }: { params: Prom
         </div>
 
         {/* CTA */}
-        <section className="py-20 bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-indigo-950/20 dark:to-purple-950/20 border-y border-zinc-200/50 dark:border-white/5">
+        <section className="py-20 bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-indigo-950/20 dark:to-purple-950/20 border-y border-[#E7E3DB]/50 dark:border-white/5">
           <div className="max-w-4xl mx-auto px-4 text-center">
             <h2 className="text-3xl font-bold text-zinc-900 dark:text-white mb-6">Explore AI Guides &amp; Tutorials</h2>
             <p className="text-lg text-zinc-600 dark:text-zinc-400 mb-8">

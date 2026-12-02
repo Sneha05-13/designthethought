@@ -31,12 +31,12 @@ export default function DisclosurePage() {
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAFAFA] dark:bg-[#0B0D13] text-neutral-900 dark:text-neutral-100 transition-colors">
+    <div className="min-h-screen flex flex-col bg-[#F8F7F3] dark:bg-[#141412] text-neutral-900 dark:text-neutral-100 transition-colors">
       <JsonLd data={breadcrumbsSchema} />
       <Navbar />
 
       <main className="flex-1">
-        <header className="pt-12 pb-10 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#0E111A] transition-colors">
+        <header className="pt-12 pb-10 border-b border-[#E7E3DB] dark:border-[#2B2924] bg-white dark:bg-[#1B1A17] transition-colors">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
             <nav className="flex items-center gap-2 text-xs font-mono tracking-wider uppercase text-neutral-500 dark:text-neutral-400 mb-5" aria-label="Breadcrumb">
               <Link href="/" className="hover:text-neutral-900 dark:hover:text-white transition-colors">Dispatch</Link>
@@ -58,7 +58,7 @@ export default function DisclosurePage() {
 
         <section className="py-12 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="prose prose-neutral dark:prose-invert max-w-none space-y-8 text-neutral-800 dark:text-neutral-200">
-            <div className="p-5 bg-white dark:bg-[#0E111A] border-l-2 border-neutral-900 dark:border-white border-r border-t border-b border-neutral-200 dark:border-neutral-800">
+            <div className="p-5 bg-white dark:bg-[#1B1A17] border-l-2 border-neutral-900 dark:border-white border-r border-t border-b border-[#E7E3DB] dark:border-[#2B2924]">
               <h2 className="font-serif text-lg font-bold text-neutral-950 dark:text-white mb-2">Our Editorial Commitment</h2>
               <p className="text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed mb-0 font-sans">
                 Editorial integrity is our primary foundation. We do not accept payment to artificially inflate a tool review, recommend an inferior software product, or bias our benchmarks. If a product has limitations or pricing traps, we highlight them clearly.
@@ -110,7 +110,7 @@ export default function DisclosurePage() {
               </p>
             </div>
 
-            <div className="pt-6 border-t border-neutral-200 dark:border-neutral-800">
+            <div className="pt-6 border-t border-[#E7E3DB] dark:border-[#2B2924]">
               <p className="text-sm font-sans text-neutral-600 dark:text-neutral-400">
                 Questions regarding our disclosure policies? Reach out through our{" "}
                 <Link href="/contact" className="text-neutral-950 dark:text-white underline underline-offset-2 hover:text-neutral-600 dark:hover:text-neutral-400">

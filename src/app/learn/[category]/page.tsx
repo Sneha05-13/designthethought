@@ -94,44 +94,44 @@ export default async function LearnSubjectMasterPage({
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAFAFA] dark:bg-[#0B0D13] text-[#12141A] dark:text-[#F3F4F6] transition-colors">
+    <div className="min-h-screen flex flex-col bg-[#F8F7F3] dark:bg-[#141412] text-[#252522] dark:text-[#F2EFE9] transition-colors">
       <JsonLd data={breadcrumbsSchema} />
       <Navbar />
 
       <main className="flex-1">
 
         {/* Section 1: Subject Master Masthead */}
-        <header className="pt-12 sm:pt-16 pb-12 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#0E111A] transition-colors">
+        <header className="pt-12 sm:pt-16 pb-12 border-b border-[#E7E3DB] dark:border-[#2B2924] bg-[#FFFFFF] dark:bg-[#1B1A17] transition-colors">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
             {/* Breadcrumb Navigation */}
-            <nav className="flex items-center gap-2 text-2xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400 mb-6" aria-label="Breadcrumb">
-              <Link href="/" className="hover:text-neutral-900 dark:hover:text-white transition-colors">Home</Link>
-              <span className="text-neutral-300 dark:text-neutral-700">/</span>
-              <Link href="/learn" className="hover:text-neutral-900 dark:hover:text-white transition-colors">Learn Library</Link>
-              <span className="text-neutral-300 dark:text-neutral-700">/</span>
-              <span className="text-neutral-900 dark:text-neutral-100 font-bold">{subject.shortTitle}</span>
+            <nav className="flex items-center gap-2 text-xs font-heading uppercase tracking-[0.08em] text-[#77746D] dark:text-[#A6A299] mb-6" aria-label="Breadcrumb">
+              <Link href="/" className="hover:text-[#252522] dark:hover:text-[#F2EFE9] transition-colors">Home</Link>
+              <span className="text-[#E7E3DB] dark:text-[#2B2924]">/</span>
+              <Link href="/tech-articles" className="hover:text-[#252522] dark:hover:text-[#F2EFE9] transition-colors">Tech Articles</Link>
+              <span className="text-[#E7E3DB] dark:text-[#2B2924]">/</span>
+              <span className="text-[#252522] dark:text-[#F2EFE9] font-medium">{subject.shortTitle}</span>
             </nav>
 
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-neutral-200/80 dark:border-neutral-800/80">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-[#E7E3DB] dark:border-[#2B2924]">
               <div className="max-w-3xl">
                 <div className="flex items-center gap-2 mb-3">
-                  <span className="w-1.5 h-1.5 bg-blue-600 dark:bg-blue-400" />
-                  <span className="text-2xs font-mono uppercase tracking-widest font-bold text-blue-600 dark:text-blue-400">
-                    {subject.domain} • Study Guide
+                  <span className="w-1.5 h-1.5 bg-[#C87550]" />
+                  <span className="text-xs font-heading uppercase tracking-[0.08em] font-medium text-[#C87550]">
+                    {subject.domain} · Study Guide
                   </span>
                   {subject.badge && (
-                    <span className="text-[10px] font-mono uppercase px-2 py-0.5 border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 font-bold ml-2">
+                    <span className="text-[10px] font-heading uppercase px-2 py-0.5 border border-[#E7E3DB] dark:border-[#2B2924] bg-[#F8F7F3] dark:bg-[#141412] text-[#77746D] dark:text-[#A6A299] font-medium ml-2">
                       {subject.badge}
                     </span>
                   )}
                 </div>
 
-                <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-neutral-950 dark:text-white leading-[1.1] mb-5">
+                <h1 className="font-heading text-3xl sm:text-4xl lg:text-[46px] font-semibold tracking-tight text-[#252522] dark:text-[#F2EFE9] leading-[1.15] mb-5">
                   {subject.title}
                 </h1>
 
-                <p className="text-base sm:text-lg text-neutral-600 dark:text-neutral-300 leading-relaxed font-normal max-w-2xl">
+                <p className="text-base sm:text-lg text-[#77746D] dark:text-[#A6A299] leading-relaxed font-normal max-w-2xl">
                   {renderInlineFormatting(subject.description)}
                 </p>
               </div>
@@ -190,20 +190,20 @@ export default async function LearnSubjectMasterPage({
 
             {/* Learning Objectives (8 cols) */}
             <div className="lg:col-span-8">
-              <div className="pb-3 mb-6 border-b border-neutral-200 dark:border-neutral-800">
-                <span className="text-2xs font-mono uppercase tracking-widest font-bold text-blue-600 dark:text-blue-400 block mb-1">
+              <div className="pb-3 mb-6 border-b border-[#E7E3DB] dark:border-[#2B2924]">
+                <span className="text-xs font-heading uppercase tracking-[0.08em] font-medium text-[#C87550] block mb-1">
                   Core Competencies
                 </span>
-                <h2 className="font-serif text-2xl sm:text-3xl font-bold text-neutral-950 dark:text-white tracking-tight">
+                <h2 className="font-heading text-2xl sm:text-3xl font-medium text-[#252522] dark:text-[#F2EFE9] tracking-tight">
                   What You Will Learn
                 </h2>
               </div>
 
-              <div className="p-6 sm:p-8 border border-neutral-200/90 dark:border-neutral-800/80 bg-white dark:bg-[#11141E]">
+              <div className="p-6 sm:p-8 border border-[#E7E3DB] dark:border-[#2B2924] bg-[#FFFFFF] dark:bg-[#1B1A17]">
                 <ul className="space-y-3.5">
                   {subject.whatYouWillLearn.map((item, idx) => (
-                    <li key={idx} className="flex items-start gap-3 text-sm sm:text-base text-neutral-800 dark:text-neutral-200 leading-relaxed">
-                      <span className="text-blue-600 dark:text-blue-400 font-mono text-xs mt-1">✓</span>
+                    <li key={idx} className="flex items-start gap-3 text-sm sm:text-base text-[#252522]/90 dark:text-[#F2EFE9]/90 leading-relaxed">
+                      <span className="text-[#C87550] font-mono text-xs mt-1">✓</span>
                       <span>{renderInlineFormatting(item)}</span>
                     </li>
                   ))}
@@ -213,23 +213,23 @@ export default async function LearnSubjectMasterPage({
 
             {/* Prerequisites & Foundations (4 cols) */}
             <div className="lg:col-span-4">
-              <div className="pb-3 mb-6 border-b border-neutral-200 dark:border-neutral-800">
-                <span className="text-2xs font-mono uppercase tracking-widest font-bold text-neutral-500 block mb-1">
+              <div className="pb-3 mb-6 border-b border-[#E7E3DB] dark:border-[#2B2924]">
+                <span className="text-xs font-heading uppercase tracking-[0.08em] font-medium text-[#77746D] block mb-1">
                   Entry Requirements
                 </span>
-                <h2 className="font-serif text-2xl sm:text-3xl font-bold text-neutral-950 dark:text-white tracking-tight">
+                <h2 className="font-heading text-2xl sm:text-3xl font-medium text-[#252522] dark:text-[#F2EFE9] tracking-tight">
                   Prerequisites
                 </h2>
               </div>
 
-              <div className="p-6 border border-neutral-200/90 dark:border-neutral-800/80 bg-neutral-50/60 dark:bg-neutral-900/40 space-y-4">
-                <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+              <div className="p-6 border border-[#E7E3DB] dark:border-[#2B2924] bg-[#EEEAE2]/40 dark:bg-[#24221E] space-y-4">
+                <p className="text-xs text-[#77746D] dark:text-[#A6A299] leading-relaxed">
                   Before diving deep into this subject, you should have working familiarity with:
                 </p>
-                <ul className="space-y-2.5 text-xs text-neutral-700 dark:text-neutral-300 font-sans">
+                <ul className="space-y-2.5 text-xs text-[#252522]/90 dark:text-[#F2EFE9]/90">
                   {subject.prerequisites.map((prereq, idx) => (
                     <li key={idx} className="flex items-start gap-2">
-                      <span className="text-neutral-400 font-mono text-xs mt-0.5">•</span>
+                      <span className="text-[#C87550] font-mono text-xs mt-0.5">•</span>
                       <span>{renderInlineFormatting(prereq)}</span>
                     </li>
                   ))}
@@ -241,13 +241,13 @@ export default async function LearnSubjectMasterPage({
         </section>
 
         {/* Section 3: Real-World Industry Applications */}
-        <section className="py-16 sm:py-20 bg-white dark:bg-[#0E111A] border-t border-neutral-200 dark:border-neutral-800 transition-colors">
+        <section className="py-16 sm:py-20 bg-[#FFFFFF] dark:bg-[#1B1A17] border-t border-[#E7E3DB] dark:border-[#2B2924] transition-colors">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="pb-4 mb-8 border-b border-neutral-200 dark:border-neutral-800">
-              <span className="text-2xs font-mono uppercase tracking-widest font-bold text-emerald-600 dark:text-emerald-400 block mb-1">
+            <div className="pb-4 mb-8 border-b border-[#E7E3DB] dark:border-[#2B2924]">
+              <span className="text-xs font-heading uppercase tracking-[0.08em] font-medium text-[#C87550] block mb-1">
                 Practical Relevance
               </span>
-              <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-neutral-950 dark:text-white tracking-tight">
+              <h2 className="font-heading text-2xl sm:text-3xl font-medium text-[#252522] dark:text-[#F2EFE9] tracking-tight">
                 Real-World Applications &amp; Industry Impact
               </h2>
             </div>
@@ -256,15 +256,15 @@ export default async function LearnSubjectMasterPage({
               {subject.realWorldApplications.map((app, idx) => (
                 <div
                   key={idx}
-                  className="p-6 border border-neutral-200/90 dark:border-neutral-800/80 bg-neutral-50/50 dark:bg-[#11141E]"
+                  className="p-6 border border-[#E7E3DB] dark:border-[#2B2924] bg-[#F8F7F3] dark:bg-[#141412]"
                 >
-                  <span className="font-mono text-xs font-bold text-emerald-600 dark:text-emerald-400 block mb-2">
-                    CASE STUDY 0{idx + 1}
+                  <span className="font-heading text-xs font-medium text-[#C87550] block mb-2">
+                    Case Study 0{idx + 1}
                   </span>
-                  <h3 className="font-serif text-lg font-bold text-neutral-950 dark:text-white mb-2">
+                  <h3 className="font-heading text-lg font-medium text-[#252522] dark:text-[#F2EFE9] mb-2">
                     {app.domain}
                   </h3>
-                  <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed font-normal">
+                  <p className="text-xs sm:text-sm text-[#77746D] dark:text-[#A6A299] leading-relaxed font-normal">
                     {renderInlineFormatting(app.application)}
                   </p>
                 </div>
@@ -275,16 +275,16 @@ export default async function LearnSubjectMasterPage({
 
         {/* Section 4: Chapter Syllabus Table of Contents */}
         <section id="chapters" className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-4 mb-8 border-b border-neutral-200 dark:border-neutral-800">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-4 mb-8 border-b border-[#E7E3DB] dark:border-[#2B2924]">
             <div>
-              <span className="text-2xs font-mono uppercase tracking-widest font-bold text-blue-600 dark:text-blue-400 block mb-1">
+              <span className="text-xs font-heading uppercase tracking-[0.08em] font-medium text-[#C87550] block mb-1">
                 Sequential Learning Path
               </span>
-              <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-neutral-950 dark:text-white tracking-tight">
+              <h2 className="font-heading text-2xl sm:text-3xl font-medium text-[#252522] dark:text-[#F2EFE9] tracking-tight">
                 Curriculum Chapters
               </h2>
             </div>
-            <span className="text-xs font-mono text-neutral-400 mt-2 sm:mt-0">
+            <span className="text-xs font-heading text-[#77746D] mt-2 sm:mt-0">
               {subject.chapters.length} Documented Chapters
             </span>
           </div>
@@ -293,27 +293,27 @@ export default async function LearnSubjectMasterPage({
             {subject.chapters.map((chapter) => (
               <article
                 key={chapter.slug}
-                className="group border border-neutral-200/90 dark:border-neutral-800/80 bg-white dark:bg-[#11141E] p-6 sm:p-7 hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors"
+                className="group border border-[#E7E3DB] dark:border-[#2B2924] bg-[#FFFFFF] dark:bg-[#1B1A17] p-6 sm:p-7 hover:border-[#C87550] transition-colors"
               >
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                   <div className="max-w-3xl">
-                    <div className="flex items-center gap-3 text-2xs font-mono uppercase tracking-widest text-neutral-500 mb-2">
-                      <span className="font-bold text-blue-600 dark:text-blue-400">
+                    <div className="flex items-center gap-3 text-xs font-heading uppercase tracking-[0.08em] text-[#77746D] mb-2">
+                      <span className="font-medium text-[#C87550]">
                         Chapter {chapter.chapterNumber}
                       </span>
-                      <span>•</span>
+                      <span>·</span>
                       <span>{chapter.difficulty}</span>
-                      <span>•</span>
+                      <span>·</span>
                       <span>{chapter.readTime}</span>
                     </div>
 
-                    <h3 className="font-serif text-xl sm:text-2xl font-bold text-neutral-950 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors mb-2">
+                    <h3 className="font-heading text-xl sm:text-2xl font-medium text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] transition-colors mb-2">
                       <Link href={`/learn/${subject.slug}/${chapter.slug}`}>
                         {renderInlineFormatting(chapter.title)}
                       </Link>
                     </h3>
 
-                    <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed font-normal">
+                    <p className="text-xs sm:text-sm text-[#77746D] dark:text-[#A6A299] leading-relaxed font-normal">
                       {renderInlineFormatting(chapter.summary)}
                     </p>
                   </div>
@@ -321,7 +321,7 @@ export default async function LearnSubjectMasterPage({
                   <div className="shrink-0">
                     <Link
                       href={`/learn/${subject.slug}/${chapter.slug}`}
-                      className="inline-flex items-center gap-2 px-4 py-2 border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-900 text-xs font-mono uppercase tracking-wider font-bold text-neutral-900 dark:text-white hover:bg-neutral-950 hover:text-white hover:border-neutral-950 dark:hover:bg-neutral-100 dark:hover:text-neutral-950 transition-colors"
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-[4px] border border-[#E7E3DB] dark:border-[#2B2924] bg-[#F8F7F3] dark:bg-[#141412] text-xs font-heading font-medium text-[#252522] dark:text-[#F2EFE9] hover:border-[#C87550] hover:text-[#C87550] transition-colors"
                     >
                       <span>Read Chapter</span>
                       <span>&rarr;</span>

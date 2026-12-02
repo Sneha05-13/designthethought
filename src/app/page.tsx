@@ -1,444 +1,555 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import ProductCard from "@/components/store/ProductCard";
-import SubjectCard from "@/components/learn/SubjectCard";
-import NewsletterSignup from "@/components/editorial/NewsletterSignup";
+import JsonLd, { buildBreadcrumbSchema } from "@/components/seo/JsonLd";
+import { renderInlineFormatting } from "@/components/learn/RichText";
 import { siteConfig } from "@/lib/siteConfig";
-import { getPrimarySubjects, allSubjects } from "@/data/learn";
-import { getFeaturedProducts } from "@/data/products";
 import { aiTools } from "@/data/aiTools";
+import { aiBasics } from "@/data/aiBasics";
+import { allSubjects } from "@/data/learn";
+import { journeyEntries } from "@/data/myJourneyData";
+import { editorialArticles } from "@/data/editorialArticles";
 
 export const metadata: Metadata = {
-  title: "Design The Thought — AI Discovery, Practical Learning & Digital Products",
-  description: "A modern digital platform for exploring frontier artificial intelligence, mastering web development and digital skills, and purchasing publication-grade digital toolkits.",
+  title: {
+    absolute: "Design The Thought — Artificial Intelligence, Technology & Personal Notes",
+  },
+  description:
+    "Explore technology, understand artificial intelligence, and read honest notes on software, computing systems, and building in the age of AI.",
   alternates: {
     canonical: siteConfig.url,
   },
   openGraph: {
-    title: "Design The Thought — AI Discovery, Practical Learning & Digital Products",
-    description: "A modern digital platform for exploring frontier artificial intelligence, mastering web development and digital skills, and purchasing publication-grade digital toolkits.",
+    title: "Design The Thought — Stay Curious. Discover More.",
+    description:
+      "Explore technology, understand artificial intelligence, and read honest notes on software, computing systems, and building in the age of AI.",
     url: siteConfig.url,
     siteName: siteConfig.name,
     type: "website",
-    images: [
-      {
-        url: `${siteConfig.url}/opengraph-image`,
-        width: 1200,
-        height: 630,
-        alt: "Design The Thought — AI Discovery, Practical Learning & Digital Products",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Design The Thought — AI Discovery, Practical Learning & Digital Products",
-    description: "A modern digital platform for exploring frontier artificial intelligence, mastering web development and digital skills, and purchasing publication-grade digital toolkits.",
-    creator: siteConfig.twitterHandle,
-    images: [`${siteConfig.url}/opengraph-image`],
   },
 };
 
-export default function Home() {
-  const primarySubjects = getPrimarySubjects();
-  const featuredProducts = getFeaturedProducts().slice(0, 3);
-  const topAiTools = aiTools.slice(0, 4);
+const TECH_HIGHLIGHTS: {
+  slug: string;
+  image: string;
+  alt: string;
+  label: string;
+}[] = [
+  {
+    slug: "web-development",
+    image: "/images/editorial/web-engineering.jpg",
+    alt: "Minimalist laptop and wireframe sketchbooks on warm wood desk",
+    label: "Web Development",
+  },
+  {
+    slug: "cloud-computing",
+    image: "/images/editorial/cloud-systems.jpg",
+    alt: "High-performance cloud compute cluster racks",
+    label: "Cloud & Infrastructure",
+  },
+  {
+    slug: "cybersecurity",
+    image: "/images/editorial/tech-workspace.jpg",
+    alt: "Focused computer engineering workspace in soft daylight",
+    label: "Cybersecurity",
+  },
+  {
+    slug: "machine-learning",
+    image: "/images/editorial/ai-frontier.jpg",
+    alt: "Deep neural light structure against dark canvas",
+    label: "Machine Learning",
+  },
+  {
+    slug: "programming-languages",
+    image: "/images/editorial/web-engineering.jpg",
+    alt: "Laptop and design notebooks arranged cleanly",
+    label: "Programming",
+  },
+  {
+    slug: "software-engineering",
+    image: "/images/editorial/emerging-tech.jpg",
+    alt: "Atmospheric technical instrumentation and hardware craft",
+    label: "Software Architecture",
+  },
+];
+
+export default function HomePage() {
+  const featuredArticle =
+    editorialArticles.find(
+      (a) => a.slug === "how-do-large-language-models-generate-responses"
+    ) || editorialArticles[0];
+
+  const featuredTools = aiTools.filter((t) => t.featured).slice(0, 4);
+  const featuredBasics = aiBasics.slice(0, 3);
+
+  const curatedTechSeries = TECH_HIGHLIGHTS.map((item) => {
+    const subject = allSubjects.find((s) => s.slug === item.slug);
+    return subject ? { ...item, subject } : null;
+  }).filter((x): x is NonNullable<typeof x> => x !== null);
+
+  const latestArticles = editorialArticles
+    .filter((a) => a.slug !== featuredArticle?.slug)
+    .slice(0, 6);
+
+  const breadcrumbsSchema = buildBreadcrumbSchema(
+    [{ name: "Home", url: "/" }],
+    siteConfig.url
+  );
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAFAFA] dark:bg-[#0B0D13] text-[#12141A] dark:text-[#F3F4F6] transition-colors">
+    <div className="min-h-screen flex flex-col bg-[#F8F7F3] dark:bg-[#141412] text-[#252522] dark:text-[#F2EFE9] transition-colors">
+      <JsonLd data={breadcrumbsSchema} />
       <Navbar />
 
       <main className="flex-1">
-
-        {/* Section 1: Editorial Platform Masthead Hero */}
-        <section className="pt-12 sm:pt-16 pb-12 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#0E111A] transition-colors">
+        {/* 1. EDITORIAL HERO */}
+        <section className="pt-12 sm:pt-16 pb-16 border-b border-[#E7E3DB] dark:border-[#2B2924] bg-[#FFFFFF] dark:bg-[#1B1A17]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-neutral-200/80 dark:border-neutral-800/80">
-              <div className="max-w-3xl">
-                <span className="text-2xs font-mono uppercase tracking-widest font-bold text-neutral-500 dark:text-neutral-400 block mb-3">
-                  Platform Vol. 2026 • AI Discovery • Learning Library • Digital Products
-                </span>
-                <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-neutral-950 dark:text-white leading-[1.1] mb-5">
-                  Discover AI. Master Modern Skills. Build Digital Independence.
-                </h1>
-                <p className="text-base sm:text-lg text-neutral-600 dark:text-neutral-300 leading-relaxed font-normal max-w-2xl">
-                  A curated knowledge platform exploring frontier artificial intelligence, practical learning tracks for builders and engineers, and publication-grade digital products for founders.
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              <div className="lg:col-span-7">
+                <p className="font-heading text-xs uppercase tracking-[0.1em] text-[#C87550] font-medium mb-4">
+                  Editorial Publication · AI, Technology &amp; Ideas
                 </p>
-              </div>
-
-              {/* Three Pillar Jump Access Pills */}
-              <div className="flex flex-wrap items-center gap-2 lg:justify-end shrink-0">
-                <Link
-                  href="/ai-hub"
-                  className="px-3.5 py-2 border border-neutral-300 dark:border-neutral-700 hover:border-neutral-900 dark:hover:border-neutral-100 bg-neutral-50 dark:bg-neutral-900 text-xs font-mono uppercase tracking-wider font-semibold text-neutral-800 dark:text-neutral-200 transition-colors flex items-center gap-1.5"
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-purple-600 dark:bg-purple-400" />
-                  <span>AI Hub &rarr;</span>
-                </Link>
-                <Link
-                  href="/learn"
-                  className="px-3.5 py-2 border border-neutral-300 dark:border-neutral-700 hover:border-neutral-900 dark:hover:border-neutral-100 bg-neutral-50 dark:bg-neutral-900 text-xs font-mono uppercase tracking-wider font-semibold text-neutral-800 dark:text-neutral-200 transition-colors flex items-center gap-1.5"
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-blue-400" />
-                  <span>Learn &rarr;</span>
-                </Link>
-                <Link
-                  href="/store"
-                  className="px-3.5 py-2 border border-neutral-300 dark:border-neutral-700 hover:border-neutral-900 dark:hover:border-neutral-100 bg-neutral-900 dark:bg-neutral-100 text-xs font-mono uppercase tracking-wider font-semibold text-white dark:text-neutral-950 transition-colors flex items-center gap-1.5"
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400 dark:bg-amber-600" />
-                  <span>Store &rarr;</span>
-                </Link>
-              </div>
-            </div>
-
-            {/* Section 2: Three Core Pillars Spread */}
-            <div className="pt-10 grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-
-              {/* Pillar 1: AI Hub */}
-              <div className="border border-neutral-200/90 dark:border-neutral-800/80 bg-neutral-50/50 dark:bg-[#11141E] p-6 sm:p-7 flex flex-col justify-between hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors">
-                <div>
-                  <div className="flex items-center justify-between text-2xs font-mono uppercase tracking-widest text-purple-600 dark:text-purple-400 font-bold mb-3">
-                    <span className="flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 bg-purple-600 dark:bg-purple-400" />
-                      Pillar 01 • AI Hub
-                    </span>
-                    <span className="font-mono text-neutral-400">Discovery</span>
-                  </div>
-                  <h2 className="font-serif text-2xl font-bold tracking-tight text-neutral-950 dark:text-white mb-3">
-                    Discover AI &amp; Emerging Tech
-                  </h2>
-                  <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed font-normal mb-5">
-                    Structured reviews of Claude, ChatGPT, Cursor, and Gemini. Educational explainers covering LLMs, neural networks, and real engineering workflows.
-                  </p>
-                </div>
-                <div className="pt-4 border-t border-neutral-200/80 dark:border-neutral-800/80">
+                <h1 className="font-heading text-[42px] sm:text-[54px] lg:text-[62px] font-medium tracking-[-0.025em] text-[#252522] dark:text-[#F2EFE9] leading-[1.08] mb-6">
+                  Stay Curious.
+                  <br />
+                  Discover More.
+                </h1>
+                <p className="text-base sm:text-lg text-[#77746D] dark:text-[#A6A299] leading-relaxed max-w-2xl mb-8">
+                  Explore technology, understand artificial intelligence and discover ideas that inspire you to think differently.
+                </p>
+                <div className="flex flex-wrap items-center gap-3.5">
                   <Link
                     href="/ai-hub"
-                    className="text-xs font-mono uppercase tracking-wider font-bold text-neutral-900 dark:text-white hover:text-purple-600 dark:hover:text-purple-400 flex items-center gap-1.5 transition-colors"
+                    className="px-6 py-3 rounded-[4px] bg-[#252522] dark:bg-[#F2EFE9] text-[#F8F7F3] dark:text-[#141412] font-heading text-xs sm:text-sm font-medium hover:bg-[#C87550] dark:hover:bg-[#C87550] dark:hover:text-white transition-colors"
                   >
-                    <span>Browse AI Directory</span>
-                    <span>&rarr;</span>
+                    Explore AI Hub &rarr;
                   </Link>
-                </div>
-              </div>
-
-              {/* Pillar 2: Learn */}
-              <div className="border border-neutral-200/90 dark:border-neutral-800/80 bg-neutral-50/50 dark:bg-[#11141E] p-6 sm:p-7 flex flex-col justify-between hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors">
-                <div>
-                  <div className="flex items-center justify-between text-2xs font-mono uppercase tracking-widest text-blue-600 dark:text-blue-400 font-bold mb-3">
-                    <span className="flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 bg-blue-600 dark:bg-blue-400" />
-                      Pillar 02 • Learn Library
-                    </span>
-                    <span className="font-mono text-neutral-400">Practical Skills</span>
-                  </div>
-                  <h2 className="font-serif text-2xl font-bold tracking-tight text-neutral-950 dark:text-white mb-3">
-                    Build Practical Skills
-                  </h2>
-                  <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed font-normal mb-5">
-                    5 structured learning tracks: Web Development, Tech Careers, Build Projects, Digital Skills, and Online Earning. Self-paced and beginner-friendly.
-                  </p>
-                </div>
-                <div className="pt-4 border-t border-neutral-200/80 dark:border-neutral-800/80">
                   <Link
-                    href="/learn"
-                    className="text-xs font-mono uppercase tracking-wider font-bold text-neutral-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 flex items-center gap-1.5 transition-colors"
+                    href="/tech-articles"
+                    className="px-6 py-3 rounded-[4px] border border-[#E7E3DB] dark:border-[#2B2924] bg-[#F8F7F3] dark:bg-[#141412] font-heading text-xs sm:text-sm font-medium text-[#252522] dark:text-[#F2EFE9] hover:border-[#C87550] transition-colors"
                   >
-                    <span>Explore Learning Tracks</span>
-                    <span>&rarr;</span>
+                    Read Tech Articles
                   </Link>
                 </div>
               </div>
 
-              {/* Pillar 3: Digital Store */}
-              <div className="border border-neutral-200/90 dark:border-neutral-800/80 bg-neutral-50/50 dark:bg-[#11141E] p-6 sm:p-7 flex flex-col justify-between hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors">
-                <div>
-                  <div className="flex items-center justify-between text-2xs font-mono uppercase tracking-widest text-amber-600 dark:text-amber-400 font-bold mb-3">
-                    <span className="flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 bg-amber-600 dark:bg-amber-400" />
-                      Pillar 03 • Digital Store
-                    </span>
-                    <span className="font-mono text-neutral-400">Toolkits</span>
+              <div className="lg:col-span-5">
+                <figure className="border border-[#E7E3DB] dark:border-[#2B2924] bg-[#EEEAE2] dark:bg-[#24221E] overflow-hidden">
+                  <div className="relative h-72 sm:h-88 w-full">
+                    <Image
+                      src="/images/editorial/hero-editorial.jpg"
+                      alt="Architectural sunlit minimalist desk with notebook, coffee cup, and pen"
+                      fill
+                      priority
+                      sizes="(max-width: 1024px) 100vw, 42vw"
+                      className="object-cover"
+                    />
                   </div>
-                  <h2 className="font-serif text-2xl font-bold tracking-tight text-neutral-950 dark:text-white mb-3">
-                    Curated Digital Products
-                  </h2>
-                  <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed font-normal mb-5">
-                    Notion founder operating systems, publication-grade creator media kits, Pinterest growth kits, and frontier LLM prompt architecture packs.
-                  </p>
-                </div>
-                <div className="pt-4 border-t border-neutral-200/80 dark:border-neutral-800/80">
-                  <Link
-                    href="/store"
-                    className="text-xs font-mono uppercase tracking-wider font-bold text-neutral-900 dark:text-white hover:text-amber-600 dark:hover:text-amber-400 flex items-center gap-1.5 transition-colors"
-                  >
-                    <span>Shop Digital Toolkits</span>
-                    <span>&rarr;</span>
-                  </Link>
-                </div>
+                  <figcaption className="px-4 py-2.5 text-xs text-[#77746D] dark:text-[#A6A299] bg-[#F8F7F3] dark:bg-[#141412] border-t border-[#E7E3DB] dark:border-[#2B2924] flex items-center justify-between">
+                    <span>Issue 04 · Calm Technology &amp; Craft</span>
+                    <span className="font-heading text-[11px] uppercase tracking-[0.08em] text-[#C87550]">
+                      designthethought.com
+                    </span>
+                  </figcaption>
+                </figure>
               </div>
-
             </div>
           </div>
         </section>
 
-        {/* Section 3: Learn Library Feature Desk */}
-        <section className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-4 mb-8 border-b border-neutral-200 dark:border-neutral-800">
-            <div>
-              <span className="text-2xs font-mono uppercase tracking-widest font-bold text-blue-600 dark:text-blue-400 block mb-1">
-                Technical Knowledge Library • 18 Subjects
-              </span>
-              <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-neutral-950 dark:text-white tracking-tight">
-                Computer Science, AI &amp; Web Systems
-              </h2>
-              <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 mt-1 max-w-xl font-normal">
-                Multi-chapter technical curricula covering Cloud Architecture, Machine Learning, Web Development, and Systems Engineering.
-              </p>
-            </div>
-            <Link
-              href="/learn"
-              className="mt-4 sm:mt-0 text-xs font-mono uppercase tracking-wider font-bold text-neutral-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors flex items-center gap-1.5"
-            >
-              <span>Explore All {allSubjects.length} Subjects</span>
-              <span>&rarr;</span>
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-            {primarySubjects.map((subject) => (
-              <SubjectCard key={subject.slug} subject={subject} featured={true} />
-            ))}
-          </div>
-
-          {/* Quick Domain Jump Links */}
-          <div className="mt-12 pt-8 border-t border-neutral-200/80 dark:border-neutral-800/80 grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs font-mono">
-            <Link
-              href="/learn#cs-systems"
-              className="p-3 border border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/30 hover:border-neutral-400 transition-colors"
-            >
-              <span className="text-blue-600 dark:text-blue-400 font-bold block mb-0.5">TRACK 01</span>
-              <span className="font-semibold text-neutral-900 dark:text-white">CS &amp; Systems &rarr;</span>
-            </Link>
-            <Link
-              href="/learn#ai-data"
-              className="p-3 border border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/30 hover:border-neutral-400 transition-colors"
-            >
-              <span className="text-purple-600 dark:text-purple-400 font-bold block mb-0.5">TRACK 02</span>
-              <span className="font-semibold text-neutral-900 dark:text-white">AI &amp; Data &rarr;</span>
-            </Link>
-            <Link
-              href="/learn#software-dev"
-              className="p-3 border border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/30 hover:border-neutral-400 transition-colors"
-            >
-              <span className="text-emerald-600 dark:text-emerald-400 font-bold block mb-0.5">TRACK 03</span>
-              <span className="font-semibold text-neutral-900 dark:text-white">Web &amp; Software &rarr;</span>
-            </Link>
-            <Link
-              href="/learn#applied-careers"
-              className="p-3 border border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/30 hover:border-neutral-400 transition-colors"
-            >
-              <span className="text-amber-600 dark:text-amber-400 font-bold block mb-0.5">TRACK 04</span>
-              <span className="font-semibold text-neutral-900 dark:text-white">Careers &amp; Projects &rarr;</span>
-            </Link>
-          </div>
-        </section>
-
-        {/* Section 4: AI Hub Feature Desk */}
-        <section className="py-16 sm:py-20 bg-white dark:bg-[#0E111A] border-t border-neutral-200 dark:border-neutral-800 transition-colors">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-4 mb-8 border-b border-neutral-200 dark:border-neutral-800">
-              <div>
-                <span className="text-2xs font-mono uppercase tracking-widest font-bold text-purple-600 dark:text-purple-400 block mb-1">
-                  AI Discovery &amp; Evaluations
+        {/* 2. FEATURED EDITORIAL SPREAD */}
+        {featuredArticle && (
+          <section className="py-16 border-b border-[#E7E3DB] dark:border-[#2B2924]">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="flex items-end justify-between pb-4 mb-8 border-b border-[#E7E3DB] dark:border-[#2B2924]">
+                <div>
+                  <span className="font-heading text-xs uppercase tracking-[0.08em] text-[#C87550] font-medium block mb-1">
+                    Featured Essay
+                  </span>
+                  <h2 className="font-heading text-2xl sm:text-3xl font-medium text-[#252522] dark:text-[#F2EFE9]">
+                    Editor&apos;s Pick
+                  </h2>
+                </div>
+                <span className="font-heading text-xs text-[#77746D] dark:text-[#A6A299] hidden sm:inline">
+                  {featuredArticle.publishedDate} · {featuredArticle.readTime}
                 </span>
-                <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-neutral-950 dark:text-white tracking-tight">
-                  Frontier AI Tools &amp; Educational Hub
-                </h2>
-                <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 mt-1 max-w-xl font-normal">
-                  Independent reviews of Claude, ChatGPT, Cursor, and Gemini, plus structured educational guides to generative AI.
-                </p>
               </div>
-              <Link
-                href="/ai-hub"
-                className="mt-4 sm:mt-0 text-xs font-mono uppercase tracking-wider font-bold text-neutral-900 dark:text-white hover:text-purple-600 dark:hover:text-purple-400 transition-colors flex items-center gap-1.5"
-              >
-                <span>Open AI Hub Directory</span>
-                <span>&rarr;</span>
-              </Link>
-            </div>
 
-            {/* AI Tools Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {topAiTools.map((tool) => (
-                <article
-                  key={tool.slug}
-                  className="border border-neutral-200/90 dark:border-neutral-800/80 bg-neutral-50/50 dark:bg-[#11141E] p-6 flex flex-col justify-between hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors"
-                >
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 bg-[#FFFFFF] dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-[#2B2924] p-6 sm:p-8 items-center">
+                <div className="lg:col-span-6">
+                  <Link
+                    href={`/articles/${featuredArticle.slug}`}
+                    className="block relative h-64 sm:h-80 w-full overflow-hidden border border-[#E7E3DB] dark:border-[#2B2924] bg-[#EEEAE2] dark:bg-[#24221E]"
+                  >
+                    <Image
+                      src="/images/editorial/ai-frontier.jpg"
+                      alt={featuredArticle.title}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 48vw"
+                      className="object-cover hover:scale-[1.02] transition-transform duration-500"
+                    />
+                  </Link>
+                </div>
+
+                <div className="lg:col-span-6 flex flex-col justify-between">
                   <div>
-                    <div className="flex items-center justify-between text-2xs font-mono uppercase tracking-widest text-neutral-400 mb-3">
-                      <span className="text-purple-600 dark:text-purple-400 font-bold">{tool.category}</span>
-                      <span>Review</span>
-                    </div>
-                    <h3 className="font-serif text-xl font-bold text-neutral-950 dark:text-white mb-2">
-                      <Link href={`/ai-hub/tools/${tool.slug}`}>
-                        {tool.name}
+                    <p className="font-heading text-xs uppercase tracking-[0.08em] text-[#C87550] font-medium mb-3">
+                      {featuredArticle.category} · {featuredArticle.readTime}
+                    </p>
+                    <h3 className="font-heading text-2xl sm:text-3xl font-medium text-[#252522] dark:text-[#F2EFE9] leading-snug mb-4">
+                      <Link
+                        href={`/articles/${featuredArticle.slug}`}
+                        className="hover:text-[#C87550] transition-colors"
+                      >
+                        {featuredArticle.title}
                       </Link>
                     </h3>
-                    <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed font-normal mb-4 line-clamp-2">
-                      {tool.description}
+                    <p className="text-base text-[#77746D] dark:text-[#A6A299] leading-relaxed mb-6">
+                      {featuredArticle.subtitle || featuredArticle.excerpt}
                     </p>
                   </div>
 
-                  <div className="pt-4 border-t border-neutral-200/80 dark:border-neutral-800/80 flex items-center justify-between">
-                    <span className="text-[11px] font-mono text-neutral-400">
-                      {tool.pricing}
+                  <div className="pt-5 border-t border-[#E7E3DB] dark:border-[#2B2924] flex items-center justify-between">
+                    <span className="text-xs text-[#77746D] dark:text-[#A6A299]">
+                      By {featuredArticle.author.name}
                     </span>
                     <Link
-                      href={`/ai-hub/tools/${tool.slug}`}
-                      className="text-2xs font-mono uppercase tracking-wider font-bold text-neutral-900 dark:text-white hover:text-purple-600 dark:hover:text-purple-400 transition-colors"
+                      href={`/articles/${featuredArticle.slug}`}
+                      className="font-heading text-xs font-medium text-[#252522] dark:text-[#F2EFE9] hover:text-[#C87550] inline-flex items-center gap-1.5"
                     >
-                      Review &rarr;
+                      <span>Read full essay</span>
+                      <span>&rarr;</span>
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* 3. AI HUB PREVIEW */}
+        <section className="py-16 border-b border-[#E7E3DB] dark:border-[#2B2924] bg-[#FFFFFF] dark:bg-[#1B1A17]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-5 mb-10 border-b border-[#E7E3DB] dark:border-[#2B2924]">
+              <div>
+                <span className="font-heading text-xs uppercase tracking-[0.08em] text-[#C87550] font-medium block mb-1">
+                  Artificial Intelligence
+                </span>
+                <h2 className="font-heading text-2xl sm:text-3xl font-medium text-[#252522] dark:text-[#F2EFE9]">
+                  Inside the AI Hub
+                </h2>
+              </div>
+              <Link
+                href="/ai-hub"
+                className="font-heading text-xs font-medium text-[#252522] dark:text-[#F2EFE9] hover:text-[#C87550] mt-3 sm:mt-0"
+              >
+                Open AI Hub &rarr;
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              {/* Visual + Quick Guides */}
+              <div className="lg:col-span-5 space-y-6">
+                <div className="border border-[#E7E3DB] dark:border-[#2B2924] bg-[#F8F7F3] dark:bg-[#141412] overflow-hidden">
+                  <div className="relative h-56 w-full">
+                    <Image
+                      src="/images/editorial/ai-editorial.jpg"
+                      alt="Tactile warm paper sculpture illustrating machine intelligence"
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 40vw"
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="p-6">
+                    <h3 className="font-heading text-xl font-medium text-[#252522] dark:text-[#F2EFE9] mb-2">
+                      Plain-English AI Explanations &amp; Real Tools
+                    </h3>
+                    <p className="text-sm text-[#77746D] dark:text-[#A6A299] leading-relaxed mb-4">
+                      Practical tool reviews, core concepts like LLMs, RAG, and AI agents explained without hype, plus step-by-step prompting guides.
+                    </p>
+                    <div className="flex flex-wrap gap-4 font-heading text-xs font-medium">
+                      <Link href="/ai-hub/basics" className="text-[#C87550] hover:underline">
+                        AI Explained &rarr;
+                      </Link>
+                      <Link href="/ai-hub/guides" className="text-[#252522] dark:text-[#F2EFE9] hover:text-[#C87550]">
+                        Workflow Guides &rarr;
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Essential AI Concepts */}
+                <div className="border border-[#E7E3DB] dark:border-[#2B2924] bg-[#F8F7F3] dark:bg-[#141412] p-6">
+                  <span className="font-heading text-[11px] uppercase tracking-[0.08em] text-[#77746D] dark:text-[#A6A299] block mb-3">
+                    Essential Primers
+                  </span>
+                  <div className="divide-y divide-[#E7E3DB] dark:divide-[#2B2924]">
+                    {featuredBasics.map((topic) => (
+                      <Link
+                        key={topic.slug}
+                        href={`/ai-hub/basics/${topic.slug}`}
+                        className="group block py-3 first:pt-0 last:pb-0"
+                      >
+                        <div className="flex items-baseline justify-between gap-3">
+                          <span className="font-heading text-sm font-medium text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] transition-colors">
+                            {topic.title}
+                          </span>
+                          <span className="text-[11px] text-[#77746D] shrink-0">
+                            {topic.readTime}
+                          </span>
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* 4 Curated AI Tools */}
+              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                {featuredTools.map((tool) => (
+                  <article
+                    key={tool.slug}
+                    className="group bg-[#F8F7F3] dark:bg-[#141412] border border-[#E7E3DB] dark:border-[#2B2924] p-6 hover:border-[#C87550] transition-colors flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2 mb-3">
+                        <span className="font-heading text-[11px] uppercase tracking-[0.08em] text-[#C87550] font-medium">
+                          {tool.category}
+                        </span>
+                        <span className="text-[11px] px-2 py-0.5 rounded-[3px] bg-[#EEEAE2] dark:bg-[#24221E] text-[#77746D] dark:text-[#A6A299]">
+                          {tool.pricing}
+                        </span>
+                      </div>
+                      <h3 className="font-heading text-xl font-medium text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] transition-colors mb-2">
+                        <Link href={`/ai-hub/tools/${tool.slug}`}>{tool.name}</Link>
+                      </h3>
+                      <p className="text-sm text-[#77746D] dark:text-[#A6A299] leading-relaxed mb-4">
+                        {tool.description}
+                      </p>
+                    </div>
+                    <div className="pt-3 border-t border-[#E7E3DB] dark:border-[#2B2924] flex items-center justify-between">
+                      <span className="text-xs text-[#77746D] dark:text-[#A6A299] truncate max-w-[160px]">
+                        {tool.bestFor.split(",")[0]}
+                      </span>
+                      <Link
+                        href={`/ai-hub/tools/${tool.slug}`}
+                        className="font-heading text-xs font-medium text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550]"
+                      >
+                        Review &rarr;
+                      </Link>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 4. TECH ARTICLES PREVIEW */}
+        <section className="py-16 border-b border-[#E7E3DB] dark:border-[#2B2924]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-5 mb-10 border-b border-[#E7E3DB] dark:border-[#2B2924]">
+              <div>
+                <span className="font-heading text-xs uppercase tracking-[0.08em] text-[#C87550] font-medium block mb-1">
+                  Computer Science &amp; Engineering
+                </span>
+                <h2 className="font-heading text-2xl sm:text-3xl font-medium text-[#252522] dark:text-[#F2EFE9]">
+                  Tech Articles &amp; Subject Guides
+                </h2>
+              </div>
+              <Link
+                href="/tech-articles"
+                className="font-heading text-xs font-medium text-[#252522] dark:text-[#F2EFE9] hover:text-[#C87550] mt-3 sm:mt-0"
+              >
+                Explore all Tech Articles &rarr;
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {curatedTechSeries.map(({ subject, image, alt, label }) => (
+                <article
+                  key={subject.slug}
+                  className="group bg-[#FFFFFF] dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-[#2B2924] overflow-hidden hover:border-[#C87550] transition-colors flex flex-col justify-between"
+                >
+                  <div>
+                    <Link
+                      href={`/learn/${subject.slug}`}
+                      className="block relative h-44 w-full bg-[#EEEAE2] dark:bg-[#24221E] overflow-hidden border-b border-[#E7E3DB] dark:border-[#2B2924]"
+                    >
+                      <Image
+                        src={image}
+                        alt={alt}
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                        className="object-cover group-hover:scale-[1.02] transition-transform duration-500"
+                      />
+                    </Link>
+
+                    <div className="p-6 pb-4">
+                      <div className="flex items-center justify-between font-heading text-[11px] uppercase tracking-[0.08em] text-[#77746D] dark:text-[#A6A299] mb-2.5">
+                        <span className="text-[#C87550] font-medium">{label}</span>
+                        <span>{subject.chapters.length} Chapters</span>
+                      </div>
+                      <h3 className="font-heading text-xl font-medium text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] transition-colors mb-2 leading-snug">
+                        <Link href={`/learn/${subject.slug}`}>{subject.shortTitle}</Link>
+                      </h3>
+                      <p className="text-sm text-[#77746D] dark:text-[#A6A299] leading-relaxed line-clamp-3">
+                        {renderInlineFormatting(subject.tagline)}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="px-6 py-4 border-t border-[#E7E3DB] dark:border-[#2B2924] flex items-center justify-between text-xs">
+                    <span className="text-[#77746D] dark:text-[#A6A299]">
+                      {subject.estimatedPace.split("•")[0].trim()}
+                    </span>
+                    <Link
+                      href={`/learn/${subject.slug}`}
+                      className="font-heading font-medium text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550]"
+                    >
+                      Read guide &rarr;
                     </Link>
                   </div>
                 </article>
               ))}
             </div>
-
-            {/* AI Hub Fast Nav Strip */}
-            <div className="mt-8 pt-6 border-t border-neutral-200/80 dark:border-neutral-800/80 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-mono">
-              <Link
-                href="/ai-hub/basics"
-                className="p-4 border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-black/20 hover:border-neutral-400 transition-colors"
-              >
-                <span className="text-purple-600 dark:text-purple-400 font-bold block mb-1">01 / BASICS</span>
-                <span className="font-semibold text-neutral-900 dark:text-white block">What Is Artificial Intelligence?</span>
-                <span className="text-neutral-500 text-[11px]">Foundational principles &amp; neural networks &rarr;</span>
-              </Link>
-              <Link
-                href="/ai-hub/guides"
-                className="p-4 border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-black/20 hover:border-neutral-400 transition-colors"
-              >
-                <span className="text-purple-600 dark:text-purple-400 font-bold block mb-1">02 / PROMPTING</span>
-                <span className="font-semibold text-neutral-900 dark:text-white block">Prompt Engineering Playbook</span>
-                <span className="text-neutral-500 text-[11px]">Few-shot architectures &amp; reasoning chains &rarr;</span>
-              </Link>
-              <Link
-                href="/ai-hub/experiences"
-                className="p-4 border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-black/20 hover:border-neutral-400 transition-colors"
-              >
-                <span className="text-purple-600 dark:text-purple-400 font-bold block mb-1">03 / EXPERIMENTS</span>
-                <span className="font-semibold text-neutral-900 dark:text-white block">Real AI Workflows</span>
-                <span className="text-neutral-500 text-[11px]">Firsthand building logs and lessons &rarr;</span>
-              </Link>
-            </div>
           </div>
         </section>
 
-        {/* Section 5: Digital Store Feature Desk */}
-        <section className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-4 mb-8 border-b border-neutral-200 dark:border-neutral-800">
-            <div>
-              <span className="text-2xs font-mono uppercase tracking-widest font-bold text-amber-600 dark:text-amber-400 block mb-1">
-                Digital Products Store
-              </span>
-              <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-neutral-950 dark:text-white tracking-tight">
-                Curated Systems for Founders &amp; Creators
-              </h2>
-              <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 mt-1 max-w-xl font-normal">
-                Production-grade Notion workspaces, sponsorship pitch decks, visual pin templates, and LLM prompt packs.
-              </p>
-            </div>
-            <Link
-              href="/store"
-              className="mt-4 sm:mt-0 text-xs font-mono uppercase tracking-wider font-bold text-neutral-900 dark:text-white hover:text-amber-600 dark:hover:text-amber-400 transition-colors flex items-center gap-1.5"
-            >
-              <span>View All Products</span>
-              <span>&rarr;</span>
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-            {featuredProducts.map((product) => (
-              <ProductCard key={product.slug} product={product} variant="standard" />
-            ))}
-          </div>
-        </section>
-
-        {/* Section 6: Editorial Platform Standards */}
-        <section className="py-16 sm:py-20 bg-white dark:bg-[#0E111A] border-t border-neutral-200 dark:border-neutral-800 transition-colors">
+        {/* 5. MY JOURNEY PREVIEW */}
+        <section className="py-16 border-b border-[#E7E3DB] dark:border-[#2B2924] bg-[#FFFFFF] dark:bg-[#1B1A17]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="pb-4 mb-8 border-b border-neutral-200 dark:border-neutral-800">
-              <span className="text-2xs font-mono uppercase tracking-widest font-bold text-neutral-500 dark:text-neutral-400 block mb-1">
-                The Design The Thought Standard
-              </span>
-              <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-neutral-950 dark:text-white tracking-tight">
-                Platform Principles
-              </h2>
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-5 mb-10 border-b border-[#E7E3DB] dark:border-[#2B2924]">
+              <div>
+                <span className="font-heading text-xs uppercase tracking-[0.08em] text-[#C87550] font-medium block mb-1">
+                  Personal &amp; Technical Notes
+                </span>
+                <h2 className="font-heading text-2xl sm:text-3xl font-medium text-[#252522] dark:text-[#F2EFE9]">
+                  My Journey
+                </h2>
+              </div>
+              <Link
+                href="/my-journey"
+                className="font-heading text-xs font-medium text-[#252522] dark:text-[#F2EFE9] hover:text-[#C87550] mt-3 sm:mt-0"
+              >
+                Read all notes &rarr;
+              </Link>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              <div className="border border-neutral-200/90 dark:border-neutral-800/80 bg-neutral-50/50 dark:bg-[#11141E] p-6">
-                <span className="font-mono text-xs font-bold text-neutral-900 dark:text-white block mb-2">
-                  01 / PRACTITIONER-LED
-                </span>
-                <h3 className="font-serif text-lg font-bold text-neutral-950 dark:text-white mb-2">
-                  Tested in Production
-                </h3>
-                <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed font-normal">
-                  Every guide, prompt, and system is derived from firsthand engineering, startup roadmaps, and creative operations.
-                </p>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <div className="lg:col-span-5 border border-[#E7E3DB] dark:border-[#2B2924] bg-[#F8F7F3] dark:bg-[#141412] overflow-hidden">
+                <div className="relative h-60 w-full">
+                  <Image
+                    src="/images/editorial/journey-journal.jpg"
+                    alt="Open linen field notebook with fountain pen and architectural ruler"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="p-6">
+                  <h3 className="font-heading text-xl font-medium text-[#252522] dark:text-[#F2EFE9] mb-2">
+                    Reflections, Experiments &amp; Real Build Logs
+                  </h3>
+                  <p className="text-sm text-[#77746D] dark:text-[#A6A299] leading-relaxed">
+                    Honest records of what happened when testing AI workflows, writing software, shipping Contentian, and learning from imperfect results.
+                  </p>
+                </div>
               </div>
 
-              <div className="border border-neutral-200/90 dark:border-neutral-800/80 bg-neutral-50/50 dark:bg-[#11141E] p-6">
-                <span className="font-mono text-xs font-bold text-neutral-900 dark:text-white block mb-2">
-                  02 / OPEN KNOWLEDGE
-                </span>
-                <h3 className="font-serif text-lg font-bold text-neutral-950 dark:text-white mb-2">
-                  Free Learning Library
-                </h3>
-                <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed font-normal">
-                  All learning roadmaps, web dev tutorials, and career guides are accessible to anyone without subscription walls.
-                </p>
-              </div>
-
-              <div className="border border-neutral-200/90 dark:border-neutral-800/80 bg-neutral-50/50 dark:bg-[#11141E] p-6">
-                <span className="font-mono text-xs font-bold text-neutral-900 dark:text-white block mb-2">
-                  03 / ZERO SUBSCRIPTIONS
-                </span>
-                <h3 className="font-serif text-lg font-bold text-neutral-950 dark:text-white mb-2">
-                  One-Time Ownership
-                </h3>
-                <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed font-normal">
-                  Digital store toolkits are one-time purchases with lifetime minor revisions and complete commercial rights.
-                </p>
-              </div>
-
-              <div className="border border-neutral-200/90 dark:border-neutral-800/80 bg-neutral-50/50 dark:bg-[#11141E] p-6">
-                <span className="font-mono text-xs font-bold text-neutral-900 dark:text-white block mb-2">
-                  04 / MINIMAL &amp; FAST
-                </span>
-                <h3 className="font-serif text-lg font-bold text-neutral-950 dark:text-white mb-2">
-                  Editorial Craft
-                </h3>
-                <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed font-normal">
-                  Clean typographic hierarchy, instant page transitions, dark and light mode, and zero bloated advertising scripts.
-                </p>
+              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                {journeyEntries.map((entry) => (
+                  <article
+                    key={entry.slug}
+                    className="group bg-[#F8F7F3] dark:bg-[#141412] border border-[#E7E3DB] dark:border-[#2B2924] p-6 hover:border-[#C87550] transition-colors flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2 font-heading text-[11px] uppercase tracking-[0.08em] text-[#77746D] dark:text-[#A6A299] mb-2.5">
+                        <span className="text-[#C87550] font-medium">{entry.theme}</span>
+                        <span>{entry.readTime}</span>
+                      </div>
+                      <h3 className="font-heading text-lg font-medium text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] transition-colors mb-2 leading-snug">
+                        <Link href={`/my-journey/${entry.slug}`}>{entry.title}</Link>
+                      </h3>
+                      <p className="text-sm text-[#77746D] dark:text-[#A6A299] leading-relaxed line-clamp-3">
+                        {entry.subtitle}
+                      </p>
+                    </div>
+                    <div className="mt-4 pt-3 border-t border-[#E7E3DB] dark:border-[#2B2924] flex items-center justify-between text-xs">
+                      <span className="text-[#77746D] dark:text-[#A6A299]">{entry.date}</span>
+                      <Link
+                        href={`/my-journey/${entry.slug}`}
+                        className="font-heading font-medium text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550]"
+                      >
+                        Read note &rarr;
+                      </Link>
+                    </div>
+                  </article>
+                ))}
               </div>
             </div>
           </div>
         </section>
 
-        {/* Section 7: Curated Weekly Dispatch */}
-        <section className="py-16 sm:py-20 border-t border-neutral-200 dark:border-neutral-800 bg-[#FAFAFA] dark:bg-[#0B0D13] transition-colors">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <NewsletterSignup />
+        {/* 6. LATEST ARTICLES */}
+        <section className="py-16">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-5 mb-10 border-b border-[#E7E3DB] dark:border-[#2B2924]">
+              <div>
+                <span className="font-heading text-xs uppercase tracking-[0.08em] text-[#C87550] font-medium block mb-1">
+                  Editorial Archive
+                </span>
+                <h2 className="font-heading text-2xl sm:text-3xl font-medium text-[#252522] dark:text-[#F2EFE9]">
+                  Latest Articles
+                </h2>
+              </div>
+              <Link
+                href="/ai-tech"
+                className="font-heading text-xs font-medium text-[#252522] dark:text-[#F2EFE9] hover:text-[#C87550] mt-3 sm:mt-0"
+              >
+                Browse full archive &rarr;
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {latestArticles.map((article) => (
+                <article
+                  key={article.slug}
+                  className="group bg-[#FFFFFF] dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-[#2B2924] p-6 hover:border-[#C87550] transition-colors flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between font-heading text-[11px] uppercase tracking-[0.08em] text-[#77746D] dark:text-[#A6A299] mb-3">
+                      <span className="text-[#C87550] font-medium">{article.category}</span>
+                      <span>{article.readTime}</span>
+                    </div>
+                    <h3 className="font-heading text-lg font-medium text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] transition-colors mb-2 leading-snug">
+                      <Link href={`/articles/${article.slug}`}>{article.title}</Link>
+                    </h3>
+                    <p className="text-sm text-[#77746D] dark:text-[#A6A299] leading-relaxed line-clamp-3">
+                      {article.subtitle || article.excerpt}
+                    </p>
+                  </div>
+
+                  <div className="mt-5 pt-3 border-t border-[#E7E3DB] dark:border-[#2B2924] flex items-center justify-between text-xs">
+                    <span className="text-[#77746D] dark:text-[#A6A299]">
+                      {article.publishedDate}
+                    </span>
+                    <Link
+                      href={`/articles/${article.slug}`}
+                      className="font-heading font-medium text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550]"
+                    >
+                      Read article &rarr;
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
-
       </main>
 
       <Footer />

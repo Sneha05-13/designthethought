@@ -1,13 +1,13 @@
 {
   "name": "Design The Thought",
   "short_name": "DesignTheThought",
-  "description": "Ideas. Innovation. Growth. A modern digital publication covering AI, future technology, startups, business, design and digital growth.",
+  "description": "Stay Curious. Discover More. Explore technology, artificial intelligence, science, our world, and real stories from building.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#0B0F19",
-  "theme_color": "#6366F1",
+  "background_color": "#F8F7F3",
+  "theme_color": "#C87550",
   "icons": [
     {
       "src": "/icons/icon-192x192.png",

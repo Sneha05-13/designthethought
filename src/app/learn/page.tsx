@@ -58,27 +58,27 @@ export default function LearnPage() {
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAFAFA] dark:bg-[#0B0D13] text-[#12141A] dark:text-[#F3F4F6] transition-colors">
+    <div className="min-h-screen flex flex-col bg-[#F8F7F3] dark:bg-[#141412] text-[#252522] dark:text-[#F2EFE9] transition-colors">
       <JsonLd data={breadcrumbsSchema} />
       <Navbar />
 
       <main className="flex-1">
 
         {/* Section 1: Editorial Platform Hero */}
-        <section className="pt-12 sm:pt-16 pb-12 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#0E111A] transition-colors">
+        <section className="pt-12 sm:pt-16 pb-12 border-b border-[#E7E3DB] dark:border-[#2B2924] bg-[#FFFFFF] dark:bg-[#1B1A17] transition-colors">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-neutral-200/80 dark:border-neutral-800/80">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-[#E7E3DB] dark:border-[#2B2924]">
               <div className="max-w-3xl">
                 <div className="flex items-center gap-2 mb-3">
-                  <span className="w-1.5 h-1.5 bg-blue-600 dark:bg-blue-400" />
-                  <span className="text-2xs font-mono uppercase tracking-widest font-bold text-neutral-500 dark:text-neutral-400">
-                    Open Study Library • Clear &amp; Practical Guides
+                  <span className="w-1.5 h-1.5 bg-[#C87550]" />
+                  <span className="text-xs font-heading uppercase tracking-[0.08em] font-medium text-[#C87550]">
+                    Open Study Library · Clear &amp; Practical Guides
                   </span>
                 </div>
-                <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-neutral-950 dark:text-white leading-[1.1] mb-5">
+                <h1 className="font-heading text-4xl sm:text-5xl lg:text-[54px] font-medium tracking-tight text-[#252522] dark:text-[#F2EFE9] leading-[1.12] mb-5">
                   Learn Technology Without the Jargon
                 </h1>
-                <p className="text-base sm:text-lg text-neutral-600 dark:text-neutral-300 leading-relaxed font-normal max-w-2xl">
+                <p className="text-base sm:text-lg text-[#77746D] dark:text-[#A6A299] leading-relaxed font-normal max-w-2xl">
                   Step-by-step study guides covering Computer Science, Cloud Computing, Machine Learning, Web Development, and Digital Skills. Written in plain English with everyday examples so beginners and self-learners can follow comfortably.
                 </p>
               </div>
@@ -302,26 +302,35 @@ export default function LearnPage() {
                 </Link>
               </div>
 
-              {/* Digital Store */}
-              <div className="p-8 border border-neutral-200/90 dark:border-neutral-800/80 bg-neutral-50/50 dark:bg-[#11141E] flex flex-col justify-between">
+              {/* My Journey & Tech Articles Cross-Link */}
+              <div className="p-8 border border-[#E7E3DB] dark:border-[#2B2924] bg-[#F8F7F3] dark:bg-[#141412] flex flex-col justify-between">
                 <div>
-                  <span className="text-2xs font-mono uppercase tracking-widest font-bold text-amber-600 dark:text-amber-400 block mb-2">
-                    Production Assets
+                  <span className="text-xs font-heading uppercase tracking-[0.08em] font-medium text-[#C87550] block mb-2">
+                    Notes &amp; Experiments
                   </span>
-                  <h3 className="font-serif text-2xl font-bold text-neutral-950 dark:text-white mb-3">
-                    Digital Products Store
+                  <h3 className="font-heading text-2xl font-medium text-[#252522] dark:text-[#F2EFE9] mb-3">
+                    My Journey &amp; Build Notes
                   </h3>
-                  <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed font-normal mb-6">
-                    Download publication-tested Notion founder workspaces, pitch decks, vertical Pinterest kits, and LLM prompt architectures. One-time purchase, zero subscriptions.
+                  <p className="text-sm text-[#77746D] dark:text-[#A6A299] leading-relaxed font-normal mb-6">
+                    Read authentic developer reflections, AI workflow tests, and real lessons from building this platform in public.
                   </p>
                 </div>
-                <Link
-                  href="/store"
-                  className="text-xs font-mono uppercase tracking-wider font-bold text-neutral-900 dark:text-white hover:text-amber-600 dark:hover:text-amber-400 flex items-center gap-1.5 transition-colors"
-                >
-                  <span>Visit Digital Store</span>
-                  <span>&rarr;</span>
-                </Link>
+                <div className="flex flex-wrap gap-5">
+                  <Link
+                    href="/my-journey"
+                    className="text-xs font-heading font-medium text-[#252522] dark:text-[#F2EFE9] hover:text-[#C87550] flex items-center gap-1.5 transition-colors"
+                  >
+                    <span>Read My Journey</span>
+                    <span>&rarr;</span>
+                  </Link>
+                  <Link
+                    href="/tech-articles"
+                    className="text-xs font-heading font-medium text-[#77746D] hover:text-[#C87550] flex items-center gap-1.5 transition-colors"
+                  >
+                    <span>Browse Tech Articles</span>
+                    <span>&rarr;</span>
+                  </Link>
+                </div>
               </div>
 
             </div>

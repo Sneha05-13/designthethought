@@ -1,40 +1,35 @@
 import Link from "next/link";
-import { Clock, ArrowRight, Star } from "lucide-react";
+import { Clock, ArrowRight } from "lucide-react";
 import { AIExperience } from "@/data/aiExperiences";
 
-export default function AIExperienceCard({ title, description, category, slug, readTime, date, featured }: AIExperience) {
+export default function AIExperienceCard({ title, description, category, slug, readTime, date }: AIExperience) {
   return (
-    <Link href={`/ai-hub/experiences/${slug}`} className="flex flex-col p-6 rounded-2xl bg-white dark:bg-zinc-900/50 border border-zinc-200/60 dark:border-white/10 shadow-sm hover:shadow-md dark:hover:shadow-[0_0_15px_rgba(99,102,241,0.1)] transition-all group h-full relative">
-      {featured && (
-        <div className="absolute -top-3 -right-3 bg-gradient-to-r from-amber-400 to-amber-500 text-white p-2 rounded-full shadow-lg z-10">
-          <Star className="w-4 h-4 fill-white" />
-        </div>
-      )}
-      
-      <div className="flex justify-between items-start mb-4">
-        <span className="inline-block px-3 py-1 rounded-full text-xs font-bold border border-indigo-200 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-500/10">
+    <Link
+      href={`/ai-hub/experiences/${slug}`}
+      className="flex flex-col p-6 bg-[#FFFFFF] dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-[#2B2924] hover:border-[#C87550] transition-colors group h-full"
+    >
+      <div className="flex justify-between items-start mb-4 gap-2">
+        <span className="inline-block px-2.5 py-0.5 rounded-[3px] font-heading text-[11px] uppercase tracking-[0.08em] border border-[#E7E3DB] dark:border-[#2B2924] text-[#C87550] bg-[#EEEAE2] dark:bg-[#24221E] font-medium">
           {category}
         </span>
-        <div className="flex flex-col items-end gap-1">
-          <span className="text-xs font-medium text-zinc-400 dark:text-zinc-500">
-            {date}
-          </span>
-          <span className="flex items-center gap-1 text-xs font-medium text-zinc-500 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded-md">
+        <div className="flex items-center gap-2 text-xs text-[#77746D] dark:text-[#A6A299]">
+          <span>{date}</span>
+          <span className="flex items-center gap-1">
             <Clock className="w-3 h-3" /> {readTime}
           </span>
         </div>
       </div>
-      
-      <h3 className="text-xl font-bold text-zinc-900 dark:text-white mb-3 group-hover:text-indigo-500 dark:group-hover:text-indigo-400 transition-colors">
+
+      <h3 className="font-heading text-xl font-medium text-[#252522] dark:text-[#F2EFE9] mb-2.5 group-hover:text-[#C87550] transition-colors">
         {title}
       </h3>
-      
-      <p className="text-zinc-600 dark:text-zinc-400 text-sm mb-6 flex-1">
+
+      <p className="text-[#77746D] dark:text-[#A6A299] text-sm leading-relaxed mb-6 flex-1">
         {description}
       </p>
-      
-      <div className="inline-flex items-center gap-2 text-sm font-bold text-indigo-600 dark:text-indigo-400 group-hover:gap-3 transition-all mt-auto w-fit">
-        Read Experience <ArrowRight className="w-4 h-4" />
+
+      <div className="pt-3 border-t border-[#E7E3DB] dark:border-[#2B2924] inline-flex items-center gap-1.5 font-heading text-xs font-medium text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] mt-auto">
+        Read Experience <ArrowRight className="w-3.5 h-3.5" />
       </div>
     </Link>
   );

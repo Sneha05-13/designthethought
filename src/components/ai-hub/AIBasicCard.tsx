@@ -10,35 +10,43 @@ interface AIBasicCardProps {
 }
 
 export default function AIBasicCard({ title, description, slug, readTime, iconName }: AIBasicCardProps) {
-  
   const getIcon = () => {
+    const cls = "w-5 h-5 text-[#C87550]";
     switch (iconName) {
-      case "brain": return <BrainCircuit className="w-6 h-6 text-blue-500" />;
-      case "wand": return <Wand2 className="w-6 h-6 text-purple-500" />;
-      case "message": return <MessageSquareText className="w-6 h-6 text-emerald-500" />;
-      case "pen": return <PenTool className="w-6 h-6 text-amber-500" />;
-      case "eye": return <Eye className="w-6 h-6 text-cyan-500" />;
-      case "zap": return <Zap className="w-6 h-6 text-orange-500" />;
-      case "database": return <Database className="w-6 h-6 text-indigo-500" />;
-      case "bot": return <Bot className="w-6 h-6 text-rose-500" />;
-      default: return <BrainCircuit className="w-6 h-6 text-indigo-500" />;
+      case "brain": return <BrainCircuit className={cls} />;
+      case "wand": return <Wand2 className={cls} />;
+      case "message": return <MessageSquareText className={cls} />;
+      case "pen": return <PenTool className={cls} />;
+      case "eye": return <Eye className={cls} />;
+      case "zap": return <Zap className={cls} />;
+      case "database": return <Database className={cls} />;
+      case "bot": return <Bot className={cls} />;
+      default: return <BrainCircuit className={cls} />;
     }
   };
 
   return (
-    <Link href={`/ai-hub/basics/${slug}`} className="flex flex-col p-6 rounded-2xl bg-white dark:bg-zinc-900/50 border border-zinc-200/60 dark:border-white/10 shadow-sm hover:shadow-md dark:hover:shadow-[0_0_15px_rgba(99,102,241,0.1)] transition-all group h-full">
+    <Link
+      href={`/ai-hub/basics/${slug}`}
+      className="flex flex-col p-6 bg-[#FFFFFF] dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-[#2B2924] hover:border-[#C87550] transition-colors group h-full"
+    >
       <div className="flex justify-between items-start mb-4">
-        <div className="w-12 h-12 rounded-xl bg-zinc-50 dark:bg-black/50 border border-zinc-100 dark:border-white/5 flex items-center justify-center group-hover:scale-110 transition-transform">
+        <div className="w-10 h-10 rounded-[4px] bg-[#EEEAE2] dark:bg-[#24221E] border border-[#E7E3DB] dark:border-[#2B2924] flex items-center justify-center">
           {getIcon()}
         </div>
-        <span className="flex items-center gap-1 text-xs font-medium text-zinc-500 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded-md">
+        <span className="flex items-center gap-1 text-xs font-heading text-[#77746D] dark:text-[#A6A299]">
           <Clock className="w-3 h-3" /> {readTime}
         </span>
       </div>
-      <h3 className="text-xl font-bold text-zinc-900 dark:text-white mb-2 group-hover:text-indigo-500 dark:group-hover:text-indigo-400 transition-colors">{title}</h3>
-      <p className="text-zinc-600 dark:text-zinc-400 text-sm mb-6 flex-1">{description}</p>
-      <div className="inline-flex items-center gap-2 text-sm font-bold text-indigo-600 dark:text-indigo-400 group-hover:gap-3 transition-all mt-auto w-fit">
-        Read Topic <ArrowRight className="w-4 h-4" />
+
+      <h3 className="font-heading text-xl font-medium text-[#252522] dark:text-[#F2EFE9] mb-2 group-hover:text-[#C87550] transition-colors">
+        {title}
+      </h3>
+      <p className="text-[#77746D] dark:text-[#A6A299] text-sm leading-relaxed mb-6 flex-1">
+        {description}
+      </p>
+      <div className="pt-3 border-t border-[#E7E3DB] dark:border-[#2B2924] inline-flex items-center gap-1.5 font-heading text-xs font-medium text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] mt-auto">
+        Read Topic <ArrowRight className="w-3.5 h-3.5" />
       </div>
     </Link>
   );

@@ -31,12 +31,12 @@ export default function PrivacyPolicyPage() {
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAFAFA] dark:bg-[#0B0D13] text-neutral-900 dark:text-neutral-100 transition-colors">
+    <div className="min-h-screen flex flex-col bg-[#F8F7F3] dark:bg-[#141412] text-neutral-900 dark:text-neutral-100 transition-colors">
       <JsonLd data={breadcrumbsSchema} />
       <Navbar />
 
       <main className="flex-1">
-        <header className="pt-12 pb-10 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#0E111A] transition-colors">
+        <header className="pt-12 pb-10 border-b border-[#E7E3DB] dark:border-[#2B2924] bg-white dark:bg-[#1B1A17] transition-colors">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
             <nav className="flex items-center gap-2 text-xs font-mono tracking-wider uppercase text-neutral-500 dark:text-neutral-400 mb-5" aria-label="Breadcrumb">
               <Link href="/" className="hover:text-neutral-900 dark:hover:text-white transition-colors">Dispatch</Link>
@@ -58,7 +58,7 @@ export default function PrivacyPolicyPage() {
 
         <section className="py-12 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="prose prose-neutral dark:prose-invert max-w-none space-y-8 text-neutral-800 dark:text-neutral-200">
-            <div className="p-4 bg-white dark:bg-[#0E111A] border-l-2 border-neutral-900 dark:border-white border-r border-t border-b border-neutral-200 dark:border-neutral-800 text-xs font-mono leading-relaxed">
+            <div className="p-4 bg-white dark:bg-[#1B1A17] border-l-2 border-neutral-900 dark:border-white border-r border-t border-b border-[#E7E3DB] dark:border-[#2B2924] text-xs font-mono leading-relaxed">
               <strong>Notice:</strong> This privacy disclosure outlines our transparent data stewardship principles across Design The Thought and the integrated AI Hub directory.
             </div>
 
@@ -101,7 +101,7 @@ export default function PrivacyPolicyPage() {
               </p>
             </div>
 
-            <div className="pt-6 border-t border-neutral-200 dark:border-neutral-800">
+            <div className="pt-6 border-t border-[#E7E3DB] dark:border-[#2B2924]">
               <h2 className="font-serif text-xl sm:text-2xl font-semibold text-neutral-950 dark:text-white mb-3">4. Correspondence</h2>
               <p className="text-base leading-relaxed font-normal font-sans">
                 For questions regarding data stewardship or privacy policies, contact our desk through the{" "}

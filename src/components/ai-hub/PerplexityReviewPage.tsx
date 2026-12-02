@@ -10,7 +10,7 @@ import {
 
 export default function PerplexityReviewPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-zinc-50 dark:bg-[#0a0a0a]">
+    <div className="min-h-screen flex flex-col bg-[#F8F7F3] dark:bg-[#141412]">
       <Navbar />
       
       <script
@@ -33,11 +33,11 @@ export default function PerplexityReviewPage() {
           </Link>
           
           <nav className="flex flex-wrap items-center text-sm text-zinc-500 dark:text-zinc-400 font-medium mb-8">
-            <Link href="/ai-hub" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+            <Link href="/ai-hub" className="hover:text-[#C87550] dark:hover:text-indigo-400 transition-colors">
               AI Hub
             </Link>
             <ChevronRight className="w-4 h-4 mx-2 text-zinc-400" />
-            <Link href="/ai-hub/tools" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+            <Link href="/ai-hub/tools" className="hover:text-[#C87550] dark:hover:text-indigo-400 transition-colors">
               Tools
             </Link>
             <ChevronRight className="w-4 h-4 mx-2 text-zinc-400" />
@@ -45,7 +45,7 @@ export default function PerplexityReviewPage() {
           </nav>
 
           {/* HERO SECTION */}
-          <div className="mb-12 border-b border-zinc-200/60 dark:border-white/10 pb-10">
+          <div className="mb-12 border-b border-[#E7E3DB] dark:border-white/10 pb-10">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
               <div className="flex-1">
                 <div className="flex items-center gap-3 mb-6 flex-wrap">
@@ -90,7 +90,7 @@ export default function PerplexityReviewPage() {
                   </a>
                   <Link 
                     href="/ai-hub/tools" 
-                    className="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-900 dark:text-white font-bold transition-all text-lg"
+                    className="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-700 hover:bg-[#F8F7F3] dark:hover:bg-zinc-800 text-zinc-900 dark:text-white font-bold transition-all text-lg"
                   >
                     Back to AI Tools
                   </Link>
@@ -117,7 +117,7 @@ export default function PerplexityReviewPage() {
                   </p>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm font-mono mt-6">
-                  <div className="bg-zinc-100 dark:bg-zinc-800/50 p-5 rounded-2xl border border-zinc-200 dark:border-zinc-700">
+                  <div className="bg-zinc-100 dark:bg-zinc-800/50 p-5 rounded-[4px] border border-[#E7E3DB] dark:border-zinc-700">
                     <h4 className="font-bold text-zinc-900 dark:text-white mb-3 flex items-center gap-2"><Globe className="w-4 h-4"/> Traditional Search</h4>
                     <div className="flex flex-col gap-1 text-zinc-600 dark:text-zinc-400">
                       <span>Query</span><span className="text-zinc-400">&darr;</span>
@@ -128,7 +128,7 @@ export default function PerplexityReviewPage() {
                       <span className="text-zinc-900 dark:text-white font-bold">Create answer yourself</span>
                     </div>
                   </div>
-                  <div className="bg-teal-50 dark:bg-teal-900/10 p-5 rounded-2xl border border-teal-200 dark:border-teal-800/50">
+                  <div className="bg-teal-50 dark:bg-teal-900/10 p-5 rounded-[4px] border border-teal-200 dark:border-teal-800/50">
                     <h4 className="font-bold text-teal-900 dark:text-teal-400 mb-3 flex items-center gap-2"><Search className="w-4 h-4"/> Perplexity</h4>
                     <div className="flex flex-col gap-1 text-teal-800 dark:text-teal-300">
                       <span>Question</span><span className="text-teal-600/50">&darr;</span>
@@ -146,7 +146,7 @@ export default function PerplexityReviewPage() {
               </section>
 
               {/* WHY PERPLEXITY IS DIFFERENT */}
-              <section className="bg-gradient-to-br from-zinc-50 to-teal-50 dark:from-zinc-900 dark:to-teal-900/10 p-8 rounded-3xl border border-zinc-200 dark:border-teal-800/30">
+              <section className="bg-gradient-to-br from-zinc-50 to-teal-50 dark:from-zinc-900 dark:to-teal-900/10 p-8 rounded-[4px] border border-[#E7E3DB] dark:border-teal-800/30">
                 <h2 className="text-2xl font-bold text-zinc-900 dark:text-white mb-6">Why Perplexity is Different</h2>
                 <p className="text-zinc-700 dark:text-zinc-300 mb-6">
                   Perplexity combines search and AI rather than functioning only as a conversational chatbot. Its core differentiators include:
@@ -165,7 +165,7 @@ export default function PerplexityReviewPage() {
               {/* HOW PERPLEXITY WORKS */}
               <section>
                 <h2 className="text-3xl font-bold text-zinc-900 dark:text-white mb-6">How Perplexity Works</h2>
-                <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-6 rounded-2xl shadow-sm">
+                <div className="bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-800 p-6 rounded-[4px] shadow-sm">
                   <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-2 text-xs font-mono font-bold text-zinc-600 dark:text-zinc-400">
                     <span className="bg-zinc-100 dark:bg-zinc-800 px-3 py-2 rounded-lg">User Question</span> &rarr;
                     <span className="bg-zinc-100 dark:bg-zinc-800 px-3 py-2 rounded-lg">Search / Research</span> &rarr;
@@ -187,7 +187,7 @@ export default function PerplexityReviewPage() {
                 <p className="text-zinc-700 dark:text-zinc-300 mb-4">
                   Normal Perplexity Search is incredibly fast and useful for current information, quick fact discovery, news, product research, technical questions, and general knowledge.
                 </p>
-                <div className="bg-zinc-50 dark:bg-zinc-800/50 p-4 rounded-xl border border-zinc-200 dark:border-zinc-700">
+                <div className="bg-[#F8F7F3] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#E7E3DB] dark:border-zinc-700">
                   <span className="text-xs font-bold uppercase text-zinc-500 block mb-2">Example Query</span>
                   <p className="text-sm font-medium text-zinc-900 dark:text-white">&quot;What&apos;s the current state of AI image generation in 2026?&quot;</p>
                 </div>
@@ -197,7 +197,7 @@ export default function PerplexityReviewPage() {
               </section>
 
               {/* CITATIONS & SOURCES */}
-              <section className="bg-teal-50 dark:bg-teal-900/10 p-8 rounded-3xl border border-teal-100 dark:border-teal-800/30">
+              <section className="bg-teal-50 dark:bg-teal-900/10 p-8 rounded-[4px] border border-teal-100 dark:border-teal-800/30">
                 <h2 className="text-2xl font-bold text-teal-900 dark:text-teal-100 mb-4 flex items-center gap-2">
                   <Quote className="w-7 h-7 text-teal-600 dark:text-teal-400" />
                   Citations & Sources
@@ -251,17 +251,17 @@ export default function PerplexityReviewPage() {
                   <p className="text-zinc-700 dark:text-zinc-300 mb-4">
                     Deep Research is designed for highly complex research tasks. It can perform multi-step searching, reading dozens of sources, and extensive analysis before producing a massive, structured report.
                   </p>
-                  <div className="bg-zinc-900 text-purple-400 p-4 rounded-2xl font-mono text-sm mb-4">
+                  <div className="bg-zinc-900 text-purple-400 p-4 rounded-[4px] font-mono text-sm mb-4">
                     <span className="opacity-50 mr-2">Input:</span> &quot;Research the best AI content creation tools for small businesses in 2026 and compare their pricing, features and limitations in a comprehensive report.&quot;
                   </div>
                   <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-zinc-500 dark:text-zinc-400 mb-4">
-                    <span className="bg-white dark:bg-zinc-800 px-2 py-1 rounded border border-zinc-200 dark:border-zinc-700">Question</span> &rarr;
-                    <span className="bg-white dark:bg-zinc-800 px-2 py-1 rounded border border-zinc-200 dark:border-zinc-700">Research Plan</span> &rarr;
-                    <span className="bg-white dark:bg-zinc-800 px-2 py-1 rounded border border-zinc-200 dark:border-zinc-700">Multiple Searches</span> &rarr;
-                    <span className="bg-white dark:bg-zinc-800 px-2 py-1 rounded border border-zinc-200 dark:border-zinc-700">Read Sources</span> &rarr;
-                    <span className="bg-white dark:bg-zinc-800 px-2 py-1 rounded border border-zinc-200 dark:border-zinc-700">Compare Findings</span> &rarr;
-                    <span className="bg-white dark:bg-zinc-800 px-2 py-1 rounded border border-zinc-200 dark:border-zinc-700">Analyze</span> &rarr;
-                    <span className="bg-white dark:bg-zinc-800 px-2 py-1 rounded border border-zinc-200 dark:border-zinc-700">Generate Report</span>
+                    <span className="bg-white dark:bg-zinc-800 px-2 py-1 rounded border border-[#E7E3DB] dark:border-zinc-700">Question</span> &rarr;
+                    <span className="bg-white dark:bg-zinc-800 px-2 py-1 rounded border border-[#E7E3DB] dark:border-zinc-700">Research Plan</span> &rarr;
+                    <span className="bg-white dark:bg-zinc-800 px-2 py-1 rounded border border-[#E7E3DB] dark:border-zinc-700">Multiple Searches</span> &rarr;
+                    <span className="bg-white dark:bg-zinc-800 px-2 py-1 rounded border border-[#E7E3DB] dark:border-zinc-700">Read Sources</span> &rarr;
+                    <span className="bg-white dark:bg-zinc-800 px-2 py-1 rounded border border-[#E7E3DB] dark:border-zinc-700">Compare Findings</span> &rarr;
+                    <span className="bg-white dark:bg-zinc-800 px-2 py-1 rounded border border-[#E7E3DB] dark:border-zinc-700">Analyze</span> &rarr;
+                    <span className="bg-white dark:bg-zinc-800 px-2 py-1 rounded border border-[#E7E3DB] dark:border-zinc-700">Generate Report</span>
                   </div>
                   <p className="text-sm text-zinc-700 dark:text-zinc-300">
                     This is significantly more powerful than a simple one-line question for heavy tasks. (Note: Deep Research limits and capabilities depend on your specific plan).
@@ -281,10 +281,10 @@ export default function PerplexityReviewPage() {
                     { title: "Technology Research", goal: "Learn technical specs", query: "What is the difference between React 18 and React 19?", output: "A technical breakdown citing official documentation." },
                     { title: "Content Research", goal: "Gather facts for writing", query: "Find me 5 recent statistics about remote work productivity.", output: "A bulleted list of stats with links to original studies." }
                   ].map((workflow, i) => (
-                    <div key={i} className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5 rounded-xl hover:border-teal-500/50 transition-colors">
+                    <div key={i} className="bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-800 p-5 rounded-xl hover:border-teal-500/50 transition-colors">
                       <h4 className="font-bold text-zinc-900 dark:text-white mb-1">{workflow.title}</h4>
                       <p className="text-xs text-zinc-500 mb-3 uppercase tracking-wider">{workflow.goal}</p>
-                      <div className="text-xs font-mono bg-zinc-50 dark:bg-zinc-800/50 p-2 rounded text-zinc-700 dark:text-zinc-300 mb-2">
+                      <div className="text-xs font-mono bg-[#F8F7F3] dark:bg-zinc-800/50 p-2 rounded text-zinc-700 dark:text-zinc-300 mb-2">
                         &quot;{workflow.query}&quot;
                       </div>
                       <p className="text-sm text-zinc-600 dark:text-zinc-400"><strong>Output:</strong> {workflow.output}</p>
@@ -295,14 +295,14 @@ export default function PerplexityReviewPage() {
 
               {/* FILE ANALYSIS & PROJECTS */}
               <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="bg-zinc-100 dark:bg-zinc-800/50 p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800">
+                <div className="bg-zinc-100 dark:bg-zinc-800/50 p-6 rounded-[4px] border border-[#E7E3DB] dark:border-zinc-800">
                   <h3 className="text-lg font-bold text-zinc-900 dark:text-white mb-3 flex items-center gap-2">
                     <FileSearch className="w-5 h-5 text-orange-500" /> File Analysis
                   </h3>
                   <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-4">
                     Upload PDFs, CSVs, images, and reports to ask questions directly about your own files.
                   </p>
-                  <div className="bg-white dark:bg-zinc-900 p-3 rounded-lg border border-zinc-200 dark:border-zinc-700">
+                  <div className="bg-white dark:bg-[#1B1A17] p-3 rounded-lg border border-[#E7E3DB] dark:border-zinc-700">
                     <div className="text-xs font-bold text-zinc-500 mb-1">Upload: A 50-page market report</div>
                     <div className="text-xs font-mono text-zinc-700 dark:text-zinc-300">
                       &quot;Summarize the report, identify the three biggest market trends and list the sources mentioned.&quot;
@@ -311,14 +311,14 @@ export default function PerplexityReviewPage() {
                   <p className="text-xs text-zinc-500 mt-3 italic">*File limits and supported capabilities depend on plan.</p>
                 </div>
 
-                <div className="bg-zinc-100 dark:bg-zinc-800/50 p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800">
+                <div className="bg-zinc-100 dark:bg-zinc-800/50 p-6 rounded-[4px] border border-[#E7E3DB] dark:border-zinc-800">
                   <h3 className="text-lg font-bold text-zinc-900 dark:text-white mb-3 flex items-center gap-2">
                     <Folder className="w-5 h-5 text-blue-500" /> Projects
                   </h3>
                   <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-4">
                     Persistent workspaces where users can organize ongoing research, conversations, files, and custom instructions.
                   </p>
-                  <div className="bg-white dark:bg-zinc-900 p-3 rounded-lg border border-zinc-200 dark:border-zinc-700">
+                  <div className="bg-white dark:bg-[#1B1A17] p-3 rounded-lg border border-[#E7E3DB] dark:border-zinc-700">
                     <div className="text-xs font-bold text-zinc-500 mb-1">Project: &quot;AI Tools Research&quot;</div>
                     <ul className="text-xs text-zinc-700 dark:text-zinc-300 list-disc pl-4 space-y-1">
                       <li>Competitor research threads</li>
@@ -332,7 +332,7 @@ export default function PerplexityReviewPage() {
               </section>
 
               {/* MULTI-MODEL ACCESS */}
-              <section className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-8 rounded-3xl shadow-sm">
+              <section className="bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-800 p-8 rounded-[4px] shadow-sm">
                 <h2 className="text-2xl font-bold text-zinc-900 dark:text-white mb-4 flex items-center gap-2">
                   <Settings2 className="w-7 h-7 text-zinc-500" />
                   Multi-Model Access
@@ -343,7 +343,7 @@ export default function PerplexityReviewPage() {
                 <p className="text-zinc-700 dark:text-zinc-300 mb-4">
                   This is incredibly useful because different models have different strengths. Users can compare approaches, and Perplexity can route queries through the most appropriate model for the task.
                 </p>
-                <div className="bg-zinc-50 dark:bg-zinc-800 p-4 rounded-xl text-sm text-zinc-600 dark:text-zinc-400 italic border border-zinc-200 dark:border-zinc-700">
+                <div className="bg-[#F8F7F3] dark:bg-zinc-800 p-4 rounded-xl text-sm text-zinc-600 dark:text-zinc-400 italic border border-[#E7E3DB] dark:border-zinc-700">
                   Note: Available models change over time as new models are released. Check Perplexity&apos;s current model selector for the latest availability.
                 </div>
               </section>
@@ -360,7 +360,7 @@ export default function PerplexityReviewPage() {
                   <p className="text-zinc-700 dark:text-zinc-300 mb-3 text-sm">
                     Research topics, understand difficult concepts, find academic sources, summarize papers, prepare study material, and explore current information.
                   </p>
-                  <div className="flex flex-wrap items-center gap-2 text-xs font-mono bg-zinc-100 dark:bg-zinc-800/50 p-3 rounded-lg border border-zinc-200 dark:border-zinc-700">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-mono bg-zinc-100 dark:bg-zinc-800/50 p-3 rounded-lg border border-[#E7E3DB] dark:border-zinc-700">
                     <span>Question</span> &rarr; <span>Research</span> &rarr; <span>Open citations</span> &rarr; <span>Read primary sources</span> &rarr; <span>Take notes</span> &rarr; <span>Create summary</span>
                   </div>
                   <p className="text-xs text-amber-600 dark:text-amber-400 mt-2 italic">Important: Use sources and understand material, rather than simply submitting AI-generated answers.</p>
@@ -385,12 +385,12 @@ export default function PerplexityReviewPage() {
                   <p className="text-zinc-700 dark:text-zinc-300 text-sm mb-3">
                     Topic research, trend discovery, source gathering, fact-checking, and content planning. Example: &quot;Research the latest trends in AI content creation and provide sources for each major claim.&quot;
                   </p>
-                  <div className="bg-indigo-50 dark:bg-indigo-900/10 p-4 rounded-xl border border-indigo-100 dark:border-indigo-800/30 text-sm flex flex-col sm:flex-row gap-4 items-center justify-between">
+                  <div className="bg-[#EEEAE2] dark:bg-indigo-900/10 p-4 rounded-xl border border-[#E7E3DB] dark:border-indigo-800/30 text-sm flex flex-col sm:flex-row gap-4 items-center justify-between">
                     <div>
                       <p className="mb-1"><strong>Perplexity:</strong> Research + citations</p>
                       <p><strong>Design The Thought AI Tools:</strong> Curated editorial directory &amp; prompt strategies</p>
                     </div>
-                    <Link href="/ai-hub/tools" className="shrink-0 px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg font-medium transition-colors">
+                    <Link href="/ai-hub/tools" className="shrink-0 px-4 py-2 bg-[#252522] hover:bg-[#C87550] text-white rounded-lg font-medium transition-colors">
                       Explore AI Tools
                     </Link>
                   </div>
@@ -404,7 +404,7 @@ export default function PerplexityReviewPage() {
                   <p className="text-zinc-700 dark:text-zinc-300 text-sm mb-3">
                     Technical research, documentation discovery, comparing libraries, troubleshooting, and understanding APIs.
                   </p>
-                  <p className="text-xs font-mono bg-zinc-100 dark:bg-zinc-800/50 p-3 rounded-lg border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300">
+                  <p className="text-xs font-mono bg-zinc-100 dark:bg-zinc-800/50 p-3 rounded-lg border border-[#E7E3DB] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300">
                     &quot;Compare Next.js 15 and the current Next.js version for a new SaaS project and cite official documentation.&quot;
                   </p>
                   <p className="text-xs text-zinc-500 mt-2">Developers should prioritize official documentation for implementation decisions.</p>
@@ -412,7 +412,7 @@ export default function PerplexityReviewPage() {
               </section>
 
               {/* HOW TO WRITE BETTER QUERIES */}
-              <section className="bg-zinc-900 text-white p-8 rounded-3xl shadow-2xl mt-12">
+              <section className="bg-zinc-900 text-white p-8 rounded-[4px] shadow-2xl mt-12">
                 <h2 className="text-2xl font-bold mb-6">How to Write Better Perplexity Queries</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   <div>
@@ -457,21 +457,21 @@ export default function PerplexityReviewPage() {
                     <table className="w-full text-left border-collapse text-sm">
                       <thead>
                         <tr className="bg-zinc-100 dark:bg-zinc-800">
-                          <th className="p-3 border border-zinc-200 dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Dimension</th>
-                          <th className="p-3 border border-zinc-200 dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Google</th>
-                          <th className="p-3 border border-zinc-200 dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Perplexity</th>
+                          <th className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Dimension</th>
+                          <th className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Google</th>
+                          <th className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Perplexity</th>
                         </tr>
                       </thead>
                       <tbody>
                         <tr>
-                          <td className="p-3 border border-zinc-200 dark:border-zinc-700 font-medium">Search</td>
-                          <td className="p-3 border border-zinc-200 dark:border-zinc-700">Excellent for discovering many websites and navigating the web.</td>
-                          <td className="p-3 border border-zinc-200 dark:border-zinc-700">Designed to synthesize web info into conversational answers.</td>
+                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">Search</td>
+                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Excellent for discovering many websites and navigating the web.</td>
+                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Designed to synthesize web info into conversational answers.</td>
                         </tr>
                         <tr>
-                          <td className="p-3 border border-zinc-200 dark:border-zinc-700 font-medium">Results</td>
-                          <td className="p-3 border border-zinc-200 dark:border-zinc-700">List of ranked links (plus some AI snippets).</td>
-                          <td className="p-3 border border-zinc-200 dark:border-zinc-700">A direct, comprehensive answer with inline citations.</td>
+                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">Results</td>
+                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">List of ranked links (plus some AI snippets).</td>
+                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">A direct, comprehensive answer with inline citations.</td>
                         </tr>
                       </tbody>
                     </table>
@@ -485,26 +485,26 @@ export default function PerplexityReviewPage() {
                     <table className="w-full text-left border-collapse text-sm">
                       <thead>
                         <tr className="bg-zinc-100 dark:bg-zinc-800">
-                          <th className="p-3 border border-zinc-200 dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Feature</th>
-                          <th className="p-3 border border-zinc-200 dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Perplexity</th>
-                          <th className="p-3 border border-zinc-200 dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">ChatGPT / Claude</th>
+                          <th className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Feature</th>
+                          <th className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Perplexity</th>
+                          <th className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">ChatGPT / Claude</th>
                         </tr>
                       </thead>
                       <tbody>
                         <tr>
-                          <td className="p-3 border border-zinc-200 dark:border-zinc-700 font-medium">Primary Focus</td>
-                          <td className="p-3 border border-zinc-200 dark:border-zinc-700">Research-first, web-grounded engine.</td>
-                          <td className="p-3 border border-zinc-200 dark:border-zinc-700">General-purpose AI assistants (writing, coding).</td>
+                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">Primary Focus</td>
+                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Research-first, web-grounded engine.</td>
+                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">General-purpose AI assistants (writing, coding).</td>
                         </tr>
                         <tr>
-                          <td className="p-3 border border-zinc-200 dark:border-zinc-700 font-medium">Citations</td>
-                          <td className="p-3 border border-zinc-200 dark:border-zinc-700">Native, inline, and prominent.</td>
-                          <td className="p-3 border border-zinc-200 dark:border-zinc-700">Available via web-search tools, but less central.</td>
+                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">Citations</td>
+                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Native, inline, and prominent.</td>
+                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Available via web-search tools, but less central.</td>
                         </tr>
                         <tr>
-                          <td className="p-3 border border-zinc-200 dark:border-zinc-700 font-medium">Creative Writing</td>
-                          <td className="p-3 border border-zinc-200 dark:border-zinc-700">Good, but heavily grounded in searched facts.</td>
-                          <td className="p-3 border border-zinc-200 dark:border-zinc-700">Often preferred for drafting, tone, and long-form.</td>
+                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">Creative Writing</td>
+                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Good, but heavily grounded in searched facts.</td>
+                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Often preferred for drafting, tone, and long-form.</td>
                         </tr>
                       </tbody>
                     </table>
@@ -525,7 +525,7 @@ export default function PerplexityReviewPage() {
                     { task: "Understand current events", query: "Explain the recent changes to the US tax code passed yesterday.", why: "Accesses live news immediately." },
                     { task: "Fact-check claims", query: "Did the CEO of Company X really say they are closing all stores?", why: "Finds the original quote and context." }
                   ].map((uc, i) => (
-                    <div key={i} className="bg-white dark:bg-zinc-900 p-5 rounded-xl border border-zinc-200 dark:border-zinc-800 shadow-sm flex flex-col h-full">
+                    <div key={i} className="bg-white dark:bg-[#1B1A17] p-5 rounded-xl border border-[#E7E3DB] dark:border-zinc-800 shadow-sm flex flex-col h-full">
                       <h4 className="font-bold text-zinc-900 dark:text-white mb-2">{uc.task}</h4>
                       <p className="text-xs font-mono text-teal-600 dark:text-teal-400 bg-teal-50 dark:bg-teal-900/10 p-2 rounded mb-3 flex-grow">
                         &quot;{uc.query}&quot;
@@ -584,7 +584,7 @@ export default function PerplexityReviewPage() {
               </section>
 
               {/* SOURCES */}
-              <section className="border-t border-zinc-200 dark:border-zinc-800 pt-8 mt-12">
+              <section className="border-t border-[#E7E3DB] dark:border-zinc-800 pt-8 mt-12">
                 <h3 className="font-bold text-lg text-zinc-900 dark:text-white mb-4">Sources & Further Reading</h3>
                 <ul className="space-y-2 text-sm">
                   <li><a href="https://www.perplexity.ai" target="_blank" rel="noopener noreferrer" className="text-teal-600 dark:text-teal-400 hover:underline inline-flex items-center">Perplexity Official Site <ExternalLink className="w-3 h-3 ml-1" /></a></li>
@@ -599,7 +599,7 @@ export default function PerplexityReviewPage() {
               
               {/* QUICK VERDICT */}
               {/* NOTE: Normal document flow, no sticky/fixed/absolute positioning to prevent overlap */}
-              <div className="bg-white dark:bg-zinc-900 p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-xl shadow-teal-500/5 relative">
+              <div className="bg-white dark:bg-[#1B1A17] p-6 rounded-[4px] border border-[#E7E3DB] dark:border-zinc-800 shadow-xl shadow-teal-500/5 relative">
                 <h3 className="text-xl font-bold text-zinc-900 dark:text-white mb-4 flex items-center gap-2">
                   <Zap className="w-5 h-5 text-teal-500" /> Quick Verdict
                 </h3>
@@ -642,7 +642,7 @@ export default function PerplexityReviewPage() {
               </div>
 
               {/* EDITORIAL TAKE */}
-              <div className="bg-teal-50 dark:bg-teal-900/10 p-6 rounded-3xl border border-teal-100 dark:border-teal-800/30">
+              <div className="bg-teal-50 dark:bg-teal-900/10 p-6 rounded-[4px] border border-teal-100 dark:border-teal-800/30">
                 <h3 className="text-lg font-bold text-teal-900 dark:text-teal-200 mb-4">Design The Thought Take</h3>
                 <div className="space-y-4 text-sm text-teal-800 dark:text-teal-300">
                   <div>
@@ -668,7 +668,7 @@ export default function PerplexityReviewPage() {
               </div>
 
               {/* PROS & CONS */}
-              <div className="bg-white dark:bg-zinc-900 p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800">
+              <div className="bg-white dark:bg-[#1B1A17] p-6 rounded-[4px] border border-[#E7E3DB] dark:border-zinc-800">
                 <div className="mb-6">
                   <h3 className="font-bold text-green-600 dark:text-green-400 mb-3 flex items-center gap-2">
                     <CheckCircle2 className="w-5 h-5" /> Pros
@@ -698,7 +698,7 @@ export default function PerplexityReviewPage() {
               </div>
 
               {/* PRICING */}
-              <div className="bg-white dark:bg-zinc-900 p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800">
+              <div className="bg-white dark:bg-[#1B1A17] p-6 rounded-[4px] border border-[#E7E3DB] dark:border-zinc-800">
                 <h3 className="font-bold text-zinc-900 dark:text-white mb-4">Pricing Overview</h3>
                 <ul className="space-y-3 mb-4 text-sm text-zinc-700 dark:text-zinc-300">
                   <li className="flex flex-col border-b border-zinc-100 dark:border-zinc-800 pb-2">
@@ -728,7 +728,7 @@ export default function PerplexityReviewPage() {
               </div>
 
               {/* HOW TO GET STARTED */}
-              <div className="bg-zinc-100 dark:bg-zinc-800/50 p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800">
+              <div className="bg-zinc-100 dark:bg-zinc-800/50 p-6 rounded-[4px] border border-[#E7E3DB] dark:border-zinc-800">
                 <h3 className="font-bold text-zinc-900 dark:text-white mb-4">How to Get Started</h3>
                 <ol className="space-y-3 text-sm text-zinc-700 dark:text-zinc-300 mb-4 font-medium">
                   <li>1. Open Perplexity</li>
@@ -737,7 +737,7 @@ export default function PerplexityReviewPage() {
                   <li>4. Open the citations</li>
                   <li>5. Ask follow-up questions</li>
                 </ol>
-                <div className="bg-white dark:bg-zinc-900 p-4 rounded-xl border border-zinc-200 dark:border-zinc-700">
+                <div className="bg-white dark:bg-[#1B1A17] p-4 rounded-xl border border-[#E7E3DB] dark:border-zinc-700">
                   <p className="text-xs text-red-500 uppercase font-bold mb-1">Instead of:</p>
                   <p className="text-sm text-zinc-700 dark:text-zinc-300 mb-3">&quot;AI marketing&quot;</p>
                   <p className="text-xs text-green-500 uppercase font-bold mb-1">Use:</p>
@@ -746,7 +746,7 @@ export default function PerplexityReviewPage() {
               </div>
 
               {/* FINAL VERDICT */}
-              <div className="bg-zinc-900 text-white p-6 rounded-3xl border border-zinc-800 shadow-2xl">
+              <div className="bg-zinc-900 text-white p-6 rounded-[4px] border border-zinc-800 shadow-2xl">
                 <h3 className="text-xl font-bold mb-4 text-center">Is Perplexity Worth Using?</h3>
                 <p className="text-zinc-300 text-sm text-center mb-6">
                   Yes — especially if your work involves research, current information, source discovery or comparing information from across the web.
@@ -784,30 +784,30 @@ export default function PerplexityReviewPage() {
           </div>
 
           {/* RELATED CONTENT */}
-          <div className="border-t border-zinc-200 dark:border-white/10 pt-12 pb-16">
+          <div className="border-t border-[#E7E3DB] dark:border-white/10 pt-12 pb-16">
             <h2 className="text-2xl font-bold text-zinc-900 dark:text-white mb-6">Learn More</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-              <Link href="/ai-hub/basics/what-is-prompt-engineering" className="p-4 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl hover:border-teal-500 transition-colors group">
+              <Link href="/ai-hub/basics/what-is-prompt-engineering" className="p-4 bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-800 rounded-xl hover:border-teal-500 transition-colors group">
                 <h4 className="font-bold text-zinc-900 dark:text-white group-hover:text-teal-600 dark:group-hover:text-teal-400">Prompt Engineering</h4>
                 <p className="text-sm text-zinc-500 mt-1">Learn how to communicate with AI effectively.</p>
               </Link>
-              <Link href="/ai-hub/basics/what-are-large-language-models" className="p-4 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl hover:border-teal-500 transition-colors group">
+              <Link href="/ai-hub/basics/what-are-large-language-models" className="p-4 bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-800 rounded-xl hover:border-teal-500 transition-colors group">
                 <h4 className="font-bold text-zinc-900 dark:text-white group-hover:text-teal-600 dark:group-hover:text-teal-400">What Are LLMs?</h4>
                 <p className="text-sm text-zinc-500 mt-1">Understand the technology behind Perplexity.</p>
               </Link>
-              <Link href="/ai-hub/basics/what-is-artificial-intelligence" className="p-4 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl hover:border-teal-500 transition-colors group">
+              <Link href="/ai-hub/basics/what-is-artificial-intelligence" className="p-4 bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-800 rounded-xl hover:border-teal-500 transition-colors group">
                 <h4 className="font-bold text-zinc-900 dark:text-white group-hover:text-teal-600 dark:group-hover:text-teal-400">What Is AI?</h4>
                 <p className="text-sm text-zinc-500 mt-1">A beginner-friendly guide to artificial intelligence.</p>
               </Link>
-              <Link href="/ai-hub/basics/what-is-generative-ai" className="p-4 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl hover:border-teal-500 transition-colors group">
+              <Link href="/ai-hub/basics/what-is-generative-ai" className="p-4 bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-800 rounded-xl hover:border-teal-500 transition-colors group">
                 <h4 className="font-bold text-zinc-900 dark:text-white group-hover:text-teal-600 dark:group-hover:text-teal-400">Generative AI</h4>
                 <p className="text-sm text-zinc-500 mt-1">Explore the broader landscape of AI generation.</p>
               </Link>
-              <Link href="/ai-hub/basics/what-are-ai-agents" className="p-4 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl hover:border-teal-500 transition-colors group">
+              <Link href="/ai-hub/basics/what-are-ai-agents" className="p-4 bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-800 rounded-xl hover:border-teal-500 transition-colors group">
                 <h4 className="font-bold text-zinc-900 dark:text-white group-hover:text-teal-600 dark:group-hover:text-teal-400">What Are AI Agents?</h4>
                 <p className="text-sm text-zinc-500 mt-1">Learn how models use tools and autonomy.</p>
               </Link>
-              <Link href="/ai-hub/basics/what-is-rag" className="p-4 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl hover:border-teal-500 transition-colors group">
+              <Link href="/ai-hub/basics/what-is-rag" className="p-4 bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-800 rounded-xl hover:border-teal-500 transition-colors group">
                 <h4 className="font-bold text-zinc-900 dark:text-white group-hover:text-teal-600 dark:group-hover:text-teal-400">What is RAG?</h4>
                 <p className="text-sm text-zinc-500 mt-1">How AI retrieves external data to answer questions.</p>
               </Link>

@@ -56,7 +56,7 @@ export function renderInlineFormatting(text: string, keyPrefix = "rt"): React.Re
           <Link
             key={key}
             href={href}
-            className="text-blue-600 dark:text-blue-400 font-medium underline decoration-blue-300 dark:decoration-blue-700 underline-offset-2 hover:text-blue-700 dark:hover:text-blue-300 transition-colors"
+            className="text-[#C87550] font-medium underline decoration-[#C87550]/40 underline-offset-2 hover:text-[#252522] dark:hover:text-[#F2EFE9] transition-colors"
           >
             {renderInlineFormatting(label, `${key}-l`)}
           </Link>
@@ -68,7 +68,7 @@ export function renderInlineFormatting(text: string, keyPrefix = "rt"): React.Re
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-blue-600 dark:text-blue-400 font-medium underline decoration-blue-300 dark:decoration-blue-700 underline-offset-2 hover:text-blue-700 dark:hover:text-blue-300 transition-colors"
+            className="text-[#C87550] font-medium underline decoration-[#C87550]/40 underline-offset-2 hover:text-[#252522] dark:hover:text-[#F2EFE9] transition-colors"
           >
             {renderInlineFormatting(label, `${key}-l`)}
           </a>
@@ -184,20 +184,20 @@ export function RichContentBlocks({ blocks }: RichContentBlocksProps) {
   }
 
   return (
-    <div className="space-y-4 text-base sm:text-[17px] text-neutral-700 dark:text-neutral-300 leading-[1.75] font-normal">
+    <div className="space-y-4 text-base sm:text-[17px] text-[#252522]/90 dark:text-[#F2EFE9]/90 leading-[1.75] font-normal">
       {parsed.map((entry, idx) => {
         if (entry.type === "heading") {
           return entry.level === 4 ? (
             <h4
               key={idx}
-              className="font-serif text-lg sm:text-xl font-bold text-neutral-950 dark:text-white pt-2"
+              className="font-heading text-lg sm:text-xl font-medium text-[#252522] dark:text-[#F2EFE9] pt-2"
             >
               {renderInlineFormatting(entry.text, `h-${idx}`)}
             </h4>
           ) : (
             <h3
               key={idx}
-              className="font-serif text-xl sm:text-2xl font-bold text-neutral-950 dark:text-white pt-3"
+              className="font-heading text-xl sm:text-2xl font-medium text-[#252522] dark:text-[#F2EFE9] pt-3"
             >
               {renderInlineFormatting(entry.text, `h-${idx}`)}
             </h3>
@@ -208,7 +208,7 @@ export function RichContentBlocks({ blocks }: RichContentBlocksProps) {
           return (
             <blockquote
               key={idx}
-              className="pl-4 py-1 border-l-2 border-neutral-300 dark:border-neutral-700 italic text-neutral-600 dark:text-neutral-400"
+              className="pl-4 py-1 border-l-2 border-[#C87550] text-[#77746D] dark:text-[#A6A299]"
             >
               {renderInlineFormatting(entry.text, `q-${idx}`)}
             </blockquote>
@@ -231,7 +231,7 @@ export function RichContentBlocks({ blocks }: RichContentBlocksProps) {
             <ul key={idx} className="space-y-2.5 pl-1 my-4">
               {entry.items.map((item, liIdx) => (
                 <li key={liIdx} className="flex items-start gap-3">
-                  <span className="text-blue-600 dark:text-blue-400 font-mono text-sm mt-1 select-none">
+                  <span className="text-[#C87550] text-sm mt-1 select-none">
                     •
                   </span>
                   <span className="flex-1">{renderInlineFormatting(item, `ul-${idx}-${liIdx}`)}</span>
@@ -246,7 +246,7 @@ export function RichContentBlocks({ blocks }: RichContentBlocksProps) {
             <ol key={idx} className="space-y-2.5 pl-1 my-4">
               {entry.items.map((item, liIdx) => (
                 <li key={liIdx} className="flex items-start gap-3">
-                  <span className="font-mono text-xs font-bold text-blue-600 dark:text-blue-400 mt-1.5 min-w-[1.25rem] select-none">
+                  <span className="font-heading text-xs font-medium text-[#C87550] mt-1.5 min-w-[1.25rem] select-none">
                     {liIdx + 1}.
                   </span>
                   <span className="flex-1">{renderInlineFormatting(item, `ol-${idx}-${liIdx}`)}</span>

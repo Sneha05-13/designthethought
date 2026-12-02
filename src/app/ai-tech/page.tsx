@@ -41,13 +41,13 @@ export default function AITechPage() {
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAFAFA] dark:bg-[#0B0D13] text-neutral-900 dark:text-neutral-100 transition-colors">
+    <div className="min-h-screen flex flex-col bg-[#F8F7F3] dark:bg-[#141412] text-neutral-900 dark:text-neutral-100 transition-colors">
       <JsonLd data={breadcrumbsSchema} />
       <Navbar />
 
       <main className="flex-1">
         {/* Category Header */}
-        <section className="pt-12 pb-10 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#0e111a] transition-colors">
+        <section className="pt-12 pb-10 border-b border-[#E7E3DB] dark:border-[#2B2924] bg-white dark:bg-[#1B1A17] transition-colors">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <nav className="flex items-center gap-2 text-xs font-mono tracking-wider uppercase text-neutral-500 dark:text-neutral-400 mb-5" aria-label="Breadcrumb">
               <Link href="/" className="hover:text-neutral-900 dark:hover:text-white transition-colors">Dispatch</Link>
@@ -79,7 +79,7 @@ export default function AITechPage() {
               ].map((pill) => (
                 <span
                   key={pill}
-                  className="inline-flex items-center px-2.5 py-1 text-xs font-mono uppercase tracking-wider bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 border border-neutral-200 dark:border-neutral-700"
+                  className="inline-flex items-center px-2.5 py-1 text-xs font-mono uppercase tracking-wider bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 border border-[#E7E3DB] dark:border-neutral-700"
                 >
                   {pill}
                 </span>
@@ -89,10 +89,10 @@ export default function AITechPage() {
         </section>
 
         {/* Core Editorial Themes Bar */}
-        <section className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-100/60 dark:bg-[#0e111a] py-6 transition-colors">
+        <section className="border-b border-[#E7E3DB] dark:border-[#2B2924] bg-neutral-100/60 dark:bg-[#1B1A17] py-6 transition-colors">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="p-4 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800">
+              <div className="p-4 bg-white dark:bg-neutral-900 border border-[#E7E3DB] dark:border-[#2B2924]">
                 <span className="text-[10px] font-mono uppercase tracking-widest text-neutral-400 dark:text-neutral-500 block mb-1">Focus 01</span>
                 <h2 className="font-serif text-sm font-semibold text-neutral-900 dark:text-white mb-1">How LLMs Work</h2>
                 <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed font-sans">
@@ -100,7 +100,7 @@ export default function AITechPage() {
                 </p>
               </div>
 
-              <div className="p-4 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800">
+              <div className="p-4 bg-white dark:bg-neutral-900 border border-[#E7E3DB] dark:border-[#2B2924]">
                 <span className="text-[10px] font-mono uppercase tracking-widest text-neutral-400 dark:text-neutral-500 block mb-1">Focus 02</span>
                 <h2 className="font-serif text-sm font-semibold text-neutral-900 dark:text-white mb-1">Why Models Hallucinate</h2>
                 <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed font-sans">
@@ -108,7 +108,7 @@ export default function AITechPage() {
                 </p>
               </div>
 
-              <div className="p-4 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800">
+              <div className="p-4 bg-white dark:bg-neutral-900 border border-[#E7E3DB] dark:border-[#2B2924]">
                 <span className="text-[10px] font-mono uppercase tracking-widest text-neutral-400 dark:text-neutral-500 block mb-1">Focus 03</span>
                 <h2 className="font-serif text-sm font-semibold text-neutral-900 dark:text-white mb-1">When to Use Agents</h2>
                 <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed font-sans">
@@ -116,7 +116,7 @@ export default function AITechPage() {
                 </p>
               </div>
 
-              <div className="p-4 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800">
+              <div className="p-4 bg-white dark:bg-neutral-900 border border-[#E7E3DB] dark:border-[#2B2924]">
                 <span className="text-[10px] font-mono uppercase tracking-widest text-neutral-400 dark:text-neutral-500 block mb-1">Focus 04</span>
                 <h2 className="font-serif text-sm font-semibold text-neutral-900 dark:text-white mb-1">Real Workplace Shifts</h2>
                 <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed font-sans">
@@ -136,9 +136,9 @@ export default function AITechPage() {
           </div>
 
           {/* Connection to AI Hub: Concept vs Question Distinction */}
-          <div className="mt-14 p-8 bg-white dark:bg-[#0e111a] border border-neutral-200 dark:border-neutral-800 flex flex-col lg:flex-row items-center justify-between gap-6">
+          <div className="mt-14 p-8 bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-[#2B2924] flex flex-col lg:flex-row items-center justify-between gap-6">
             <div className="max-w-3xl">
-              <span className="inline-block px-2 py-0.5 text-[10px] font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400 bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 mb-2">
+              <span className="inline-block px-2 py-0.5 text-[10px] font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400 bg-neutral-100 dark:bg-neutral-800 border border-[#E7E3DB] dark:border-neutral-700 mb-2">
                 Curriculum &amp; Benchmarks
               </span>
               <h3 className="font-serif text-xl sm:text-2xl font-normal text-neutral-900 dark:text-white mb-2">

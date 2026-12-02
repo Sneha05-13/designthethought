@@ -41,13 +41,13 @@ export default function StartupsBizPage() {
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAFAFA] dark:bg-[#0B0D13] text-neutral-900 dark:text-neutral-100 transition-colors">
+    <div className="min-h-screen flex flex-col bg-[#F8F7F3] dark:bg-[#141412] text-neutral-900 dark:text-neutral-100 transition-colors">
       <JsonLd data={breadcrumbsSchema} />
       <Navbar />
 
       <main className="flex-1">
         {/* Category Header */}
-        <section className="pt-12 pb-10 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#0e111a] transition-colors">
+        <section className="pt-12 pb-10 border-b border-[#E7E3DB] dark:border-[#2B2924] bg-white dark:bg-[#1B1A17] transition-colors">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <nav className="flex items-center gap-2 text-xs font-mono tracking-wider uppercase text-neutral-500 dark:text-neutral-400 mb-5" aria-label="Breadcrumb">
               <Link href="/" className="hover:text-neutral-900 dark:hover:text-white transition-colors">Dispatch</Link>
@@ -79,7 +79,7 @@ export default function StartupsBizPage() {
               ].map((topic) => (
                 <span
                   key={topic}
-                  className="inline-flex items-center px-2.5 py-1 text-xs font-mono uppercase tracking-wider bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 border border-neutral-200 dark:border-neutral-700"
+                  className="inline-flex items-center px-2.5 py-1 text-xs font-mono uppercase tracking-wider bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 border border-[#E7E3DB] dark:border-neutral-700"
                 >
                   {topic}
                 </span>
@@ -89,10 +89,10 @@ export default function StartupsBizPage() {
         </section>
 
         {/* Research Themes Bar */}
-        <section className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-100/60 dark:bg-[#0e111a] py-6 transition-colors">
+        <section className="border-b border-[#E7E3DB] dark:border-[#2B2924] bg-neutral-100/60 dark:bg-[#1B1A17] py-6 transition-colors">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="p-4 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800">
+              <div className="p-4 bg-white dark:bg-neutral-900 border border-[#E7E3DB] dark:border-[#2B2924]">
                 <span className="text-[10px] font-mono uppercase tracking-widest text-neutral-400 dark:text-neutral-500 block mb-1">Pillar 01</span>
                 <h2 className="font-serif text-sm font-semibold text-neutral-900 dark:text-white mb-1">Ideation &amp; Validation</h2>
                 <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed font-sans">
@@ -100,7 +100,7 @@ export default function StartupsBizPage() {
                 </p>
               </div>
 
-              <div className="p-4 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800">
+              <div className="p-4 bg-white dark:bg-neutral-900 border border-[#E7E3DB] dark:border-[#2B2924]">
                 <span className="text-[10px] font-mono uppercase tracking-widest text-neutral-400 dark:text-neutral-500 block mb-1">Pillar 02</span>
                 <h2 className="font-serif text-sm font-semibold text-neutral-900 dark:text-white mb-1">Financing &amp; Equity</h2>
                 <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed font-sans">
@@ -108,7 +108,7 @@ export default function StartupsBizPage() {
                 </p>
               </div>
 
-              <div className="p-4 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800">
+              <div className="p-4 bg-white dark:bg-neutral-900 border border-[#E7E3DB] dark:border-[#2B2924]">
                 <span className="text-[10px] font-mono uppercase tracking-widest text-neutral-400 dark:text-neutral-500 block mb-1">Pillar 03</span>
                 <h2 className="font-serif text-sm font-semibold text-neutral-900 dark:text-white mb-1">Unit Economics &amp; Math</h2>
                 <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed font-sans">
@@ -116,7 +116,7 @@ export default function StartupsBizPage() {
                 </p>
               </div>
 
-              <div className="p-4 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800">
+              <div className="p-4 bg-white dark:bg-neutral-900 border border-[#E7E3DB] dark:border-[#2B2924]">
                 <span className="text-[10px] font-mono uppercase tracking-widest text-neutral-400 dark:text-neutral-500 block mb-1">Pillar 04</span>
                 <h2 className="font-serif text-sm font-semibold text-neutral-900 dark:text-white mb-1">GTM &amp; Scaling</h2>
                 <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed font-sans">

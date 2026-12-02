@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Design The Thought — Ideas. Innovation. Growth.";
+export const alt = "Design The Thought — Stay Curious. Discover More.";
 export const size = {
   width: 1200,
   height: 630,
@@ -18,43 +18,41 @@ export default async function Image() {
           flexDirection: "column",
           alignItems: "flex-start",
           justifyContent: "space-between",
-          backgroundColor: "#0B0F19",
-          backgroundImage:
-            "radial-gradient(circle at 25px 25px, #1e293b 2%, transparent 0%), radial-gradient(circle at 75px 75px, #1e293b 2%, transparent 0%)",
-          backgroundSize: "100px 100px",
-          padding: "80px",
+          backgroundColor: "#F8F7F3",
+          padding: "76px 80px",
           fontFamily: "system-ui, -apple-system, sans-serif",
+          border: "1px solid #E7E3DB",
         }}
       >
         <div
           style={{
             display: "flex",
             alignItems: "center",
-            gap: "16px",
+            gap: "14px",
           }}
         >
           <div
             style={{
-              width: "56px",
-              height: "56px",
-              borderRadius: "14px",
-              background: "linear-gradient(135deg, #6366F1, #0EA5E9)",
+              width: "44px",
+              height: "44px",
+              borderRadius: "4px",
+              backgroundColor: "#252522",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              color: "#ffffff",
-              fontSize: "26px",
-              fontWeight: 900,
+              color: "#F8F7F3",
+              fontSize: "18px",
+              fontWeight: 600,
             }}
           >
-            DTT
+            DT
           </div>
           <div
             style={{
-              color: "#ffffff",
-              fontSize: "32px",
-              fontWeight: 800,
-              letterSpacing: "-0.5px",
+              color: "#252522",
+              fontSize: "26px",
+              fontWeight: 600,
+              letterSpacing: "-0.4px",
             }}
           >
             Design The Thought
@@ -65,53 +63,41 @@ export default async function Image() {
           style={{
             display: "flex",
             flexDirection: "column",
-            gap: "20px",
+            gap: "18px",
             maxWidth: "960px",
           }}
         >
           <div
             style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "12px",
+              color: "#C87550",
+              fontSize: "18px",
+              fontWeight: 600,
+              letterSpacing: "2px",
+              textTransform: "uppercase",
             }}
           >
-            <div
-              style={{
-                padding: "8px 18px",
-                borderRadius: "9999px",
-                background: "rgba(99, 102, 241, 0.15)",
-                border: "1px solid rgba(99, 102, 241, 0.35)",
-                color: "#818cf8",
-                fontSize: "18px",
-                fontWeight: 700,
-                letterSpacing: "0.5px",
-                textTransform: "uppercase",
-              }}
-            >
-              Ideas. Innovation. Growth.
-            </div>
+            Knowledge &amp; Discovery Publication
           </div>
           <div
             style={{
-              color: "#F9FAFB",
-              fontSize: "56px",
-              fontWeight: 900,
-              lineHeight: 1.15,
+              color: "#252522",
+              fontSize: "62px",
+              fontWeight: 600,
+              lineHeight: 1.1,
               letterSpacing: "-1.5px",
             }}
           >
-            AI, Future Technology, Startups &amp; Modern Design
+            Stay Curious. Discover More.
           </div>
           <div
             style={{
-              color: "#94a3b8",
+              color: "#77746D",
               fontSize: "24px",
               fontWeight: 400,
-              lineHeight: 1.4,
+              lineHeight: 1.45,
             }}
           >
-            Practitioner-tested analysis and deep-dive technical workflows for founders, builders, and creators.
+            Explore technology, uncover fascinating facts about our world and discover ideas that make you think differently.
           </div>
         </div>
 
@@ -121,22 +107,22 @@ export default async function Image() {
             alignItems: "center",
             justifyContent: "space-between",
             width: "100%",
-            borderTop: "1px solid #1e293b",
-            paddingTop: "32px",
-            color: "#64748b",
-            fontSize: "20px",
+            borderTop: "1px solid #E7E3DB",
+            paddingTop: "28px",
+            color: "#77746D",
+            fontSize: "18px",
             fontWeight: 500,
           }}
         >
           <div>designthethought.com</div>
-          <div style={{ display: "flex", gap: "24px" }}>
-            <span>AI &amp; Tech</span>
-            <span>•</span>
-            <span>Startups &amp; Biz</span>
-            <span>•</span>
-            <span>Design &amp; Growth</span>
-            <span>•</span>
+          <div style={{ display: "flex", gap: "20px" }}>
+            <span>Home</span>
+            <span>·</span>
             <span>AI Hub</span>
+            <span>·</span>
+            <span>Tech Articles</span>
+            <span>·</span>
+            <span>My Journey</span>
           </div>
         </div>
       </div>
@@ -146,4 +132,3 @@ export default async function Image() {
     }
   );
 }
-

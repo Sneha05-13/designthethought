@@ -39,52 +39,52 @@ export default function ChapterReadingView({
       {/* Reading Progress Indicator Bar */}
       <div className="fixed top-0 left-0 right-0 z-50 h-1 bg-transparent">
         <div
-          className="h-full bg-blue-600 dark:bg-blue-400 transition-all duration-100 ease-out"
+          className="h-full bg-[#C87550] transition-all duration-100 ease-out"
           style={{ width: `${scrollProgress}%` }}
         />
       </div>
 
       {/* Chapter Masthead */}
-      <header className="pt-12 sm:pt-16 pb-12 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#0E111A] transition-colors">
+      <header className="pt-12 sm:pt-16 pb-12 border-b border-[#E7E3DB] dark:border-[#2B2924] bg-[#FFFFFF] dark:bg-[#1B1A17] transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
           {/* Breadcrumb Navigation */}
-          <nav className="flex items-center gap-2 text-2xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400 mb-6" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-neutral-900 dark:hover:text-white transition-colors">Home</Link>
-            <span className="text-neutral-300 dark:text-neutral-700">/</span>
-            <Link href="/learn" className="hover:text-neutral-900 dark:hover:text-white transition-colors">Learn</Link>
-            <span className="text-neutral-300 dark:text-neutral-700">/</span>
-            <Link href={`/learn/${subject.slug}`} className="hover:text-neutral-900 dark:hover:text-white transition-colors">{subject.shortTitle}</Link>
-            <span className="text-neutral-300 dark:text-neutral-700">/</span>
-            <span className="text-neutral-900 dark:text-neutral-100 font-bold truncate max-w-[240px]">
+          <nav className="flex items-center gap-2 text-xs font-heading uppercase tracking-[0.08em] text-[#77746D] dark:text-[#A6A299] mb-6" aria-label="Breadcrumb">
+            <Link href="/" className="hover:text-[#252522] dark:hover:text-[#F2EFE9] transition-colors">Home</Link>
+            <span className="text-[#E7E3DB] dark:text-[#2B2924]">/</span>
+            <Link href="/tech-articles" className="hover:text-[#252522] dark:hover:text-[#F2EFE9] transition-colors">Tech Articles</Link>
+            <span className="text-[#E7E3DB] dark:text-[#2B2924]">/</span>
+            <Link href={`/learn/${subject.slug}`} className="hover:text-[#252522] dark:hover:text-[#F2EFE9] transition-colors">{subject.shortTitle}</Link>
+            <span className="text-[#E7E3DB] dark:text-[#2B2924]">/</span>
+            <span className="text-[#252522] dark:text-[#F2EFE9] font-medium truncate max-w-[240px]">
               Chapter {chapter.chapterNumber}
             </span>
           </nav>
 
           <div className="max-w-4xl">
             <div className="flex items-center gap-2.5 mb-3">
-              <span className="w-1.5 h-1.5 bg-blue-600 dark:bg-blue-400" />
-              <span className="text-2xs font-mono uppercase tracking-widest font-bold text-blue-600 dark:text-blue-400">
-                {subject.shortTitle} • Chapter {chapter.chapterNumber}
+              <span className="w-1.5 h-1.5 bg-[#C87550]" />
+              <span className="text-xs font-heading uppercase tracking-[0.08em] font-medium text-[#C87550]">
+                {subject.shortTitle} · Chapter {chapter.chapterNumber}
               </span>
             </div>
 
-            <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-neutral-950 dark:text-white leading-[1.1] mb-5">
+            <h1 className="font-heading text-3xl sm:text-4xl lg:text-[44px] font-semibold tracking-tight text-[#252522] dark:text-[#F2EFE9] leading-[1.15] mb-5">
               {chapter.title}
             </h1>
 
-            <p className="text-base sm:text-lg text-neutral-600 dark:text-neutral-300 leading-relaxed font-normal mb-6">
+            <p className="text-base sm:text-lg text-[#77746D] dark:text-[#A6A299] leading-relaxed font-normal mb-6">
               {renderInlineFormatting(chapter.subtitle)}
             </p>
 
             {/* Meta Strip */}
-            <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-neutral-200/80 dark:border-neutral-800/80 text-xs font-mono text-neutral-500">
-              <span className="px-2.5 py-1 border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 text-neutral-800 dark:text-neutral-200 font-semibold">
+            <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-[#E7E3DB] dark:border-[#2B2924] text-xs font-heading text-[#77746D] dark:text-[#A6A299]">
+              <span className="px-2.5 py-1 border border-[#E7E3DB] dark:border-[#2B2924] bg-[#F8F7F3] dark:bg-[#141412] text-[#252522] dark:text-[#F2EFE9] font-medium">
                 {chapter.difficulty}
               </span>
-              <span>•</span>
+              <span>·</span>
               <span>{chapter.readTime}</span>
-              <span>•</span>
+              <span>·</span>
               <span>Step-by-Step Guide</span>
             </div>
           </div>
@@ -151,8 +151,8 @@ export default function ChapterReadingView({
             </div>
 
             {/* Chapter Summary Box */}
-            <div className="mb-10 p-6 border-l-2 border-blue-600 dark:border-blue-400 bg-blue-50/40 dark:bg-blue-950/20 text-neutral-800 dark:text-neutral-200 text-base leading-relaxed">
-              <span className="text-2xs font-mono uppercase tracking-widest font-bold text-blue-600 dark:text-blue-400 block mb-2">
+            <div className="mb-10 p-6 border-l-2 border-[#C87550] bg-[#EEEAE2]/60 dark:bg-[#1B1A17] text-[#252522] dark:text-[#F2EFE9] text-base leading-relaxed">
+              <span className="text-xs font-heading uppercase tracking-[0.08em] font-medium text-[#C87550] block mb-2">
                 What This Chapter Covers
               </span>
               <p>{renderInlineFormatting(chapter.summary)}</p>
@@ -162,7 +162,7 @@ export default function ChapterReadingView({
             <div className="space-y-14">
               {chapter.sections.map((section) => (
                 <section key={section.id} id={section.id} className="scroll-mt-24 space-y-5">
-                  <h2 className="font-serif text-2xl sm:text-3xl font-bold text-neutral-950 dark:text-white tracking-tight pb-3 border-b border-neutral-200 dark:border-neutral-800">
+                  <h2 className="font-heading text-2xl sm:text-[28px] font-medium text-[#252522] dark:text-[#F2EFE9] tracking-tight pb-3 border-b border-[#E7E3DB] dark:border-[#2B2924]">
                     {renderInlineFormatting(section.heading)}
                   </h2>
 
@@ -170,17 +170,17 @@ export default function ChapterReadingView({
 
                   {/* Visual Concept Diagram */}
                   {section.diagram && (
-                    <figure className="my-8 border border-neutral-200/90 dark:border-neutral-800/80 bg-neutral-50 dark:bg-[#0D1017] overflow-hidden">
+                    <figure className="my-8 border border-[#E7E3DB] dark:border-[#2B2924] bg-[#F8F7F3] dark:bg-[#1B1A17] overflow-hidden">
                       {section.diagram.title && (
-                        <div className="px-4 py-2.5 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#11141E] text-xs font-mono font-bold uppercase tracking-wider text-neutral-700 dark:text-neutral-300">
+                        <div className="px-4 py-2.5 border-b border-[#E7E3DB] dark:border-[#2B2924] bg-[#FFFFFF] dark:bg-[#141412] text-xs font-mono font-medium uppercase tracking-wider text-[#77746D] dark:text-[#A6A299]">
                           {section.diagram.title}
                         </div>
                       )}
-                      <pre className="p-4 sm:p-5 overflow-x-auto text-xs sm:text-sm font-mono leading-relaxed text-neutral-800 dark:text-neutral-200">
+                      <pre className="p-4 sm:p-5 overflow-x-auto text-xs sm:text-sm font-mono leading-relaxed text-[#252522] dark:text-[#F2EFE9]">
                         {section.diagram.content}
                       </pre>
                       {section.diagram.caption && (
-                        <figcaption className="px-4 py-2 border-t border-neutral-200/80 dark:border-neutral-800/80 text-xs text-neutral-500 dark:text-neutral-400">
+                        <figcaption className="px-4 py-2 border-t border-[#E7E3DB] dark:border-[#2B2924] text-xs text-[#77746D] dark:text-[#A6A299]">
                           {renderInlineFormatting(section.diagram.caption)}
                         </figcaption>
                       )}
@@ -189,27 +189,27 @@ export default function ChapterReadingView({
 
                   {/* Formatted Comparison Table */}
                   {section.table && (
-                    <div className="my-8 overflow-x-auto border border-neutral-200/90 dark:border-neutral-800/80">
+                    <div className="my-8 overflow-x-auto border border-[#E7E3DB] dark:border-[#2B2924]">
                       {section.table.title && (
-                        <div className="px-4 py-3 bg-neutral-50 dark:bg-neutral-900 border-b border-neutral-200 dark:border-neutral-800 font-serif font-bold text-sm text-neutral-900 dark:text-white">
+                        <div className="px-4 py-3 bg-[#EEEAE2]/60 dark:bg-[#24221E] border-b border-[#E7E3DB] dark:border-[#2B2924] font-heading font-medium text-sm text-[#252522] dark:text-[#F2EFE9]">
                           {renderInlineFormatting(section.table.title)}
                         </div>
                       )}
-                      <table className="min-w-full divide-y divide-neutral-200 dark:divide-neutral-800 text-left text-xs sm:text-sm">
-                        <thead className="bg-neutral-100/70 dark:bg-neutral-800/60 font-mono text-2xs uppercase tracking-wider text-neutral-600 dark:text-neutral-300">
+                      <table className="min-w-full divide-y divide-[#E7E3DB] dark:divide-[#2B2924] text-left text-xs sm:text-sm">
+                        <thead className="bg-[#EEEAE2]/40 dark:bg-[#24221E]/60 font-heading text-xs uppercase tracking-wider text-[#77746D] dark:text-[#A6A299]">
                           <tr>
                             {section.table.headers.map((h, i) => (
-                              <th key={i} className="px-4 py-3 font-semibold">
+                              <th key={i} className="px-4 py-3 font-medium">
                                 {h}
                               </th>
                             ))}
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800 bg-white dark:bg-[#11141E]">
+                        <tbody className="divide-y divide-[#E7E3DB] dark:divide-[#2B2924] bg-[#FFFFFF] dark:bg-[#1B1A17]">
                           {section.table.rows.map((row, rIdx) => (
-                            <tr key={rIdx} className="hover:bg-neutral-50/60 dark:hover:bg-neutral-900/40 transition-colors">
+                            <tr key={rIdx} className="hover:bg-[#F8F7F3] dark:hover:bg-[#141412]/50 transition-colors">
                               {row.map((cell, cIdx) => (
-                                <td key={cIdx} className="px-4 py-3 text-neutral-700 dark:text-neutral-300 align-top leading-relaxed">
+                                <td key={cIdx} className="px-4 py-3 text-[#252522]/90 dark:text-[#F2EFE9]/90 align-top leading-relaxed">
                                   {renderInlineFormatting(cell)}
                                 </td>
                               ))}
@@ -237,11 +237,11 @@ export default function ChapterReadingView({
 
                   {/* Callout Box */}
                   {section.callout && (
-                    <div className="my-8 p-5 border-l-2 border-blue-600 dark:border-blue-400 bg-blue-50/40 dark:bg-blue-950/20">
-                      <span className="text-2xs font-mono uppercase tracking-widest font-bold text-blue-600 dark:text-blue-400 block mb-1">
+                    <div className="my-8 p-5 border-l-2 border-[#C87550] bg-[#EEEAE2]/60 dark:bg-[#1B1A17]">
+                      <span className="text-xs font-heading uppercase tracking-[0.08em] font-medium text-[#C87550] block mb-1">
                         {renderInlineFormatting(section.callout.title)}
                       </span>
-                      <p className="text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed font-sans">
+                      <p className="text-sm text-[#252522] dark:text-[#F2EFE9] leading-relaxed font-sans">
                         {renderInlineFormatting(section.callout.text)}
                       </p>
                     </div>
@@ -249,14 +249,14 @@ export default function ChapterReadingView({
 
                   {/* Quick Revision Takeaways */}
                   {section.keyTakeaways && section.keyTakeaways.length > 0 && (
-                    <div className="my-8 p-5 border border-neutral-200/90 dark:border-neutral-800/80 bg-neutral-50/70 dark:bg-[#11141E]">
-                      <span className="text-2xs font-mono uppercase tracking-widest font-bold text-neutral-700 dark:text-neutral-300 block mb-3">
+                    <div className="my-8 p-5 border border-[#E7E3DB] dark:border-[#2B2924] bg-[#FFFFFF] dark:bg-[#1B1A17]">
+                      <span className="text-xs font-heading uppercase tracking-[0.08em] font-medium text-[#77746D] dark:text-[#A6A299] block mb-3">
                         Quick Review Notes
                       </span>
-                      <ul className="space-y-2 text-sm text-neutral-700 dark:text-neutral-300">
+                      <ul className="space-y-2 text-sm text-[#252522]/90 dark:text-[#F2EFE9]/90">
                         {section.keyTakeaways.map((item, kIdx) => (
                           <li key={kIdx} className="flex items-start gap-2.5">
-                            <span className="text-blue-600 dark:text-blue-400 font-mono text-xs mt-1">✓</span>
+                            <span className="text-[#C87550] text-xs mt-1">•</span>
                             <span>{renderInlineFormatting(item)}</span>
                           </li>
                         ))}
@@ -268,21 +268,21 @@ export default function ChapterReadingView({
             </div>
 
             {/* Chapter Navigation Controls (Previous & Next) */}
-            <div className="mt-16 pt-8 border-t border-neutral-200 dark:border-neutral-800 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="mt-16 pt-8 border-t border-[#E7E3DB] dark:border-[#2B2924] grid grid-cols-1 sm:grid-cols-2 gap-4">
               {prevChapter ? (
                 <Link
                   href={`/learn/${subject.slug}/${prevChapter.slug}`}
-                  className="p-5 border border-neutral-200/90 dark:border-neutral-800/80 bg-white dark:bg-[#11141E] hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors group flex flex-col justify-between"
+                  className="p-5 border border-[#E7E3DB] dark:border-[#2B2924] bg-[#FFFFFF] dark:bg-[#1B1A17] hover:border-[#C87550] transition-colors group flex flex-col justify-between"
                 >
-                  <span className="text-2xs font-mono text-neutral-400 block mb-1">
+                  <span className="text-[11px] font-heading uppercase tracking-[0.08em] text-[#77746D] block mb-1">
                     &larr; Previous Chapter {prevChapter.chapterNumber}
                   </span>
-                  <span className="font-serif text-base font-bold text-neutral-950 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                  <span className="font-heading text-base font-medium text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] transition-colors">
                     {prevChapter.title}
                   </span>
                 </Link>
               ) : (
-                <div className="p-5 border border-dashed border-neutral-200 dark:border-neutral-800 text-xs font-mono text-neutral-400 flex items-center">
+                <div className="p-5 border border-dashed border-[#E7E3DB] dark:border-[#2B2924] text-xs font-heading text-[#77746D] flex items-center">
                   Start of Syllabus ({subject.shortTitle})
                 </div>
               )}
@@ -290,24 +290,24 @@ export default function ChapterReadingView({
               {nextChapter ? (
                 <Link
                   href={`/learn/${subject.slug}/${nextChapter.slug}`}
-                  className="p-5 border border-neutral-200/90 dark:border-neutral-800/80 bg-white dark:bg-[#11141E] hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors group flex flex-col justify-between text-left sm:text-right"
+                  className="p-5 border border-[#E7E3DB] dark:border-[#2B2924] bg-[#FFFFFF] dark:bg-[#1B1A17] hover:border-[#C87550] transition-colors group flex flex-col justify-between text-left sm:text-right"
                 >
-                  <span className="text-2xs font-mono text-neutral-400 block mb-1">
+                  <span className="text-[11px] font-heading uppercase tracking-[0.08em] text-[#77746D] block mb-1">
                     Next Chapter {nextChapter.chapterNumber} &rarr;
                   </span>
-                  <span className="font-serif text-base font-bold text-neutral-950 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                  <span className="font-heading text-base font-medium text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] transition-colors">
                     {nextChapter.title}
                   </span>
                 </Link>
               ) : (
                 <Link
                   href={`/learn/${subject.slug}`}
-                  className="p-5 border border-neutral-200/90 dark:border-neutral-800/80 bg-white dark:bg-[#11141E] hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors group flex flex-col justify-between text-left sm:text-right"
+                  className="p-5 border border-[#E7E3DB] dark:border-[#2B2924] bg-[#FFFFFF] dark:bg-[#1B1A17] hover:border-[#C87550] transition-colors group flex flex-col justify-between text-left sm:text-right"
                 >
-                  <span className="text-2xs font-mono text-neutral-400 block mb-1">
+                  <span className="text-[11px] font-heading uppercase tracking-[0.08em] text-[#77746D] block mb-1">
                     Syllabus Completed &rarr;
                   </span>
-                  <span className="font-serif text-base font-bold text-neutral-950 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                  <span className="font-heading text-base font-medium text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] transition-colors">
                     Review {subject.shortTitle} Master Syllabus
                   </span>
                 </Link>
