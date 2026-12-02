@@ -3,6 +3,9 @@ import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import AIHubSubnav from "@/components/ai-hub/AIHubSubnav";
 import Footer from "@/components/layout/Footer";
+import JsonLd, { buildArticleSchema, buildBreadcrumbSchema } from "@/components/seo/JsonLd";
+import { buildPageMetadata } from "@/lib/seo";
+import { siteConfig } from "@/lib/siteConfig";
 import { ChevronRight, ChevronLeft, ExternalLink, Tag, CheckCircle2 } from "lucide-react";
 import { aiTools } from "@/data/aiTools";
 import { Metadata } from "next";
@@ -20,127 +23,51 @@ export async function generateStaticParams() {
   }));
 }
 
+const TOOL_META_OVERRIDES: Record<string, { title: string; description: string }> = {
+  chatgpt: {
+    title: "ChatGPT Review & Guide: Features, Uses, Pros & Cons",
+    description: "Explore ChatGPT's features, real-world use cases, pros and cons, pricing, Projects, Deep Research, coding, writing, research, and beginner tips.",
+  },
+  claude: {
+    title: "Claude Review & Guide: Features, Uses, Pros & Cons",
+    description: "Explore Claude's features, writing, coding, research, document analysis, Projects, Artifacts, pros, cons, pricing and beginner tips.",
+  },
+  gemini: {
+    title: "Gemini Review & Guide: Features, Uses, Pros & Cons",
+    description: "Explore Google Gemini's features, multimodal capabilities, research, Google integrations, Canvas, Gems, pros, cons and beginner tips.",
+  },
+  perplexity: {
+    title: "Perplexity Review & Guide: AI Search, Research, Features & Pros",
+    description: "Learn how Perplexity works, how its AI search and citations work, Deep Research, Pro Search, file analysis, Projects, pricing, use cases, pros and cons.",
+  },
+  canva: {
+    title: "Canva AI Review & Guide: Features, Magic Studio, Uses & Pros",
+    description: "Explore Canva AI, Magic Studio, AI design, image generation, Magic Write, Canva Code, social media workflows, pricing, pros, cons and beginner tips.",
+  },
+  cursor: {
+    title: "Cursor AI Review: Features, Agent Mode, Coding & Beginner Guide",
+    description: "Explore Cursor AI, Agent mode, agentic coding, codebase understanding, debugging, Cloud Agents, real use cases, pros, cons and beginner tips.",
+  },
+  gamma: {
+    title: "Gamma AI Review: Presentations, Websites, Documents & Features",
+    description: "Explore Gamma AI for presentations, documents, websites, social content and visual storytelling. Learn its features, AI Agent, pricing, use cases, pros, cons and beginner tips.",
+  },
+};
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  
-  if (slug === 'chatgpt') {
-    return {
-      title: "ChatGPT Review & Guide: Features, Uses, Pros & Cons",
-      description: "Explore ChatGPT's features, real-world use cases, pros and cons, pricing, Projects, Deep Research, coding, writing, research, and beginner tips.",
-      alternates: {
-        canonical: "https://designthethought.com/ai-hub/tools/chatgpt",
-      },
-      openGraph: {
-        title: "ChatGPT Review & Guide: Features, Uses, Pros & Cons",
-        description: "Explore ChatGPT's features, real-world use cases, pros and cons, pricing, Projects, Deep Research, coding, writing, research, and beginner tips.",
-        url: "https://designthethought.com/ai-hub/tools/chatgpt",
-        type: "article",
-      }
-    };
-  }
-
-  if (slug === 'claude') {
-    return {
-      title: "Claude Review & Guide: Features, Uses, Pros & Cons",
-      description: "Explore Claude's features, writing, coding, research, document analysis, Projects, Artifacts, pros, cons, pricing and beginner tips.",
-      alternates: {
-        canonical: "https://designthethought.com/ai-hub/tools/claude",
-      },
-      openGraph: {
-        title: "Claude Review & Guide: Features, Uses, Pros & Cons",
-        description: "Explore Claude's features, writing, coding, research, document analysis, Projects, Artifacts, pros, cons, pricing and beginner tips.",
-        url: "https://designthethought.com/ai-hub/tools/claude",
-        type: "article",
-      }
-    };
-  }
-
-  if (slug === 'gemini') {
-    return {
-      title: "Gemini Review & Guide: Features, Uses, Pros & Cons",
-      description: "Explore Google Gemini's features, multimodal capabilities, research, Google integrations, Canvas, Gems, pros, cons and beginner tips.",
-      alternates: {
-        canonical: "https://designthethought.com/ai-hub/tools/gemini",
-      },
-      openGraph: {
-        title: "Gemini Review & Guide: Features, Uses, Pros & Cons",
-        description: "Explore Google Gemini's features, multimodal capabilities, research, Google integrations, Canvas, Gems, pros, cons and beginner tips.",
-        url: "https://designthethought.com/ai-hub/tools/gemini",
-        type: "article",
-      }
-    };
-  }
-
-  if (slug === 'perplexity') {
-    return {
-      title: "Perplexity Review & Guide: AI Search, Research, Features & Pros",
-      description: "Learn how Perplexity works, how its AI search and citations work, Deep Research, Pro Search, file analysis, Projects, pricing, use cases, pros and cons.",
-      alternates: {
-        canonical: "https://designthethought.com/ai-hub/tools/perplexity",
-      },
-      openGraph: {
-        title: "Perplexity Review & Guide: AI Search, Research, Features & Pros",
-        description: "Learn how Perplexity works, how its AI search and citations work, Deep Research, Pro Search, file analysis, Projects, pricing, use cases, pros and cons.",
-        url: "https://designthethought.com/ai-hub/tools/perplexity",
-        type: "article",
-      }
-    };
-  }
-
-  if (slug === 'canva') {
-    return {
-      title: "Canva AI Review & Guide: Features, Magic Studio, Uses & Pros",
-      description: "Explore Canva AI, Magic Studio, AI design, image generation, Magic Write, Canva Code, social media workflows, pricing, pros, cons and beginner tips.",
-      alternates: {
-        canonical: "https://designthethought.com/ai-hub/tools/canva",
-      },
-      openGraph: {
-        title: "Canva AI Review & Guide: Features, Magic Studio, Uses & Pros",
-        description: "Explore Canva AI, Magic Studio, AI design, image generation, Magic Write, Canva Code, social media workflows, pricing, pros, cons and beginner tips.",
-        url: "https://designthethought.com/ai-hub/tools/canva",
-        type: "article",
-      }
-    };
-  }
-
-  if (slug === 'cursor') {
-    return {
-      title: "Cursor AI Review: Features, Agent Mode, Coding & Beginner Guide",
-      description: "Explore Cursor AI, Agent mode, agentic coding, codebase understanding, debugging, Cloud Agents, real use cases, pros, cons and beginner tips.",
-      alternates: {
-        canonical: "https://designthethought.com/ai-hub/tools/cursor",
-      },
-      openGraph: {
-        title: "Cursor AI Review: Features, Agent Mode, Coding & Beginner Guide",
-        description: "Explore Cursor AI, Agent mode, agentic coding, codebase understanding, debugging, Cloud Agents, real use cases, pros, cons and beginner tips.",
-        url: "https://designthethought.com/ai-hub/tools/cursor",
-        type: "article",
-      }
-    };
-  }
-
-  if (slug === 'gamma') {
-    return {
-      title: "Gamma AI Review: Presentations, Websites, Documents & Features",
-      description: "Explore Gamma AI for presentations, documents, websites, social content and visual storytelling. Learn its features, AI Agent, pricing, use cases, pros, cons and beginner tips.",
-      alternates: {
-        canonical: "https://designthethought.com/ai-hub/tools/gamma",
-      },
-      openGraph: {
-        title: "Gamma AI Review: Presentations, Websites, Documents & Features",
-        description: "Explore Gamma AI for presentations, documents, websites, social content and visual storytelling. Learn its features, AI Agent, pricing, use cases, pros, cons and beginner tips.",
-        url: "https://designthethought.com/ai-hub/tools/gamma",
-        type: "article",
-      }
-    };
-  }
-
   const tool = aiTools.find(t => t.slug === slug);
   if (!tool) return {};
-  return {
-    title: `${tool.name} | Design The Thought AI Hub`,
-    description: tool.description,
-  };
+
+  const override = TOOL_META_OVERRIDES[slug];
+  return buildPageMetadata({
+    title: override ? override.title : `${tool.name} Review & Guide`,
+    description: override ? override.description : tool.description,
+    path: `/ai-hub/tools/${tool.slug}`,
+    type: "article",
+    publishedTime: "2026-10-01",
+    authors: [siteConfig.name],
+  });
 }
 
 export default async function AIToolPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -151,36 +78,96 @@ export default async function AIToolPage({ params }: { params: Promise<{ slug: s
     notFound();
   }
 
+  const override = TOOL_META_OVERRIDES[slug];
+  const canonicalUrl = `${siteConfig.url}/ai-hub/tools/${tool.slug}`;
+
+  const breadcrumbsSchema = buildBreadcrumbSchema(
+    [
+      { name: "Home", url: "/" },
+      { name: "AI Hub", url: "/ai-hub" },
+      { name: "AI Tools", url: "/ai-hub/tools" },
+      { name: tool.name, url: `/ai-hub/tools/${tool.slug}` },
+    ],
+    siteConfig.url
+  );
+
+  const articleSchema = buildArticleSchema({
+    title: override ? override.title : `${tool.name} Review & Guide`,
+    description: override ? override.description : tool.description,
+    url: canonicalUrl,
+    publishedAt: "2026-10-01",
+    authorName: siteConfig.name,
+    category: tool.category,
+    siteName: siteConfig.name,
+    siteUrl: siteConfig.url,
+  });
+
   if (slug === 'chatgpt') {
-    return <ChatGPTReviewPage />;
+    return (
+      <>
+        <JsonLd data={[breadcrumbsSchema, articleSchema]} />
+        <ChatGPTReviewPage />
+      </>
+    );
   }
 
   if (slug === 'claude') {
-    return <ClaudeReviewPage />;
+    return (
+      <>
+        <JsonLd data={[breadcrumbsSchema, articleSchema]} />
+        <ClaudeReviewPage />
+      </>
+    );
   }
 
   if (slug === 'gemini') {
-    return <GeminiReviewPage />;
+    return (
+      <>
+        <JsonLd data={[breadcrumbsSchema, articleSchema]} />
+        <GeminiReviewPage />
+      </>
+    );
   }
 
   if (slug === 'perplexity') {
-    return <PerplexityReviewPage />;
+    return (
+      <>
+        <JsonLd data={[breadcrumbsSchema, articleSchema]} />
+        <PerplexityReviewPage />
+      </>
+    );
   }
 
   if (slug === 'canva') {
-    return <CanvaReviewPage />;
+    return (
+      <>
+        <JsonLd data={[breadcrumbsSchema, articleSchema]} />
+        <CanvaReviewPage />
+      </>
+    );
   }
 
   if (slug === 'cursor') {
-    return <CursorReviewPage />;
+    return (
+      <>
+        <JsonLd data={[breadcrumbsSchema, articleSchema]} />
+        <CursorReviewPage />
+      </>
+    );
   }
 
   if (slug === 'gamma') {
-    return <GammaReviewPage />;
+    return (
+      <>
+        <JsonLd data={[breadcrumbsSchema, articleSchema]} />
+        <GammaReviewPage />
+      </>
+    );
   }
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F8F7F3] dark:bg-[#141412] text-[#111827] dark:text-[#F9FAFB] transition-colors">
+      <JsonLd data={[breadcrumbsSchema, articleSchema]} />
       <Navbar />
       <AIHubSubnav />
       <main className="flex-1">

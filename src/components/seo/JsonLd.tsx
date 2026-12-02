@@ -1,4 +1,5 @@
 import React from "react";
+import { toIsoDate } from "@/lib/seo";
 
 interface JsonLdProps {
   data: Record<string, unknown> | Array<Record<string, unknown>>;
@@ -24,17 +25,19 @@ export function buildWebSiteSchema(siteUrl: string, siteName: string, descriptio
         "@id": `${siteUrl}/#website`,
         url: siteUrl,
         name: siteName,
-        description: description,
+        description,
         publisher: {
           "@id": `${siteUrl}/#organization`,
         },
-        inLanguage: "en-US",
+        inLanguage: "en",
       },
       {
         "@type": "Organization",
         "@id": `${siteUrl}/#organization`,
         name: siteName,
         url: siteUrl,
+        description,
+        email: "editor@designthethought.com",
         logo: {
           "@type": "ImageObject",
           "@id": `${siteUrl}/#logo`,
@@ -47,10 +50,6 @@ export function buildWebSiteSchema(siteUrl: string, siteName: string, descriptio
         image: {
           "@id": `${siteUrl}/#logo`,
         },
-        sameAs: [
-          "https://twitter.com/designthethought",
-          "https://github.com/designthethought",
-        ],
       },
     ],
   };
@@ -89,6 +88,7 @@ export function buildArticleSchema({
   siteName,
   siteUrl,
   imageUrl,
+  isPersonAuthor = false,
 }: {
   title: string;
   description: string;
@@ -101,7 +101,26 @@ export function buildArticleSchema({
   siteName: string;
   siteUrl: string;
   imageUrl?: string;
+  isPersonAuthor?: boolean;
 }) {
+  const isoPublished = toIsoDate(publishedAt);
+  const isoModified = toIsoDate(modifiedAt || publishedAt, isoPublished);
+
+  const isEditorialDesk = !isPersonAuthor || authorName === siteName;
+  const authorSchema = isEditorialDesk
+    ? {
+        "@type": "Organization",
+        "@id": `${siteUrl}/#organization`,
+        name: siteName,
+        url: siteUrl,
+      }
+    : {
+        "@type": "Person",
+        name: authorName,
+        jobTitle: authorRole || "Author",
+        url: `${siteUrl}/about`,
+      };
+
   return {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -110,18 +129,13 @@ export function buildArticleSchema({
       "@id": url,
     },
     headline: title,
-    description: description,
+    description,
     image: imageUrl || `${siteUrl}/opengraph-image`,
-    datePublished: publishedAt,
-    dateModified: modifiedAt || publishedAt,
+    datePublished: isoPublished,
+    dateModified: isoModified,
     articleSection: category,
-    inLanguage: "en-US",
-    author: {
-      "@type": "Person",
-      name: authorName,
-      jobTitle: authorRole || "Editorial Staff",
-      url: `${siteUrl}/about`,
-    },
+    inLanguage: "en",
+    author: authorSchema,
     publisher: {
       "@type": "Organization",
       "@id": `${siteUrl}/#organization`,

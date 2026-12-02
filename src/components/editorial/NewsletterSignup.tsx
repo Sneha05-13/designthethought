@@ -43,24 +43,24 @@ export default function NewsletterSignup() {
       className="py-16 sm:py-20 bg-[#EEEAE2]/70 dark:bg-[#1B1A17] border-t border-[#E7E3DB] dark:border-[#2B2924] scroll-mt-24 transition-colors"
     >
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <span className="font-heading text-xs uppercase tracking-[0.08em] font-medium text-[#C87550] block mb-2.5">
+        <span className="font-heading text-xs uppercase tracking-[0.08em] font-semibold text-[#C87550] block mb-2.5">
           Weekly Reading Notes
         </span>
 
-        <h2 className="font-heading text-2xl sm:text-3xl lg:text-[36px] font-medium text-[#252522] dark:text-[#F2EFE9] tracking-tight mb-3">
+        <h2 className="font-heading text-2xl sm:text-3xl lg:text-[36px] font-bold text-[#252522] dark:text-[#F2EFE9] tracking-tight mb-3">
           Stay Curious. Read Along Weekly.
         </h2>
 
-        <p className="text-base text-[#77746D] dark:text-[#A6A299] max-w-xl mx-auto mb-7 leading-relaxed">
+        <p className="text-base text-[#5E5B54] dark:text-[#B5B1A8] max-w-xl mx-auto mb-7 leading-[1.65]">
           Get thoughtful essays on technology, science discoveries, AI tools, and practical learning guides sent directly to your inbox.
         </p>
 
         {status === "success" ? (
           <div className="p-6 border border-[#E7E3DB] dark:border-[#2B2924] bg-[#FFFFFF] dark:bg-[#141412] text-[#252522] dark:text-[#F2EFE9] max-w-md mx-auto">
-            <span className="font-heading text-xs uppercase tracking-[0.08em] text-[#C87550] font-medium block mb-1.5">
+            <span className="font-heading text-xs uppercase tracking-[0.08em] text-[#C87550] font-semibold block mb-1.5">
               Subscribed
             </span>
-            <p className="text-sm text-[#77746D] dark:text-[#A6A299]">
+            <p className="text-sm text-[#5E5B54] dark:text-[#B5B1A8]">
               Thanks for joining Design The Thought. Look out for our next issue.
             </p>
           </div>

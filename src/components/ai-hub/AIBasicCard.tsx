@@ -34,18 +34,18 @@ export default function AIBasicCard({ title, description, slug, readTime, iconNa
         <div className="w-10 h-10 rounded-[4px] bg-[#EEEAE2] dark:bg-[#24221E] border border-[#E7E3DB] dark:border-[#2B2924] flex items-center justify-center">
           {getIcon()}
         </div>
-        <span className="flex items-center gap-1 text-xs font-heading text-[#77746D] dark:text-[#A6A299]">
+        <span className="flex items-center gap-1 text-xs font-heading font-medium text-[#5E5B54] dark:text-[#B5B1A8]">
           <Clock className="w-3 h-3" /> {readTime}
         </span>
       </div>
 
-      <h3 className="font-heading text-xl font-medium text-[#252522] dark:text-[#F2EFE9] mb-2 group-hover:text-[#C87550] transition-colors">
+      <h3 className="font-heading text-xl font-semibold text-[#252522] dark:text-[#F2EFE9] mb-2 group-hover:text-[#C87550] transition-colors">
         {title}
       </h3>
-      <p className="text-[#77746D] dark:text-[#A6A299] text-sm leading-relaxed mb-6 flex-1">
+      <p className="text-[#5E5B54] dark:text-[#B5B1A8] text-sm leading-[1.65] mb-6 flex-1">
         {description}
       </p>
-      <div className="pt-3 border-t border-[#E7E3DB] dark:border-[#2B2924] inline-flex items-center gap-1.5 font-heading text-xs font-medium text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] mt-auto">
+      <div className="pt-3 border-t border-[#E7E3DB] dark:border-[#2B2924] inline-flex items-center gap-1.5 font-heading text-xs font-semibold text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] mt-auto">
         Read Topic <ArrowRight className="w-3.5 h-3.5" />
       </div>
     </Link>

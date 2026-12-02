@@ -3,8 +3,9 @@ import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import AIHubSubnav from "@/components/ai-hub/AIHubSubnav";
 import Footer from "@/components/layout/Footer";
-import JsonLd, { buildBreadcrumbSchema } from "@/components/seo/JsonLd";
-import { ChevronRight, ChevronLeft, Clock, Calendar, Wrench, AlertCircle, Lightbulb, TrendingUp, XCircle, Rocket } from "lucide-react";
+import JsonLd, { buildArticleSchema, buildBreadcrumbSchema } from "@/components/seo/JsonLd";
+import { buildPageMetadata } from "@/lib/seo";
+import { ChevronRight, ChevronLeft, Clock, Calendar, Wrench, AlertCircle, Lightbulb, TrendingUp, Rocket } from "lucide-react";
 import { aiExperiences } from "@/data/aiExperiences";
 import { siteConfig } from "@/lib/siteConfig";
 import { Metadata } from "next";
@@ -19,21 +20,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const experience = aiExperiences.find(e => e.slug === slug);
   if (!experience) return {};
-  const url = `${siteConfig.url}/ai-hub/experiences/${experience.slug}`;
-  return {
+  return buildPageMetadata({
     title: experience.title,
     description: experience.description,
-    alternates: {
-      canonical: url,
-    },
-    openGraph: {
-      title: `${experience.title} | ${siteConfig.name} AI Hub`,
-      description: experience.description,
-      url,
-      siteName: siteConfig.name,
-      type: "article",
-    },
-  };
+    path: `/ai-hub/experiences/${experience.slug}`,
+    type: "article",
+    publishedTime: experience.date,
+    authors: [siteConfig.name],
+  });
 }
 
 export default async function AIExperienceArticlePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -56,9 +50,20 @@ export default async function AIExperienceArticlePage({ params }: { params: Prom
     siteConfig.url
   );
 
+  const articleSchema = buildArticleSchema({
+    title: exp.title,
+    description: exp.description,
+    url: `${siteConfig.url}/ai-hub/experiences/${exp.slug}`,
+    publishedAt: exp.date,
+    authorName: siteConfig.name,
+    category: exp.category,
+    siteName: siteConfig.name,
+    siteUrl: siteConfig.url,
+  });
+
   return (
     <div className="min-h-screen flex flex-col bg-[#F8F7F3] dark:bg-[#141412] text-[#111827] dark:text-[#F9FAFB] transition-colors">
-      <JsonLd data={breadcrumbsSchema} />
+      <JsonLd data={[breadcrumbsSchema, articleSchema]} />
       <Navbar />
       <AIHubSubnav />
       <main className="flex-1">

@@ -7,6 +7,8 @@ import Footer from "@/components/layout/Footer";
 import ArticleCard from "@/components/editorial/ArticleCard";
 import NewsletterSignup from "@/components/editorial/NewsletterSignup";
 import JsonLd, { buildArticleSchema, buildBreadcrumbSchema } from "@/components/seo/JsonLd";
+import TopicClusterLinks from "@/components/seo/TopicClusterLinks";
+import { buildPageMetadata } from "@/lib/seo";
 import { renderInlineFormatting } from "@/components/learn/RichText";
 import {
   editorialArticles,
@@ -29,40 +31,17 @@ export async function generateMetadata({
   const article = getArticleBySlug(slug);
   if (!article) return {};
 
-  const url = `${siteConfig.url}/articles/${article.slug}`;
-  const ogImageUrl = `${siteConfig.url}/opengraph-image`;
+  const description = article.subtitle || article.excerpt;
 
-  return {
+  return buildPageMetadata({
     title: article.title,
-    description: article.subtitle || article.excerpt,
-    alternates: {
-      canonical: url,
-    },
-    openGraph: {
-      title: `${article.title} | ${siteConfig.name}`,
-      description: article.subtitle || article.excerpt,
-      url,
-      type: "article",
-      publishedTime: article.publishedDate,
-      authors: [article.author.name],
-      siteName: siteConfig.name,
-      images: [
-        {
-          url: ogImageUrl,
-          width: 1200,
-          height: 630,
-          alt: article.title,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: article.title,
-      description: article.subtitle || article.excerpt,
-      creator: siteConfig.twitterHandle,
-      images: [ogImageUrl],
-    },
-  };
+    description,
+    path: `/articles/${article.slug}`,
+    type: "article",
+    publishedTime: article.publishedDate,
+    authors: [article.author.name],
+    imageAlt: article.coverAlt || article.title,
+  });
 }
 
 function renderFormattedText(text: string): React.ReactNode {
@@ -123,45 +102,45 @@ export default async function ArticleDetailPage({
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
 
             {/* Breadcrumb Navigation */}
-            <nav className="flex items-center gap-2 text-xs font-heading tracking-[0.08em] uppercase text-[#77746D] dark:text-[#A6A299] mb-6" aria-label="Breadcrumb">
+            <nav className="flex items-center gap-2 text-xs font-heading tracking-[0.08em] uppercase font-medium text-[#5E5B54] dark:text-[#B5B1A8] mb-6" aria-label="Breadcrumb">
               <Link href="/" className="hover:text-[#252522] dark:hover:text-[#F2EFE9] transition-colors">Home</Link>
               <span className="text-[#E7E3DB] dark:text-[#2B2924]">/</span>
               <Link href={`/${article.categorySlug}`} className="hover:text-[#252522] dark:hover:text-[#F2EFE9] transition-colors">
                 {article.category}
               </Link>
               <span className="text-[#E7E3DB] dark:text-[#2B2924]">/</span>
-              <span className="text-[#77746D] dark:text-[#A6A299] truncate max-w-[200px]">{article.title}</span>
+              <span className="text-[#5E5B54] dark:text-[#B5B1A8] truncate max-w-[200px]">{article.title}</span>
             </nav>
 
             {/* Category Badge */}
             <div className="mb-4">
               <Link
                 href={`/${article.categorySlug}`}
-                className="inline-block text-[11px] font-heading uppercase tracking-[0.1em] font-medium px-2.5 py-1 bg-[#EEEAE2] dark:bg-[#24221E] text-[#C87550] border border-[#E7E3DB] dark:border-[#2B2924] hover:border-[#C87550] transition-colors"
+                className="inline-block text-[11px] font-heading uppercase tracking-[0.1em] font-semibold px-2.5 py-1 bg-[#EEEAE2] dark:bg-[#24221E] text-[#C87550] border border-[#E7E3DB] dark:border-[#2B2924] hover:border-[#C87550] transition-colors"
               >
                 {article.category}
               </Link>
             </div>
 
             {/* Main Title */}
-            <h1 className="font-heading text-3xl sm:text-4xl lg:text-[44px] font-semibold tracking-tight text-[#252522] dark:text-[#F2EFE9] leading-[1.15] mb-5">
+            <h1 className="font-heading text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-tight text-[#252522] dark:text-[#F2EFE9] leading-[1.15] mb-5">
               {article.title}
             </h1>
 
             {/* Subtitle / Excerpt */}
-            <p className="text-lg sm:text-xl text-[#77746D] dark:text-[#A6A299] leading-relaxed mb-8 max-w-3xl">
+            <p className="text-lg sm:text-xl text-[#5E5B54] dark:text-[#B5B1A8] leading-[1.65] mb-8 max-w-3xl">
               {article.subtitle}
             </p>
 
             {/* Metadata Bar */}
-            <div className="pt-6 border-t border-[#E7E3DB] dark:border-[#2B2924] flex flex-wrap items-center justify-between gap-4 text-xs text-[#77746D] dark:text-[#A6A299]">
+            <div className="pt-6 border-t border-[#E7E3DB] dark:border-[#2B2924] flex flex-wrap items-center justify-between gap-4 text-xs text-[#5E5B54] dark:text-[#B5B1A8]">
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-full bg-[#252522] dark:bg-[#F2EFE9] text-[#F8F7F3] dark:text-[#141412] font-heading font-semibold flex items-center justify-center text-sm">
                   {article.author.name.charAt(0)}
                 </div>
                 <div>
-                  <p className="font-heading font-medium text-[#252522] dark:text-[#F2EFE9] text-sm">{article.author.name}</p>
-                  <p className="text-[#77746D] dark:text-[#A6A299] text-xs">{article.author.role}</p>
+                  <p className="font-heading font-semibold text-[#252522] dark:text-[#F2EFE9] text-sm">{article.author.name}</p>
+                  <p className="text-[#5E5B54] dark:text-[#B5B1A8] text-xs">{article.author.role}</p>
                 </div>
               </div>
 
@@ -181,7 +160,7 @@ export default async function ArticleDetailPage({
           {/* Table of Contents */}
           {article.sections.length > 1 && (
             <div className="mb-12 p-6 bg-[#FFFFFF] dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-[#2B2924]">
-              <h2 className="text-xs font-heading uppercase tracking-[0.08em] font-medium text-[#77746D] dark:text-[#A6A299] mb-4 pb-2 border-b border-[#E7E3DB] dark:border-[#2B2924]">
+              <h2 className="text-xs font-heading uppercase tracking-[0.08em] font-semibold text-[#5E5B54] dark:text-[#B5B1A8] mb-4 pb-2 border-b border-[#E7E3DB] dark:border-[#2B2924]">
                 In This Article
               </h2>
               <ol className="space-y-2.5 text-sm">
@@ -189,9 +168,9 @@ export default async function ArticleDetailPage({
                   <li key={section.id}>
                     <a
                       href={`#${section.id}`}
-                      className="group flex items-start gap-3 text-[#252522] dark:text-[#F2EFE9] hover:text-[#C87550] transition-colors"
+                      className="group flex items-start gap-3 text-[#252522] dark:text-[#F2EFE9] hover:text-[#C87550] transition-colors font-medium"
                     >
-                      <span className="font-heading text-xs text-[#C87550] font-medium pt-0.5">
+                      <span className="font-heading text-xs text-[#C87550] font-semibold pt-0.5">
                         {String(idx + 1).padStart(2, "0")}
                       </span>
                       <span className="leading-snug underline-offset-4 group-hover:underline">
@@ -209,12 +188,12 @@ export default async function ArticleDetailPage({
             {article.sections.map((section) => (
               <section key={section.id} id={section.id} className="mb-12 scroll-mt-24">
 
-                <h2 className="font-heading text-2xl sm:text-[28px] font-medium text-[#252522] dark:text-[#F2EFE9] tracking-tight mb-5 pb-3 border-b border-[#E7E3DB] dark:border-[#2B2924]">
+                <h2 className="font-heading text-2xl sm:text-[28px] font-bold text-[#252522] dark:text-[#F2EFE9] tracking-tight mb-5 pb-3 border-b border-[#E7E3DB] dark:border-[#2B2924]">
                   {section.heading}
                 </h2>
 
                 {section.body.map((p, pIdx) => (
-                  <p key={pIdx} className="text-[#252522]/90 dark:text-[#F2EFE9]/90 text-base sm:text-[17px] leading-[1.75] font-normal mb-5">
+                  <p key={pIdx} className="text-[#252522]/95 dark:text-[#F2EFE9]/95 text-base sm:text-[17px] leading-[1.75] font-normal mb-5">
                     {renderFormattedText(p)}
                   </p>
                 ))}
@@ -264,18 +243,18 @@ export default async function ArticleDetailPage({
                   <div className="space-y-8 my-8">
                     {section.subsections.map((sub, sIdx) => (
                       <div key={sIdx} className="space-y-4">
-                        <h3 className="font-heading text-xl sm:text-[24px] font-medium text-[#252522] dark:text-[#F2EFE9] tracking-tight">
+                        <h3 className="font-heading text-xl sm:text-[24px] font-semibold text-[#252522] dark:text-[#F2EFE9] tracking-tight">
                           {sub.heading}
                         </h3>
                         {sub.body.map((p, pIdx) => (
-                          <p key={pIdx} className="text-[#252522]/90 dark:text-[#F2EFE9]/90 text-base sm:text-[17px] leading-[1.75] font-normal mb-4">
+                          <p key={pIdx} className="text-[#252522]/95 dark:text-[#F2EFE9]/95 text-base sm:text-[17px] leading-[1.75] font-normal mb-4">
                             {renderFormattedText(p)}
                           </p>
                         ))}
                         {sub.list && (
                           <ul className="my-4 space-y-2.5 bg-[#FFFFFF] dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-[#2B2924] p-5 list-none">
                             {sub.list.map((item, lIdx) => (
-                              <li key={lIdx} className="text-[#252522]/90 dark:text-[#F2EFE9]/90 text-sm leading-relaxed flex items-start gap-2.5">
+                              <li key={lIdx} className="text-[#252522]/95 dark:text-[#F2EFE9]/95 text-sm leading-[1.65] flex items-start gap-2.5">
                                 <span className="text-[#C87550] text-xs mt-1">•</span>
                                 <span>{renderFormattedText(item)}</span>
                               </li>
@@ -288,17 +267,17 @@ export default async function ArticleDetailPage({
                 )}
 
                 {section.quote && (
-                  <blockquote className="my-8 pl-6 border-l-2 border-[#C87550] font-heading text-xl sm:text-2xl font-medium text-[#252522] dark:text-[#F2EFE9] leading-snug">
+                  <blockquote className="my-8 pl-6 border-l-2 border-[#C87550] font-heading text-xl sm:text-2xl font-semibold text-[#252522] dark:text-[#F2EFE9] leading-snug">
                     &ldquo;{section.quote}&rdquo;
                   </blockquote>
                 )}
 
                 {section.callout && (
                   <div className="my-8 p-6 bg-[#EEEAE2]/60 dark:bg-[#1B1A17] border-l-2 border-[#C87550] border-r border-t border-b border-[#E7E3DB] dark:border-[#2B2924]">
-                    <h3 className="text-xs font-heading uppercase tracking-[0.08em] font-medium text-[#C87550] mb-2">
+                    <h3 className="text-xs font-heading uppercase tracking-[0.08em] font-semibold text-[#C87550] mb-2">
                       {section.callout.title}
                     </h3>
-                    <p className="text-sm sm:text-base text-[#252522]/90 dark:text-[#F2EFE9]/90 leading-relaxed mb-0">
+                    <p className="text-sm sm:text-base text-[#252522]/95 dark:text-[#F2EFE9]/95 leading-[1.7] mb-0">
                       {renderFormattedText(section.callout.text)}
                     </p>
                   </div>
@@ -397,6 +376,9 @@ export default async function ArticleDetailPage({
             </div>
           </section>
         )}
+
+        {/* Topic Cluster Connections */}
+        <TopicClusterLinks currentPath={`/articles/${article.slug}`} />
 
         <NewsletterSignup />
 

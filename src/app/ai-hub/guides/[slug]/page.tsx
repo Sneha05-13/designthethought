@@ -3,7 +3,9 @@ import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import AIHubSubnav from "@/components/ai-hub/AIHubSubnav";
 import Footer from "@/components/layout/Footer";
-import JsonLd, { buildBreadcrumbSchema } from "@/components/seo/JsonLd";
+import JsonLd, { buildArticleSchema, buildBreadcrumbSchema } from "@/components/seo/JsonLd";
+import TopicClusterLinks from "@/components/seo/TopicClusterLinks";
+import { buildPageMetadata } from "@/lib/seo";
 import { ChevronRight, ChevronLeft, Clock } from "lucide-react";
 import { guides } from "@/data/guides";
 import { siteConfig } from "@/lib/siteConfig";
@@ -19,21 +21,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const guide = guides.find(g => g.slug === slug);
   if (!guide) return {};
-  const url = `${siteConfig.url}/ai-hub/guides/${guide.slug}`;
-  return {
+  return buildPageMetadata({
     title: guide.title,
     description: guide.description,
-    alternates: {
-      canonical: url,
-    },
-    openGraph: {
-      title: `${guide.title} | ${siteConfig.name} AI Hub`,
-      description: guide.description,
-      url,
-      siteName: siteConfig.name,
-      type: "article",
-    },
-  };
+    path: `/ai-hub/guides/${guide.slug}`,
+    type: "article",
+    publishedTime: "2026-10-01",
+    authors: [siteConfig.name],
+  });
 }
 
 const GuideContent = ({ slug }: { slug: string }) => {
@@ -251,9 +246,20 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
     siteConfig.url
   );
 
+  const articleSchema = buildArticleSchema({
+    title: guide.title,
+    description: guide.description,
+    url: `${siteConfig.url}/ai-hub/guides/${guide.slug}`,
+    publishedAt: "2026-10-01",
+    authorName: siteConfig.name,
+    category: guide.category,
+    siteName: siteConfig.name,
+    siteUrl: siteConfig.url,
+  });
+
   return (
     <div className="min-h-screen flex flex-col bg-[#F8F7F3] dark:bg-[#141412] text-[#111827] dark:text-[#F9FAFB] transition-colors">
-      <JsonLd data={breadcrumbsSchema} />
+      <JsonLd data={[breadcrumbsSchema, articleSchema]} />
       <Navbar />
       <AIHubSubnav />
       <main className="flex-1">
@@ -304,6 +310,11 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
             <GuideContent slug={guide.slug} />
           </article>
         </div>
+
+        <TopicClusterLinks
+          currentPath={`/ai-hub/guides/${guide.slug}`}
+          clusterIds={["ai-tools", "advanced-ai"]}
+        />
 
         {/* CTA */}
         <section className="py-20 bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-indigo-950/20 dark:to-purple-950/20 border-y border-[#E7E3DB]/50 dark:border-white/5">

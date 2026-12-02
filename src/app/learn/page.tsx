@@ -71,14 +71,14 @@ export default function LearnPage() {
               <div className="max-w-3xl">
                 <div className="flex items-center gap-2 mb-3">
                   <span className="w-1.5 h-1.5 bg-[#C87550]" />
-                  <span className="text-xs font-heading uppercase tracking-[0.08em] font-medium text-[#C87550]">
+                  <span className="text-xs font-heading uppercase tracking-[0.08em] font-semibold text-[#C87550]">
                     Open Study Library · Clear &amp; Practical Guides
                   </span>
                 </div>
-                <h1 className="font-heading text-4xl sm:text-5xl lg:text-[54px] font-medium tracking-tight text-[#252522] dark:text-[#F2EFE9] leading-[1.12] mb-5">
+                <h1 className="font-heading text-4xl sm:text-5xl lg:text-[54px] font-bold tracking-tight text-[#252522] dark:text-[#F2EFE9] leading-[1.12] mb-5">
                   Learn Technology Without the Jargon
                 </h1>
-                <p className="text-base sm:text-lg text-[#77746D] dark:text-[#A6A299] leading-relaxed font-normal max-w-2xl">
+                <p className="text-base sm:text-lg text-[#5E5B54] dark:text-[#B5B1A8] leading-[1.7] font-normal max-w-2xl">
                   Step-by-step study guides covering Computer Science, Cloud Computing, Machine Learning, Web Development, and Digital Skills. Written in plain English with everyday examples so beginners and self-learners can follow comfortably.
                 </p>
               </div>

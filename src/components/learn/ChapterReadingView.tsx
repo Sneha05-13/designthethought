@@ -64,16 +64,16 @@ export default function ChapterReadingView({
           <div className="max-w-4xl">
             <div className="flex items-center gap-2.5 mb-3">
               <span className="w-1.5 h-1.5 bg-[#C87550]" />
-              <span className="text-xs font-heading uppercase tracking-[0.08em] font-medium text-[#C87550]">
+              <span className="text-xs font-heading uppercase tracking-[0.08em] font-semibold text-[#C87550]">
                 {subject.shortTitle} · Chapter {chapter.chapterNumber}
               </span>
             </div>
 
-            <h1 className="font-heading text-3xl sm:text-4xl lg:text-[44px] font-semibold tracking-tight text-[#252522] dark:text-[#F2EFE9] leading-[1.15] mb-5">
+            <h1 className="font-heading text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-tight text-[#252522] dark:text-[#F2EFE9] leading-[1.15] mb-5">
               {chapter.title}
             </h1>
 
-            <p className="text-base sm:text-lg text-[#77746D] dark:text-[#A6A299] leading-relaxed font-normal mb-6">
+            <p className="text-base sm:text-lg text-[#5E5B54] dark:text-[#B5B1A8] leading-[1.7] font-normal mb-6">
               {renderInlineFormatting(chapter.subtitle)}
             </p>
 
@@ -151,8 +151,8 @@ export default function ChapterReadingView({
             </div>
 
             {/* Chapter Summary Box */}
-            <div className="mb-10 p-6 border-l-2 border-[#C87550] bg-[#EEEAE2]/60 dark:bg-[#1B1A17] text-[#252522] dark:text-[#F2EFE9] text-base leading-relaxed">
-              <span className="text-xs font-heading uppercase tracking-[0.08em] font-medium text-[#C87550] block mb-2">
+            <div className="mb-10 p-6 border-l-2 border-[#C87550] bg-[#EEEAE2]/60 dark:bg-[#1B1A17] text-[#252522] dark:text-[#F2EFE9] text-base leading-[1.7]">
+              <span className="text-xs font-heading uppercase tracking-[0.08em] font-semibold text-[#C87550] block mb-2">
                 What This Chapter Covers
               </span>
               <p>{renderInlineFormatting(chapter.summary)}</p>
@@ -162,7 +162,7 @@ export default function ChapterReadingView({
             <div className="space-y-14">
               {chapter.sections.map((section) => (
                 <section key={section.id} id={section.id} className="scroll-mt-24 space-y-5">
-                  <h2 className="font-heading text-2xl sm:text-[28px] font-medium text-[#252522] dark:text-[#F2EFE9] tracking-tight pb-3 border-b border-[#E7E3DB] dark:border-[#2B2924]">
+                  <h2 className="font-heading text-2xl sm:text-[28px] font-bold text-[#252522] dark:text-[#F2EFE9] tracking-tight pb-3 border-b border-[#E7E3DB] dark:border-[#2B2924]">
                     {renderInlineFormatting(section.heading)}
                   </h2>
 

@@ -281,7 +281,13 @@ def shortest_route(graph, start, goal):
       answer: "You can start using LLM APIs right away with basic Python or JavaScript. Still, understanding foundational ML ideas—like data hygiene, overfitting, evaluation metrics, and probabilities—helps tremendously when judging why prompts fail or designing reliable RAG searches."
     }
   ],
-  relatedArticleSlugs: ["how-to-write-better-ai-prompts", "future-of-ai-agents-productivity", "rag-retrieval-augmented-generation-explained"],
+  relatedArticleSlugs: [
+    "ai-vs-machine-learning-vs-deep-learning",
+    "how-do-large-language-models-generate-responses",
+    "how-to-write-better-ai-prompts",
+    "should-you-build-an-ai-agent-or-workflow",
+    "future-of-ai-agents-productivity"
+  ],
   externalReferences: [
     { title: "Artificial Intelligence: A Modern Approach (Russell & Norvig)", type: "Book" },
     { title: "Attention Is All You Need (Vaswani et al., 2017)", type: "Specification" },

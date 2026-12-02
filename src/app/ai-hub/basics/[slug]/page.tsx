@@ -3,7 +3,9 @@ import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import AIHubSubnav from "@/components/ai-hub/AIHubSubnav";
 import Footer from "@/components/layout/Footer";
-import JsonLd, { buildBreadcrumbSchema } from "@/components/seo/JsonLd";
+import JsonLd, { buildArticleSchema, buildBreadcrumbSchema } from "@/components/seo/JsonLd";
+import TopicClusterLinks from "@/components/seo/TopicClusterLinks";
+import { buildPageMetadata } from "@/lib/seo";
 import { ChevronRight, ChevronLeft, Clock } from "lucide-react";
 import { aiBasics } from "@/data/aiBasics";
 import { siteConfig } from "@/lib/siteConfig";
@@ -14,143 +16,56 @@ export async function generateStaticParams() {
     slug: topic.slug,
   }));
 }
+
+const BASICS_META_OVERRIDES: Record<string, { title: string; description: string }> = {
+  "what-is-artificial-intelligence": {
+    title: "What Is Artificial Intelligence? A Beginner-Friendly Guide",
+    description: "Learn what artificial intelligence is, how AI works, machine learning, deep learning, real-world applications, limitations, and how beginners can start learning AI.",
+  },
+  "what-is-generative-ai": {
+    title: "What Is Generative AI? A Beginner-Friendly Guide",
+    description: "Learn what Generative AI is, how it works, what it can create, real-world uses, prompting basics, limitations, and how beginners can start using it.",
+  },
+  "what-are-large-language-models": {
+    title: "What Are Large Language Models (LLMs)? A Beginner's Guide",
+    description: "Learn what Large Language Models (LLMs) are, how they work, tokens, transformers, context windows, AI hallucinations, real-world uses, and how beginners can start learning LLMs.",
+  },
+  "what-is-prompt-engineering": {
+    title: "What Is Prompt Engineering? A Practical Beginner's Guide",
+    description: "Learn what prompt engineering is, how to write better AI prompts, prompting techniques, examples, templates, common mistakes, and practical tips for beginners.",
+  },
+  "what-is-rag": {
+    title: "What Is RAG? Retrieval-Augmented Generation Explained",
+    description: "Learn what RAG is, how Retrieval-Augmented Generation works, embeddings, vector databases, retrieval, grounding, RAG vs fine-tuning, use cases, and how to build a simple RAG system.",
+  },
+  "what-are-ai-agents": {
+    title: "What Are AI Agents? How They Work, Examples & Use Cases",
+    description: "Learn what AI agents are, how they work, agent loops, tools, memory, RAG, real-world examples, limitations, and how beginners can build an AI agent.",
+  },
+  "what-is-ai-automation": {
+    title: "What Is AI Automation? A Beginner-Friendly Guide",
+    description: "Learn what AI automation is, how it works, real-world examples, benefits, limitations, and how beginners can start using AI automation.",
+  },
+  "what-is-ai-vision": {
+    title: "What Is AI Vision? A Beginner-Friendly Guide to Computer Vision",
+    description: "Learn what AI Vision and computer vision are, how AI understands images, real-world applications, limitations, and how beginners can start learning.",
+  },
+};
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const topic = aiBasics.find(t => t.slug === slug);
   if (!topic) return {};
 
-  if (slug === "what-is-artificial-intelligence") {
-    return {
-      title: "What Is Artificial Intelligence? A Beginner-Friendly Guide",
-      description: "Learn what artificial intelligence is, how AI works, machine learning, deep learning, real-world applications, limitations, and how beginners can start learning AI.",
-      alternates: {
-        canonical: "https://designthethought.com/ai-hub/basics/what-is-artificial-intelligence",
-      },
-      openGraph: {
-        title: "What Is Artificial Intelligence? A Beginner-Friendly Guide",
-        description: "Learn what artificial intelligence is, how AI works, machine learning, deep learning, real-world applications, limitations, and how beginners can start learning AI.",
-        url: "https://designthethought.com/ai-hub/basics/what-is-artificial-intelligence",
-        type: "article",
-      }
-    };
-  }
-
-  if (slug === "what-is-generative-ai") {
-    return {
-      title: "What Is Generative AI? A Beginner-Friendly Guide",
-      description: "Learn what Generative AI is, how it works, what it can create, real-world uses, prompting basics, limitations, and how beginners can start using it.",
-      alternates: {
-        canonical: "https://designthethought.com/ai-hub/basics/what-is-generative-ai",
-      },
-      openGraph: {
-        title: "What Is Generative AI? A Beginner-Friendly Guide",
-        description: "Learn what Generative AI is, how it works, what it can create, real-world uses, prompting basics, limitations, and how beginners can start using it.",
-        url: "https://designthethought.com/ai-hub/basics/what-is-generative-ai",
-        type: "article",
-      }
-    };
-  }
-
-  if (slug === "what-are-large-language-models") {
-    return {
-      title: "What Are Large Language Models (LLMs)? A Beginner's Guide",
-      description: "Learn what Large Language Models (LLMs) are, how they work, tokens, transformers, context windows, AI hallucinations, real-world uses, and how beginners can start learning LLMs.",
-      alternates: {
-        canonical: "https://designthethought.com/ai-hub/basics/what-are-large-language-models",
-      },
-      openGraph: {
-        title: "What Are Large Language Models (LLMs)? A Beginner's Guide",
-        description: "Learn what Large Language Models (LLMs) are, how they work, tokens, transformers, context windows, AI hallucinations, real-world uses, and how beginners can start learning LLMs.",
-        url: "https://designthethought.com/ai-hub/basics/what-are-large-language-models",
-        type: "article",
-      }
-    };
-  }
-
-  if (slug === "what-is-prompt-engineering") {
-    return {
-      title: "What Is Prompt Engineering? A Practical Beginner's Guide",
-      description: "Learn what prompt engineering is, how to write better AI prompts, prompting techniques, examples, templates, common mistakes, and practical tips for beginners.",
-      alternates: {
-        canonical: "https://designthethought.com/ai-hub/basics/what-is-prompt-engineering",
-      },
-      openGraph: {
-        title: "What Is Prompt Engineering? A Practical Beginner's Guide",
-        description: "Learn what prompt engineering is, how to write better AI prompts, prompting techniques, examples, templates, common mistakes, and practical tips for beginners.",
-        url: "https://designthethought.com/ai-hub/basics/what-is-prompt-engineering",
-        type: "article",
-      }
-    };
-  }
-
-  if (slug === "what-is-rag") {
-    return {
-      title: "What Is RAG? Retrieval-Augmented Generation Explained",
-      description: "Learn what RAG is, how Retrieval-Augmented Generation works, embeddings, vector databases, retrieval, grounding, RAG vs fine-tuning, use cases, and how to build a simple RAG system.",
-      alternates: {
-        canonical: "https://designthethought.com/ai-hub/basics/what-is-rag",
-      },
-      openGraph: {
-        title: "What Is RAG? Retrieval-Augmented Generation Explained",
-        description: "Learn what RAG is, how Retrieval-Augmented Generation works, embeddings, vector databases, retrieval, grounding, RAG vs fine-tuning, use cases, and how to build a simple RAG system.",
-        url: "https://designthethought.com/ai-hub/basics/what-is-rag",
-        type: "article",
-      }
-    };
-  }
-
-  if (slug === "what-are-ai-agents") {
-    return {
-      title: "What Are AI Agents? How They Work, Examples & Use Cases",
-      description: "Learn what AI agents are, how they work, agent loops, tools, memory, RAG, real-world examples, limitations, and how beginners can build an AI agent.",
-      alternates: {
-        canonical: "https://designthethought.com/ai-hub/basics/what-are-ai-agents",
-      },
-      openGraph: {
-        title: "What Are AI Agents? How They Work, Examples & Use Cases",
-        description: "Learn what AI agents are, how they work, agent loops, tools, memory, RAG, real-world examples, limitations, and how beginners can build an AI agent.",
-        url: "https://designthethought.com/ai-hub/basics/what-are-ai-agents",
-        type: "article",
-      }
-    };
-  }
-
-  if (slug === "what-is-ai-automation") {
-    return {
-      title: "What Is AI Automation? A Beginner-Friendly Guide",
-      description: "Learn what AI automation is, how it works, real-world examples, benefits, limitations, and how beginners can start using AI automation.",
-      alternates: {
-        canonical: "https://designthethought.com/ai-hub/basics/what-is-ai-automation",
-      },
-      openGraph: {
-        title: "What Is AI Automation? A Beginner-Friendly Guide",
-        description: "Learn what AI automation is, how it works, real-world examples, benefits, limitations, and how beginners can start using AI automation.",
-        url: "https://designthethought.com/ai-hub/basics/what-is-ai-automation",
-        type: "article",
-      }
-    };
-  }
-
-  if (slug === "what-is-ai-vision") {
-    return {
-      title: "What Is AI Vision? A Beginner-Friendly Guide to Computer Vision",
-      description: "Learn what AI Vision and computer vision are, how AI understands images, real-world applications, limitations, and how beginners can start learning.",
-      alternates: {
-        canonical: "https://designthethought.com/ai-hub/basics/what-is-ai-vision",
-      },
-      openGraph: {
-        title: "What Is AI Vision? A Beginner-Friendly Guide to Computer Vision",
-        description: "Learn what AI Vision and computer vision are, how AI understands images, real-world applications, limitations, and how beginners can start learning.",
-        url: "https://designthethought.com/ai-hub/basics/what-is-ai-vision",
-        type: "article",
-      }
-    };
-  }
-
-  return {
-    title: `${topic.title} | Design The Thought AI Hub`,
-    description: topic.description,
-  };
+  const override = BASICS_META_OVERRIDES[slug];
+  return buildPageMetadata({
+    title: override ? override.title : topic.title,
+    description: override ? override.description : topic.description,
+    path: `/ai-hub/basics/${topic.slug}`,
+    type: "article",
+    publishedTime: "2026-10-01",
+    authors: [siteConfig.name],
+  });
 }
 
 const TopicContent = ({ slug }: { slug: string }) => {
@@ -3746,9 +3661,21 @@ export default async function AIBasicsArticlePage({ params }: { params: Promise<
     siteConfig.url
   );
 
+  const override = BASICS_META_OVERRIDES[slug];
+  const articleSchema = buildArticleSchema({
+    title: override ? override.title : topic.title,
+    description: override ? override.description : topic.description,
+    url: `${siteConfig.url}/ai-hub/basics/${topic.slug}`,
+    publishedAt: "2026-10-01",
+    authorName: siteConfig.name,
+    category: "AI Explained",
+    siteName: siteConfig.name,
+    siteUrl: siteConfig.url,
+  });
+
   return (
     <div className="min-h-screen flex flex-col bg-[#F8F7F3] dark:bg-[#141412] text-[#111827] dark:text-[#F9FAFB] transition-colors">
-      <JsonLd data={breadcrumbsSchema} />
+      <JsonLd data={[breadcrumbsSchema, articleSchema]} />
       <Navbar />
       <AIHubSubnav />
       <main className="flex-1">
@@ -3799,6 +3726,9 @@ export default async function AIBasicsArticlePage({ params }: { params: Promise<
             <TopicContent slug={topic.slug} />
           </article>
         </div>
+
+        {/* Topic Cluster Links */}
+        <TopicClusterLinks currentPath={`/ai-hub/basics/${topic.slug}`} />
 
         {/* CTA */}
         <section className="py-20 bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-indigo-950/20 dark:to-purple-950/20 border-y border-[#E7E3DB]/50 dark:border-white/5">

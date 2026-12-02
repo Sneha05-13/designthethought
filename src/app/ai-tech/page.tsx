@@ -6,28 +6,16 @@ import Footer from "@/components/layout/Footer";
 import ArticleCard from "@/components/editorial/ArticleCard";
 import NewsletterSignup from "@/components/editorial/NewsletterSignup";
 import JsonLd, { buildBreadcrumbSchema } from "@/components/seo/JsonLd";
+import { buildPageMetadata } from "@/lib/seo";
 import { getArticlesByCategory } from "@/data/editorialArticles";
 import { siteConfig } from "@/lib/siteConfig";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "AI & Tech — Practical Answers, Real-World Questions & Emerging Tech",
-  description: "Curiosity-driven, practical answers to modern technology questions: how LLMs generate responses, why AI hallucinates, when to use agents, which models to pick, and what happens when AI enters the workplace.",
-  alternates: {
-    canonical: `${siteConfig.url}/ai-tech`,
-  },
-  openGraph: {
-    title: `AI & Tech — Practical Answers, Real-World Questions & Emerging Tech | ${siteConfig.name}`,
-    description: "Curiosity-driven, practical answers to modern technology questions: how LLMs generate responses, why AI hallucinates, when to use agents, which models to pick, and what happens when AI enters the workplace.",
-    url: `${siteConfig.url}/ai-tech`,
-    siteName: siteConfig.name,
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `AI & Tech — Practical Answers, Real-World Questions & Emerging Tech | ${siteConfig.name}`,
-    description: "Curiosity-driven, practical answers to modern technology questions: how LLMs generate responses, why AI hallucinates, when to use agents, which models to pick, and what happens when AI enters the workplace.",
-  },
-};
+  description:
+    "Curiosity-driven, practical answers to modern technology questions: how LLMs generate responses, why AI hallucinates, when to use agents, which models to pick, and what happens when AI enters the workplace.",
+  path: "/ai-tech",
+});
 
 export default function AITechPage() {
   const articles = getArticlesByCategory("ai-tech");
@@ -58,10 +46,10 @@ export default function AITechPage() {
             <span className="text-[11px] font-mono uppercase tracking-[0.2em] font-semibold text-neutral-500 dark:text-neutral-400 mb-2 block">
               Frontier Technology Desk
             </span>
-            <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-neutral-950 dark:text-neutral-50 mb-4">
+            <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-neutral-950 dark:text-neutral-50 mb-4">
               AI &amp; Future Technology: Questions Answered
             </h1>
-            <p className="font-serif italic text-lg text-neutral-600 dark:text-neutral-300 max-w-3xl leading-relaxed mb-6">
+            <p className="text-base sm:text-lg text-[#5E5B54] dark:text-[#B5B1A8] max-w-3xl leading-[1.7] mb-6">
               Practical, curiosity-driven editorial guides exploring how artificial intelligence works in real situations, why technical developments matter, when to deploy new tools, and what emerging tech means for work and daily life.
             </p>
 

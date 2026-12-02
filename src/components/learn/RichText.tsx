@@ -184,20 +184,20 @@ export function RichContentBlocks({ blocks }: RichContentBlocksProps) {
   }
 
   return (
-    <div className="space-y-4 text-base sm:text-[17px] text-[#252522]/90 dark:text-[#F2EFE9]/90 leading-[1.75] font-normal">
+    <div className="space-y-4 text-base sm:text-[17px] text-[#252522]/95 dark:text-[#F2EFE9]/95 leading-[1.75] font-normal">
       {parsed.map((entry, idx) => {
         if (entry.type === "heading") {
           return entry.level === 4 ? (
             <h4
               key={idx}
-              className="font-heading text-lg sm:text-xl font-medium text-[#252522] dark:text-[#F2EFE9] pt-2"
+              className="font-heading text-lg sm:text-xl font-semibold text-[#252522] dark:text-[#F2EFE9] pt-2"
             >
               {renderInlineFormatting(entry.text, `h-${idx}`)}
             </h4>
           ) : (
             <h3
               key={idx}
-              className="font-heading text-xl sm:text-2xl font-medium text-[#252522] dark:text-[#F2EFE9] pt-3"
+              className="font-heading text-xl sm:text-2xl font-bold text-[#252522] dark:text-[#F2EFE9] pt-3"
             >
               {renderInlineFormatting(entry.text, `h-${idx}`)}
             </h3>
@@ -208,7 +208,7 @@ export function RichContentBlocks({ blocks }: RichContentBlocksProps) {
           return (
             <blockquote
               key={idx}
-              className="pl-4 py-1 border-l-2 border-[#C87550] text-[#77746D] dark:text-[#A6A299]"
+              className="pl-4 py-1 border-l-2 border-[#C87550] text-[#5E5B54] dark:text-[#B5B1A8]"
             >
               {renderInlineFormatting(entry.text, `q-${idx}`)}
             </blockquote>

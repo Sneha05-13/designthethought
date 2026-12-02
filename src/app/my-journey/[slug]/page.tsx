@@ -4,7 +4,8 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import JsonLd, { buildBreadcrumbSchema } from "@/components/seo/JsonLd";
+import JsonLd, { buildArticleSchema, buildBreadcrumbSchema } from "@/components/seo/JsonLd";
+import { buildPageMetadata } from "@/lib/seo";
 import { journeyEntries, getJourneyEntryBySlug } from "@/data/myJourneyData";
 import { renderInlineFormatting } from "@/components/learn/RichText";
 import { siteConfig } from "@/lib/siteConfig";
@@ -22,18 +23,14 @@ export async function generateMetadata({
   const entry = getJourneyEntryBySlug(slug);
   if (!entry) return {};
 
-  const url = `${siteConfig.url}/my-journey/${entry.slug}`;
-  return {
-    title: entry.title,
-    description: entry.subtitle,
-    alternates: { canonical: url },
-    openGraph: {
-      title: `${entry.title} | ${siteConfig.name}`,
-      description: entry.subtitle,
-      url,
-      type: "article",
-    },
-  };
+  return buildPageMetadata({
+    title: `${entry.title} (Journal Note)`,
+    description: `${entry.track} — ${entry.subtitle}`,
+    path: entry.sourceUrl,
+    type: "article",
+    publishedTime: entry.date,
+    authors: [siteConfig.name],
+  });
 }
 
 export default async function MyJourneyDetailPage({
@@ -56,9 +53,20 @@ export default async function MyJourneyDetailPage({
     siteConfig.url
   );
 
+  const articleSchema = buildArticleSchema({
+    title: entry.title,
+    description: entry.subtitle,
+    url: `${siteConfig.url}${entry.sourceUrl}`,
+    publishedAt: entry.date,
+    authorName: siteConfig.name,
+    category: entry.track,
+    siteName: siteConfig.name,
+    siteUrl: siteConfig.url,
+  });
+
   return (
     <div className="min-h-screen flex flex-col bg-[#F8F7F3] dark:bg-[#141412] text-[#252522] dark:text-[#F2EFE9] transition-colors">
-      <JsonLd data={breadcrumbsSchema} />
+      <JsonLd data={[breadcrumbsSchema, articleSchema]} />
       <Navbar />
 
       <main className="flex-1">
@@ -70,13 +78,13 @@ export default async function MyJourneyDetailPage({
               <Link href="/my-journey" className="hover:text-[#252522] dark:hover:text-[#F2EFE9]">My Journey</Link>
             </nav>
 
-            <p className="font-heading text-xs uppercase tracking-[0.1em] text-[#C87550] font-medium mb-3">
+            <p className="font-heading text-xs uppercase tracking-[0.1em] text-[#C87550] font-semibold mb-3">
               {entry.track} · {entry.theme} · {entry.date} · {entry.readTime}
             </p>
-            <h1 className="font-heading text-3xl sm:text-4xl lg:text-[44px] font-medium tracking-tight text-[#252522] dark:text-[#F2EFE9] leading-[1.14] mb-4">
+            <h1 className="font-heading text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-tight text-[#252522] dark:text-[#F2EFE9] leading-[1.14] mb-4">
               {entry.title}
             </h1>
-            <p className="text-base sm:text-lg text-[#77746D] dark:text-[#A6A299] leading-relaxed">
+            <p className="text-base sm:text-lg text-[#5E5B54] dark:text-[#B5B1A8] leading-[1.7]">
               {entry.subtitle}
             </p>
           </div>
@@ -100,10 +108,10 @@ export default async function MyJourneyDetailPage({
           <div className="space-y-10">
             {entry.sections.map((section) => (
               <section key={section.heading} className="space-y-3">
-                <h2 className="font-heading text-xl sm:text-2xl font-medium text-[#252522] dark:text-[#F2EFE9]">
+                <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#252522] dark:text-[#F2EFE9]">
                   {section.heading}
                 </h2>
-                <p className="text-base sm:text-[17px] leading-[1.75] text-[#252522]/90 dark:text-[#F2EFE9]/90">
+                <p className="text-base sm:text-[17px] leading-[1.75] text-[#252522]/95 dark:text-[#F2EFE9]/95">
                   {renderInlineFormatting(section.body)}
                 </p>
               </section>
@@ -113,13 +121,13 @@ export default async function MyJourneyDetailPage({
           <div className="mt-12 pt-8 border-t border-[#E7E3DB] dark:border-[#2B2924] flex flex-wrap items-center justify-between gap-4">
             <Link
               href="/my-journey"
-              className="font-heading text-xs font-medium text-[#252522] dark:text-[#F2EFE9] hover:text-[#C87550]"
+              className="font-heading text-xs font-semibold text-[#252522] dark:text-[#F2EFE9] hover:text-[#C87550]"
             >
               &larr; Back to My Journey
             </Link>
             <Link
               href={entry.sourceUrl}
-              className="font-heading text-xs font-medium text-[#77746D] hover:text-[#C87550]"
+              className="font-heading text-xs font-semibold text-[#5E5B54] dark:text-[#B5B1A8] hover:text-[#C87550]"
             >
               View in AI Hub Experiments &rarr;
             </Link>
@@ -127,7 +135,7 @@ export default async function MyJourneyDetailPage({
 
           {otherEntries.length > 0 && (
             <div className="mt-14 pt-10 border-t border-[#E7E3DB] dark:border-[#2B2924]">
-              <h2 className="font-heading text-xl font-medium text-[#252522] dark:text-[#F2EFE9] mb-5">
+              <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#252522] dark:text-[#F2EFE9] mb-5">
                 More Notes From My Journey
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -137,10 +145,10 @@ export default async function MyJourneyDetailPage({
                     href={`/my-journey/${item.slug}`}
                     className="p-5 bg-[#FFFFFF] dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-[#2B2924] hover:border-[#C87550] transition-colors"
                   >
-                    <span className="font-heading text-[11px] uppercase tracking-[0.08em] text-[#C87550] block mb-1">
+                    <span className="font-heading text-[11px] uppercase tracking-[0.08em] font-semibold text-[#C87550] block mb-1">
                       {item.theme}
                     </span>
-                    <h3 className="font-heading text-base font-medium text-[#252522] dark:text-[#F2EFE9] leading-snug">
+                    <h3 className="font-heading text-base font-semibold text-[#252522] dark:text-[#F2EFE9] leading-snug">
                       {item.title}
                     </h3>
                   </Link>

@@ -6,28 +6,16 @@ import Footer from "@/components/layout/Footer";
 import ArticleCard from "@/components/editorial/ArticleCard";
 import NewsletterSignup from "@/components/editorial/NewsletterSignup";
 import JsonLd, { buildBreadcrumbSchema } from "@/components/seo/JsonLd";
+import { buildPageMetadata } from "@/lib/seo";
 import { getArticlesByCategory } from "@/data/editorialArticles";
 import { siteConfig } from "@/lib/siteConfig";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Startups & Venture — Founder Strategy, Business Models & Scaling",
-  description: "Authoritative analysis, research-driven playbooks, and financial models for startup founders and operators. Covering Product-Market Fit, venture funding, unit economics, and Go-to-Market strategies.",
-  alternates: {
-    canonical: `${siteConfig.url}/startups-biz`,
-  },
-  openGraph: {
-    title: `Startups & Venture — Founder Strategy, Business Models & Scaling | ${siteConfig.name}`,
-    description: "Authoritative analysis, research-driven playbooks, and financial models for startup founders and operators. Covering Product-Market Fit, venture funding, unit economics, and Go-to-Market strategies.",
-    url: `${siteConfig.url}/startups-biz`,
-    siteName: siteConfig.name,
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `Startups & Venture — Founder Strategy, Business Models & Scaling | ${siteConfig.name}`,
-    description: "Authoritative analysis, research-driven playbooks, and financial models for startup founders and operators. Covering Product-Market Fit, venture funding, unit economics, and Go-to-Market strategies.",
-  },
-};
+  description:
+    "Authoritative analysis, research-driven playbooks, and financial models for startup founders and operators. Covering Product-Market Fit, venture funding, unit economics, and Go-to-Market strategies.",
+  path: "/startups-biz",
+});
 
 export default function StartupsBizPage() {
   const articles = getArticlesByCategory("startups-biz");
@@ -58,10 +46,10 @@ export default function StartupsBizPage() {
             <span className="text-[11px] font-mono uppercase tracking-[0.2em] font-semibold text-neutral-500 dark:text-neutral-400 mb-2 block">
               Venture &amp; Entrepreneurship Desk
             </span>
-            <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-neutral-950 dark:text-neutral-50 mb-4">
+            <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-neutral-950 dark:text-neutral-50 mb-4">
               Startups, Business Models &amp; Venture Strategy
             </h1>
-            <p className="font-serif italic text-lg text-neutral-600 dark:text-neutral-300 max-w-3xl leading-relaxed mb-6">
+            <p className="text-base sm:text-lg text-[#5E5B54] dark:text-[#B5B1A8] max-w-3xl leading-[1.7] mb-6">
               Rigorous, research-driven playbooks and empirical frameworks for founders, operators, and entrepreneurs. Deep-dive into Product-Market Fit, venture financing, unit economics, GTM engines, and sustainable business models.
             </p>
 

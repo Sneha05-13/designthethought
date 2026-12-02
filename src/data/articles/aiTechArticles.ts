@@ -2442,7 +2442,7 @@ export const aiTechArticles: EditorialArticle[] = [
     relatedSlugs: [
       "will-ai-replace-jobs",
       "how-is-generative-ai-changing-content-creation",
-      "when-should-you-use-an-ai-agent",
+      "should-you-build-an-ai-agent-or-workflow",
       "how-to-write-better-ai-prompts"
     ],
     sections: [

@@ -5,6 +5,7 @@ import Image from "next/image";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import JsonLd, { buildBreadcrumbSchema } from "@/components/seo/JsonLd";
+import { buildPageMetadata } from "@/lib/seo";
 import { renderInlineFormatting } from "@/components/learn/RichText";
 import { siteConfig } from "@/lib/siteConfig";
 import { aiTools } from "@/data/aiTools";
@@ -13,24 +14,13 @@ import { allSubjects } from "@/data/learn";
 import { journeyEntries } from "@/data/myJourneyData";
 import { editorialArticles } from "@/data/editorialArticles";
 
-export const metadata: Metadata = {
-  title: {
-    absolute: "Design The Thought — Artificial Intelligence, Technology & Personal Notes",
-  },
+export const metadata: Metadata = buildPageMetadata({
+  title: "Design The Thought — Artificial Intelligence, Technology & Personal Notes",
   description:
     "Explore technology, understand artificial intelligence, and read honest notes on software, computing systems, and building in the age of AI.",
-  alternates: {
-    canonical: siteConfig.url,
-  },
-  openGraph: {
-    title: "Design The Thought — Stay Curious. Discover More.",
-    description:
-      "Explore technology, understand artificial intelligence, and read honest notes on software, computing systems, and building in the age of AI.",
-    url: siteConfig.url,
-    siteName: siteConfig.name,
-    type: "website",
-  },
-};
+  path: "/",
+  absoluteTitle: true,
+});
 
 const TECH_HIGHLIGHTS: {
   slug: string;
@@ -110,27 +100,27 @@ export default function HomePage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
               <div className="lg:col-span-7">
-                <p className="font-heading text-xs uppercase tracking-[0.1em] text-[#C87550] font-medium mb-4">
+                <p className="font-heading text-xs uppercase tracking-[0.1em] text-[#C87550] font-semibold mb-4">
                   Editorial Publication · AI, Technology &amp; Ideas
                 </p>
-                <h1 className="font-heading text-[42px] sm:text-[54px] lg:text-[62px] font-medium tracking-[-0.025em] text-[#252522] dark:text-[#F2EFE9] leading-[1.08] mb-6">
+                <h1 className="font-heading text-[42px] sm:text-[54px] lg:text-[62px] font-bold tracking-[-0.025em] text-[#252522] dark:text-[#F2EFE9] leading-[1.08] mb-6">
                   Stay Curious.
                   <br />
                   Discover More.
                 </h1>
-                <p className="text-base sm:text-lg text-[#77746D] dark:text-[#A6A299] leading-relaxed max-w-2xl mb-8">
+                <p className="text-base sm:text-lg text-[#5E5B54] dark:text-[#B5B1A8] leading-[1.7] max-w-2xl mb-8">
                   Explore technology, understand artificial intelligence and discover ideas that inspire you to think differently.
                 </p>
                 <div className="flex flex-wrap items-center gap-3.5">
                   <Link
                     href="/ai-hub"
-                    className="px-6 py-3 rounded-[4px] bg-[#252522] dark:bg-[#F2EFE9] text-[#F8F7F3] dark:text-[#141412] font-heading text-xs sm:text-sm font-medium hover:bg-[#C87550] dark:hover:bg-[#C87550] dark:hover:text-white transition-colors"
+                    className="px-6 py-3 rounded-[4px] bg-[#252522] dark:bg-[#F2EFE9] text-[#F8F7F3] dark:text-[#141412] font-heading text-sm font-semibold hover:bg-[#C87550] dark:hover:bg-[#C87550] dark:hover:text-white transition-colors"
                   >
                     Explore AI Hub &rarr;
                   </Link>
                   <Link
                     href="/tech-articles"
-                    className="px-6 py-3 rounded-[4px] border border-[#E7E3DB] dark:border-[#2B2924] bg-[#F8F7F3] dark:bg-[#141412] font-heading text-xs sm:text-sm font-medium text-[#252522] dark:text-[#F2EFE9] hover:border-[#C87550] transition-colors"
+                    className="px-6 py-3 rounded-[4px] border border-[#E7E3DB] dark:border-[#2B2924] bg-[#F8F7F3] dark:bg-[#141412] font-heading text-sm font-semibold text-[#252522] dark:text-[#F2EFE9] hover:border-[#C87550] transition-colors"
                   >
                     Read Tech Articles
                   </Link>
@@ -167,14 +157,14 @@ export default function HomePage() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="flex items-end justify-between pb-4 mb-8 border-b border-[#E7E3DB] dark:border-[#2B2924]">
                 <div>
-                  <span className="font-heading text-xs uppercase tracking-[0.08em] text-[#C87550] font-medium block mb-1">
+                  <span className="font-heading text-xs uppercase tracking-[0.08em] text-[#C87550] font-semibold block mb-1">
                     Featured Essay
                   </span>
-                  <h2 className="font-heading text-2xl sm:text-3xl font-medium text-[#252522] dark:text-[#F2EFE9]">
+                  <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#252522] dark:text-[#F2EFE9]">
                     Editor&apos;s Pick
                   </h2>
                 </div>
-                <span className="font-heading text-xs text-[#77746D] dark:text-[#A6A299] hidden sm:inline">
+                <span className="font-heading text-xs font-medium text-[#5E5B54] dark:text-[#B5B1A8] hidden sm:inline">
                   {featuredArticle.publishedDate} · {featuredArticle.readTime}
                 </span>
               </div>
@@ -197,10 +187,10 @@ export default function HomePage() {
 
                 <div className="lg:col-span-6 flex flex-col justify-between">
                   <div>
-                    <p className="font-heading text-xs uppercase tracking-[0.08em] text-[#C87550] font-medium mb-3">
+                    <p className="font-heading text-xs uppercase tracking-[0.08em] text-[#C87550] font-semibold mb-3">
                       {featuredArticle.category} · {featuredArticle.readTime}
                     </p>
-                    <h3 className="font-heading text-2xl sm:text-3xl font-medium text-[#252522] dark:text-[#F2EFE9] leading-snug mb-4">
+                    <h3 className="font-heading text-2xl sm:text-3xl font-bold text-[#252522] dark:text-[#F2EFE9] leading-snug mb-4">
                       <Link
                         href={`/articles/${featuredArticle.slug}`}
                         className="hover:text-[#C87550] transition-colors"
@@ -208,18 +198,18 @@ export default function HomePage() {
                         {featuredArticle.title}
                       </Link>
                     </h3>
-                    <p className="text-base text-[#77746D] dark:text-[#A6A299] leading-relaxed mb-6">
+                    <p className="text-base text-[#5E5B54] dark:text-[#B5B1A8] leading-[1.7] mb-6">
                       {featuredArticle.subtitle || featuredArticle.excerpt}
                     </p>
                   </div>
 
                   <div className="pt-5 border-t border-[#E7E3DB] dark:border-[#2B2924] flex items-center justify-between">
-                    <span className="text-xs text-[#77746D] dark:text-[#A6A299]">
+                    <span className="text-xs font-medium text-[#5E5B54] dark:text-[#B5B1A8]">
                       By {featuredArticle.author.name}
                     </span>
                     <Link
                       href={`/articles/${featuredArticle.slug}`}
-                      className="font-heading text-xs font-medium text-[#252522] dark:text-[#F2EFE9] hover:text-[#C87550] inline-flex items-center gap-1.5"
+                      className="font-heading text-sm font-semibold text-[#252522] dark:text-[#F2EFE9] hover:text-[#C87550] inline-flex items-center gap-1.5"
                     >
                       <span>Read full essay</span>
                       <span>&rarr;</span>
@@ -236,16 +226,16 @@ export default function HomePage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-5 mb-10 border-b border-[#E7E3DB] dark:border-[#2B2924]">
               <div>
-                <span className="font-heading text-xs uppercase tracking-[0.08em] text-[#C87550] font-medium block mb-1">
+                <span className="font-heading text-xs uppercase tracking-[0.08em] text-[#C87550] font-semibold block mb-1">
                   Artificial Intelligence
                 </span>
-                <h2 className="font-heading text-2xl sm:text-3xl font-medium text-[#252522] dark:text-[#F2EFE9]">
+                <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#252522] dark:text-[#F2EFE9]">
                   Inside the AI Hub
                 </h2>
               </div>
               <Link
                 href="/ai-hub"
-                className="font-heading text-xs font-medium text-[#252522] dark:text-[#F2EFE9] hover:text-[#C87550] mt-3 sm:mt-0"
+                className="font-heading text-sm font-semibold text-[#252522] dark:text-[#F2EFE9] hover:text-[#C87550] mt-3 sm:mt-0"
               >
                 Open AI Hub &rarr;
               </Link>
@@ -265,13 +255,13 @@ export default function HomePage() {
                     />
                   </div>
                   <div className="p-6">
-                    <h3 className="font-heading text-xl font-medium text-[#252522] dark:text-[#F2EFE9] mb-2">
+                    <h3 className="font-heading text-xl font-semibold text-[#252522] dark:text-[#F2EFE9] mb-2">
                       Plain-English AI Explanations &amp; Real Tools
                     </h3>
-                    <p className="text-sm text-[#77746D] dark:text-[#A6A299] leading-relaxed mb-4">
+                    <p className="text-sm text-[#5E5B54] dark:text-[#B5B1A8] leading-[1.65] mb-4">
                       Practical tool reviews, core concepts like LLMs, RAG, and AI agents explained without hype, plus step-by-step prompting guides.
                     </p>
-                    <div className="flex flex-wrap gap-4 font-heading text-xs font-medium">
+                    <div className="flex flex-wrap gap-4 font-heading text-xs font-semibold">
                       <Link href="/ai-hub/basics" className="text-[#C87550] hover:underline">
                         AI Explained &rarr;
                       </Link>
@@ -284,7 +274,7 @@ export default function HomePage() {
 
                 {/* Essential AI Concepts */}
                 <div className="border border-[#E7E3DB] dark:border-[#2B2924] bg-[#F8F7F3] dark:bg-[#141412] p-6">
-                  <span className="font-heading text-[11px] uppercase tracking-[0.08em] text-[#77746D] dark:text-[#A6A299] block mb-3">
+                  <span className="font-heading text-[11px] uppercase tracking-[0.08em] font-semibold text-[#5E5B54] dark:text-[#B5B1A8] block mb-3">
                     Essential Primers
                   </span>
                   <div className="divide-y divide-[#E7E3DB] dark:divide-[#2B2924]">
@@ -295,10 +285,10 @@ export default function HomePage() {
                         className="group block py-3 first:pt-0 last:pb-0"
                       >
                         <div className="flex items-baseline justify-between gap-3">
-                          <span className="font-heading text-sm font-medium text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] transition-colors">
+                          <span className="font-heading text-sm font-semibold text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] transition-colors">
                             {topic.title}
                           </span>
-                          <span className="text-[11px] text-[#77746D] shrink-0">
+                          <span className="text-[11px] font-medium text-[#5E5B54] dark:text-[#B5B1A8] shrink-0">
                             {topic.readTime}
                           </span>
                         </div>
@@ -317,27 +307,27 @@ export default function HomePage() {
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-3">
-                        <span className="font-heading text-[11px] uppercase tracking-[0.08em] text-[#C87550] font-medium">
+                        <span className="font-heading text-[11px] uppercase tracking-[0.08em] text-[#C87550] font-semibold">
                           {tool.category}
                         </span>
-                        <span className="text-[11px] px-2 py-0.5 rounded-[3px] bg-[#EEEAE2] dark:bg-[#24221E] text-[#77746D] dark:text-[#A6A299]">
+                        <span className="text-[11px] font-medium px-2 py-0.5 rounded-[3px] bg-[#EEEAE2] dark:bg-[#24221E] text-[#5E5B54] dark:text-[#B5B1A8]">
                           {tool.pricing}
                         </span>
                       </div>
-                      <h3 className="font-heading text-xl font-medium text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] transition-colors mb-2">
+                      <h3 className="font-heading text-xl font-semibold text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] transition-colors mb-2">
                         <Link href={`/ai-hub/tools/${tool.slug}`}>{tool.name}</Link>
                       </h3>
-                      <p className="text-sm text-[#77746D] dark:text-[#A6A299] leading-relaxed mb-4">
+                      <p className="text-sm text-[#5E5B54] dark:text-[#B5B1A8] leading-[1.65] mb-4">
                         {tool.description}
                       </p>
                     </div>
                     <div className="pt-3 border-t border-[#E7E3DB] dark:border-[#2B2924] flex items-center justify-between">
-                      <span className="text-xs text-[#77746D] dark:text-[#A6A299] truncate max-w-[160px]">
+                      <span className="text-xs font-medium text-[#5E5B54] dark:text-[#B5B1A8] truncate max-w-[160px]">
                         {tool.bestFor.split(",")[0]}
                       </span>
                       <Link
                         href={`/ai-hub/tools/${tool.slug}`}
-                        className="font-heading text-xs font-medium text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550]"
+                        className="font-heading text-xs font-semibold text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550]"
                       >
                         Review &rarr;
                       </Link>
@@ -354,16 +344,16 @@ export default function HomePage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-5 mb-10 border-b border-[#E7E3DB] dark:border-[#2B2924]">
               <div>
-                <span className="font-heading text-xs uppercase tracking-[0.08em] text-[#C87550] font-medium block mb-1">
+                <span className="font-heading text-xs uppercase tracking-[0.08em] text-[#C87550] font-semibold block mb-1">
                   Computer Science &amp; Engineering
                 </span>
-                <h2 className="font-heading text-2xl sm:text-3xl font-medium text-[#252522] dark:text-[#F2EFE9]">
+                <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#252522] dark:text-[#F2EFE9]">
                   Tech Articles &amp; Subject Guides
                 </h2>
               </div>
               <Link
                 href="/tech-articles"
-                className="font-heading text-xs font-medium text-[#252522] dark:text-[#F2EFE9] hover:text-[#C87550] mt-3 sm:mt-0"
+                className="font-heading text-sm font-semibold text-[#252522] dark:text-[#F2EFE9] hover:text-[#C87550] mt-3 sm:mt-0"
               >
                 Explore all Tech Articles &rarr;
               </Link>
@@ -390,26 +380,26 @@ export default function HomePage() {
                     </Link>
 
                     <div className="p-6 pb-4">
-                      <div className="flex items-center justify-between font-heading text-[11px] uppercase tracking-[0.08em] text-[#77746D] dark:text-[#A6A299] mb-2.5">
-                        <span className="text-[#C87550] font-medium">{label}</span>
+                      <div className="flex items-center justify-between font-heading text-[11px] uppercase tracking-[0.08em] font-medium text-[#5E5B54] dark:text-[#B5B1A8] mb-2.5">
+                        <span className="text-[#C87550] font-semibold">{label}</span>
                         <span>{subject.chapters.length} Chapters</span>
                       </div>
-                      <h3 className="font-heading text-xl font-medium text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] transition-colors mb-2 leading-snug">
+                      <h3 className="font-heading text-xl font-semibold text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] transition-colors mb-2 leading-snug">
                         <Link href={`/learn/${subject.slug}`}>{subject.shortTitle}</Link>
                       </h3>
-                      <p className="text-sm text-[#77746D] dark:text-[#A6A299] leading-relaxed line-clamp-3">
+                      <p className="text-sm text-[#5E5B54] dark:text-[#B5B1A8] leading-[1.65] line-clamp-3">
                         {renderInlineFormatting(subject.tagline)}
                       </p>
                     </div>
                   </div>
 
                   <div className="px-6 py-4 border-t border-[#E7E3DB] dark:border-[#2B2924] flex items-center justify-between text-xs">
-                    <span className="text-[#77746D] dark:text-[#A6A299]">
+                    <span className="font-medium text-[#5E5B54] dark:text-[#B5B1A8]">
                       {subject.estimatedPace.split("•")[0].trim()}
                     </span>
                     <Link
                       href={`/learn/${subject.slug}`}
-                      className="font-heading font-medium text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550]"
+                      className="font-heading font-semibold text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550]"
                     >
                       Read guide &rarr;
                     </Link>
@@ -425,16 +415,16 @@ export default function HomePage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-5 mb-10 border-b border-[#E7E3DB] dark:border-[#2B2924]">
               <div>
-                <span className="font-heading text-xs uppercase tracking-[0.08em] text-[#C87550] font-medium block mb-1">
+                <span className="font-heading text-xs uppercase tracking-[0.08em] text-[#C87550] font-semibold block mb-1">
                   Personal &amp; Technical Notes
                 </span>
-                <h2 className="font-heading text-2xl sm:text-3xl font-medium text-[#252522] dark:text-[#F2EFE9]">
+                <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#252522] dark:text-[#F2EFE9]">
                   My Journey
                 </h2>
               </div>
               <Link
                 href="/my-journey"
-                className="font-heading text-xs font-medium text-[#252522] dark:text-[#F2EFE9] hover:text-[#C87550] mt-3 sm:mt-0"
+                className="font-heading text-sm font-semibold text-[#252522] dark:text-[#F2EFE9] hover:text-[#C87550] mt-3 sm:mt-0"
               >
                 Read all notes &rarr;
               </Link>
@@ -452,10 +442,10 @@ export default function HomePage() {
                   />
                 </div>
                 <div className="p-6">
-                  <h3 className="font-heading text-xl font-medium text-[#252522] dark:text-[#F2EFE9] mb-2">
+                  <h3 className="font-heading text-xl font-semibold text-[#252522] dark:text-[#F2EFE9] mb-2">
                     Reflections, Experiments &amp; Real Build Logs
                   </h3>
-                  <p className="text-sm text-[#77746D] dark:text-[#A6A299] leading-relaxed">
+                  <p className="text-sm text-[#5E5B54] dark:text-[#B5B1A8] leading-[1.65]">
                     Honest records of what happened when testing AI workflows, writing software, shipping Contentian, and learning from imperfect results.
                   </p>
                 </div>
@@ -468,22 +458,22 @@ export default function HomePage() {
                     className="group bg-[#F8F7F3] dark:bg-[#141412] border border-[#E7E3DB] dark:border-[#2B2924] p-6 hover:border-[#C87550] transition-colors flex flex-col justify-between"
                   >
                     <div>
-                      <div className="flex items-center justify-between gap-2 font-heading text-[11px] uppercase tracking-[0.08em] text-[#77746D] dark:text-[#A6A299] mb-2.5">
-                        <span className="text-[#C87550] font-medium">{entry.theme}</span>
+                      <div className="flex items-center justify-between gap-2 font-heading text-[11px] uppercase tracking-[0.08em] font-medium text-[#5E5B54] dark:text-[#B5B1A8] mb-2.5">
+                        <span className="text-[#C87550] font-semibold">{entry.theme}</span>
                         <span>{entry.readTime}</span>
                       </div>
-                      <h3 className="font-heading text-lg font-medium text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] transition-colors mb-2 leading-snug">
+                      <h3 className="font-heading text-lg font-semibold text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] transition-colors mb-2 leading-snug">
                         <Link href={`/my-journey/${entry.slug}`}>{entry.title}</Link>
                       </h3>
-                      <p className="text-sm text-[#77746D] dark:text-[#A6A299] leading-relaxed line-clamp-3">
+                      <p className="text-sm text-[#5E5B54] dark:text-[#B5B1A8] leading-[1.65] line-clamp-3">
                         {entry.subtitle}
                       </p>
                     </div>
                     <div className="mt-4 pt-3 border-t border-[#E7E3DB] dark:border-[#2B2924] flex items-center justify-between text-xs">
-                      <span className="text-[#77746D] dark:text-[#A6A299]">{entry.date}</span>
+                      <span className="font-medium text-[#5E5B54] dark:text-[#B5B1A8]">{entry.date}</span>
                       <Link
                         href={`/my-journey/${entry.slug}`}
-                        className="font-heading font-medium text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550]"
+                        className="font-heading font-semibold text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550]"
                       >
                         Read note &rarr;
                       </Link>
@@ -500,16 +490,16 @@ export default function HomePage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-5 mb-10 border-b border-[#E7E3DB] dark:border-[#2B2924]">
               <div>
-                <span className="font-heading text-xs uppercase tracking-[0.08em] text-[#C87550] font-medium block mb-1">
+                <span className="font-heading text-xs uppercase tracking-[0.08em] text-[#C87550] font-semibold block mb-1">
                   Editorial Archive
                 </span>
-                <h2 className="font-heading text-2xl sm:text-3xl font-medium text-[#252522] dark:text-[#F2EFE9]">
+                <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#252522] dark:text-[#F2EFE9]">
                   Latest Articles
                 </h2>
               </div>
               <Link
                 href="/ai-tech"
-                className="font-heading text-xs font-medium text-[#252522] dark:text-[#F2EFE9] hover:text-[#C87550] mt-3 sm:mt-0"
+                className="font-heading text-sm font-semibold text-[#252522] dark:text-[#F2EFE9] hover:text-[#C87550] mt-3 sm:mt-0"
               >
                 Browse full archive &rarr;
               </Link>
@@ -522,25 +512,25 @@ export default function HomePage() {
                   className="group bg-[#FFFFFF] dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-[#2B2924] p-6 hover:border-[#C87550] transition-colors flex flex-col justify-between"
                 >
                   <div>
-                    <div className="flex items-center justify-between font-heading text-[11px] uppercase tracking-[0.08em] text-[#77746D] dark:text-[#A6A299] mb-3">
-                      <span className="text-[#C87550] font-medium">{article.category}</span>
+                    <div className="flex items-center justify-between font-heading text-[11px] uppercase tracking-[0.08em] font-medium text-[#5E5B54] dark:text-[#B5B1A8] mb-3">
+                      <span className="text-[#C87550] font-semibold">{article.category}</span>
                       <span>{article.readTime}</span>
                     </div>
-                    <h3 className="font-heading text-lg font-medium text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] transition-colors mb-2 leading-snug">
+                    <h3 className="font-heading text-lg font-semibold text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] transition-colors mb-2 leading-snug">
                       <Link href={`/articles/${article.slug}`}>{article.title}</Link>
                     </h3>
-                    <p className="text-sm text-[#77746D] dark:text-[#A6A299] leading-relaxed line-clamp-3">
+                    <p className="text-sm text-[#5E5B54] dark:text-[#B5B1A8] leading-[1.65] line-clamp-3">
                       {article.subtitle || article.excerpt}
                     </p>
                   </div>
 
                   <div className="mt-5 pt-3 border-t border-[#E7E3DB] dark:border-[#2B2924] flex items-center justify-between text-xs">
-                    <span className="text-[#77746D] dark:text-[#A6A299]">
+                    <span className="font-medium text-[#5E5B54] dark:text-[#B5B1A8]">
                       {article.publishedDate}
                     </span>
                     <Link
                       href={`/articles/${article.slug}`}
-                      className="font-heading font-medium text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550]"
+                      className="font-heading font-semibold text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550]"
                     >
                       Read article &rarr;
                     </Link>

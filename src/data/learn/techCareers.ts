@@ -214,7 +214,12 @@ export const techCareersSubject: LearnSubject = {
       answer: "Yes! Job descriptions describe an employer's ideal wishlist, not a rigid checklist. If you genuinely know 60–70% of the core stack and can show strong adjacent proof-of-work, apply confidently."
     }
   ],
-  relatedArticleSlugs: ["how-to-validate-startup-ideas", "freelance-to-agency-scaling"],
+  relatedArticleSlugs: [
+    "will-ai-replace-jobs",
+    "developing-digital-skills-ai-era",
+    "how-to-validate-a-business-idea",
+    "freelance-digital-toolkit"
+  ],
   externalReferences: [
     { title: "The Missing Semester of Your CS Education (MIT)", type: "Official Docs" },
     { title: "Tech Interview Handbook", type: "Official Docs" },

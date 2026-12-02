@@ -4,22 +4,14 @@ import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import JsonLd, { buildBreadcrumbSchema } from "@/components/seo/JsonLd";
+import { buildPageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/siteConfig";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Privacy Policy",
   description: "Privacy Policy for Design The Thought. Transparent details on data handling, cookies, and analytics.",
-  alternates: {
-    canonical: `${siteConfig.url}/privacy`,
-  },
-  openGraph: {
-    title: `Privacy Policy | ${siteConfig.name}`,
-    description: "Privacy Policy for Design The Thought. Transparent details on data handling, cookies, and analytics.",
-    url: `${siteConfig.url}/privacy`,
-    siteName: siteConfig.name,
-    type: "website",
-  },
-};
+  path: "/privacy",
+});
 
 export default function PrivacyPolicyPage() {
   const breadcrumbsSchema = buildBreadcrumbSchema(

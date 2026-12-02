@@ -5,32 +5,23 @@ import Image from "next/image";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import JsonLd, { buildBreadcrumbSchema } from "@/components/seo/JsonLd";
+import { buildPageMetadata } from "@/lib/seo";
 import { journeyEntries, JourneyEntry } from "@/data/myJourneyData";
 import { siteConfig } from "@/lib/siteConfig";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "My Journey — Personal Notes, Tech Projects & Lessons Learned",
   description:
     "Authentic notes from building Design The Thought—covering software workflows, real experiments, technical hurdles, and practical lessons.",
-  alternates: {
-    canonical: `${siteConfig.url}/my-journey`,
-  },
-  openGraph: {
-    title: `My Journey | ${siteConfig.name}`,
-    description:
-      "Authentic notes from building Design The Thought—covering software workflows, real experiments, technical hurdles, and practical lessons.",
-    url: `${siteConfig.url}/my-journey`,
-    siteName: siteConfig.name,
-    type: "website",
-  },
-};
+  path: "/my-journey",
+});
 
 function JourneyCard({ entry }: { entry: JourneyEntry }) {
   return (
     <article className="group bg-[#FFFFFF] dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-[#2B2924] p-6 sm:p-8 hover:border-[#C87550] transition-colors flex flex-col justify-between">
       <div>
-        <div className="flex flex-wrap items-center gap-3 font-heading text-xs uppercase tracking-[0.08em] text-[#77746D] dark:text-[#A6A299] mb-3">
-          <span className="px-2.5 py-0.5 rounded-[3px] bg-[#EEEAE2] dark:bg-[#24221E] text-[#252522] dark:text-[#F2EFE9] font-medium">
+        <div className="flex flex-wrap items-center gap-3 font-heading text-xs uppercase tracking-[0.08em] font-medium text-[#5E5B54] dark:text-[#B5B1A8] mb-3">
+          <span className="px-2.5 py-0.5 rounded-[3px] bg-[#EEEAE2] dark:bg-[#24221E] text-[#252522] dark:text-[#F2EFE9] font-semibold">
             {entry.theme}
           </span>
           <span>{entry.date}</span>
@@ -38,11 +29,11 @@ function JourneyCard({ entry }: { entry: JourneyEntry }) {
           <span>{entry.readTime}</span>
         </div>
 
-        <h3 className="font-heading text-2xl font-medium text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] transition-colors mb-2.5 leading-snug">
+        <h3 className="font-heading text-2xl font-semibold text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] transition-colors mb-2.5 leading-snug">
           <Link href={`/my-journey/${entry.slug}`}>{entry.title}</Link>
         </h3>
 
-        <p className="text-base text-[#77746D] dark:text-[#A6A299] leading-relaxed mb-5">
+        <p className="text-base text-[#5E5B54] dark:text-[#B5B1A8] leading-[1.65] mb-5">
           {entry.subtitle}
         </p>
       </div>
@@ -52,7 +43,7 @@ function JourneyCard({ entry }: { entry: JourneyEntry }) {
           {entry.toolsUsed.map((tool) => (
             <span
               key={tool}
-              className="text-xs px-2.5 py-0.5 rounded-[3px] bg-[#F8F7F3] dark:bg-[#141412] border border-[#E7E3DB] dark:border-[#2B2924] text-[#77746D] dark:text-[#A6A299]"
+              className="text-xs font-medium px-2.5 py-0.5 rounded-[3px] bg-[#F8F7F3] dark:bg-[#141412] border border-[#E7E3DB] dark:border-[#2B2924] text-[#5E5B54] dark:text-[#B5B1A8]"
             >
               {tool}
             </span>
@@ -60,7 +51,7 @@ function JourneyCard({ entry }: { entry: JourneyEntry }) {
         </div>
         <Link
           href={`/my-journey/${entry.slug}`}
-          className="font-heading text-xs font-medium text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] inline-flex items-center gap-1"
+          className="font-heading text-xs font-semibold text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] inline-flex items-center gap-1"
         >
           <span>Read journal note</span>
           <span>&rarr;</span>
@@ -93,13 +84,13 @@ export default function MyJourneyPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               <div className="lg:col-span-7">
-                <p className="font-heading text-xs uppercase tracking-[0.1em] text-[#C87550] font-medium mb-3">
+                <p className="font-heading text-xs uppercase tracking-[0.1em] text-[#C87550] font-semibold mb-3">
                   Personal Journal &amp; Build Notes
                 </p>
-                <h1 className="font-heading text-4xl sm:text-5xl lg:text-[54px] font-medium tracking-tight text-[#252522] dark:text-[#F2EFE9] leading-[1.12] mb-5">
+                <h1 className="font-heading text-4xl sm:text-5xl lg:text-[54px] font-bold tracking-tight text-[#252522] dark:text-[#F2EFE9] leading-[1.12] mb-5">
                   My Journey Building &amp; Learning
                 </h1>
-                <p className="text-base sm:text-lg text-[#77746D] dark:text-[#A6A299] leading-relaxed max-w-2xl">
+                <p className="text-base sm:text-lg text-[#5E5B54] dark:text-[#B5B1A8] leading-[1.7] max-w-2xl">
                   Honest logs from building this publication, testing AI developer workflows in real editors, seeing where experiments fell short, and turning mistakes into clearer habits.
                 </p>
               </div>
@@ -130,10 +121,10 @@ export default function MyJourneyPage() {
           {/* Tech Journey */}
           <div>
             <div className="pb-4 mb-7 border-b border-[#E7E3DB] dark:border-[#2B2924]">
-              <span className="font-heading text-xs uppercase tracking-[0.08em] text-[#C87550] font-medium block mb-1">
+              <span className="font-heading text-xs uppercase tracking-[0.08em] text-[#C87550] font-semibold block mb-1">
                 Tech Journey
               </span>
-              <h2 className="font-heading text-2xl sm:text-3xl font-medium text-[#252522] dark:text-[#F2EFE9]">
+              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#252522] dark:text-[#F2EFE9]">
                 Projects, Tools &amp; Daily Workflows
               </h2>
             </div>
@@ -147,10 +138,10 @@ export default function MyJourneyPage() {
           {/* Personal Journey */}
           <div>
             <div className="pb-4 mb-7 border-b border-[#E7E3DB] dark:border-[#2B2924]">
-              <span className="font-heading text-xs uppercase tracking-[0.08em] text-[#C87550] font-medium block mb-1">
+              <span className="font-heading text-xs uppercase tracking-[0.08em] text-[#C87550] font-semibold block mb-1">
                 Personal Journey
               </span>
-              <h2 className="font-heading text-2xl sm:text-3xl font-medium text-[#252522] dark:text-[#F2EFE9]">
+              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#252522] dark:text-[#F2EFE9]">
                 Experiments, Hurdles &amp; Lessons Learned
               </h2>
             </div>
@@ -167,13 +158,13 @@ export default function MyJourneyPage() {
               href="/articles/building-in-public-with-ai"
               className="p-6 bg-[#FFFFFF] dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-[#2B2924] hover:border-[#C87550] transition-colors"
             >
-              <span className="font-heading text-xs uppercase tracking-[0.08em] text-[#C87550] block mb-1.5">
+              <span className="font-heading text-xs uppercase tracking-[0.08em] font-semibold text-[#C87550] block mb-1.5">
                 Engineering Notes
               </span>
-              <h3 className="font-heading text-lg font-medium text-[#252522] dark:text-[#F2EFE9] mb-1">
+              <h3 className="font-heading text-lg font-semibold text-[#252522] dark:text-[#F2EFE9] mb-1">
                 Building With AI APIs
               </h3>
-              <p className="text-sm text-[#77746D] dark:text-[#A6A299]">
+              <p className="text-sm text-[#5E5B54] dark:text-[#B5B1A8] leading-[1.65]">
                 Real lessons on response latency, keeping monthly token costs low, and reliability.
               </p>
             </Link>
@@ -182,13 +173,13 @@ export default function MyJourneyPage() {
               href="/learn/tech-careers"
               className="p-6 bg-[#FFFFFF] dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-[#2B2924] hover:border-[#C87550] transition-colors"
             >
-              <span className="font-heading text-xs uppercase tracking-[0.08em] text-[#C87550] block mb-1.5">
+              <span className="font-heading text-xs uppercase tracking-[0.08em] font-semibold text-[#C87550] block mb-1.5">
                 Career Reflections &amp; Guidance
               </span>
-              <h3 className="font-heading text-lg font-medium text-[#252522] dark:text-[#F2EFE9] mb-1">
+              <h3 className="font-heading text-lg font-semibold text-[#252522] dark:text-[#F2EFE9] mb-1">
                 Tech Careers Roadmap
               </h3>
-              <p className="text-sm text-[#77746D] dark:text-[#A6A299]">
+              <p className="text-sm text-[#5E5B54] dark:text-[#B5B1A8] leading-[1.65]">
                 Honest lessons on escaping tutorial loops, structuring portfolios, and working remotely.
               </p>
             </Link>
@@ -197,13 +188,13 @@ export default function MyJourneyPage() {
               href="/learn/build-projects"
               className="p-6 bg-[#FFFFFF] dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-[#2B2924] hover:border-[#C87550] transition-colors"
             >
-              <span className="font-heading text-xs uppercase tracking-[0.08em] text-[#C87550] block mb-1.5">
+              <span className="font-heading text-xs uppercase tracking-[0.08em] font-semibold text-[#C87550] block mb-1.5">
                 Hands-On Building
               </span>
-              <h3 className="font-heading text-lg font-medium text-[#252522] dark:text-[#F2EFE9] mb-1">
+              <h3 className="font-heading text-lg font-semibold text-[#252522] dark:text-[#F2EFE9] mb-1">
                 Project Guides &amp; Build Notes
               </h3>
-              <p className="text-sm text-[#77746D] dark:text-[#A6A299]">
+              <p className="text-sm text-[#5E5B54] dark:text-[#B5B1A8] leading-[1.65]">
                 Practical walkthroughs for scoping small software builds and deploying cleanly.
               </p>
             </Link>

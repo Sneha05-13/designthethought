@@ -262,7 +262,12 @@ optimizer.step()`,
       answer: "A standard CPU has a handful of very fast cores built to run complex logic steps one after another. A Graphics Processing Unit (**GPU**) packs thousands of smaller cores designed to multiply giant grids of numbers (**matrices**) simultaneously—speeding up neural training by 20x to 100x."
     }
   ],
-  relatedArticleSlugs: ["how-to-write-better-ai-prompts", "rag-retrieval-augmented-generation-explained"],
+  relatedArticleSlugs: [
+    "ai-vs-machine-learning-vs-deep-learning",
+    "how-do-large-language-models-generate-responses",
+    "can-ai-actually-reason",
+    "how-to-write-better-ai-prompts"
+  ],
   externalReferences: [
     { title: "PyTorch Official Tutorials", type: "Official Docs" },
     { title: "Deep Learning (Ian Goodfellow, Yoshua Bengio, Aaron Courville)", type: "Book" },

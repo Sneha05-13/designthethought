@@ -4,22 +4,14 @@ import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import JsonLd, { buildBreadcrumbSchema } from "@/components/seo/JsonLd";
+import { buildPageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/siteConfig";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Affiliate & Advertising Disclosure",
   description: "Affiliate and editorial independence disclosure for Design The Thought publication.",
-  alternates: {
-    canonical: `${siteConfig.url}/disclosure`,
-  },
-  openGraph: {
-    title: `Affiliate & Advertising Disclosure | ${siteConfig.name}`,
-    description: "Affiliate and editorial independence disclosure for Design The Thought publication.",
-    url: `${siteConfig.url}/disclosure`,
-    siteName: siteConfig.name,
-    type: "website",
-  },
-};
+  path: "/disclosure",
+});
 
 export default function DisclosurePage() {
   const breadcrumbsSchema = buildBreadcrumbSchema(

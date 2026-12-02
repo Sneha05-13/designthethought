@@ -7,7 +7,7 @@ import Footer from "@/components/layout/Footer";
 import ChapterReadingView from "@/components/learn/ChapterReadingView";
 import { RichContentBlocks, renderInlineFormatting } from "@/components/learn/RichText";
 import NewsletterSignup from "@/components/editorial/NewsletterSignup";
-import JsonLd, { buildBreadcrumbSchema } from "@/components/seo/JsonLd";
+import JsonLd, { buildArticleSchema, buildBreadcrumbSchema } from "@/components/seo/JsonLd";
 import {
   allSubjects,
   getSubjectBySlug,
@@ -158,9 +158,21 @@ export default async function LearnReadingPage({
       siteConfig.url
     );
 
+    const chapterUrl = `${siteConfig.url}/learn/${subject.slug}/${chapter.slug}`;
+    const chapterSchema = buildArticleSchema({
+      title: `${chapter.title} — ${subject.shortTitle}`,
+      description: chapter.summary || chapter.subtitle,
+      url: chapterUrl,
+      publishedAt: "2026-10-01",
+      authorName: siteConfig.name,
+      category: subject.title,
+      siteName: siteConfig.name,
+      siteUrl: siteConfig.url,
+    });
+
     return (
       <div className="min-h-screen flex flex-col bg-[#FAFAFA] dark:bg-[#0B0D13] text-[#12141A] dark:text-[#F3F4F6] transition-colors">
-        <JsonLd data={breadcrumbsSchema} />
+        <JsonLd data={[breadcrumbsSchema, chapterSchema]} />
         <Navbar />
 
         <main className="flex-1">
@@ -199,9 +211,20 @@ export default async function LearnReadingPage({
     .filter((g) => g.slug !== guide.slug)
     .slice(0, 2);
 
+  const guideSchema = buildArticleSchema({
+    title: guide.title,
+    description: guide.subtitle || guide.excerpt,
+    url: `${siteConfig.url}/learn/${category.slug}/${guide.slug}`,
+    publishedAt: guide.publishedDate,
+    authorName: siteConfig.name,
+    category: category.title,
+    siteName: siteConfig.name,
+    siteUrl: siteConfig.url,
+  });
+
   return (
     <div className="min-h-screen flex flex-col bg-[#FAFAFA] dark:bg-[#0B0D13] text-[#12141A] dark:text-[#F3F4F6] transition-colors">
-      <JsonLd data={breadcrumbsSchema} />
+      <JsonLd data={[breadcrumbsSchema, guideSchema]} />
       <Navbar />
 
       <main className="flex-1">

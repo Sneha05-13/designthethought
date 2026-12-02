@@ -1,4 +1,4 @@
-import { notFound, redirect } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";
 import { siteConfig } from "@/lib/siteConfig";
 
@@ -28,13 +28,13 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
   const { slug } = await params;
   
   if (slug === "ai-tech" || slug === "tech-ai") {
-    redirect("/ai-tech");
+    permanentRedirect("/ai-tech");
   }
   if (slug === "startups-biz" || slug === "learn-grow" || slug === "career" || slug === "biz") {
-    redirect("/startups-biz");
+    permanentRedirect("/startups-biz");
   }
   if (slug === "design-growth" || slug === "design" || slug === "education") {
-    redirect("/design-growth");
+    permanentRedirect("/design-growth");
   }
 
   notFound();

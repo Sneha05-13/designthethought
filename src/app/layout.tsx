@@ -11,14 +11,14 @@ import "./globals.css";
 const manrope = localFont({
   src: "./fonts/manrope-latin-wght-normal.woff2",
   variable: "--font-manrope",
-  weight: "400 700",
+  weight: "400 800",
   display: "swap",
 });
 
 const inter = localFont({
   src: "./fonts/inter-latin-wght-normal.woff2",
   variable: "--font-inter",
-  weight: "400 600",
+  weight: "400 700",
   display: "swap",
 });
 
@@ -86,12 +86,21 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     locale: "en_US",
     type: "website",
+    images: [
+      {
+        url: `${siteConfig.url}/opengraph-image`,
+        width: 1200,
+        height: 630,
+        alt: `${siteConfig.name} — Stay Curious. Discover More.`,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${siteConfig.name} — Stay Curious. Discover More.`,
     description: siteConfig.description,
     creator: siteConfig.twitterHandle,
+    images: [`${siteConfig.url}/opengraph-image`],
   },
 };
 

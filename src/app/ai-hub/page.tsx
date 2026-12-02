@@ -6,28 +6,20 @@ import Navbar from "@/components/layout/Navbar";
 import AIHubSubnav from "@/components/ai-hub/AIHubSubnav";
 import Footer from "@/components/layout/Footer";
 import JsonLd, { buildBreadcrumbSchema } from "@/components/seo/JsonLd";
+import TopicClusterLinks from "@/components/seo/TopicClusterLinks";
+import { buildPageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/siteConfig";
 import { aiTools } from "@/data/aiTools";
 import { aiBasics } from "@/data/aiBasics";
 import { guides } from "@/data/guides";
 import { aiExperiences } from "@/data/aiExperiences";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "AI Hub — Tools, Explanations, Applications & Experiments",
   description:
     "Explore practical AI tools, beginner-friendly AI concepts, generative AI applications, real experiments, and emerging technologies.",
-  alternates: {
-    canonical: `${siteConfig.url}/ai-hub`,
-  },
-  openGraph: {
-    title: `AI Hub | ${siteConfig.name}`,
-    description:
-      "Explore practical AI tools, beginner-friendly AI concepts, generative AI applications, real experiments, and emerging technologies.",
-    url: `${siteConfig.url}/ai-hub`,
-    siteName: siteConfig.name,
-    type: "website",
-  },
-};
+  path: "/ai-hub",
+});
 
 export default function AIHubPage() {
   const breadcrumbsSchema = buildBreadcrumbSchema(
@@ -51,25 +43,25 @@ export default function AIHubPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               <div className="lg:col-span-7">
-                <p className="font-heading text-xs uppercase tracking-[0.1em] text-[#C87550] font-medium mb-3">
+                <p className="font-heading text-xs uppercase tracking-[0.1em] text-[#C87550] font-semibold mb-3">
                   Artificial Intelligence Publication Desk
                 </p>
-                <h1 className="font-heading text-4xl sm:text-5xl lg:text-[54px] font-medium tracking-tight text-[#252522] dark:text-[#F2EFE9] leading-[1.12] mb-5">
+                <h1 className="font-heading text-4xl sm:text-5xl lg:text-[54px] font-bold tracking-tight text-[#252522] dark:text-[#F2EFE9] leading-[1.12] mb-5">
                   Understand AI Clearly. Use It Thoughtfully.
                 </h1>
-                <p className="text-base sm:text-lg text-[#77746D] dark:text-[#A6A299] leading-relaxed mb-7 max-w-2xl">
+                <p className="text-base sm:text-lg text-[#5E5B54] dark:text-[#B5B1A8] leading-[1.7] mb-7 max-w-2xl">
                   Curated tool reviews, plain-English explanations of generative models, practical everyday workflows, and honest notes from real experiments.
                 </p>
                 <div className="flex flex-wrap gap-3">
                   <Link
                     href="/ai-hub/tools"
-                    className="px-5 py-2.5 rounded-[4px] bg-[#252522] dark:bg-[#F2EFE9] text-[#F8F7F3] dark:text-[#141412] font-heading text-xs font-medium hover:bg-[#C87550] dark:hover:bg-[#C87550] dark:hover:text-white transition-colors"
+                    className="px-5 py-2.5 rounded-[4px] bg-[#252522] dark:bg-[#F2EFE9] text-[#F8F7F3] dark:text-[#141412] font-heading text-sm font-semibold hover:bg-[#C87550] dark:hover:bg-[#C87550] dark:hover:text-white transition-colors"
                   >
                     Browse AI Tools &rarr;
                   </Link>
                   <Link
                     href="/ai-hub/basics"
-                    className="px-5 py-2.5 rounded-[4px] border border-[#E7E3DB] dark:border-[#2B2924] bg-[#F8F7F3] dark:bg-[#141412] font-heading text-xs font-medium text-[#252522] dark:text-[#F2EFE9] hover:border-[#C87550] transition-colors"
+                    className="px-5 py-2.5 rounded-[4px] border border-[#E7E3DB] dark:border-[#2B2924] bg-[#F8F7F3] dark:bg-[#141412] font-heading text-sm font-semibold text-[#252522] dark:text-[#F2EFE9] hover:border-[#C87550] transition-colors"
                   >
                     Read AI Explained
                   </Link>
@@ -100,10 +92,10 @@ export default function AIHubPage() {
         {/* Six AI Hub Collections */}
         <section className="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="pb-5 mb-8 border-b border-[#E7E3DB] dark:border-[#2B2924]">
-            <span className="font-heading text-xs uppercase tracking-[0.08em] text-[#77746D] block mb-1">
+            <span className="font-heading text-xs uppercase tracking-[0.08em] font-semibold text-[#5E5B54] dark:text-[#B5B1A8] block mb-1">
               Collections
             </span>
-            <h2 className="font-heading text-2xl sm:text-3xl font-medium text-[#252522] dark:text-[#F2EFE9]">
+            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#252522] dark:text-[#F2EFE9]">
               Everything Inside the AI Hub
             </h2>
           </div>
@@ -123,17 +115,17 @@ export default function AIHubPage() {
                 className="group p-6 bg-[#FFFFFF] dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-[#2B2924] hover:border-[#C87550] transition-colors flex flex-col justify-between"
               >
                 <div>
-                  <span className="font-heading text-[11px] uppercase tracking-[0.08em] text-[#C87550] font-medium block mb-2">
+                  <span className="font-heading text-[11px] uppercase tracking-[0.08em] text-[#C87550] font-semibold block mb-2">
                     {item.label}
                   </span>
-                  <h3 className="font-heading text-xl font-medium text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] transition-colors mb-2">
+                  <h3 className="font-heading text-xl font-semibold text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] transition-colors mb-2">
                     {item.title}
                   </h3>
-                  <p className="text-sm text-[#77746D] dark:text-[#A6A299] leading-relaxed">
+                  <p className="text-sm text-[#5E5B54] dark:text-[#B5B1A8] leading-[1.65]">
                     {item.desc}
                   </p>
                 </div>
-                <span className="mt-5 pt-3 border-t border-[#E7E3DB] dark:border-[#2B2924] font-heading text-xs font-medium text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550]">
+                <span className="mt-5 pt-3 border-t border-[#E7E3DB] dark:border-[#2B2924] font-heading text-xs font-semibold text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550]">
                   Explore section &rarr;
                 </span>
               </Link>
@@ -148,10 +140,10 @@ export default function AIHubPage() {
             {/* AI Tools Preview */}
             <div>
               <div className="flex items-center justify-between mb-5">
-                <h2 className="font-heading text-xl font-medium text-[#252522] dark:text-[#F2EFE9]">
+                <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#252522] dark:text-[#F2EFE9]">
                   Evaluated AI Tools ({aiTools.length})
                 </h2>
-                <Link href="/ai-hub/tools" className="font-heading text-xs font-medium text-[#C87550] hover:underline">
+                <Link href="/ai-hub/tools" className="font-heading text-xs font-semibold text-[#C87550] hover:underline">
                   View all &rarr;
                 </Link>
               </div>
@@ -162,13 +154,13 @@ export default function AIHubPage() {
                     href={`/ai-hub/tools/${tool.slug}`}
                     className="p-5 bg-[#F8F7F3] dark:bg-[#141412] border border-[#E7E3DB] dark:border-[#2B2924] hover:border-[#C87550] transition-colors"
                   >
-                    <span className="font-heading text-[11px] uppercase tracking-[0.08em] text-[#C87550] block mb-1">
+                    <span className="font-heading text-[11px] uppercase tracking-[0.08em] font-semibold text-[#C87550] block mb-1">
                       {tool.category} · {tool.pricing}
                     </span>
-                    <h3 className="font-heading text-base font-medium text-[#252522] dark:text-[#F2EFE9] mb-1.5">
+                    <h3 className="font-heading text-base font-semibold text-[#252522] dark:text-[#F2EFE9] mb-1.5">
                       {tool.name}
                     </h3>
-                    <p className="text-xs text-[#77746D] dark:text-[#A6A299] line-clamp-2">
+                    <p className="text-xs text-[#5E5B54] dark:text-[#B5B1A8] leading-relaxed line-clamp-2">
                       {tool.description}
                     </p>
                   </Link>
@@ -180,10 +172,10 @@ export default function AIHubPage() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 pt-8 border-t border-[#E7E3DB] dark:border-[#2B2924]">
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <h2 className="font-heading text-xl font-medium text-[#252522] dark:text-[#F2EFE9]">
+                  <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#252522] dark:text-[#F2EFE9]">
                     AI Explained ({aiBasics.length})
                   </h2>
-                  <Link href="/ai-hub/basics" className="font-heading text-xs font-medium text-[#C87550] hover:underline">
+                  <Link href="/ai-hub/basics" className="font-heading text-xs font-semibold text-[#C87550] hover:underline">
                     All basics &rarr;
                   </Link>
                 </div>
@@ -194,10 +186,10 @@ export default function AIHubPage() {
                       href={`/ai-hub/basics/${b.slug}`}
                       className="block p-4 bg-[#F8F7F3] dark:bg-[#141412] border border-[#E7E3DB] dark:border-[#2B2924] hover:border-[#C87550] transition-colors"
                     >
-                      <h3 className="font-heading text-base font-medium text-[#252522] dark:text-[#F2EFE9]">
+                      <h3 className="font-heading text-base font-semibold text-[#252522] dark:text-[#F2EFE9]">
                         {b.title}
                       </h3>
-                      <p className="text-xs text-[#77746D] dark:text-[#A6A299] line-clamp-1 mt-0.5">
+                      <p className="text-xs text-[#5E5B54] dark:text-[#B5B1A8] line-clamp-1 mt-0.5">
                         {b.description}
                       </p>
                     </Link>
@@ -207,10 +199,10 @@ export default function AIHubPage() {
 
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <h2 className="font-heading text-xl font-medium text-[#252522] dark:text-[#F2EFE9]">
+                  <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#252522] dark:text-[#F2EFE9]">
                     Guides &amp; Experiments ({guides.length + aiExperiences.length})
                   </h2>
-                  <Link href="/ai-hub/guides" className="font-heading text-xs font-medium text-[#C87550] hover:underline">
+                  <Link href="/ai-hub/guides" className="font-heading text-xs font-semibold text-[#C87550] hover:underline">
                     All guides &rarr;
                   </Link>
                 </div>
@@ -221,10 +213,10 @@ export default function AIHubPage() {
                       href={`/ai-hub/guides/${g.slug}`}
                       className="block p-4 bg-[#F8F7F3] dark:bg-[#141412] border border-[#E7E3DB] dark:border-[#2B2924] hover:border-[#C87550] transition-colors"
                     >
-                      <h3 className="font-heading text-base font-medium text-[#252522] dark:text-[#F2EFE9]">
+                      <h3 className="font-heading text-base font-semibold text-[#252522] dark:text-[#F2EFE9]">
                         {g.title}
                       </h3>
-                      <p className="text-xs text-[#77746D] dark:text-[#A6A299] line-clamp-1 mt-0.5">
+                      <p className="text-xs text-[#5E5B54] dark:text-[#B5B1A8] line-clamp-1 mt-0.5">
                         {g.description}
                       </p>
                     </Link>
@@ -235,10 +227,10 @@ export default function AIHubPage() {
                       href={`/ai-hub/experiences/${e.slug}`}
                       className="block p-4 bg-[#F8F7F3] dark:bg-[#141412] border border-[#E7E3DB] dark:border-[#2B2924] hover:border-[#C87550] transition-colors"
                     >
-                      <h3 className="font-heading text-base font-medium text-[#252522] dark:text-[#F2EFE9]">
+                      <h3 className="font-heading text-base font-semibold text-[#252522] dark:text-[#F2EFE9]">
                         {e.title}
                       </h3>
-                      <p className="text-xs text-[#77746D] dark:text-[#A6A299] line-clamp-1 mt-0.5">
+                      <p className="text-xs text-[#5E5B54] dark:text-[#B5B1A8] line-clamp-1 mt-0.5">
                         {e.description}
                       </p>
                     </Link>
@@ -249,6 +241,12 @@ export default function AIHubPage() {
 
           </div>
         </section>
+
+        <TopicClusterLinks
+          currentPath="/ai-hub"
+          clusterIds={["ai-fundamentals", "advanced-ai", "ai-tools", "ai-impact-tech"]}
+          heading="Topic Clusters: AI Hub &amp; Tech Articles"
+        />
 
       </main>
 

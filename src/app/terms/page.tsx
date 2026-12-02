@@ -4,22 +4,14 @@ import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import JsonLd, { buildBreadcrumbSchema } from "@/components/seo/JsonLd";
+import { buildPageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/siteConfig";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Terms of Use",
   description: "Terms of Use for Design The Thought digital publication and related resources.",
-  alternates: {
-    canonical: `${siteConfig.url}/terms`,
-  },
-  openGraph: {
-    title: `Terms of Use | ${siteConfig.name}`,
-    description: "Terms of Use for Design The Thought digital publication and related resources.",
-    url: `${siteConfig.url}/terms`,
-    siteName: siteConfig.name,
-    type: "website",
-  },
-};
+  path: "/terms",
+});
 
 export default function TermsOfUsePage() {
   const breadcrumbsSchema = buildBreadcrumbSchema(

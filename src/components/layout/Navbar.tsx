@@ -47,10 +47,10 @@ export default function Navbar() {
 
             {/* Minimal Editorial Brand Wordmark */}
             <Link href="/" className="flex items-center gap-3 group shrink-0">
-              <span className="w-7 h-7 rounded-[3px] bg-[#252522] dark:bg-[#F2EFE9] text-[#F8F7F3] dark:text-[#141412] font-heading font-semibold text-[11px] flex items-center justify-center tracking-tight transition-colors group-hover:bg-[#C87550] dark:group-hover:bg-[#C87550] dark:group-hover:text-white">
+              <span className="w-8 h-8 rounded-[3px] bg-[#252522] dark:bg-[#F2EFE9] text-[#F8F7F3] dark:text-[#141412] font-heading font-bold text-xs flex items-center justify-center tracking-tight transition-colors group-hover:bg-[#C87550] dark:group-hover:bg-[#C87550] dark:group-hover:text-white">
                 DT
               </span>
-              <span className="font-heading text-lg sm:text-[19px] font-medium tracking-tight text-[#252522] dark:text-[#F2EFE9] transition-colors">
+              <span className="font-heading text-lg sm:text-[20px] font-bold tracking-tight text-[#252522] dark:text-[#F2EFE9] transition-colors">
                 Design The Thought
               </span>
             </Link>
@@ -58,7 +58,7 @@ export default function Navbar() {
             {/* Primary Navigation: ONLY Home | AI Hub | Tech Articles | My Journey */}
             <nav
               aria-label="Primary navigation"
-              className="hidden md:flex items-center gap-8 lg:gap-10 text-[13px] font-heading font-medium text-[#77746D] dark:text-[#A6A299]"
+              className="hidden md:flex items-center gap-8 lg:gap-10 text-[15px] lg:text-[16px] font-heading font-semibold text-[#4A4842] dark:text-[#C5C1B8]"
             >
               {siteConfig.navLinks.map((link) => {
                 const active = isActive(link.href);
@@ -69,13 +69,13 @@ export default function Navbar() {
                     href={link.href}
                     className={`py-2 relative transition-colors whitespace-nowrap ${
                       active
-                        ? "text-[#252522] dark:text-[#F2EFE9] font-semibold"
-                        : "hover:text-[#252522] dark:hover:text-[#F2EFE9]"
+                        ? "text-[#252522] dark:text-[#F2EFE9]"
+                        : "hover:text-[#C87550] dark:hover:text-[#D88A66]"
                     }`}
                   >
                     {link.label}
                     {active && (
-                      <span className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#C87550]" />
+                      <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#C87550]" />
                     )}
                   </Link>
                 );
@@ -87,7 +87,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setIsSearchOpen(true)}
-                className="flex items-center gap-2 px-3 py-1.5 rounded-[4px] border border-[#E7E3DB] dark:border-[#2B2924] bg-[#FFFFFF] dark:bg-[#1B1A17] text-xs font-heading text-[#77746D] dark:text-[#A6A299] hover:text-[#252522] dark:hover:text-[#F2EFE9] hover:border-[#C87550] transition-colors cursor-pointer"
+                className="flex items-center gap-2 px-3 py-1.5 rounded-[4px] border border-[#E7E3DB] dark:border-[#2B2924] bg-[#FFFFFF] dark:bg-[#1B1A17] text-[13px] font-heading font-semibold text-[#4A4842] dark:text-[#C5C1B8] hover:text-[#252522] dark:hover:text-[#F2EFE9] hover:border-[#C87550] transition-colors cursor-pointer"
                 aria-label="Search articles and guides"
               >
                 <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -148,10 +148,10 @@ export default function Navbar() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className={`flex items-center justify-between px-3.5 py-2.5 rounded-[4px] font-heading text-sm transition-colors ${
+                  className={`flex items-center justify-between px-4 py-3 rounded-[4px] font-heading text-base font-semibold transition-colors ${
                     active
-                      ? "bg-[#EEEAE2] dark:bg-[#24221E] text-[#252522] dark:text-[#F2EFE9] font-semibold"
-                      : "text-[#77746D] dark:text-[#A6A299] hover:text-[#252522] dark:hover:text-[#F2EFE9]"
+                      ? "bg-[#EEEAE2] dark:bg-[#24221E] text-[#252522] dark:text-[#F2EFE9]"
+                      : "text-[#4A4842] dark:text-[#C5C1B8] hover:text-[#252522] dark:hover:text-[#F2EFE9]"
                   }`}
                 >
                   <span>{link.label}</span>

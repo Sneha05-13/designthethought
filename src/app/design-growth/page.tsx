@@ -6,28 +6,16 @@ import Footer from "@/components/layout/Footer";
 import ArticleCard from "@/components/editorial/ArticleCard";
 import NewsletterSignup from "@/components/editorial/NewsletterSignup";
 import JsonLd, { buildBreadcrumbSchema } from "@/components/seo/JsonLd";
+import { buildPageMetadata } from "@/lib/seo";
 import { getArticlesByCategory } from "@/data/editorialArticles";
 import { siteConfig } from "@/lib/siteConfig";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Design & Growth",
-  description: "Canva tutorials, Pinterest marketing, UI/UX systems, graphic design tools, personal branding, and digital growth.",
-  alternates: {
-    canonical: `${siteConfig.url}/design-growth`,
-  },
-  openGraph: {
-    title: `Design & Growth | ${siteConfig.name}`,
-    description: "Canva tutorials, Pinterest marketing, UI/UX systems, graphic design tools, personal branding, and digital growth.",
-    url: `${siteConfig.url}/design-growth`,
-    siteName: siteConfig.name,
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `Design & Growth | ${siteConfig.name}`,
-    description: "Canva tutorials, Pinterest marketing, UI/UX systems, graphic design tools, personal branding, and digital growth.",
-  },
-};
+  description:
+    "Canva tutorials, Pinterest marketing, UI/UX systems, graphic design tools, personal branding, and digital growth.",
+  path: "/design-growth",
+});
 
 export default function DesignGrowthPage() {
   const articles = getArticlesByCategory("design-growth");
@@ -58,10 +46,10 @@ export default function DesignGrowthPage() {
             <span className="text-[11px] font-mono uppercase tracking-[0.2em] font-semibold text-neutral-500 dark:text-neutral-400 mb-2 block">
               Aesthetics &amp; Systems Desk
             </span>
-            <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-neutral-950 dark:text-neutral-50 mb-4">
+            <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-neutral-950 dark:text-neutral-50 mb-4">
               Design Systems &amp; Digital Growth
             </h1>
-            <p className="font-serif italic text-lg text-neutral-600 dark:text-neutral-300 max-w-2xl leading-relaxed">
+            <p className="text-base sm:text-lg text-[#5E5B54] dark:text-[#B5B1A8] max-w-2xl leading-[1.7]">
               Explore visual composition, Canva Magic Studio, Pinterest discovery feeds, personal UI design systems, and art-directed generative imagery.
             </p>
           </div>

@@ -132,10 +132,10 @@ export default function TechTopicsCatalog({
                 key={group.id}
                 type="button"
                 onClick={() => setActiveGroup(group.id)}
-                className={`px-3.5 py-2 rounded-[4px] font-heading text-xs font-medium transition-colors cursor-pointer ${
+                className={`px-3.5 py-2 rounded-[4px] font-heading text-xs font-semibold transition-colors cursor-pointer ${
                   isActive
                     ? "bg-[#252522] dark:bg-[#F2EFE9] text-[#F8F7F3] dark:text-[#141412]"
-                    : "bg-[#FFFFFF] dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-[#2B2924] text-[#77746D] dark:text-[#A6A299] hover:border-[#C87550] hover:text-[#252522] dark:hover:text-[#F2EFE9]"
+                    : "bg-[#FFFFFF] dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-[#2B2924] text-[#5E5B54] dark:text-[#B5B1A8] hover:border-[#C87550] hover:text-[#252522] dark:hover:text-[#F2EFE9]"
                 }`}
               >
                 {group.label}
@@ -168,22 +168,22 @@ export default function TechTopicsCatalog({
                   </Link>
 
                   <div className="p-6 pb-4">
-                    <div className="flex items-center justify-between gap-2 font-heading text-[11px] uppercase tracking-[0.08em] text-[#77746D] dark:text-[#A6A299] mb-3">
-                      <span className="text-[#C87550] font-medium">{subject.kicker}</span>
+                    <div className="flex items-center justify-between gap-2 font-heading text-[11px] uppercase tracking-[0.08em] font-medium text-[#5E5B54] dark:text-[#B5B1A8] mb-3">
+                      <span className="text-[#C87550] font-semibold">{subject.kicker}</span>
                       <span>{subject.chapters.length} Chapters</span>
                     </div>
 
-                    <h3 className="font-heading text-xl font-medium text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] transition-colors mb-2 leading-snug">
+                    <h3 className="font-heading text-xl font-semibold text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] transition-colors mb-2 leading-snug">
                       <Link href={`/learn/${subject.slug}`}>
                         {subject.shortTitle}
                       </Link>
                     </h3>
 
-                    <p className="text-sm text-[#77746D] dark:text-[#A6A299] leading-relaxed mb-5 line-clamp-3">
+                    <p className="text-sm text-[#5E5B54] dark:text-[#B5B1A8] leading-[1.65] mb-5 line-clamp-3">
                       {renderInlineFormatting(subject.tagline)}
                     </p>
 
-                    <ul className="space-y-1.5 pt-3 border-t border-[#E7E3DB] dark:border-[#2B2924] text-xs text-[#77746D] dark:text-[#A6A299]">
+                    <ul className="space-y-1.5 pt-3 border-t border-[#E7E3DB] dark:border-[#2B2924] text-xs font-medium text-[#5E5B54] dark:text-[#B5B1A8]">
                       {subject.chapters.slice(0, 3).map((ch) => (
                         <li key={ch.slug} className="truncate">
                           <Link
@@ -199,12 +199,12 @@ export default function TechTopicsCatalog({
                 </div>
 
                 <div className="px-6 py-4 border-t border-[#E7E3DB] dark:border-[#2B2924] flex items-center justify-between">
-                  <span className="text-xs text-[#77746D] dark:text-[#A6A299]">
+                  <span className="text-xs font-medium text-[#5E5B54] dark:text-[#B5B1A8]">
                     {subject.estimatedPace.split("•")[0].trim()}
                   </span>
                   <Link
                     href={`/learn/${subject.slug}`}
-                    className="font-heading text-xs font-medium text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] inline-flex items-center gap-1"
+                    className="font-heading text-xs font-semibold text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] inline-flex items-center gap-1"
                   >
                     <span>Read series</span>
                     <span>&rarr;</span>
@@ -220,16 +220,16 @@ export default function TechTopicsCatalog({
       <div className="pt-10 border-t border-[#E7E3DB] dark:border-[#2B2924]">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-5 mb-8 border-b border-[#E7E3DB] dark:border-[#2B2924]">
           <div>
-            <span className="font-heading text-xs uppercase tracking-[0.08em] text-[#C87550] block mb-1">
+            <span className="font-heading text-xs uppercase tracking-[0.08em] text-[#C87550] font-semibold block mb-1">
               Emerging Technologies &amp; Architecture
             </span>
-            <h2 className="font-heading text-2xl sm:text-3xl font-medium text-[#252522] dark:text-[#F2EFE9]">
+            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#252522] dark:text-[#F2EFE9]">
               Published Technical Essays
             </h2>
           </div>
           <Link
             href="/ai-tech"
-            className="font-heading text-xs font-medium text-[#77746D] hover:text-[#C87550] mt-2 sm:mt-0"
+            className="font-heading text-sm font-semibold text-[#5E5B54] dark:text-[#B5B1A8] hover:text-[#C87550] mt-2 sm:mt-0"
           >
             Browse archive &rarr;
           </Link>
@@ -242,21 +242,21 @@ export default function TechTopicsCatalog({
               className="group bg-[#FFFFFF] dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-[#2B2924] p-6 hover:border-[#C87550] transition-colors flex flex-col justify-between"
             >
               <div>
-                <p className="font-heading text-[11px] uppercase tracking-[0.08em] text-[#77746D] dark:text-[#A6A299] mb-2.5">
-                  <span className="text-[#C87550] font-medium">{article.category}</span> · {article.readTime}
+                <p className="font-heading text-[11px] uppercase tracking-[0.08em] font-medium text-[#5E5B54] dark:text-[#B5B1A8] mb-2.5">
+                  <span className="text-[#C87550] font-semibold">{article.category}</span> · {article.readTime}
                 </p>
-                <h3 className="font-heading text-lg font-medium text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] transition-colors mb-2 leading-snug">
+                <h3 className="font-heading text-lg font-semibold text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] transition-colors mb-2 leading-snug">
                   <Link href={`/articles/${article.slug}`}>{article.title}</Link>
                 </h3>
-                <p className="text-sm text-[#77746D] dark:text-[#A6A299] leading-relaxed line-clamp-3">
+                <p className="text-sm text-[#5E5B54] dark:text-[#B5B1A8] leading-[1.65] line-clamp-3">
                   {article.subtitle || article.excerpt}
                 </p>
               </div>
               <div className="mt-5 pt-3 border-t border-[#E7E3DB] dark:border-[#2B2924] flex items-center justify-between text-xs">
-                <span className="text-[#77746D] dark:text-[#A6A299]">{article.publishedDate}</span>
+                <span className="font-medium text-[#5E5B54] dark:text-[#B5B1A8]">{article.publishedDate}</span>
                 <Link
                   href={`/articles/${article.slug}`}
-                  className="font-heading font-medium text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550]"
+                  className="font-heading font-semibold text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550]"
                 >
                   Read article &rarr;
                 </Link>

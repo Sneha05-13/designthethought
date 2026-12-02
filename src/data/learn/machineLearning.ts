@@ -420,7 +420,11 @@ def train_line(x, y, learning_rate=0.01, rounds=1000):
       answer: "Grading on training data is like letting a student write their own exam using answers they already memorized. A heavily overfitted model can score 100% on training examples simply by memorizing quirks, then fail badly on real customers. Keeping an untouched test split proves your model genuinely learned the underlying idea."
     }
   ],
-  relatedArticleSlugs: ["how-to-write-better-ai-prompts", "rag-retrieval-augmented-generation-explained"],
+  relatedArticleSlugs: [
+    "ai-vs-machine-learning-vs-deep-learning",
+    "why-do-ai-models-hallucinate",
+    "how-to-write-better-ai-prompts"
+  ],
   externalReferences: [
     { title: "Scikit-Learn User Guide & Tutorials", type: "Official Docs" },
     { title: "An Introduction to Statistical Learning (James, Witten, Hastie, Tibshirani)", type: "Book" },

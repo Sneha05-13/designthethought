@@ -3,23 +3,17 @@ import AIHubSubnav from "@/components/ai-hub/AIHubSubnav";
 import Footer from "@/components/layout/Footer";
 import GuideCard from "@/components/ai-hub/GuideCard";
 import JsonLd, { buildBreadcrumbSchema } from "@/components/seo/JsonLd";
+import { buildPageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/siteConfig";
 import { guides } from "@/data/guides";
 import Link from "next/link";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "AI Guides & Practical Workflows",
   description: "Hands-on tutorials, prompt templates, and step-by-step AI workflows for study, work, and creativity.",
-  alternates: { canonical: `${siteConfig.url}/ai-hub/guides` },
-  openGraph: {
-    title: `AI Guides & Workflows | ${siteConfig.name}`,
-    description: "Hands-on tutorials, prompt templates, and step-by-step AI workflows.",
-    url: `${siteConfig.url}/ai-hub/guides`,
-    siteName: siteConfig.name,
-    type: "website",
-  },
-};
+  path: "/ai-hub/guides",
+});
 
 export default function AIGuidesPage() {
   const breadcrumbsSchema = buildBreadcrumbSchema(
@@ -48,13 +42,13 @@ export default function AIGuidesPage() {
               <span className="text-[#252522] dark:text-[#F2EFE9] font-medium">Applications &amp; Guides</span>
             </nav>
 
-            <span className="font-heading text-xs uppercase tracking-[0.1em] text-[#C87550] font-medium block mb-2">
+            <span className="font-heading text-xs uppercase tracking-[0.1em] text-[#C87550] font-semibold block mb-2">
               Practical Workflows
             </span>
-            <h1 className="font-heading text-3xl sm:text-5xl font-medium tracking-tight text-[#252522] dark:text-[#F2EFE9] leading-[1.15] mb-3">
+            <h1 className="font-heading text-3xl sm:text-5xl font-bold tracking-tight text-[#252522] dark:text-[#F2EFE9] leading-[1.15] mb-3">
               Learn AI by Using It Well
             </h1>
-            <p className="text-base sm:text-lg text-[#77746D] dark:text-[#A6A299] max-w-2xl">
+            <p className="text-base sm:text-lg text-[#5E5B54] dark:text-[#B5B1A8] leading-[1.7] max-w-2xl">
               Step-by-step tutorials on prompting frameworks, writing assistance, study methods, and practical everyday AI workflows.
             </p>
           </div>
@@ -70,7 +64,7 @@ export default function AIGuidesPage() {
           <div className="mt-12 text-center">
             <Link
               href="/ai-hub"
-              className="inline-flex px-5 py-2.5 rounded-[4px] border border-[#E7E3DB] dark:border-[#2B2924] bg-[#FFFFFF] dark:bg-[#1B1A17] text-xs font-heading font-medium text-[#252522] dark:text-[#F2EFE9] hover:border-[#C87550] transition-colors"
+              className="inline-flex px-5 py-2.5 rounded-[4px] border border-[#E7E3DB] dark:border-[#2B2924] bg-[#FFFFFF] dark:bg-[#1B1A17] text-xs font-heading font-semibold text-[#252522] dark:text-[#F2EFE9] hover:border-[#C87550] transition-colors"
             >
               &larr; Back to AI Hub
             </Link>

@@ -4,7 +4,7 @@ import { siteConfig } from "@/lib/siteConfig";
 
 export default function Footer() {
   return (
-    <footer className="bg-[#FFFFFF] dark:bg-[#1B1A17] border-t border-[#E7E3DB] dark:border-[#2B2924] text-[#77746D] dark:text-[#A6A299] pt-14 pb-10 mt-auto transition-colors">
+    <footer className="bg-[#FFFFFF] dark:bg-[#1B1A17] border-t border-[#E7E3DB] dark:border-[#2B2924] text-[#5E5B54] dark:text-[#B5B1A8] pt-14 pb-10 mt-auto transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[#E7E3DB] dark:border-[#2B2924]">
@@ -15,15 +15,15 @@ export default function Footer() {
               href="/"
               className="inline-flex items-center gap-2.5 text-[#252522] dark:text-[#F2EFE9]"
             >
-              <span className="w-7 h-7 rounded-[3px] bg-[#252522] dark:bg-[#F2EFE9] text-[#F8F7F3] dark:text-[#141412] font-heading font-semibold text-[11px] flex items-center justify-center tracking-tight">
+              <span className="w-7 h-7 rounded-[3px] bg-[#252522] dark:bg-[#F2EFE9] text-[#F8F7F3] dark:text-[#141412] font-heading font-bold text-xs flex items-center justify-center tracking-tight">
                 DT
               </span>
-              <span className="font-heading font-medium text-lg tracking-tight">
+              <span className="font-heading font-bold text-lg tracking-tight">
                 Design The Thought
               </span>
             </Link>
 
-            <p className="text-sm text-[#77746D] dark:text-[#A6A299] leading-relaxed">
+            <p className="text-sm text-[#5E5B54] dark:text-[#B5B1A8] leading-relaxed">
               An independent digital publication exploring artificial intelligence, modern software engineering, and honest notes from building in public.
             </p>
 
@@ -67,10 +67,10 @@ export default function Footer() {
 
           {/* 4 Main Sections */}
           <div className="md:col-span-3 flex flex-col gap-3">
-            <h3 className="font-heading text-xs uppercase tracking-[0.08em] font-medium text-[#252522] dark:text-[#F2EFE9]">
+            <h3 className="font-heading text-xs uppercase tracking-[0.08em] font-semibold text-[#252522] dark:text-[#F2EFE9]">
               Sections
             </h3>
-            <ul className="flex flex-col gap-2 text-sm">
+            <ul className="flex flex-col gap-2.5 text-sm font-medium">
               {siteConfig.navLinks.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className="hover:text-[#C87550] transition-colors">
@@ -83,10 +83,10 @@ export default function Footer() {
 
           {/* Legal & About */}
           <div className="md:col-span-3 flex flex-col gap-3">
-            <h3 className="font-heading text-xs uppercase tracking-[0.08em] font-medium text-[#252522] dark:text-[#F2EFE9]">
+            <h3 className="font-heading text-xs uppercase tracking-[0.08em] font-semibold text-[#252522] dark:text-[#F2EFE9]">
               Information
             </h3>
-            <ul className="flex flex-col gap-2 text-sm">
+            <ul className="flex flex-col gap-2.5 text-sm font-medium">
               {siteConfig.legalLinks.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className="hover:text-[#C87550] transition-colors">
@@ -100,9 +100,9 @@ export default function Footer() {
         </div>
 
         {/* Minimal Copyright Bar */}
-        <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#77746D] dark:text-[#A6A299]">
+        <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#5E5B54] dark:text-[#B5B1A8]">
           <p>&copy; {new Date().getFullYear()} Design The Thought. All rights reserved.</p>
-          <div className="flex items-center gap-4 font-heading">
+          <div className="flex items-center gap-4 font-heading font-medium">
             <Link href="/sitemap.xml" className="hover:text-[#252522] dark:hover:text-[#F2EFE9] transition-colors">
               Sitemap
             </Link>
