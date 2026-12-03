@@ -13,28 +13,33 @@ export async function generateStaticParams() {
   ];
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
   const { slug } = await params;
-  const category = siteConfig.categories.find((c) => c.slug === slug);
-  if (!category) return {};
-
   return {
-    title: `${category.name} | ${siteConfig.name}`,
-    description: category.description,
+    title: `Tech Articles — ${slug} | ${siteConfig.name}`,
+    description: siteConfig.description,
   };
 }
 
-export default async function CategoryPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function CategoryPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
-  
+
   if (slug === "ai-tech" || slug === "tech-ai") {
-    permanentRedirect("/ai-tech");
+    permanentRedirect("/tech-articles?category=ai-tech");
   }
-  if (slug === "startups-biz" || slug === "learn-grow" || slug === "career" || slug === "biz") {
-    permanentRedirect("/startups-biz");
+  if (slug === "startups-biz" || slug === "biz" || slug === "learn-grow" || slug === "career") {
+    permanentRedirect("/tech-articles?category=startups-biz");
   }
   if (slug === "design-growth" || slug === "design" || slug === "education") {
-    permanentRedirect("/design-growth");
+    permanentRedirect("/tech-articles?category=design-growth");
   }
 
   notFound();

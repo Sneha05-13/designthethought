@@ -303,3 +303,69 @@ export function getTrendingArticles(limit = 4): EditorialArticle[] {
 export function getRecentArticles(limit = 6): EditorialArticle[] {
   return editorialArticles.slice(0, limit);
 }
+
+export type TechArticleSubcategoryId = "ai-tech" | "startups-biz" | "design-growth";
+
+export interface TechArticleSubcategory {
+  id: TechArticleSubcategoryId;
+  label: "AI & Tech" | "Startups & Biz" | "Design & Growth";
+  eyebrow: string;
+  description: string;
+  topics: string[];
+}
+
+export const TECH_ARTICLE_SUBCATEGORIES: TechArticleSubcategory[] = [
+  {
+    id: "ai-tech",
+    label: "AI & Tech",
+    eyebrow: "Question-Based Technology Desk",
+    description:
+      "Clear, curiosity-driven articles exploring How, Why, When, Which, Can, and What If across Artificial Intelligence, Generative AI, LLMs, ChatGPT, AI Agents, Machine Learning, Automation, Cybersecurity, and Emerging Tech.",
+    topics: [
+      "Artificial Intelligence",
+      "Generative AI & LLMs",
+      "ChatGPT & AI Agents",
+      "Machine Learning & Automation",
+      "Cybersecurity & Emerging Tech",
+    ],
+  },
+  {
+    id: "startups-biz",
+    label: "Startups & Biz",
+    eyebrow: "Strategy & Research Desk",
+    description:
+      "Research-backed perspectives on Startups, Entrepreneurship, Funding, Venture Capital, Business Models, Market Research, Product-Market Fit, SaaS, Marketing, Customer Acquisition, and Growth.",
+    topics: [
+      "Startups & Entrepreneurship",
+      "Funding & Venture Capital",
+      "Product-Market Fit & SaaS",
+      "Business Models & Strategy",
+      "Marketing & Customer Acquisition",
+    ],
+  },
+  {
+    id: "design-growth",
+    label: "Design & Growth",
+    eyebrow: "Craft & Digital Growth Desk",
+    description:
+      "Practical guides on UI/UX Design, Web Design, Graphic Design, Branding, Typography, Canva, Content Creation, SEO, Digital Marketing, Pinterest, Personal Branding, and Digital Products.",
+    topics: [
+      "UI/UX, Web & Graphic Design",
+      "Branding & Typography",
+      "Canva & Content Creation",
+      "SEO, Pinterest & Digital Marketing",
+      "Personal Branding & Digital Products",
+    ],
+  },
+];
+
+export function getTechSubcategory(article: EditorialArticle): TechArticleSubcategory {
+  return (
+    TECH_ARTICLE_SUBCATEGORIES.find((c) => c.id === article.categorySlug) ||
+    TECH_ARTICLE_SUBCATEGORIES[0]
+  );
+}
+
+export function getArticlesByTechSubcategory(id: TechArticleSubcategoryId): EditorialArticle[] {
+  return editorialArticles.filter((a) => a.categorySlug === id);
+}

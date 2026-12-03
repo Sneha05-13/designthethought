@@ -6,65 +6,39 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import JsonLd, { buildBreadcrumbSchema } from "@/components/seo/JsonLd";
 import { buildPageMetadata } from "@/lib/seo";
-import { renderInlineFormatting } from "@/components/learn/RichText";
 import { siteConfig } from "@/lib/siteConfig";
 import { aiTools } from "@/data/aiTools";
 import { aiBasics } from "@/data/aiBasics";
-import { allSubjects } from "@/data/learn";
 import { journeyEntries } from "@/data/myJourneyData";
-import { editorialArticles } from "@/data/editorialArticles";
+import {
+  editorialArticles,
+  TECH_ARTICLE_SUBCATEGORIES,
+  getArticlesByTechSubcategory,
+  getTechSubcategory,
+} from "@/data/editorialArticles";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Design The Thought — Artificial Intelligence, Technology & Personal Notes",
   description:
-    "Explore technology, understand artificial intelligence, and read honest notes on software, computing systems, and building in the age of AI.",
+    "Explore technology, understand artificial intelligence, and read honest notes on AI & Tech, Startups & Biz, and Design & Growth.",
   path: "/",
   absoluteTitle: true,
 });
 
-const TECH_HIGHLIGHTS: {
-  slug: string;
-  image: string;
-  alt: string;
-  label: string;
-}[] = [
-  {
-    slug: "web-development",
-    image: "/images/editorial/web-engineering.jpg",
-    alt: "Minimalist laptop and wireframe sketchbooks on warm wood desk",
-    label: "Web Development",
-  },
-  {
-    slug: "cloud-computing",
-    image: "/images/editorial/cloud-systems.jpg",
-    alt: "High-performance cloud compute cluster racks",
-    label: "Cloud & Infrastructure",
-  },
-  {
-    slug: "cybersecurity",
-    image: "/images/editorial/tech-workspace.jpg",
-    alt: "Focused computer engineering workspace in soft daylight",
-    label: "Cybersecurity",
-  },
-  {
-    slug: "machine-learning",
+const CATEGORY_VISUALS: Record<string, { image: string; alt: string }> = {
+  "ai-tech": {
     image: "/images/editorial/ai-frontier.jpg",
-    alt: "Deep neural light structure against dark canvas",
-    label: "Machine Learning",
+    alt: "Deep neural light structure representing AI and emerging technology",
   },
-  {
-    slug: "programming-languages",
+  "startups-biz": {
+    image: "/images/editorial/tech-workspace.jpg",
+    alt: "Minimal modern desk workspace for founder strategy and startup research",
+  },
+  "design-growth": {
     image: "/images/editorial/web-engineering.jpg",
-    alt: "Laptop and design notebooks arranged cleanly",
-    label: "Programming",
+    alt: "Editorial design sketchbooks, laptop, and warm ceramic cup",
   },
-  {
-    slug: "software-engineering",
-    image: "/images/editorial/emerging-tech.jpg",
-    alt: "Atmospheric technical instrumentation and hardware craft",
-    label: "Software Architecture",
-  },
-];
+};
 
 export default function HomePage() {
   const featuredArticle =
@@ -75,14 +49,11 @@ export default function HomePage() {
   const featuredTools = aiTools.filter((t) => t.featured).slice(0, 4);
   const featuredBasics = aiBasics.slice(0, 3);
 
-  const curatedTechSeries = TECH_HIGHLIGHTS.map((item) => {
-    const subject = allSubjects.find((s) => s.slug === item.slug);
-    return subject ? { ...item, subject } : null;
-  }).filter((x): x is NonNullable<typeof x> => x !== null);
-
-  const latestArticles = editorialArticles
-    .filter((a) => a.slug !== featuredArticle?.slug)
-    .slice(0, 6);
+  const latestArticles = [
+    ...editorialArticles.filter((a) => a.categorySlug === "ai-tech" && a.slug !== featuredArticle?.slug).slice(0, 2),
+    ...editorialArticles.filter((a) => a.categorySlug === "startups-biz").slice(0, 2),
+    ...editorialArticles.filter((a) => a.categorySlug === "design-growth").slice(0, 2),
+  ];
 
   const breadcrumbsSchema = buildBreadcrumbSchema(
     [{ name: "Home", url: "/" }],
@@ -188,7 +159,7 @@ export default function HomePage() {
                 <div className="lg:col-span-6 flex flex-col justify-between">
                   <div>
                     <p className="font-heading text-xs uppercase tracking-[0.08em] text-[#C87550] font-semibold mb-3">
-                      {featuredArticle.category} · {featuredArticle.readTime}
+                      {getTechSubcategory(featuredArticle).label} · {featuredArticle.readTime}
                     </p>
                     <h3 className="font-heading text-2xl sm:text-3xl font-bold text-[#252522] dark:text-[#F2EFE9] leading-snug mb-4">
                       <Link
@@ -345,67 +316,90 @@ export default function HomePage() {
             <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-5 mb-10 border-b border-[#E7E3DB] dark:border-[#2B2924]">
               <div>
                 <span className="font-heading text-xs uppercase tracking-[0.08em] text-[#C87550] font-semibold block mb-1">
-                  Computer Science &amp; Engineering
+                  Editorial Publication Desks
                 </span>
                 <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#252522] dark:text-[#F2EFE9]">
-                  Tech Articles &amp; Subject Guides
+                  Inside Tech Articles
                 </h2>
               </div>
               <Link
                 href="/tech-articles"
                 className="font-heading text-sm font-semibold text-[#252522] dark:text-[#F2EFE9] hover:text-[#C87550] mt-3 sm:mt-0"
               >
-                Explore all Tech Articles &rarr;
+                Explore all {editorialArticles.length} Tech Articles &rarr;
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {curatedTechSeries.map(({ subject, image, alt, label }) => (
-                <article
-                  key={subject.slug}
-                  className="group bg-[#FFFFFF] dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-[#2B2924] overflow-hidden hover:border-[#C87550] transition-colors flex flex-col justify-between"
-                >
-                  <div>
-                    <Link
-                      href={`/learn/${subject.slug}`}
-                      className="block relative h-44 w-full bg-[#EEEAE2] dark:bg-[#24221E] overflow-hidden border-b border-[#E7E3DB] dark:border-[#2B2924]"
-                    >
-                      <Image
-                        src={image}
-                        alt={alt}
-                        fill
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                        className="object-cover group-hover:scale-[1.02] transition-transform duration-500"
-                      />
-                    </Link>
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {TECH_ARTICLE_SUBCATEGORIES.map((cat) => {
+                const visual = CATEGORY_VISUALS[cat.id];
+                const catArticles = getArticlesByTechSubcategory(cat.id);
+                const previewPicks = catArticles.slice(0, 2);
 
-                    <div className="p-6 pb-4">
-                      <div className="flex items-center justify-between font-heading text-[11px] uppercase tracking-[0.08em] font-medium text-[#5E5B54] dark:text-[#B5B1A8] mb-2.5">
-                        <span className="text-[#C87550] font-semibold">{label}</span>
-                        <span>{subject.chapters.length} Chapters</span>
+                return (
+                  <article
+                    key={cat.id}
+                    className="group bg-[#FFFFFF] dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-[#2B2924] overflow-hidden hover:border-[#C87550] transition-colors flex flex-col justify-between"
+                  >
+                    <div>
+                      <Link
+                        href={`/tech-articles?category=${cat.id}#articles`}
+                        className="block relative h-44 w-full bg-[#EEEAE2] dark:bg-[#24221E] overflow-hidden border-b border-[#E7E3DB] dark:border-[#2B2924]"
+                      >
+                        <Image
+                          src={visual.image}
+                          alt={visual.alt}
+                          fill
+                          sizes="(max-width: 1024px) 100vw, 33vw"
+                          className="object-cover group-hover:scale-[1.02] transition-transform duration-500"
+                        />
+                      </Link>
+
+                      <div className="p-6 pb-4">
+                        <div className="flex items-center justify-between font-heading text-[11px] uppercase tracking-[0.08em] font-medium text-[#5E5B54] dark:text-[#B5B1A8] mb-2.5">
+                          <span className="text-[#C87550] font-semibold">{cat.eyebrow}</span>
+                          <span>{catArticles.length} Articles</span>
+                        </div>
+
+                        <h3 className="font-heading text-2xl font-bold text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] transition-colors mb-2 leading-snug">
+                          <Link href={`/tech-articles?category=${cat.id}#articles`}>
+                            {cat.label}
+                          </Link>
+                        </h3>
+
+                        <p className="text-sm text-[#5E5B54] dark:text-[#B5B1A8] leading-[1.65] mb-5">
+                          {cat.description}
+                        </p>
+
+                        <ul className="space-y-2 pt-3 border-t border-[#E7E3DB] dark:border-[#2B2924] text-xs font-medium text-[#252522]/90 dark:text-[#F2EFE9]/90">
+                          {previewPicks.map((art) => (
+                            <li key={art.slug} className="truncate">
+                              <Link
+                                href={`/articles/${art.slug}`}
+                                className="hover:text-[#C87550] transition-colors"
+                              >
+                                &rarr; {art.title}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
                       </div>
-                      <h3 className="font-heading text-xl font-semibold text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] transition-colors mb-2 leading-snug">
-                        <Link href={`/learn/${subject.slug}`}>{subject.shortTitle}</Link>
-                      </h3>
-                      <p className="text-sm text-[#5E5B54] dark:text-[#B5B1A8] leading-[1.65] line-clamp-3">
-                        {renderInlineFormatting(subject.tagline)}
-                      </p>
                     </div>
-                  </div>
 
-                  <div className="px-6 py-4 border-t border-[#E7E3DB] dark:border-[#2B2924] flex items-center justify-between text-xs">
-                    <span className="font-medium text-[#5E5B54] dark:text-[#B5B1A8]">
-                      {subject.estimatedPace.split("•")[0].trim()}
-                    </span>
-                    <Link
-                      href={`/learn/${subject.slug}`}
-                      className="font-heading font-semibold text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550]"
-                    >
-                      Read guide &rarr;
-                    </Link>
-                  </div>
-                </article>
-              ))}
+                    <div className="px-6 py-4 border-t border-[#E7E3DB] dark:border-[#2B2924] flex items-center justify-between text-xs">
+                      <span className="font-medium text-[#5E5B54] dark:text-[#B5B1A8]">
+                        {catArticles.length} Published
+                      </span>
+                      <Link
+                        href={`/tech-articles?category=${cat.id}#articles`}
+                        className="font-heading font-semibold text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550]"
+                      >
+                        Browse {cat.label} &rarr;
+                      </Link>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -498,10 +492,10 @@ export default function HomePage() {
                 </h2>
               </div>
               <Link
-                href="/ai-tech"
+                href="/tech-articles#articles"
                 className="font-heading text-sm font-semibold text-[#252522] dark:text-[#F2EFE9] hover:text-[#C87550] mt-3 sm:mt-0"
               >
-                Browse full archive &rarr;
+                Browse all {editorialArticles.length} articles &rarr;
               </Link>
             </div>
 
@@ -513,7 +507,7 @@ export default function HomePage() {
                 >
                   <div>
                     <div className="flex items-center justify-between font-heading text-[11px] uppercase tracking-[0.08em] font-medium text-[#5E5B54] dark:text-[#B5B1A8] mb-3">
-                      <span className="text-[#C87550] font-semibold">{article.category}</span>
+                      <span className="text-[#C87550] font-semibold">{getTechSubcategory(article).label}</span>
                       <span>{article.readTime}</span>
                     </div>
                     <h3 className="font-heading text-lg font-semibold text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] transition-colors mb-2 leading-snug">

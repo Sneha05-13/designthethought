@@ -62,7 +62,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
             {[
               { label: "01 · AI Hub", title: "Artificial Intelligence", href: "/ai-hub", desc: "Practical tool reviews, plain-English LLM basics, workflows, and real test logs." },
-              { label: "02 · Tech Articles", title: "Systems & Engineering", href: "/tech-articles", desc: "Guides covering Web Dev, Cloud, Machine Learning, Cybersecurity, DBMS, and Networks." },
+              { label: "02 · Tech Articles", title: "AI, Startups & Design", href: "/tech-articles", desc: "Editorial articles spanning AI & Tech, Startups & Biz, and Design & Growth." },
               { label: "03 · My Journey", title: "Journal & Notes", href: "/my-journey", desc: "Authentic logs about building Design The Thought, AI workflows, and lessons learned." },
             ].map((item) => (
               <Link

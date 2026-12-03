@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import Link from "next/link";
-import { editorialArticles } from "@/data/editorialArticles";
+import { editorialArticles, getTechSubcategory } from "@/data/editorialArticles";
 import { allSubjects } from "@/data/learn";
 import { aiTools } from "@/data/aiTools";
 import { journeyEntries } from "@/data/myJourneyData";
@@ -117,18 +117,20 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
       }
     });
 
-    // 4. Published Editorial Articles
+    // 4. Published Editorial Articles (Tech Articles unified archive)
     editorialArticles.forEach((art) => {
+      const sub = getTechSubcategory(art);
       if (
         art.title.toLowerCase().includes(trimmed) ||
         art.subtitle.toLowerCase().includes(trimmed) ||
-        art.excerpt.toLowerCase().includes(trimmed)
+        art.excerpt.toLowerCase().includes(trimmed) ||
+        sub.label.toLowerCase().includes(trimmed)
       ) {
         items.push({
           id: `article-${art.slug}`,
           title: art.title,
           subtitle: art.subtitle || art.excerpt,
-          badge: "Article",
+          badge: `Tech Articles · ${sub.label}`,
           url: `/articles/${art.slug}`,
         });
       }

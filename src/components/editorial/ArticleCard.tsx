@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { EditorialArticle } from "@/data/editorialArticles";
+import { EditorialArticle, getTechSubcategory } from "@/data/editorialArticles";
 
 interface ArticleCardProps {
   article: EditorialArticle;
@@ -16,12 +16,13 @@ export default function ArticleCard({
   index,
 }: ArticleCardProps) {
   const cardVariant = variant || (featured ? "featured" : "standard");
+  const subcategoryLabel = getTechSubcategory(article).label;
 
   if (cardVariant === "featured") {
     return (
       <article className="group border border-[#E7E3DB] dark:border-[#2B2924] bg-[#FFFFFF] dark:bg-[#1B1A17] p-6 sm:p-8 hover:border-[#C87550] transition-colors">
         <div className="flex flex-wrap items-center gap-3 font-heading text-xs uppercase tracking-[0.08em] font-medium text-[#5E5B54] dark:text-[#B5B1A8] mb-3">
-          <span className="text-[#C87550] font-semibold">{article.category}</span>
+          <span className="text-[#C87550] font-semibold">{subcategoryLabel}</span>
           <span>·</span>
           <span>{article.publishedDate}</span>
           <span>·</span>
@@ -53,7 +54,7 @@ export default function ArticleCard({
         <div>
           <div className="flex items-center gap-2 font-heading text-[11px] uppercase tracking-[0.08em] font-medium text-[#5E5B54] dark:text-[#B5B1A8] mb-1">
             {index !== undefined && <span className="text-[#C87550] font-semibold">0{index + 1}</span>}
-            <span>{article.category}</span>
+            <span>{subcategoryLabel}</span>
             <span>·</span>
             <span>{article.readTime}</span>
           </div>
@@ -75,7 +76,7 @@ export default function ArticleCard({
     <article className="group border border-[#E7E3DB] dark:border-[#2B2924] bg-[#FFFFFF] dark:bg-[#1B1A17] p-6 hover:border-[#C87550] transition-colors flex flex-col justify-between h-full">
       <div>
         <div className="flex items-center justify-between gap-2 font-heading text-[11px] uppercase tracking-[0.08em] font-medium text-[#5E5B54] dark:text-[#B5B1A8] mb-3">
-          <span className="text-[#C87550] font-semibold">{article.category}</span>
+          <span className="text-[#C87550] font-semibold">{subcategoryLabel}</span>
           <span>{article.readTime}</span>
         </div>
 

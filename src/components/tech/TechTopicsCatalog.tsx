@@ -1,269 +1,297 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
-import Image from "next/image";
-import { LearnSubject } from "@/data/learn/types";
-import { EditorialArticle } from "@/data/editorialArticles";
-import { renderInlineFormatting } from "@/components/learn/RichText";
+import {
+  EditorialArticle,
+  TECH_ARTICLE_SUBCATEGORIES,
+  TechArticleSubcategoryId,
+} from "@/data/editorialArticles";
 
 interface TechTopicsCatalogProps {
-  subjects: LearnSubject[];
-  technicalEssays: EditorialArticle[];
+  articles: EditorialArticle[];
 }
 
-const TOPIC_GROUPS = [
-  { id: "all", label: "All Topics" },
-  { id: "web-prog", label: "Web & Programming" },
-  { id: "systems", label: "Cloud, Cyber & Systems" },
-  { id: "ai-ml", label: "AI, ML & Data" },
-  { id: "emerging", label: "Emerging Tech" },
-] as const;
+type CategoryFilterId = "all" | TechArticleSubcategoryId;
 
-type GroupId = (typeof TOPIC_GROUPS)[number]["id"];
+export default function TechTopicsCatalog({ articles }: TechTopicsCatalogProps) {
+  const [activeCategory, setActiveCategory] = useState<CategoryFilterId>("all");
+  const [articleQuery, setArticleQuery] = useState("");
 
-const SLUG_GROUP_MAP: Record<string, GroupId> = {
-  "web-development": "web-prog",
-  "programming-languages": "web-prog",
-  "software-engineering": "web-prog",
-  "cloud-computing": "systems",
-  "cybersecurity": "systems",
-  "dbms": "systems",
-  "operating-systems": "systems",
-  "computer-networks": "systems",
-  "data-structures-algorithms": "systems",
-  "artificial-intelligence": "ai-ml",
-  "machine-learning": "ai-ml",
-  "deep-learning": "ai-ml",
-  "data-science": "ai-ml",
-  "iot": "emerging",
-  "blockchain": "emerging",
-};
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const param = (params.get("category") || params.get("topic")) as CategoryFilterId | null;
+    if (
+      param &&
+      (param === "all" || TECH_ARTICLE_SUBCATEGORIES.some((c) => c.id === param))
+    ) {
+      setActiveCategory(param);
+    }
+  }, []);
 
-const SUBJECT_IMAGE_MAP: Record<string, { src: string; alt: string }> = {
-  "web-development": {
-    src: "/images/editorial/web-engineering.jpg",
-    alt: "Minimalist laptop and wireframe sketchbooks on warm wood desk",
-  },
-  "programming-languages": {
-    src: "/images/editorial/tech-workspace.jpg",
-    alt: "Minimal programming workstation in quiet daylight",
-  },
-  "software-engineering": {
-    src: "/images/editorial/hero-editorial.jpg",
-    alt: "Editorial architectural notebook and desk tools",
-  },
-  "cloud-computing": {
-    src: "/images/editorial/cloud-systems.jpg",
-    alt: "High-performance cloud compute cluster racks",
-  },
-  "cybersecurity": {
-    src: "/images/editorial/tech-workspace.jpg",
-    alt: "Focused computer systems workspace",
-  },
-  "dbms": {
-    src: "/images/editorial/cloud-systems.jpg",
-    alt: "Database compute infrastructure racks",
-  },
-  "operating-systems": {
-    src: "/images/editorial/emerging-tech.jpg",
-    alt: "Low-level engineering laboratory machinery",
-  },
-  "computer-networks": {
-    src: "/images/editorial/cloud-systems.jpg",
-    alt: "Networked high-performance computing servers",
-  },
-  "data-structures-algorithms": {
-    src: "/images/editorial/web-engineering.jpg",
-    alt: "Clean workspace and architecture sketches",
-  },
-  "artificial-intelligence": {
-    src: "/images/editorial/ai-editorial.jpg",
-    alt: "Tactile warm paper sculpture illustrating machine intelligence",
-  },
-  "machine-learning": {
-    src: "/images/editorial/ai-frontier.jpg",
-    alt: "Deep neural network visual against dark canvas",
-  },
-  "deep-learning": {
-    src: "/images/editorial/ai-frontier.jpg",
-    alt: "Layered neural computing pattern",
-  },
-  "data-science": {
-    src: "/images/editorial/ai-editorial.jpg",
-    alt: "Structured layered paper forms representing data modeling",
-  },
-  "iot": {
-    src: "/images/editorial/emerging-tech.jpg",
-    alt: "Precision hardware instrumentation",
-  },
-  "blockchain": {
-    src: "/images/editorial/emerging-tech.jpg",
-    alt: "Distributed technology hardware visual",
-  },
-};
+  const categoryCounts = useMemo(() => {
+    const counts: Record<CategoryFilterId, number> = {
+      all: articles.length,
+      "ai-tech": 0,
+      "startups-biz": 0,
+      "design-growth": 0,
+    };
+    articles.forEach((art) => {
+      counts[art.categorySlug] = (counts[art.categorySlug] || 0) + 1;
+    });
+    return counts;
+  }, [articles]);
 
-const DEFAULT_SUBJECT_IMAGE = {
-  src: "/images/editorial/web-engineering.jpg",
-  alt: "Editorial engineering workspace",
-};
+  const filteredArticles = useMemo(() => {
+    const q = articleQuery.trim().toLowerCase();
+    return articles.filter((art) => {
+      const matchesCat = activeCategory === "all" || art.categorySlug === activeCategory;
+      if (!matchesCat) return false;
+      if (!q) return true;
+      return (
+        art.title.toLowerCase().includes(q) ||
+        art.subtitle.toLowerCase().includes(q) ||
+        art.excerpt.toLowerCase().includes(q) ||
+        art.category.toLowerCase().includes(q)
+      );
+    });
+  }, [articles, activeCategory, articleQuery]);
 
-export default function TechTopicsCatalog({
-  subjects,
-  technicalEssays,
-}: TechTopicsCatalogProps) {
-  const [activeGroup, setActiveGroup] = useState<GroupId>("all");
+  const featuredArticles = useMemo(
+    () => articles.filter((a) => a.featured).slice(0, 3),
+    [articles]
+  );
 
-  const coreTechSubjects = subjects.filter((s) => SLUG_GROUP_MAP[s.slug]);
-  const filteredSubjects =
-    activeGroup === "all"
-      ? coreTechSubjects
-      : coreTechSubjects.filter((s) => SLUG_GROUP_MAP[s.slug] === activeGroup);
+  const activeCategoryMeta = TECH_ARTICLE_SUBCATEGORIES.find(
+    (c) => c.id === activeCategory
+  );
 
   return (
     <div className="space-y-16">
-      {/* Filter Pills */}
+      {/* 1. Three Editorial Category Desks inside Tech Articles */}
       <div>
-        <div className="flex flex-wrap items-center gap-2 pb-6 border-b border-[#E7E3DB] dark:border-[#2B2924]">
-          {TOPIC_GROUPS.map((group) => {
-            const isActive = activeGroup === group.id;
+        <div className="pb-4 mb-6 border-b border-[#E7E3DB] dark:border-[#2B2924]">
+          <span className="font-heading text-xs uppercase tracking-[0.08em] text-[#C87550] font-semibold block mb-1">
+            Editorial Coverage Inside Tech Articles
+          </span>
+          <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#252522] dark:text-[#F2EFE9]">
+            Three Editorial Pillars
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {TECH_ARTICLE_SUBCATEGORIES.map((cat) => {
+            const isSelected = activeCategory === cat.id;
             return (
               <button
-                key={group.id}
+                key={cat.id}
                 type="button"
-                onClick={() => setActiveGroup(group.id)}
+                onClick={() => setActiveCategory(isSelected ? "all" : cat.id)}
+                className={`text-left p-6 bg-[#FFFFFF] dark:bg-[#1B1A17] border transition-colors flex flex-col justify-between cursor-pointer ${
+                  isSelected
+                    ? "border-[#C87550] ring-1 ring-[#C87550]/40"
+                    : "border-[#E7E3DB] dark:border-[#2B2924] hover:border-[#C87550]"
+                }`}
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <span className="font-heading text-[11px] uppercase tracking-[0.08em] text-[#C87550] font-semibold">
+                      {cat.eyebrow}
+                    </span>
+                    <span className="text-xs font-heading font-semibold px-2 py-0.5 bg-[#EEEAE2] dark:bg-[#24221E] text-[#252522] dark:text-[#F2EFE9]">
+                      {categoryCounts[cat.id]} Articles
+                    </span>
+                  </div>
+
+                  <h3 className="font-heading text-xl font-bold text-[#252522] dark:text-[#F2EFE9] mb-2">
+                    {cat.label}
+                  </h3>
+
+                  <p className="text-sm text-[#5E5B54] dark:text-[#B5B1A8] leading-[1.65] mb-4">
+                    {cat.description}
+                  </p>
+                </div>
+
+                <div className="pt-3 border-t border-[#E7E3DB] dark:border-[#2B2924] flex flex-wrap gap-1.5">
+                  {cat.topics.map((topic) => (
+                    <span
+                      key={topic}
+                      className="text-[11px] font-medium px-2 py-0.5 bg-[#F8F7F3] dark:bg-[#141412] border border-[#E7E3DB] dark:border-[#2B2924] text-[#5E5B54] dark:text-[#B5B1A8]"
+                    >
+                      {topic}
+                    </span>
+                  ))}
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* 2. Featured Articles Across All Three Categories */}
+      {activeCategory === "all" && articleQuery.trim() === "" && featuredArticles.length > 0 && (
+        <div className="pt-6 border-t border-[#E7E3DB] dark:border-[#2B2924]">
+          <div className="pb-4 mb-6 border-b border-[#E7E3DB] dark:border-[#2B2924]">
+            <span className="font-heading text-xs uppercase tracking-[0.08em] text-[#C87550] font-semibold block mb-1">
+              Highlights
+            </span>
+            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#252522] dark:text-[#F2EFE9]">
+              Featured Tech Articles
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {featuredArticles.map((article) => (
+              <article
+                key={article.slug}
+                className="group bg-[#FFFFFF] dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-[#2B2924] border-t-2 border-t-[#C87550] p-6 hover:border-[#C87550] transition-colors flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 font-heading text-[11px] uppercase tracking-[0.08em] font-medium text-[#5E5B54] dark:text-[#B5B1A8] mb-2.5">
+                    <span className="text-[#C87550] font-semibold">{article.category}</span>
+                    <span>{article.readTime}</span>
+                  </div>
+                  <h3 className="font-heading text-xl font-semibold text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] transition-colors mb-2 leading-snug">
+                    <Link href={`/articles/${article.slug}`}>{article.title}</Link>
+                  </h3>
+                  <p className="text-sm text-[#5E5B54] dark:text-[#B5B1A8] leading-[1.65] line-clamp-3">
+                    {article.subtitle || article.excerpt}
+                  </p>
+                </div>
+                <div className="mt-5 pt-3 border-t border-[#E7E3DB] dark:border-[#2B2924] flex items-center justify-between text-xs">
+                  <span className="font-medium text-[#5E5B54] dark:text-[#B5B1A8]">
+                    {article.publishedDate}
+                  </span>
+                  <Link
+                    href={`/articles/${article.slug}`}
+                    className="font-heading font-semibold text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550]"
+                  >
+                    Read article &rarr;
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* 3. Complete Filterable Articles Collection (All 40) */}
+      <div id="articles" className="pt-6 border-t border-[#E7E3DB] dark:border-[#2B2924] scroll-mt-24">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 mb-6 border-b border-[#E7E3DB] dark:border-[#2B2924]">
+          <div>
+            <span className="font-heading text-xs uppercase tracking-[0.08em] text-[#C87550] font-semibold block mb-1">
+              Complete Collection · {articles.length} Articles
+            </span>
+            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#252522] dark:text-[#F2EFE9]">
+              {activeCategoryMeta
+                ? `${activeCategoryMeta.label} Articles (${filteredArticles.length})`
+                : `All Published Articles (${filteredArticles.length})`}
+            </h2>
+            {activeCategoryMeta && (
+              <p className="text-sm text-[#5E5B54] dark:text-[#B5B1A8] mt-1.5 max-w-2xl">
+                {activeCategoryMeta.description}
+              </p>
+            )}
+          </div>
+
+          <div className="w-full md:w-72">
+            <input
+              type="search"
+              value={articleQuery}
+              onChange={(e) => setArticleQuery(e.target.value)}
+              placeholder="Search articles by keyword..."
+              aria-label="Search articles by keyword"
+              className="w-full px-3.5 py-2 rounded-[4px] border border-[#E7E3DB] dark:border-[#2B2924] bg-[#FFFFFF] dark:bg-[#1B1A17] text-sm text-[#252522] dark:text-[#F2EFE9] placeholder-[#5E5B54] dark:placeholder-[#B5B1A8] focus:outline-hidden focus:border-[#C87550]"
+            />
+          </div>
+        </div>
+
+        {/* Category Filter Pills */}
+        <div className="flex flex-wrap items-center gap-2 pb-8">
+          <button
+            type="button"
+            onClick={() => setActiveCategory("all")}
+            className={`px-3.5 py-2 rounded-[4px] font-heading text-xs font-semibold transition-colors cursor-pointer ${
+              activeCategory === "all"
+                ? "bg-[#252522] dark:bg-[#F2EFE9] text-[#F8F7F3] dark:text-[#141412]"
+                : "bg-[#FFFFFF] dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-[#2B2924] text-[#5E5B54] dark:text-[#B5B1A8] hover:border-[#C87550] hover:text-[#252522] dark:hover:text-[#F2EFE9]"
+            }`}
+          >
+            All Articles ({categoryCounts.all})
+          </button>
+
+          {TECH_ARTICLE_SUBCATEGORIES.map((cat) => {
+            const isActive = activeCategory === cat.id;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => setActiveCategory(cat.id)}
                 className={`px-3.5 py-2 rounded-[4px] font-heading text-xs font-semibold transition-colors cursor-pointer ${
                   isActive
                     ? "bg-[#252522] dark:bg-[#F2EFE9] text-[#F8F7F3] dark:text-[#141412]"
                     : "bg-[#FFFFFF] dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-[#2B2924] text-[#5E5B54] dark:text-[#B5B1A8] hover:border-[#C87550] hover:text-[#252522] dark:hover:text-[#F2EFE9]"
                 }`}
               >
-                {group.label}
+                {cat.label} ({categoryCounts[cat.id]})
               </button>
             );
           })}
         </div>
 
-        {/* Multi-Chapter Technical Series Grid */}
-        <div className="pt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredSubjects.map((subject) => {
-            const img = SUBJECT_IMAGE_MAP[subject.slug] || DEFAULT_SUBJECT_IMAGE;
-            return (
+        {filteredArticles.length === 0 ? (
+          <div className="p-10 text-center bg-[#FFFFFF] dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-[#2B2924]">
+            <p className="font-heading text-base font-semibold text-[#252522] dark:text-[#F2EFE9] mb-1">
+              No matching articles found
+            </p>
+            <p className="text-sm text-[#5E5B54] dark:text-[#B5B1A8] mb-4">
+              Clear your search filter or reset category selection to view all {articles.length} articles.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setArticleQuery("");
+                setActiveCategory("all");
+              }}
+              className="px-4 py-2 rounded-[4px] bg-[#252522] dark:bg-[#F2EFE9] text-[#F8F7F3] dark:text-[#141412] font-heading text-xs font-semibold cursor-pointer"
+            >
+              Show All Articles
+            </button>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filteredArticles.map((article) => (
               <article
-                key={subject.slug}
-                className="group bg-[#FFFFFF] dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-[#2B2924] overflow-hidden hover:border-[#C87550] transition-colors flex flex-col justify-between"
+                key={article.slug}
+                className="group bg-[#FFFFFF] dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-[#2B2924] p-6 hover:border-[#C87550] transition-colors flex flex-col justify-between"
               >
                 <div>
-                  <Link
-                    href={`/learn/${subject.slug}`}
-                    className="block relative h-40 w-full bg-[#EEEAE2] dark:bg-[#24221E] overflow-hidden border-b border-[#E7E3DB] dark:border-[#2B2924]"
-                  >
-                    <Image
-                      src={img.src}
-                      alt={img.alt}
-                      fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      className="object-cover group-hover:scale-[1.02] transition-transform duration-500"
-                    />
-                  </Link>
-
-                  <div className="p-6 pb-4">
-                    <div className="flex items-center justify-between gap-2 font-heading text-[11px] uppercase tracking-[0.08em] font-medium text-[#5E5B54] dark:text-[#B5B1A8] mb-3">
-                      <span className="text-[#C87550] font-semibold">{subject.kicker}</span>
-                      <span>{subject.chapters.length} Chapters</span>
-                    </div>
-
-                    <h3 className="font-heading text-xl font-semibold text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] transition-colors mb-2 leading-snug">
-                      <Link href={`/learn/${subject.slug}`}>
-                        {subject.shortTitle}
-                      </Link>
-                    </h3>
-
-                    <p className="text-sm text-[#5E5B54] dark:text-[#B5B1A8] leading-[1.65] mb-5 line-clamp-3">
-                      {renderInlineFormatting(subject.tagline)}
-                    </p>
-
-                    <ul className="space-y-1.5 pt-3 border-t border-[#E7E3DB] dark:border-[#2B2924] text-xs font-medium text-[#5E5B54] dark:text-[#B5B1A8]">
-                      {subject.chapters.slice(0, 3).map((ch) => (
-                        <li key={ch.slug} className="truncate">
-                          <Link
-                            href={`/learn/${subject.slug}/${ch.slug}`}
-                            className="hover:text-[#252522] dark:hover:text-[#F2EFE9] transition-colors"
-                          >
-                            {ch.chapterNumber}. {ch.title}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
+                  <div className="flex items-center justify-between gap-2 font-heading text-[11px] uppercase tracking-[0.08em] font-medium text-[#5E5B54] dark:text-[#B5B1A8] mb-2.5">
+                    <span className="text-[#C87550] font-semibold">{article.category}</span>
+                    <span>{article.readTime}</span>
                   </div>
+                  <h3 className="font-heading text-lg font-semibold text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] transition-colors mb-2 leading-snug">
+                    <Link href={`/articles/${article.slug}`}>{article.title}</Link>
+                  </h3>
+                  <p className="text-sm text-[#5E5B54] dark:text-[#B5B1A8] leading-[1.65] line-clamp-3">
+                    {article.subtitle || article.excerpt}
+                  </p>
                 </div>
-
-                <div className="px-6 py-4 border-t border-[#E7E3DB] dark:border-[#2B2924] flex items-center justify-between">
-                  <span className="text-xs font-medium text-[#5E5B54] dark:text-[#B5B1A8]">
-                    {subject.estimatedPace.split("•")[0].trim()}
+                <div className="mt-5 pt-3 border-t border-[#E7E3DB] dark:border-[#2B2924] flex items-center justify-between text-xs">
+                  <span className="font-medium text-[#5E5B54] dark:text-[#B5B1A8]">
+                    {article.publishedDate}
                   </span>
                   <Link
-                    href={`/learn/${subject.slug}`}
-                    className="font-heading text-xs font-semibold text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] inline-flex items-center gap-1"
+                    href={`/articles/${article.slug}`}
+                    className="font-heading font-semibold text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550]"
                   >
-                    <span>Read series</span>
-                    <span>&rarr;</span>
+                    Read article &rarr;
                   </Link>
                 </div>
               </article>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Published Technical Articles & Deep Dives */}
-      <div className="pt-10 border-t border-[#E7E3DB] dark:border-[#2B2924]">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-5 mb-8 border-b border-[#E7E3DB] dark:border-[#2B2924]">
-          <div>
-            <span className="font-heading text-xs uppercase tracking-[0.08em] text-[#C87550] font-semibold block mb-1">
-              Emerging Technologies &amp; Architecture
-            </span>
-            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#252522] dark:text-[#F2EFE9]">
-              Published Technical Essays
-            </h2>
+            ))}
           </div>
-          <Link
-            href="/ai-tech"
-            className="font-heading text-sm font-semibold text-[#5E5B54] dark:text-[#B5B1A8] hover:text-[#C87550] mt-2 sm:mt-0"
-          >
-            Browse archive &rarr;
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {technicalEssays.map((article) => (
-            <article
-              key={article.slug}
-              className="group bg-[#FFFFFF] dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-[#2B2924] p-6 hover:border-[#C87550] transition-colors flex flex-col justify-between"
-            >
-              <div>
-                <p className="font-heading text-[11px] uppercase tracking-[0.08em] font-medium text-[#5E5B54] dark:text-[#B5B1A8] mb-2.5">
-                  <span className="text-[#C87550] font-semibold">{article.category}</span> · {article.readTime}
-                </p>
-                <h3 className="font-heading text-lg font-semibold text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] transition-colors mb-2 leading-snug">
-                  <Link href={`/articles/${article.slug}`}>{article.title}</Link>
-                </h3>
-                <p className="text-sm text-[#5E5B54] dark:text-[#B5B1A8] leading-[1.65] line-clamp-3">
-                  {article.subtitle || article.excerpt}
-                </p>
-              </div>
-              <div className="mt-5 pt-3 border-t border-[#E7E3DB] dark:border-[#2B2924] flex items-center justify-between text-xs">
-                <span className="font-medium text-[#5E5B54] dark:text-[#B5B1A8]">{article.publishedDate}</span>
-                <Link
-                  href={`/articles/${article.slug}`}
-                  className="font-heading font-semibold text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550]"
-                >
-                  Read article &rarr;
-                </Link>
-              </div>
-            </article>
-          ))}
-        </div>
+        )}
       </div>
     </div>
   );

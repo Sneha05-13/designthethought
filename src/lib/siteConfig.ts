@@ -20,21 +20,24 @@ export const siteConfig = {
     role: "Editorial & Engineering Desk",
     bio: "Clear writing on artificial intelligence, computer science, web architecture, and lessons learned from building software.",
   },
-  categories: [
+  techSubcategories: [
     {
       name: "AI & Tech",
       slug: "ai-tech",
-      description: "AI tools, machine learning breakthroughs, software engineering, and emerging technology.",
+      description:
+        "Question-based articles on Artificial Intelligence, Generative AI, LLMs, ChatGPT, AI Agents, Machine Learning, Automation, Cybersecurity, and Emerging Tech.",
     },
     {
       name: "Startups & Biz",
       slug: "startups-biz",
-      description: "Lean software economics, building online products, and practical founder lessons.",
+      description:
+        "Research-based insights on Startups, Business Strategies, Funding, Venture Capital, SaaS, Product-Market Fit, Marketing, and Customer Acquisition.",
     },
     {
       name: "Design & Growth",
       slug: "design-growth",
-      description: "Minimal visual craft, design systems, interface typography, and thoughtful growth.",
+      description:
+        "Creative and practical guides on UI/UX, Web & Graphic Design, Branding, Typography, Canva, Content Creation, SEO, Pinterest, and Digital Products.",
     },
   ],
   navLinks: [

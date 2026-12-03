@@ -5,7 +5,10 @@ Production domain: `https://designthethought.com`
 ## 1. Search Positioning & Intent Division
 
 - **AI Hub (`/ai-hub`, `/ai-hub/tools`, `/ai-hub/basics`, `/ai-hub/guides`, `/ai-hub/experiences`)**: Targets discovery and practical usage intent — comparing AI tools (ChatGPT, Claude, Gemini, Perplexity, Cursor, Canva, Gamma), plain-English primers (AI, Generative AI, LLMs, Prompt Engineering, RAG, AI Agents, AI Automation, AI Vision), and tested workflows.
-- **Tech Articles & Study Library (`/tech-articles`, `/articles/[slug]`, `/learn/[category]`, `/learn/[category]/[slug]`)**: Targets deeper conceptual, engineering, and curriculum intent — multi-chapter technical guides (Web Development, Programming, Cloud Computing, Cybersecurity, DBMS, Operating Systems, Networks, Software Engineering, ML/DL) plus long-form technical essays.
+- **Tech Articles (`/tech-articles`, `/articles/[slug]`)**: Unifies all 40 editorial articles under three distinct internal category desks without university/syllabus framing:
+  - **AI & Tech** (20 articles): Question-based essays (How, Why, When, Which, Can, What If) on AI, GenAI, LLMs, AI Agents, Automation, Cybersecurity, and Emerging Technologies.
+  - **Startups & Biz** (16 articles): Research-backed articles on Startups, Funding, Venture Capital, Business Models, Product-Market Fit, SaaS, Marketing, Customer Acquisition, and Growth.
+  - **Design & Growth** (4 articles): Practical guides on UI/UX, Web & Graphic Design, Branding, Typography, Canva, Content Creation, SEO, Pinterest, Personal Branding, and Digital Products.
 - **My Journey (`/my-journey`, `/my-journey/[slug]`)**: Documents authentic experiments, software build logs, and lessons learned without fabricated dates or claims.
 - **International Audience**: Written in natural global English (`lang="en"`, schema `inLanguage: "en"`) for India and international readers without duplicate country folders or unnecessary `hreflang` tags.
 
@@ -18,13 +21,13 @@ Production domain: `https://designthethought.com`
   - Connects Pillar guides in AI Hub with deep essays in `/articles/[slug]` and multi-chapter series in `/learn/[category]`.
   - Fixed previously broken `relatedSlugs` / `relatedArticleSlugs` references across `aiTechArticles.ts`, `artificialIntelligence.ts`, `deepLearning.ts`, `machineLearning.ts`, and `techCareers.ts`.
 - **Redirects & Duplicate Canonical Prevention (`next.config.ts`, `src/app/category/[slug]/page.tsx`, `src/app/my-journey/[slug]/page.tsx`)**:
-  - Legacy category aliases (`/tech-ai`, `/design`, `/learn-grow`, `/career`, `/education`, `/category/*`) permanently redirect (HTTP 308) to their canonical category archives.
+  - All previous top-level article category routes (`/ai-tech`, `/startups-biz`, `/design-growth`, `/tech-ai`, `/design`, `/learn-grow`, `/career`, `/education`, `/category/*`) permanently redirect (HTTP 308) to the unified `/tech-articles` archive (and its topic filters), while preserving every individual `/articles/[slug]` canonical URL at HTTP 200.
   - Shared experience logs rendered under `/my-journey/[slug]` explicitly point `rel="canonical"` to their original `/ai-hub/experiences/[slug]` URLs and are excluded as duplicate child URLs in `sitemap.xml` (while keeping `/my-journey` indexed).
   - Preserved all existing `/articles/[slug]`, `/ai-hub/*`, `/learn/*`, GA4 (`G-3C580VTTW3`), and Vercel Analytics scripts.
 
 ## 3. Important Routes & Discovery Files
 
-- **XML Sitemap**: `https://designthethought.com/sitemap.xml` (`src/app/sitemap.ts`) — dynamically covers `/` (Home), `/ai-hub/*`, `/tech-articles`, `/my-journey/*`, `/learn/*` (18 subjects + chapters), `/articles/*` (40 essays), `/ai-tech`, `/startups-biz`, `/design-growth`, `/about`, `/contact`, `/privacy`, `/terms`, `/disclosure`.
+- **XML Sitemap**: `https://designthethought.com/sitemap.xml` (`src/app/sitemap.ts`) — dynamically covers `/` (Home), `/ai-hub/*`, `/tech-articles`, `/my-journey`, `/learn/*` (18 subjects + chapters), `/articles/*` (all 40 migrated essays), `/about`, `/contact`, `/privacy`, `/terms`, `/disclosure`.
 - **Robots.txt**: `https://designthethought.com/robots.txt` (`src/app/robots.ts`) — allows crawling `/` and points crawlers to `/sitemap.xml`.
 - **Dynamic Open Graph Image**: `https://designthethought.com/opengraph-image` (`src/app/opengraph-image.tsx`).
 

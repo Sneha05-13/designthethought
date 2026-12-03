@@ -12,7 +12,8 @@ import { buildPageMetadata } from "@/lib/seo";
 import { renderInlineFormatting } from "@/components/learn/RichText";
 import {
   editorialArticles,
-  getArticleBySlug
+  getArticleBySlug,
+  getTechSubcategory,
 } from "@/data/editorialArticles";
 import { siteConfig } from "@/lib/siteConfig";
 
@@ -64,6 +65,8 @@ export default async function ArticleDetailPage({
     .map((s) => getArticleBySlug(s))
     .filter((a): a is typeof article => Boolean(a));
 
+  const subcategory = getTechSubcategory(article);
+  const subcategoryHref = `/tech-articles?category=${subcategory.id}#articles`;
   const canonicalUrl = `${siteConfig.url}/articles/${article.slug}`;
   const shareUrl = canonicalUrl;
 
@@ -74,7 +77,7 @@ export default async function ArticleDetailPage({
     publishedAt: article.publishedDate,
     authorName: article.author.name,
     authorRole: article.author.role,
-    category: article.category,
+    category: subcategory.label,
     siteName: siteConfig.name,
     siteUrl: siteConfig.url,
   });
@@ -82,7 +85,8 @@ export default async function ArticleDetailPage({
   const breadcrumbsSchema = buildBreadcrumbSchema(
     [
       { name: "Home", url: "/" },
-      { name: article.category, url: `/${article.categorySlug}` },
+      { name: "Tech Articles", url: "/tech-articles" },
+      { name: subcategory.label, url: subcategoryHref },
       { name: article.title, url: `/articles/${article.slug}` },
     ],
     siteConfig.url
@@ -102,11 +106,15 @@ export default async function ArticleDetailPage({
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
 
             {/* Breadcrumb Navigation */}
-            <nav className="flex items-center gap-2 text-xs font-heading tracking-[0.08em] uppercase font-medium text-[#5E5B54] dark:text-[#B5B1A8] mb-6" aria-label="Breadcrumb">
+            <nav className="flex flex-wrap items-center gap-2 text-xs font-heading tracking-[0.08em] uppercase font-medium text-[#5E5B54] dark:text-[#B5B1A8] mb-6" aria-label="Breadcrumb">
               <Link href="/" className="hover:text-[#252522] dark:hover:text-[#F2EFE9] transition-colors">Home</Link>
               <span className="text-[#E7E3DB] dark:text-[#2B2924]">/</span>
-              <Link href={`/${article.categorySlug}`} className="hover:text-[#252522] dark:hover:text-[#F2EFE9] transition-colors">
-                {article.category}
+              <Link href="/tech-articles" className="hover:text-[#252522] dark:hover:text-[#F2EFE9] transition-colors">
+                Tech Articles
+              </Link>
+              <span className="text-[#E7E3DB] dark:text-[#2B2924]">/</span>
+              <Link href={subcategoryHref} className="hover:text-[#C87550] transition-colors">
+                {subcategory.label}
               </Link>
               <span className="text-[#E7E3DB] dark:text-[#2B2924]">/</span>
               <span className="text-[#5E5B54] dark:text-[#B5B1A8] truncate max-w-[200px]">{article.title}</span>
@@ -115,10 +123,10 @@ export default async function ArticleDetailPage({
             {/* Category Badge */}
             <div className="mb-4">
               <Link
-                href={`/${article.categorySlug}`}
+                href={subcategoryHref}
                 className="inline-block text-[11px] font-heading uppercase tracking-[0.1em] font-semibold px-2.5 py-1 bg-[#EEEAE2] dark:bg-[#24221E] text-[#C87550] border border-[#E7E3DB] dark:border-[#2B2924] hover:border-[#C87550] transition-colors"
               >
-                {article.category}
+                {subcategory.label}
               </Link>
             </div>
 
@@ -343,8 +351,8 @@ export default async function ArticleDetailPage({
             </div>
 
             <Link
-              href={`/${article.categorySlug}`}
-              className="font-mono text-xs uppercase tracking-wider text-neutral-900 dark:text-neutral-100 hover:text-neutral-600 dark:hover:text-neutral-400 transition-colors flex items-center gap-1.5"
+              href={subcategoryHref}
+              className="font-heading text-xs font-semibold uppercase tracking-wider text-[#252522] dark:text-[#F2EFE9] hover:text-[#C87550] transition-colors flex items-center gap-1.5"
             >
               <span>Back to {article.category} &rarr;</span>
             </Link>
