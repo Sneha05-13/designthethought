@@ -86,7 +86,7 @@ export default function ClaudeReviewPage() {
                     href="https://claude.ai" 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="shrink-0 inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold transition-all shadow-lg shadow-indigo-500/25 text-lg"
+                    className="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[4px] bg-[#252522] dark:bg-[#F2EFE9] hover:bg-[#C87550] dark:hover:bg-[#C87550] text-[#F8F7F3] dark:text-[#141412] dark:hover:text-white font-heading font-semibold text-sm transition-colors"
                   >
                     Visit Claude <ExternalLink className="w-5 h-5" />
                   </a>

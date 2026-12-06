@@ -84,7 +84,7 @@ export default function GammaReviewPage() {
                     href="https://gamma.app" 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="shrink-0 inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-fuchsia-600 to-indigo-600 hover:from-fuchsia-500 hover:to-indigo-500 text-white font-bold transition-all shadow-lg shadow-fuchsia-500/25 text-lg"
+                    className="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[4px] bg-[#252522] dark:bg-[#F2EFE9] hover:bg-[#C87550] dark:hover:bg-[#C87550] text-[#F8F7F3] dark:text-[#141412] dark:hover:text-white font-heading font-semibold text-sm transition-colors"
                   >
                     Visit Gamma <ExternalLink className="w-5 h-5" />
                   </a>
@@ -143,7 +143,7 @@ export default function GammaReviewPage() {
               </section>
 
               {/* WHY GAMMA IS DIFFERENT */}
-              <section className="bg-gradient-to-br from-zinc-50 to-fuchsia-50 dark:from-zinc-900 dark:to-fuchsia-900/10 p-8 rounded-[4px] border border-[#E7E3DB] dark:border-fuchsia-800/30">
+              <section className="bg-[#FFFFFF] dark:bg-[#1B1A17] p-8 rounded-[4px] border border-[#E7E3DB] dark:border-[#2B2924]">
                 <h2 className="text-2xl font-bold text-zinc-900 dark:text-white mb-6">Why Gamma is Different</h2>
                 <p className="text-zinc-700 dark:text-zinc-300 mb-6">
                   Gamma combines writing, structure, visual design, and publishing into one unified workflow. The main advantage is drastically reducing the manual formatting work required to turn raw information into something visually presentable.
@@ -188,7 +188,7 @@ export default function GammaReviewPage() {
 
               {/* GENERATE / PASTE / IMPORT */}
               <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="bg-gradient-to-b from-indigo-50 to-white dark:from-indigo-900/20 dark:to-zinc-900 border border-[#E7E3DB] dark:border-indigo-800/30 p-5 rounded-[4px] h-full flex flex-col">
+                <div className="bg-[#F8F7F3] dark:bg-[#141412] border border-[#E7E3DB] dark:border-[#2B2924] p-5 rounded-[4px] h-full flex flex-col">
                   <h3 className="font-bold text-indigo-900 dark:text-indigo-300 mb-2 uppercase text-sm tracking-wider flex items-center gap-2"><Zap className="w-4 h-4"/> Generate</h3>
                   <p className="text-xs font-bold text-zinc-500 mb-3">Best for: Starting from an idea.</p>
                   <div className="text-sm font-mono bg-white dark:bg-zinc-800 p-3 rounded-lg border border-[#E7E3DB] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 flex-grow">
@@ -196,7 +196,7 @@ export default function GammaReviewPage() {
                   </div>
                 </div>
                 
-                <div className="bg-gradient-to-b from-fuchsia-50 to-white dark:from-fuchsia-900/20 dark:to-zinc-900 border border-fuchsia-100 dark:border-fuchsia-800/30 p-5 rounded-[4px] h-full flex flex-col">
+                <div className="bg-[#F8F7F3] dark:bg-[#141412] border border-[#E7E3DB] dark:border-[#2B2924] p-5 rounded-[4px] h-full flex flex-col">
                   <h3 className="font-bold text-fuchsia-900 dark:text-fuchsia-300 mb-2 uppercase text-sm tracking-wider flex items-center gap-2"><Layout className="w-4 h-4"/> Paste</h3>
                   <p className="text-xs font-bold text-zinc-500 mb-3">Best for: Already having content.</p>
                   <div className="text-sm font-mono bg-white dark:bg-zinc-800 p-3 rounded-lg border border-[#E7E3DB] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 flex-grow">
@@ -204,7 +204,7 @@ export default function GammaReviewPage() {
                   </div>
                 </div>
 
-                <div className="bg-gradient-to-b from-emerald-50 to-white dark:from-emerald-900/20 dark:to-zinc-900 border border-emerald-100 dark:border-emerald-800/30 p-5 rounded-[4px] h-full flex flex-col">
+                <div className="bg-[#F8F7F3] dark:bg-[#141412] border border-[#E7E3DB] dark:border-[#2B2924] p-5 rounded-[4px] h-full flex flex-col">
                   <h3 className="font-bold text-emerald-900 dark:text-emerald-300 mb-2 uppercase text-sm tracking-wider flex items-center gap-2"><UploadCloud className="w-4 h-4"/> Import</h3>
                   <p className="text-xs font-bold text-zinc-500 mb-3">Best for: Existing files or web links.</p>
                   <div className="text-sm font-mono bg-white dark:bg-zinc-800 p-3 rounded-lg border border-[#E7E3DB] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 flex-grow">
@@ -474,7 +474,7 @@ export default function GammaReviewPage() {
               </section>
 
               {/* EXAMPLE WORKFLOW */}
-              <section className="bg-gradient-to-br from-indigo-50 to-fuchsia-50 dark:from-indigo-900/10 dark:to-fuchsia-900/10 p-8 rounded-[4px] border border-[#E7E3DB] dark:border-zinc-800">
+              <section className="bg-[#FFFFFF] dark:bg-[#1B1A17] p-8 rounded-[4px] border border-[#E7E3DB] dark:border-[#2B2924]">
                 <h2 className="text-2xl font-bold text-zinc-900 dark:text-white mb-6">Example Workflow: The Pitch Deck</h2>
                 <ol className="space-y-4 text-sm text-zinc-700 dark:text-zinc-300 relative border-l-2 border-fuchsia-200 dark:border-fuchsia-800 ml-3 pl-6">
                   <li className="relative">
@@ -581,7 +581,7 @@ export default function GammaReviewPage() {
               </section>
 
               {/* DESIGN THE THOUGHT WORKFLOW */}
-              <section className="bg-gradient-to-r from-fuchsia-50 to-indigo-50 dark:from-fuchsia-900/10 dark:to-indigo-900/10 p-6 rounded-[4px] border border-fuchsia-100 dark:border-fuchsia-800/30">
+              <section className="bg-[#EEEAE2]/65 dark:bg-[#1B1A17] p-6 rounded-[4px] border border-[#E7E3DB] dark:border-[#2B2924]">
                 <h3 className="font-bold text-fuchsia-900 dark:text-fuchsia-300 mb-4">From Content Idea to Visual Presentation</h3>
                 <p className="text-sm text-fuchsia-800 dark:text-fuchsia-300 mb-4">
                   A powerful workflow recommendation:

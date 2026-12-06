@@ -14,9 +14,12 @@
   --bg-primary: #F8F7F3;
   --bg-surface: #FFFFFF;
   --bg-muted: #EEEAE2;
+  --bg-ink: #1F1E1B;
   --text-primary: #252522;
   --text-secondary: #5E5B54;
+  --text-muted: #77746D;
   --accent-primary: #C87550;
+  --accent-sage: #4E6B5C;
   --border-color: #E7E3DB;
 }
 
@@ -24,10 +27,17 @@
   --bg-primary: #141412;
   --bg-surface: #1B1A17;
   --bg-muted: #24221E;
+  --bg-ink: #10100E;
   --text-primary: #F2EFE9;
   --text-secondary: #B5B1A8;
+  --text-muted: #8F8B82;
   --accent-primary: #D88A66;
+  --accent-sage: #7BA08C;
   --border-color: #2B2924;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -49,6 +59,35 @@ h1, h2, h3, h4, h5, h6, .font-heading {
 .font-editorial-heading {
   font-family: var(--font-manrope), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   letter-spacing: -0.02em;
+}
+
+/* Purposeful, accessible focus states and tactile hover utilities */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.editorial-card {
+  transition: border-color 0.22s ease, transform 0.22s ease, background-color 0.22s ease;
+}
+
+.editorial-card:hover {
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .editorial-card,
+  .editorial-card:hover {
+    transition: none;
+    transform: none;
+  }
 }
 
 /* Custom Minimalist Scrollbar */

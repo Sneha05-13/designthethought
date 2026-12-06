@@ -83,7 +83,7 @@ export default function CursorReviewPage() {
                     href="https://cursor.com" 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="shrink-0 inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-400 hover:to-purple-500 text-white font-bold transition-all shadow-lg shadow-indigo-500/25 text-lg"
+                    className="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[4px] bg-[#252522] dark:bg-[#F2EFE9] hover:bg-[#C87550] dark:hover:bg-[#C87550] text-[#F8F7F3] dark:text-[#141412] dark:hover:text-white font-heading font-semibold text-sm transition-colors"
                   >
                     Visit Cursor <ExternalLink className="w-5 h-5" />
                   </a>
@@ -141,7 +141,7 @@ export default function CursorReviewPage() {
               </section>
 
               {/* WHY CURSOR IS DIFFERENT */}
-              <section className="bg-gradient-to-br from-zinc-50 to-indigo-50 dark:from-zinc-900 dark:to-indigo-900/10 p-8 rounded-[4px] border border-[#E7E3DB] dark:border-indigo-800/30">
+              <section className="bg-[#FFFFFF] dark:bg-[#1B1A17] p-8 rounded-[4px] border border-[#E7E3DB] dark:border-[#2B2924]">
                 <h2 className="text-2xl font-bold text-zinc-900 dark:text-white mb-6">Why Cursor is Different</h2>
                 <p className="text-zinc-700 dark:text-zinc-300 mb-6">
                   Cursor is designed around AI actively <em>participating</em> in the development workflow, rather than simply autocompleting the next line of code or forcing you to copy-paste from a browser window.
@@ -606,7 +606,7 @@ export default function CursorReviewPage() {
               </section>
 
               {/* DESIGN THE THOUGHT WORKFLOW */}
-              <section className="bg-gradient-to-r from-purple-50 to-indigo-50 dark:from-purple-900/10 dark:to-indigo-900/10 p-6 rounded-[4px] border border-[#E7E3DB] dark:border-indigo-800/30">
+              <section className="bg-[#EEEAE2]/65 dark:bg-[#1B1A17] p-6 rounded-[4px] border border-[#E7E3DB] dark:border-[#2B2924]">
                 <h3 className="font-bold text-indigo-900 dark:text-indigo-300 mb-2">From Learning AI to Building With AI</h3>
                 <p className="text-sm text-indigo-800 dark:text-[#D88A66] mb-4">
                   Design The Thought AI Hub is designed to help beginners learn core concepts like <Link href="/ai-hub/basics/what-are-ai-agents" className="underline hover:text-[#C87550]">Agents</Link> and <Link href="/ai-hub/basics/what-are-large-language-models" className="underline hover:text-[#C87550]">LLMs</Link>. Cursor is the perfect example of taking those concepts out of the browser and putting them directly into a practical software development workflow.

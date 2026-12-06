@@ -5,6 +5,8 @@ import Link from "next/link";
 import { editorialArticles, getTechSubcategory } from "@/data/editorialArticles";
 import { allSubjects } from "@/data/learn";
 import { aiTools } from "@/data/aiTools";
+import { aiBasics } from "@/data/aiBasics";
+import { guides } from "@/data/guides";
 import { journeyEntries } from "@/data/myJourneyData";
 import { renderInlineFormatting } from "@/components/learn/RichText";
 
@@ -85,18 +87,49 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
       });
     });
 
-    // 2. AI Hub Tools
+    // 2. AI Hub Tools, Basics & Guides
     aiTools.forEach((t) => {
       if (
         t.name.toLowerCase().includes(trimmed) ||
-        t.description.toLowerCase().includes(trimmed)
+        t.description.toLowerCase().includes(trimmed) ||
+        t.category.toLowerCase().includes(trimmed)
       ) {
         items.push({
           id: `ai-tool-${t.slug}`,
           title: t.name,
           subtitle: t.description,
-          badge: "AI Hub Tool",
+          badge: `AI Hub · ${t.category}`,
           url: `/ai-hub/tools/${t.slug}`,
+        });
+      }
+    });
+
+    aiBasics.forEach((b) => {
+      if (
+        b.title.toLowerCase().includes(trimmed) ||
+        b.description.toLowerCase().includes(trimmed)
+      ) {
+        items.push({
+          id: `ai-basic-${b.slug}`,
+          title: b.title,
+          subtitle: b.description,
+          badge: "AI Explained",
+          url: `/ai-hub/basics/${b.slug}`,
+        });
+      }
+    });
+
+    guides.forEach((g) => {
+      if (
+        g.title.toLowerCase().includes(trimmed) ||
+        g.description.toLowerCase().includes(trimmed)
+      ) {
+        items.push({
+          id: `ai-guide-${g.slug}`,
+          title: g.title,
+          subtitle: g.description,
+          badge: "AI Guide",
+          url: `/ai-hub/guides/${g.slug}`,
         });
       }
     });
@@ -195,13 +228,25 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
 
         <div className="flex-1 overflow-y-auto p-4 space-y-1.5">
           {query.trim() === "" ? (
-            <div className="py-10 text-center text-[#77746D] dark:text-[#A6A299]">
-              <p className="font-heading text-base font-medium text-[#252522] dark:text-[#F2EFE9] mb-1">
+            <div className="py-8 px-2 text-center text-[#5E5B54] dark:text-[#B5B1A8]">
+              <p className="font-heading text-base font-semibold text-[#252522] dark:text-[#F2EFE9] mb-1.5">
                 Search Design The Thought
               </p>
-              <p className="text-xs">
-                Try &ldquo;Claude&rdquo;, &ldquo;Cloud Computing&rdquo;, &ldquo;DBMS&rdquo;, &ldquo;Cybersecurity&rdquo;, or &ldquo;Next.js&rdquo;.
+              <p className="text-xs mb-5">
+                Instant lookup across AI Hub tools, AI Explained primers, 40+ Tech Articles, Study Guides, and My Journey logs.
               </p>
+              <div className="flex flex-wrap justify-center gap-2">
+                {["Claude", "RAG", "Startups", "Prompt Engineering", "Design", "LLM"].map((term) => (
+                  <button
+                    key={term}
+                    type="button"
+                    onClick={() => setQuery(term)}
+                    className="px-3 py-1 rounded-[4px] border border-[#E7E3DB] dark:border-[#2B2924] bg-[#F8F7F3] dark:bg-[#141412] font-heading text-xs font-semibold text-[#252522] dark:text-[#F2EFE9] hover:border-[#C87550] hover:text-[#C87550] transition-colors cursor-pointer"
+                  >
+                    {term}
+                  </button>
+                ))}
+              </div>
             </div>
           ) : results.length > 0 ? (
             <div className="space-y-1.5">

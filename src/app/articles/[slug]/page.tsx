@@ -1,11 +1,13 @@
 import React from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ArticleCard from "@/components/editorial/ArticleCard";
 import NewsletterSignup from "@/components/editorial/NewsletterSignup";
+import ReadingProgressBar from "@/components/editorial/ReadingProgressBar";
 import JsonLd, { buildArticleSchema, buildBreadcrumbSchema } from "@/components/seo/JsonLd";
 import TopicClusterLinks from "@/components/seo/TopicClusterLinks";
 import { buildPageMetadata } from "@/lib/seo";
@@ -94,6 +96,7 @@ export default async function ArticleDetailPage({
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F8F7F3] dark:bg-[#141412] text-[#252522] dark:text-[#F2EFE9] transition-colors">
+      <ReadingProgressBar />
       <JsonLd data={articleSchema} />
       <JsonLd data={breadcrumbsSchema} />
 
@@ -117,33 +120,33 @@ export default async function ArticleDetailPage({
                 {subcategory.label}
               </Link>
               <span className="text-[#E7E3DB] dark:text-[#2B2924]">/</span>
-              <span className="text-[#5E5B54] dark:text-[#B5B1A8] truncate max-w-[200px]">{article.title}</span>
+              <span className="text-[#5E5B54] dark:text-[#B5B1A8] truncate max-w-[220px]">{article.title}</span>
             </nav>
 
             {/* Category Badge */}
             <div className="mb-4">
               <Link
                 href={subcategoryHref}
-                className="inline-block text-[11px] font-heading uppercase tracking-[0.1em] font-semibold px-2.5 py-1 bg-[#EEEAE2] dark:bg-[#24221E] text-[#C87550] border border-[#E7E3DB] dark:border-[#2B2924] hover:border-[#C87550] transition-colors"
+                className="inline-block text-[11px] font-heading uppercase tracking-[0.1em] font-semibold px-2.5 py-1 rounded-[3px] bg-[#EEEAE2] dark:bg-[#24221E] text-[#C87550] border border-[#E7E3DB] dark:border-[#2B2924] hover:border-[#C87550] transition-colors"
               >
                 {subcategory.label}
               </Link>
             </div>
 
             {/* Main Title */}
-            <h1 className="font-heading text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-tight text-[#252522] dark:text-[#F2EFE9] leading-[1.15] mb-5">
+            <h1 className="font-heading text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-tight text-[#252522] dark:text-[#F2EFE9] leading-[1.14] mb-5">
               {article.title}
             </h1>
 
             {/* Subtitle / Excerpt */}
-            <p className="text-lg sm:text-xl text-[#5E5B54] dark:text-[#B5B1A8] leading-[1.65] mb-8 max-w-3xl">
+            <p className="text-lg sm:text-xl text-[#5E5B54] dark:text-[#B5B1A8] leading-[1.68] mb-8 max-w-3xl">
               {article.subtitle}
             </p>
 
             {/* Metadata Bar */}
             <div className="pt-6 border-t border-[#E7E3DB] dark:border-[#2B2924] flex flex-wrap items-center justify-between gap-4 text-xs text-[#5E5B54] dark:text-[#B5B1A8]">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-full bg-[#252522] dark:bg-[#F2EFE9] text-[#F8F7F3] dark:text-[#141412] font-heading font-semibold flex items-center justify-center text-sm">
+                <div className="w-9 h-9 rounded-full bg-[#252522] dark:bg-[#F2EFE9] text-[#F8F7F3] dark:text-[#141412] font-heading font-bold flex items-center justify-center text-sm">
                   {article.author.name.charAt(0)}
                 </div>
                 <div>
@@ -152,12 +155,35 @@ export default async function ArticleDetailPage({
                 </div>
               </div>
 
-              <div className="flex items-center gap-4">
+              <div className="flex items-center gap-4 font-heading font-medium">
                 <span>{article.publishedDate}</span>
                 <span>·</span>
                 <span>{article.readTime}</span>
               </div>
             </div>
+
+            {/* Editorial Cover Visual */}
+            <figure className="mt-8 border border-[#E7E3DB] dark:border-[#2B2924] bg-[#EEEAE2] dark:bg-[#24221E] overflow-hidden">
+              <div className="relative aspect-[21/9] w-full">
+                <Image
+                  src={
+                    article.categorySlug === "ai-tech"
+                      ? "/images/editorial/ai-frontier.jpg"
+                      : article.categorySlug === "startups-biz"
+                      ? "/images/editorial/tech-workspace.jpg"
+                      : "/images/editorial/web-engineering.jpg"
+                  }
+                  alt={article.coverAlt || article.title}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 896px"
+                  className="object-cover"
+                />
+              </div>
+              <figcaption className="px-4 py-2 text-xs text-[#5E5B54] dark:text-[#B5B1A8] bg-[#F8F7F3] dark:bg-[#141412] border-t border-[#E7E3DB] dark:border-[#2B2924]">
+                {article.coverAlt}
+              </figcaption>
+            </figure>
 
           </div>
         </header>
@@ -297,20 +323,20 @@ export default async function ArticleDetailPage({
 
           {/* Frequently Asked Questions Section */}
           {article.faqs && article.faqs.length > 0 && (
-            <section className="mt-14 mb-10 p-8 bg-white dark:bg-[#0e111a] border border-neutral-200 dark:border-neutral-800">
-              <div className="flex items-center gap-2.5 mb-6 pb-3 border-b border-neutral-200 dark:border-neutral-800">
-                <span className="w-2 h-2 bg-neutral-900 dark:bg-neutral-100" />
-                <h2 className="font-serif text-2xl font-normal text-neutral-950 dark:text-neutral-50 tracking-tight">
-                  Inquiries & Clarifications
+            <section className="mt-14 mb-10 p-6 sm:p-8 bg-[#FFFFFF] dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-[#2B2924]">
+              <div className="flex items-center gap-2.5 mb-6 pb-3 border-b border-[#E7E3DB] dark:border-[#2B2924]">
+                <span className="w-2 h-2 rounded-full bg-[#C87550]" />
+                <h2 className="font-heading text-2xl font-bold text-[#252522] dark:text-[#F2EFE9] tracking-tight">
+                  Frequently Asked Questions
                 </h2>
               </div>
               <div className="space-y-6">
                 {article.faqs.map((faq, fIdx) => (
-                  <div key={fIdx} className="pb-6 border-b border-neutral-200 dark:border-neutral-800/60 last:border-0 last:pb-0">
-                    <h3 className="font-sans text-base font-semibold text-neutral-900 dark:text-white mb-2">
+                  <div key={fIdx} className="pb-6 border-b border-[#E7E3DB] dark:border-[#2B2924] last:border-0 last:pb-0">
+                    <h3 className="font-heading text-base font-semibold text-[#252522] dark:text-[#F2EFE9] mb-2">
                       {faq.question}
                     </h3>
-                    <p className="text-neutral-700 dark:text-neutral-300 text-base leading-relaxed">
+                    <p className="text-[#5E5B54] dark:text-[#B5B1A8] text-base leading-[1.7]">
                       {renderFormattedText(faq.answer)}
                     </p>
                   </div>
@@ -320,23 +346,25 @@ export default async function ArticleDetailPage({
           )}
 
           {/* Editorial & Affiliate Disclosure Notice */}
-          <div className="mt-8 p-4 border border-neutral-200 dark:border-neutral-800 bg-neutral-100/60 dark:bg-[#0e111a] text-xs font-mono text-neutral-500 dark:text-neutral-400">
-            <strong>Colophon / Disclosure:</strong> Some references in our reporting may include independent affiliate partner links. If you acquire software through these links, our publication may receive a commission without cost to you. Read our full{" "}
-            <Link href="/disclosure" className="text-neutral-900 dark:text-white underline underline-offset-2">
+          <div className="mt-8 p-4 border border-[#E7E3DB] dark:border-[#2B2924] bg-[#EEEAE2]/60 dark:bg-[#1B1A17] text-xs text-[#5E5B54] dark:text-[#B5B1A8] leading-relaxed">
+            <strong className="font-heading text-[#252522] dark:text-[#F2EFE9]">Colophon / Disclosure:</strong> Some references in our reporting may include independent affiliate partner links. If you acquire software through these links, our publication may receive a commission without cost to you. Read our full{" "}
+            <Link href="/disclosure" className="font-heading font-semibold text-[#C87550] underline underline-offset-2">
               Affiliate Disclosure
             </Link>.
           </div>
 
           {/* Social Sharing & Story Navigation */}
-          <div className="pt-8 border-t border-neutral-200 dark:border-neutral-800 flex flex-col sm:flex-row items-center justify-between gap-6 text-sm mt-10">
+          <div className="pt-8 border-t border-[#E7E3DB] dark:border-[#2B2924] flex flex-col sm:flex-row items-center justify-between gap-6 text-sm mt-10">
 
             <div className="flex items-center gap-3">
-              <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-400">Share Story:</span>
+              <span className="text-[11px] font-heading font-semibold uppercase tracking-[0.08em] text-[#77746D] dark:text-[#A6A299]">
+                Share Story:
+              </span>
               <a
                 href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(article.title)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3 py-1.5 border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 text-xs font-mono text-neutral-700 dark:text-neutral-300 hover:text-neutral-950 dark:hover:text-white hover:border-neutral-900 dark:hover:border-neutral-400 transition-colors"
+                className="px-3.5 py-1.5 rounded-[4px] border border-[#E7E3DB] dark:border-[#2B2924] bg-[#FFFFFF] dark:bg-[#1B1A17] text-xs font-heading font-semibold text-[#252522] dark:text-[#F2EFE9] hover:border-[#C87550] hover:text-[#C87550] transition-colors"
               >
                 X / Twitter
               </a>
@@ -344,7 +372,7 @@ export default async function ArticleDetailPage({
                 href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3 py-1.5 border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 text-xs font-mono text-neutral-700 dark:text-neutral-300 hover:text-neutral-950 dark:hover:text-white hover:border-neutral-900 dark:hover:border-neutral-400 transition-colors"
+                className="px-3.5 py-1.5 rounded-[4px] border border-[#E7E3DB] dark:border-[#2B2924] bg-[#FFFFFF] dark:bg-[#1B1A17] text-xs font-heading font-semibold text-[#252522] dark:text-[#F2EFE9] hover:border-[#C87550] hover:text-[#C87550] transition-colors"
               >
                 LinkedIn
               </a>
@@ -352,7 +380,7 @@ export default async function ArticleDetailPage({
 
             <Link
               href={subcategoryHref}
-              className="font-heading text-xs font-semibold uppercase tracking-wider text-[#252522] dark:text-[#F2EFE9] hover:text-[#C87550] transition-colors flex items-center gap-1.5"
+              className="font-heading text-xs font-semibold uppercase tracking-[0.08em] text-[#252522] dark:text-[#F2EFE9] hover:text-[#C87550] transition-colors flex items-center gap-1.5"
             >
               <span>Back to {article.category} &rarr;</span>
             </Link>
@@ -362,16 +390,16 @@ export default async function ArticleDetailPage({
 
         {/* Related Articles Section */}
         {relatedArticles.length > 0 && (
-          <section className="py-16 bg-white dark:bg-[#0e111a] border-t border-neutral-200 dark:border-neutral-800 transition-colors">
+          <section className="py-16 bg-[#FFFFFF] dark:bg-[#1B1A17] border-t border-[#E7E3DB] dark:border-[#2B2924] transition-colors">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="flex items-center justify-between mb-8 pb-3 border-b border-neutral-200 dark:border-neutral-800">
+              <div className="flex items-center justify-between mb-8 pb-3 border-b border-[#E7E3DB] dark:border-[#2B2924]">
                 <div className="flex items-center gap-2.5">
-                  <span className="w-2 h-2 bg-neutral-950 dark:bg-neutral-50" />
-                  <h2 className="font-serif text-2xl font-normal text-neutral-950 dark:text-neutral-50 tracking-tight">
+                  <span className="w-2 h-2 rounded-full bg-[#C87550]" />
+                  <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#252522] dark:text-[#F2EFE9] tracking-tight">
                     Related Dispatches
                   </h2>
                 </div>
-                <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-neutral-400">
+                <span className="text-[11px] font-heading font-semibold uppercase tracking-[0.08em] text-[#77746D] dark:text-[#A6A299]">
                   Recommended Reading
                 </span>
               </div>

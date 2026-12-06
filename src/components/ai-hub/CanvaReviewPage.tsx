@@ -84,7 +84,7 @@ export default function CanvaReviewPage() {
                     href="https://www.canva.com" 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="shrink-0 inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold transition-all shadow-lg shadow-cyan-500/25 text-lg"
+                    className="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[4px] bg-[#252522] dark:bg-[#F2EFE9] hover:bg-[#C87550] dark:hover:bg-[#C87550] text-[#F8F7F3] dark:text-[#141412] dark:hover:text-white font-heading font-semibold text-sm transition-colors"
                   >
                     Visit Canva <ExternalLink className="w-5 h-5" />
                   </a>
@@ -139,7 +139,7 @@ export default function CanvaReviewPage() {
               </section>
 
               {/* WHY CANVA IS DIFFERENT */}
-              <section className="bg-gradient-to-br from-zinc-50 to-cyan-50 dark:from-zinc-900 dark:to-cyan-900/10 p-8 rounded-[4px] border border-[#E7E3DB] dark:border-cyan-800/30">
+              <section className="bg-[#FFFFFF] dark:bg-[#1B1A17] p-8 rounded-[4px] border border-[#E7E3DB] dark:border-[#2B2924]">
                 <h2 className="text-2xl font-bold text-zinc-900 dark:text-white mb-6">Why Canva is Different</h2>
                 <p className="text-zinc-700 dark:text-zinc-300 mb-6">
                   Canva combines AI features directly within a powerful visual editor containing templates, design elements, and content workflows. This means users can generate something with AI and then manually edit individual design elements immediately.
@@ -377,7 +377,7 @@ export default function CanvaReviewPage() {
               </section>
 
               {/* AI + CANVA WORKFLOW */}
-              <section className="bg-gradient-to-r from-indigo-50 to-cyan-50 dark:from-indigo-900/20 dark:to-cyan-900/20 p-8 rounded-[4px] border border-[#E7E3DB] dark:border-indigo-800/30 mt-12">
+              <section className="bg-[#EEEAE2]/65 dark:bg-[#1B1A17] p-8 rounded-[4px] border border-[#E7E3DB] dark:border-[#2B2924] mt-12">
                 <h2 className="text-2xl font-bold text-indigo-900 dark:text-indigo-100 mb-6">AI + Canva: From Idea to Publish</h2>
                 <div className="flex flex-col md:flex-row gap-6">
                   <div className="flex-1 space-y-4">

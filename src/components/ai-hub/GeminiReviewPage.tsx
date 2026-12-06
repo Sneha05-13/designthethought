@@ -87,7 +87,7 @@ export default function GeminiReviewPage() {
                     href="https://gemini.google.com" 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="shrink-0 inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold transition-all shadow-lg shadow-blue-500/25 text-lg"
+                    className="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[4px] bg-[#252522] dark:bg-[#F2EFE9] hover:bg-[#C87550] dark:hover:bg-[#C87550] text-[#F8F7F3] dark:text-[#141412] dark:hover:text-white font-heading font-semibold text-sm transition-colors"
                   >
                     Visit Gemini <ExternalLink className="w-5 h-5" />
                   </a>
@@ -154,7 +154,7 @@ export default function GeminiReviewPage() {
               </section>
 
               {/* MULTIMODAL AI */}
-              <section className="bg-gradient-to-br from-indigo-50 to-blue-50 dark:from-indigo-900/10 dark:to-blue-900/10 p-8 rounded-[4px] border border-blue-100 dark:border-blue-800/30">
+              <section className="bg-[#FFFFFF] dark:bg-[#1B1A17] p-8 rounded-[4px] border border-[#E7E3DB] dark:border-[#2B2924]">
                 <h2 className="text-2xl font-bold text-zinc-900 dark:text-white mb-4 flex items-center gap-2">
                   <ImageIcon className="w-7 h-7 text-blue-600 dark:text-blue-400" />
                   Multimodal AI

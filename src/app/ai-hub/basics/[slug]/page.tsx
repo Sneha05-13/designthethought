@@ -69,7 +69,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 const TopicContent = ({ slug }: { slug: string }) => {
-  const baseClasses = "[&>h2]:text-2xl [&>h2]:font-bold [&>h2]:text-zinc-900 dark:[&>h2]:text-white [&>h2]:mt-10 [&>h2]:mb-4 [&>p]:text-zinc-700 dark:[&>p]:text-zinc-300 [&>p]:leading-relaxed [&>p]:mb-6 [&>p]:text-lg [&>ul]:list-disc [&>ul]:pl-6 [&>ul]:mb-6 [&>ul>li]:mb-3 [&>ul>li]:text-zinc-700 dark:[&>ul>li]:text-zinc-300 [&>ul>li]:text-lg [&>ol]:list-decimal [&>ol]:pl-6 [&>ol]:mb-6 [&>ol>li]:mb-3 [&>ol>li]:text-zinc-700 dark:[&>ol>li]:text-zinc-300 [&>ol>li]:text-lg [&>strong]:font-bold [&>strong]:text-zinc-900 dark:[&>strong]:text-white";
+  const baseClasses = "[&>h2]:font-heading [&>h2]:text-2xl [&>h2]:font-bold [&>h2]:text-[#252522] dark:[&>h2]:text-[#F2EFE9] [&>h2]:mt-10 [&>h2]:mb-4 [&>p]:text-[#252522]/90 dark:[&>p]:text-[#F2EFE9]/90 [&>p]:leading-[1.75] [&>p]:mb-6 [&>p]:text-base sm:[&>p]:text-[17px] [&>ul]:list-disc [&>ul]:pl-6 [&>ul]:mb-6 [&>ul>li]:mb-3 [&>ul>li]:text-[#252522]/90 dark:[&>ul>li]:text-[#F2EFE9]/90 [&>ul>li]:text-base sm:[&>ul>li]:text-[17px] [&>ol]:list-decimal [&>ol]:pl-6 [&>ol]:mb-6 [&>ol>li]:mb-3 [&>ol>li]:text-[#252522]/90 dark:[&>ol>li]:text-[#F2EFE9]/90 [&>ol>li]:text-base sm:[&>ol>li]:text-[17px] [&>strong]:font-semibold [&>strong]:text-[#252522] dark:[&>strong]:text-[#F2EFE9]";
 
   switch (slug) {
     case "what-is-artificial-intelligence":
@@ -3674,7 +3674,7 @@ export default async function AIBasicsArticlePage({ params }: { params: Promise<
   });
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8F7F3] dark:bg-[#141412] text-[#111827] dark:text-[#F9FAFB] transition-colors">
+    <div className="min-h-screen flex flex-col bg-[#F8F7F3] dark:bg-[#141412] text-[#252522] dark:text-[#F2EFE9] transition-colors">
       <JsonLd data={[breadcrumbsSchema, articleSchema]} />
       <Navbar />
       <AIHubSubnav />
@@ -3682,41 +3682,41 @@ export default async function AIBasicsArticlePage({ params }: { params: Promise<
 
         {/* Navigation & Breadcrumb */}
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-6">
-          <Link href="/ai-hub/basics" className="inline-flex items-center gap-2 text-sm font-medium text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white transition-colors mb-6">
-            <ChevronLeft className="w-4 h-4" /> Back to AI Basics
+          <Link href="/ai-hub/basics" className="inline-flex items-center gap-2 font-heading text-xs font-semibold text-[#5E5B54] hover:text-[#C87550] dark:text-[#B5B1A8] transition-colors mb-6">
+            <ChevronLeft className="w-4 h-4" /> Back to AI Explained
           </Link>
 
-          <nav className="flex flex-wrap items-center text-sm text-gray-500 dark:text-gray-400 font-medium mb-8">
-            <Link href="/" className="hover:text-[#C87550] dark:hover:text-indigo-400 transition-colors">
-              Design The Thought
+          <nav className="flex flex-wrap items-center font-heading text-xs uppercase tracking-[0.08em] text-[#5E5B54] dark:text-[#B5B1A8] font-medium mb-8">
+            <Link href="/" className="hover:text-[#C87550] transition-colors">
+              Home
             </Link>
-            <ChevronRight className="w-4 h-4 mx-2 text-gray-400" />
-            <Link href="/ai-hub" className="hover:text-[#C87550] dark:hover:text-indigo-400 transition-colors">
+            <ChevronRight className="w-3.5 h-3.5 mx-2 text-[#77746D]" />
+            <Link href="/ai-hub" className="hover:text-[#C87550] transition-colors">
               AI Hub
             </Link>
-            <ChevronRight className="w-4 h-4 mx-2 text-gray-400" />
-            <Link href="/ai-hub/basics" className="hover:text-[#C87550] dark:hover:text-indigo-400 transition-colors">
-              AI Basics
+            <ChevronRight className="w-3.5 h-3.5 mx-2 text-[#77746D]" />
+            <Link href="/ai-hub/basics" className="hover:text-[#C87550] transition-colors">
+              AI Explained
             </Link>
-            <ChevronRight className="w-4 h-4 mx-2 text-gray-400" />
-            <span className="text-gray-900 dark:text-white truncate font-semibold">{topic.title}</span>
+            <ChevronRight className="w-3.5 h-3.5 mx-2 text-[#77746D]" />
+            <span className="text-[#252522] dark:text-[#F2EFE9] truncate font-semibold">{topic.title}</span>
           </nav>
 
           {/* Article Header */}
-          <div className="mb-10 border-b border-[#E7E3DB] dark:border-white/10 pb-10">
-            <div className="flex items-center gap-4 mb-6">
-              <span className="inline-block px-3 py-1 rounded-full text-xs font-bold border border-[#E7E3DB] dark:border-indigo-500/20 text-[#C87550] dark:text-[#D88A66] bg-[#EEEAE2] dark:bg-[#EEEAE2]0/10">
-                AI Basics
+          <div className="mb-10 border-b border-[#E7E3DB] dark:border-[#2B2924] pb-10">
+            <div className="flex items-center gap-3 mb-5">
+              <span className="inline-block px-2.5 py-0.5 rounded-[3px] font-heading text-xs uppercase tracking-[0.08em] font-semibold border border-[#E7E3DB] dark:border-[#2B2924] text-[#C87550] bg-[#EEEAE2] dark:bg-[#24221E]">
+                AI Explained
               </span>
-              <span className="flex items-center gap-1 text-xs font-medium text-zinc-500 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded-md">
+              <span className="flex items-center gap-1 text-xs font-heading font-medium text-[#5E5B54] dark:text-[#B5B1A8]">
                 <Clock className="w-3 h-3" /> {topic.readTime}
               </span>
             </div>
 
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-zinc-900 dark:text-white mb-6 leading-tight">
+            <h1 className="font-heading text-3xl md:text-4xl lg:text-[44px] font-bold tracking-tight text-[#252522] dark:text-[#F2EFE9] mb-5 leading-[1.14]">
               {topic.title}
             </h1>
-            <p className="text-xl text-zinc-600 dark:text-zinc-400">
+            <p className="text-lg sm:text-xl text-[#5E5B54] dark:text-[#B5B1A8] leading-[1.68]">
               {topic.description}
             </p>
           </div>
@@ -3731,11 +3731,19 @@ export default async function AIBasicsArticlePage({ params }: { params: Promise<
         <TopicClusterLinks currentPath={`/ai-hub/basics/${topic.slug}`} />
 
         {/* CTA */}
-        <section className="py-20 bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-indigo-950/20 dark:to-purple-950/20 border-y border-[#E7E3DB]/50 dark:border-white/5">
+        <section className="py-16 bg-[#EEEAE2]/65 dark:bg-[#1B1A17] border-y border-[#E7E3DB] dark:border-[#2B2924]">
           <div className="max-w-4xl mx-auto px-4 text-center">
-            <h2 className="text-3xl font-bold text-zinc-900 dark:text-white mb-6">Ready to Explore AI Tools?</h2>
-            <Link href="/ai-hub/tools" className="px-8 py-3 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-semibold shadow-lg transition-all">
-              Discover AI Tools
+            <span className="font-heading text-xs uppercase tracking-[0.08em] text-[#C87550] font-semibold block mb-2">
+              Explore Directory
+            </span>
+            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#252522] dark:text-[#F2EFE9] mb-6">
+              Ready to Explore AI Tools?
+            </h2>
+            <Link
+              href="/ai-hub/tools"
+              className="inline-flex px-6 py-3 rounded-[4px] bg-[#252522] dark:bg-[#F2EFE9] text-[#F8F7F3] dark:text-[#141412] font-heading text-sm font-semibold hover:bg-[#C87550] dark:hover:bg-[#C87550] dark:hover:text-white transition-colors"
+            >
+              Discover AI Tools &rarr;
             </Link>
           </div>
         </section>

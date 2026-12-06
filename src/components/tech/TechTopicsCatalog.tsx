@@ -2,6 +2,8 @@
 
 import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
+import Image from "next/image";
+import { X } from "lucide-react";
 import {
   EditorialArticle,
   TECH_ARTICLE_SUBCATEGORIES,
@@ -13,6 +15,27 @@ interface TechTopicsCatalogProps {
 }
 
 type CategoryFilterId = "all" | TechArticleSubcategoryId;
+
+const CATEGORY_IMAGE_POOLS: Record<TechArticleSubcategoryId, string[]> = {
+  "ai-tech": [
+    "/images/editorial/ai-frontier.jpg",
+    "/images/editorial/emerging-tech.jpg",
+    "/images/editorial/cloud-systems.jpg",
+  ],
+  "startups-biz": [
+    "/images/editorial/tech-workspace.jpg",
+    "/images/editorial/hero-editorial.jpg",
+  ],
+  "design-growth": [
+    "/images/editorial/web-engineering.jpg",
+    "/images/editorial/ai-editorial.jpg",
+  ],
+};
+
+function getArticleThumbnail(article: EditorialArticle, index: number): string {
+  const pool = CATEGORY_IMAGE_POOLS[article.categorySlug] || CATEGORY_IMAGE_POOLS["ai-tech"];
+  return pool[index % pool.length];
+}
 
 export default function TechTopicsCatalog({ articles }: TechTopicsCatalogProps) {
   const [activeCategory, setActiveCategory] = useState<CategoryFilterId>("all");
@@ -62,6 +85,9 @@ export default function TechTopicsCatalog({ articles }: TechTopicsCatalogProps) 
     [articles]
   );
 
+  const leadFeatured = featuredArticles[0];
+  const sideFeatured = featuredArticles.slice(1, 3);
+
   const activeCategoryMeta = TECH_ARTICLE_SUBCATEGORIES.find(
     (c) => c.id === activeCategory
   );
@@ -70,13 +96,18 @@ export default function TechTopicsCatalog({ articles }: TechTopicsCatalogProps) 
     <div className="space-y-16">
       {/* 1. Three Editorial Category Desks inside Tech Articles */}
       <div>
-        <div className="pb-4 mb-6 border-b border-[#E7E3DB] dark:border-[#2B2924]">
-          <span className="font-heading text-xs uppercase tracking-[0.08em] text-[#C87550] font-semibold block mb-1">
-            Editorial Coverage Inside Tech Articles
+        <div className="pb-4 mb-6 border-b border-[#E7E3DB] dark:border-[#2B2924] flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <span className="font-heading text-xs uppercase tracking-[0.08em] text-[#C87550] font-semibold block mb-1">
+              Editorial Coverage Inside Tech Articles
+            </span>
+            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#252522] dark:text-[#F2EFE9]">
+              Three Editorial Pillars
+            </h2>
+          </div>
+          <span className="text-xs font-heading font-medium text-[#5E5B54] dark:text-[#B5B1A8]">
+            Click a pillar below to filter the archive
           </span>
-          <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#252522] dark:text-[#F2EFE9]">
-            Three Editorial Pillars
-          </h2>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -87,18 +118,18 @@ export default function TechTopicsCatalog({ articles }: TechTopicsCatalogProps) 
                 key={cat.id}
                 type="button"
                 onClick={() => setActiveCategory(isSelected ? "all" : cat.id)}
-                className={`text-left p-6 bg-[#FFFFFF] dark:bg-[#1B1A17] border transition-colors flex flex-col justify-between cursor-pointer ${
+                className={`text-left p-6 bg-[#FFFFFF] dark:bg-[#1B1A17] border editorial-card flex flex-col justify-between cursor-pointer ${
                   isSelected
-                    ? "border-[#C87550] ring-1 ring-[#C87550]/40"
+                    ? "border-[#C87550] ring-1 ring-[#C87550]/40 bg-[#F8F7F3] dark:bg-[#201E1A]"
                     : "border-[#E7E3DB] dark:border-[#2B2924] hover:border-[#C87550]"
                 }`}
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2 mb-2">
+                  <div className="flex items-center justify-between gap-2 mb-2.5">
                     <span className="font-heading text-[11px] uppercase tracking-[0.08em] text-[#C87550] font-semibold">
                       {cat.eyebrow}
                     </span>
-                    <span className="text-xs font-heading font-semibold px-2 py-0.5 bg-[#EEEAE2] dark:bg-[#24221E] text-[#252522] dark:text-[#F2EFE9]">
+                    <span className="text-xs font-heading font-semibold px-2.5 py-0.5 rounded-[3px] bg-[#EEEAE2] dark:bg-[#24221E] text-[#252522] dark:text-[#F2EFE9]">
                       {categoryCounts[cat.id]} Articles
                     </span>
                   </div>
@@ -112,11 +143,11 @@ export default function TechTopicsCatalog({ articles }: TechTopicsCatalogProps) 
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-[#E7E3DB] dark:border-[#2B2924] flex flex-wrap gap-1.5">
+                <div className="pt-3.5 border-t border-[#E7E3DB] dark:border-[#2B2924] flex flex-wrap gap-1.5">
                   {cat.topics.map((topic) => (
                     <span
                       key={topic}
-                      className="text-[11px] font-medium px-2 py-0.5 bg-[#F8F7F3] dark:bg-[#141412] border border-[#E7E3DB] dark:border-[#2B2924] text-[#5E5B54] dark:text-[#B5B1A8]"
+                      className="text-[11px] font-medium px-2 py-0.5 rounded-[3px] bg-[#F8F7F3] dark:bg-[#141412] border border-[#E7E3DB] dark:border-[#2B2924] text-[#5E5B54] dark:text-[#B5B1A8]"
                     >
                       {topic}
                     </span>
@@ -128,8 +159,8 @@ export default function TechTopicsCatalog({ articles }: TechTopicsCatalogProps) 
         </div>
       </div>
 
-      {/* 2. Featured Articles Across All Three Categories */}
-      {activeCategory === "all" && articleQuery.trim() === "" && featuredArticles.length > 0 && (
+      {/* 2. Featured Articles Editorial Spread */}
+      {activeCategory === "all" && articleQuery.trim() === "" && leadFeatured && (
         <div className="pt-6 border-t border-[#E7E3DB] dark:border-[#2B2924]">
           <div className="pb-4 mb-6 border-b border-[#E7E3DB] dark:border-[#2B2924]">
             <span className="font-heading text-xs uppercase tracking-[0.08em] text-[#C87550] font-semibold block mb-1">
@@ -140,37 +171,85 @@ export default function TechTopicsCatalog({ articles }: TechTopicsCatalogProps) 
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {featuredArticles.map((article) => (
-              <article
-                key={article.slug}
-                className="group bg-[#FFFFFF] dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-[#2B2924] border-t-2 border-t-[#C87550] p-6 hover:border-[#C87550] transition-colors flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 font-heading text-[11px] uppercase tracking-[0.08em] font-medium text-[#5E5B54] dark:text-[#B5B1A8] mb-2.5">
-                    <span className="text-[#C87550] font-semibold">{article.category}</span>
-                    <span>{article.readTime}</span>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            {/* Lead Featured Story */}
+            <article className="lg:col-span-7 group bg-[#FFFFFF] dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-[#2B2924] hover:border-[#C87550] editorial-card overflow-hidden flex flex-col justify-between">
+              <div>
+                <Link
+                  href={`/articles/${leadFeatured.slug}`}
+                  className="block relative aspect-[16/9] w-full overflow-hidden border-b border-[#E7E3DB] dark:border-[#2B2924] bg-[#EEEAE2] dark:bg-[#24221E]"
+                >
+                  <Image
+                    src={getArticleThumbnail(leadFeatured, 0)}
+                    alt={leadFeatured.coverAlt || leadFeatured.title}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 56vw"
+                    className="object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                  />
+                </Link>
+                <div className="p-6 sm:p-7">
+                  <div className="flex items-center justify-between gap-2 font-heading text-[11px] uppercase tracking-[0.08em] font-medium text-[#5E5B54] dark:text-[#B5B1A8] mb-3">
+                    <span className="px-2.5 py-0.5 rounded-[3px] bg-[#EEEAE2] dark:bg-[#24221E] text-[#C87550] font-semibold">
+                      {leadFeatured.category}
+                    </span>
+                    <span>{leadFeatured.publishedDate} · {leadFeatured.readTime}</span>
                   </div>
-                  <h3 className="font-heading text-xl font-semibold text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] transition-colors mb-2 leading-snug">
-                    <Link href={`/articles/${article.slug}`}>{article.title}</Link>
+                  <h3 className="font-heading text-2xl sm:text-[26px] font-bold text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] transition-colors mb-2.5 leading-snug">
+                    <Link href={`/articles/${leadFeatured.slug}`}>{leadFeatured.title}</Link>
                   </h3>
-                  <p className="text-sm text-[#5E5B54] dark:text-[#B5B1A8] leading-[1.65] line-clamp-3">
-                    {article.subtitle || article.excerpt}
+                  <p className="text-sm sm:text-base text-[#5E5B54] dark:text-[#B5B1A8] leading-[1.68]">
+                    {leadFeatured.subtitle || leadFeatured.excerpt}
                   </p>
                 </div>
-                <div className="mt-5 pt-3 border-t border-[#E7E3DB] dark:border-[#2B2924] flex items-center justify-between text-xs">
-                  <span className="font-medium text-[#5E5B54] dark:text-[#B5B1A8]">
-                    {article.publishedDate}
-                  </span>
-                  <Link
-                    href={`/articles/${article.slug}`}
-                    className="font-heading font-semibold text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550]"
-                  >
-                    Read article &rarr;
-                  </Link>
-                </div>
-              </article>
-            ))}
+              </div>
+              <div className="px-6 sm:px-7 py-4 border-t border-[#E7E3DB] dark:border-[#2B2924] flex items-center justify-between text-xs">
+                <span className="font-medium text-[#5E5B54] dark:text-[#B5B1A8]">
+                  By {leadFeatured.author.name}
+                </span>
+                <Link
+                  href={`/articles/${leadFeatured.slug}`}
+                  className="font-heading font-semibold text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] transition-colors"
+                >
+                  Read feature &rarr;
+                </Link>
+              </div>
+            </article>
+
+            {/* Secondary Featured Stories */}
+            <div className="lg:col-span-5 flex flex-col gap-6">
+              {sideFeatured.map((article, idx) => (
+                <article
+                  key={article.slug}
+                  className="flex-1 group bg-[#FFFFFF] dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-[#2B2924] border-l-2 border-l-[#C87550] p-6 hover:border-[#C87550] editorial-card flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 font-heading text-[11px] uppercase tracking-[0.08em] font-medium text-[#5E5B54] dark:text-[#B5B1A8] mb-2.5">
+                      <span className="text-[#C87550] font-semibold">
+                        0{idx + 2} · {article.category}
+                      </span>
+                      <span>{article.readTime}</span>
+                    </div>
+                    <h3 className="font-heading text-xl font-bold text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] transition-colors mb-2 leading-snug">
+                      <Link href={`/articles/${article.slug}`}>{article.title}</Link>
+                    </h3>
+                    <p className="text-sm text-[#5E5B54] dark:text-[#B5B1A8] leading-[1.65] line-clamp-3">
+                      {article.subtitle || article.excerpt}
+                    </p>
+                  </div>
+                  <div className="mt-4 pt-3 border-t border-[#E7E3DB] dark:border-[#2B2924] flex items-center justify-between text-xs">
+                    <span className="font-medium text-[#5E5B54] dark:text-[#B5B1A8]">
+                      {article.publishedDate}
+                    </span>
+                    <Link
+                      href={`/articles/${article.slug}`}
+                      className="font-heading font-semibold text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] transition-colors"
+                    >
+                      Read article &rarr;
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       )}
@@ -194,15 +273,25 @@ export default function TechTopicsCatalog({ articles }: TechTopicsCatalogProps) 
             )}
           </div>
 
-          <div className="w-full md:w-72">
+          <div className="relative w-full md:w-80">
             <input
               type="search"
               value={articleQuery}
               onChange={(e) => setArticleQuery(e.target.value)}
               placeholder="Search articles by keyword..."
               aria-label="Search articles by keyword"
-              className="w-full px-3.5 py-2 rounded-[4px] border border-[#E7E3DB] dark:border-[#2B2924] bg-[#FFFFFF] dark:bg-[#1B1A17] text-sm text-[#252522] dark:text-[#F2EFE9] placeholder-[#5E5B54] dark:placeholder-[#B5B1A8] focus:outline-hidden focus:border-[#C87550]"
+              className="w-full pl-3.5 pr-9 py-2.5 rounded-[4px] border border-[#E7E3DB] dark:border-[#2B2924] bg-[#FFFFFF] dark:bg-[#1B1A17] text-sm text-[#252522] dark:text-[#F2EFE9] placeholder-[#77746D] dark:placeholder-[#A6A299] focus:outline-hidden focus:border-[#C87550]"
             />
+            {articleQuery && (
+              <button
+                type="button"
+                onClick={() => setArticleQuery("")}
+                aria-label="Clear article search"
+                className="absolute inset-y-0 right-0 pr-3 flex items-center text-[#77746D] hover:text-[#252522] dark:hover:text-[#F2EFE9] cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
           </div>
         </div>
 
@@ -237,14 +326,30 @@ export default function TechTopicsCatalog({ articles }: TechTopicsCatalogProps) 
               </button>
             );
           })}
+
+          {(activeCategory !== "all" || articleQuery.trim() !== "") && (
+            <button
+              type="button"
+              onClick={() => {
+                setActiveCategory("all");
+                setArticleQuery("");
+              }}
+              className="ml-auto font-heading text-xs font-semibold text-[#C87550] hover:underline cursor-pointer"
+            >
+              Reset filters
+            </button>
+          )}
         </div>
 
         {filteredArticles.length === 0 ? (
-          <div className="p-10 text-center bg-[#FFFFFF] dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-[#2B2924]">
-            <p className="font-heading text-base font-semibold text-[#252522] dark:text-[#F2EFE9] mb-1">
+          <div className="p-12 text-center bg-[#FFFFFF] dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-[#2B2924]">
+            <span className="font-heading text-xs uppercase tracking-[0.08em] text-[#C87550] font-semibold block mb-2">
+              No Matches
+            </span>
+            <p className="font-heading text-lg font-bold text-[#252522] dark:text-[#F2EFE9] mb-1">
               No matching articles found
             </p>
-            <p className="text-sm text-[#5E5B54] dark:text-[#B5B1A8] mb-4">
+            <p className="text-sm text-[#5E5B54] dark:text-[#B5B1A8] mb-5">
               Clear your search filter or reset category selection to view all {articles.length} articles.
             </p>
             <button
@@ -253,37 +358,53 @@ export default function TechTopicsCatalog({ articles }: TechTopicsCatalogProps) 
                 setArticleQuery("");
                 setActiveCategory("all");
               }}
-              className="px-4 py-2 rounded-[4px] bg-[#252522] dark:bg-[#F2EFE9] text-[#F8F7F3] dark:text-[#141412] font-heading text-xs font-semibold cursor-pointer"
+              className="px-4 py-2 rounded-[4px] bg-[#252522] dark:bg-[#F2EFE9] text-[#F8F7F3] dark:text-[#141412] font-heading text-xs font-semibold hover:bg-[#C87550] dark:hover:bg-[#C87550] dark:hover:text-white transition-colors cursor-pointer"
             >
               Show All Articles
             </button>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredArticles.map((article) => (
+            {filteredArticles.map((article, idx) => (
               <article
                 key={article.slug}
-                className="group bg-[#FFFFFF] dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-[#2B2924] p-6 hover:border-[#C87550] transition-colors flex flex-col justify-between"
+                className="group bg-[#FFFFFF] dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-[#2B2924] hover:border-[#C87550] editorial-card overflow-hidden flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2 font-heading text-[11px] uppercase tracking-[0.08em] font-medium text-[#5E5B54] dark:text-[#B5B1A8] mb-2.5">
-                    <span className="text-[#C87550] font-semibold">{article.category}</span>
-                    <span>{article.readTime}</span>
+                  <Link
+                    href={`/articles/${article.slug}`}
+                    className="block relative aspect-[16/9] w-full overflow-hidden border-b border-[#E7E3DB] dark:border-[#2B2924] bg-[#EEEAE2] dark:bg-[#24221E]"
+                  >
+                    <Image
+                      src={getArticleThumbnail(article, idx)}
+                      alt={article.coverAlt || article.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                    />
+                  </Link>
+                  <div className="p-6 pb-4">
+                    <div className="flex items-center justify-between gap-2 font-heading text-[11px] uppercase tracking-[0.08em] font-medium text-[#5E5B54] dark:text-[#B5B1A8] mb-2.5">
+                      <span className="px-2 py-0.5 rounded-[3px] bg-[#EEEAE2] dark:bg-[#24221E] text-[#C87550] font-semibold">
+                        {article.category}
+                      </span>
+                      <span>{article.readTime}</span>
+                    </div>
+                    <h3 className="font-heading text-lg sm:text-[19px] font-bold text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] transition-colors mb-2 leading-snug">
+                      <Link href={`/articles/${article.slug}`}>{article.title}</Link>
+                    </h3>
+                    <p className="text-sm text-[#5E5B54] dark:text-[#B5B1A8] leading-[1.65] line-clamp-3">
+                      {article.subtitle || article.excerpt}
+                    </p>
                   </div>
-                  <h3 className="font-heading text-lg font-semibold text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] transition-colors mb-2 leading-snug">
-                    <Link href={`/articles/${article.slug}`}>{article.title}</Link>
-                  </h3>
-                  <p className="text-sm text-[#5E5B54] dark:text-[#B5B1A8] leading-[1.65] line-clamp-3">
-                    {article.subtitle || article.excerpt}
-                  </p>
                 </div>
-                <div className="mt-5 pt-3 border-t border-[#E7E3DB] dark:border-[#2B2924] flex items-center justify-between text-xs">
+                <div className="px-6 py-4 border-t border-[#E7E3DB] dark:border-[#2B2924] flex items-center justify-between text-xs">
                   <span className="font-medium text-[#5E5B54] dark:text-[#B5B1A8]">
                     {article.publishedDate}
                   </span>
                   <Link
                     href={`/articles/${article.slug}`}
-                    className="font-heading font-semibold text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550]"
+                    className="font-heading font-semibold text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] transition-colors"
                   >
                     Read article &rarr;
                   </Link>

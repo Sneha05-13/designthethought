@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import ReadingProgressBar from "@/components/editorial/ReadingProgressBar";
 import JsonLd, { buildArticleSchema, buildBreadcrumbSchema } from "@/components/seo/JsonLd";
 import { buildPageMetadata } from "@/lib/seo";
 import { journeyEntries, getJourneyEntryBySlug } from "@/data/myJourneyData";
@@ -66,21 +67,27 @@ export default async function MyJourneyDetailPage({
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F8F7F3] dark:bg-[#141412] text-[#252522] dark:text-[#F2EFE9] transition-colors">
+      <ReadingProgressBar />
       <JsonLd data={[breadcrumbsSchema, articleSchema]} />
       <Navbar />
 
       <main className="flex-1">
         <header className="pt-10 sm:pt-14 pb-10 border-b border-[#E7E3DB] dark:border-[#2B2924] bg-[#FFFFFF] dark:bg-[#1B1A17]">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-            <nav className="flex items-center gap-2 font-heading text-xs uppercase tracking-[0.08em] text-[#77746D] dark:text-[#A6A299] mb-6" aria-label="Breadcrumb">
-              <Link href="/" className="hover:text-[#252522] dark:hover:text-[#F2EFE9]">Home</Link>
+            <nav className="flex items-center gap-2 font-heading text-xs uppercase tracking-[0.08em] text-[#5E5B54] dark:text-[#B5B1A8] mb-6" aria-label="Breadcrumb">
+              <Link href="/" className="hover:text-[#252522] dark:hover:text-[#F2EFE9] transition-colors">Home</Link>
               <span>/</span>
-              <Link href="/my-journey" className="hover:text-[#252522] dark:hover:text-[#F2EFE9]">My Journey</Link>
+              <Link href="/my-journey" className="hover:text-[#252522] dark:hover:text-[#F2EFE9] transition-colors">My Journey</Link>
             </nav>
 
-            <p className="font-heading text-xs uppercase tracking-[0.1em] text-[#C87550] font-semibold mb-3">
-              {entry.track} · {entry.theme} · {entry.date} · {entry.readTime}
-            </p>
+            <div className="flex flex-wrap items-center gap-2 font-heading text-xs uppercase tracking-[0.1em] font-semibold mb-3">
+              <span className="px-2.5 py-0.5 rounded-[3px] bg-[#EEEAE2] dark:bg-[#24221E] text-[#C87550]">
+                {entry.track}
+              </span>
+              <span className="text-[#5E5B54] dark:text-[#B5B1A8]">
+                {entry.theme} · {entry.date} · {entry.readTime}
+              </span>
+            </div>
             <h1 className="font-heading text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-tight text-[#252522] dark:text-[#F2EFE9] leading-[1.14] mb-4">
               {entry.title}
             </h1>
@@ -92,13 +99,13 @@ export default async function MyJourneyDetailPage({
 
         <article className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="mb-10 p-5 border border-[#E7E3DB] dark:border-[#2B2924] bg-[#FFFFFF] dark:bg-[#1B1A17] flex flex-wrap items-center gap-2">
-            <span className="font-heading text-xs uppercase tracking-[0.08em] text-[#77746D] mr-2">
-              Tools Used:
+            <span className="font-heading text-xs uppercase tracking-[0.08em] font-semibold text-[#5E5B54] dark:text-[#B5B1A8] mr-2">
+              Stack &amp; Tools:
             </span>
             {entry.toolsUsed.map((tool) => (
               <span
                 key={tool}
-                className="text-xs px-2.5 py-1 rounded-[3px] bg-[#EEEAE2] dark:bg-[#24221E] text-[#252522] dark:text-[#F2EFE9]"
+                className="text-xs font-medium px-2.5 py-1 rounded-[3px] bg-[#EEEAE2] dark:bg-[#24221E] text-[#252522] dark:text-[#F2EFE9]"
               >
                 {tool}
               </span>
@@ -106,11 +113,16 @@ export default async function MyJourneyDetailPage({
           </div>
 
           <div className="space-y-10">
-            {entry.sections.map((section) => (
-              <section key={section.heading} className="space-y-3">
-                <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#252522] dark:text-[#F2EFE9]">
-                  {section.heading}
-                </h2>
+            {entry.sections.map((section, idx) => (
+              <section key={section.heading} className="space-y-3 pb-8 border-b border-[#E7E3DB]/70 dark:border-[#2B2924]/70 last:border-b-0">
+                <div className="flex items-center gap-3">
+                  <span className="font-heading text-xs font-bold px-2 py-0.5 rounded-[3px] bg-[#EEEAE2] dark:bg-[#24221E] text-[#C87550]">
+                    0{idx + 1}
+                  </span>
+                  <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#252522] dark:text-[#F2EFE9]">
+                    {section.heading}
+                  </h2>
+                </div>
                 <p className="text-base sm:text-[17px] leading-[1.75] text-[#252522]/95 dark:text-[#F2EFE9]/95">
                   {renderInlineFormatting(section.body)}
                 </p>
@@ -143,12 +155,12 @@ export default async function MyJourneyDetailPage({
                   <Link
                     key={item.slug}
                     href={`/my-journey/${item.slug}`}
-                    className="p-5 bg-[#FFFFFF] dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-[#2B2924] hover:border-[#C87550] transition-colors"
+                    className="group p-5 bg-[#FFFFFF] dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-[#2B2924] hover:border-[#C87550] editorial-card"
                   >
                     <span className="font-heading text-[11px] uppercase tracking-[0.08em] font-semibold text-[#C87550] block mb-1">
                       {item.theme}
                     </span>
-                    <h3 className="font-heading text-base font-semibold text-[#252522] dark:text-[#F2EFE9] leading-snug">
+                    <h3 className="font-heading text-base font-bold text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] transition-colors leading-snug">
                       {item.title}
                     </h3>
                   </Link>

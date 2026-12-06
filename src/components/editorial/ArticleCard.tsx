@@ -20,10 +20,11 @@ export default function ArticleCard({
 
   if (cardVariant === "featured") {
     return (
-      <article className="group border border-[#E7E3DB] dark:border-[#2B2924] bg-[#FFFFFF] dark:bg-[#1B1A17] p-6 sm:p-8 hover:border-[#C87550] transition-colors">
+      <article className="group border border-[#E7E3DB] dark:border-[#2B2924] bg-[#FFFFFF] dark:bg-[#1B1A17] p-6 sm:p-8 hover:border-[#C87550] editorial-card">
         <div className="flex flex-wrap items-center gap-3 font-heading text-xs uppercase tracking-[0.08em] font-medium text-[#5E5B54] dark:text-[#B5B1A8] mb-3">
-          <span className="text-[#C87550] font-semibold">{subcategoryLabel}</span>
-          <span>·</span>
+          <span className="px-2 py-0.5 rounded-[3px] bg-[#EEEAE2] dark:bg-[#24221E] text-[#C87550] font-semibold">
+            {subcategoryLabel}
+          </span>
           <span>{article.publishedDate}</span>
           <span>·</span>
           <span>{article.readTime}</span>
@@ -39,7 +40,7 @@ export default function ArticleCard({
 
         <Link
           href={`/articles/${article.slug}`}
-          className="font-heading text-sm font-semibold text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] inline-flex items-center gap-1"
+          className="font-heading text-sm font-semibold text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] inline-flex items-center gap-1 transition-colors"
         >
           <span>Read article</span>
           <span>&rarr;</span>
@@ -73,14 +74,16 @@ export default function ArticleCard({
   }
 
   return (
-    <article className="group border border-[#E7E3DB] dark:border-[#2B2924] bg-[#FFFFFF] dark:bg-[#1B1A17] p-6 hover:border-[#C87550] transition-colors flex flex-col justify-between h-full">
+    <article className="group border border-[#E7E3DB] dark:border-[#2B2924] bg-[#FFFFFF] dark:bg-[#1B1A17] p-6 hover:border-[#C87550] editorial-card flex flex-col justify-between h-full">
       <div>
         <div className="flex items-center justify-between gap-2 font-heading text-[11px] uppercase tracking-[0.08em] font-medium text-[#5E5B54] dark:text-[#B5B1A8] mb-3">
-          <span className="text-[#C87550] font-semibold">{subcategoryLabel}</span>
+          <span className="px-2 py-0.5 rounded-[3px] bg-[#EEEAE2] dark:bg-[#24221E] text-[#C87550] font-semibold">
+            {subcategoryLabel}
+          </span>
           <span>{article.readTime}</span>
         </div>
 
-        <h3 className="font-heading text-xl font-semibold text-[#252522] dark:text-[#F2EFE9] leading-snug mb-2.5 group-hover:text-[#C87550] transition-colors">
+        <h3 className="font-heading text-xl font-bold text-[#252522] dark:text-[#F2EFE9] leading-snug mb-2.5 group-hover:text-[#C87550] transition-colors">
           <Link href={`/articles/${article.slug}`}>{article.title}</Link>
         </h3>
 
@@ -93,7 +96,7 @@ export default function ArticleCard({
         <span className="font-medium text-[#5E5B54] dark:text-[#B5B1A8]">{article.publishedDate}</span>
         <Link
           href={`/articles/${article.slug}`}
-          className="font-heading font-semibold text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550]"
+          className="font-heading font-semibold text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] transition-colors"
         >
           Read article &rarr;
         </Link>

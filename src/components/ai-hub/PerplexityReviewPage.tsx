@@ -84,7 +84,7 @@ export default function PerplexityReviewPage() {
                     href="https://www.perplexity.ai" 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="shrink-0 inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-500 hover:to-emerald-500 text-white font-bold transition-all shadow-lg shadow-teal-500/25 text-lg"
+                    className="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[4px] bg-[#252522] dark:bg-[#F2EFE9] hover:bg-[#C87550] dark:hover:bg-[#C87550] text-[#F8F7F3] dark:text-[#141412] dark:hover:text-white font-heading font-semibold text-sm transition-colors"
                   >
                     Visit Perplexity <ExternalLink className="w-5 h-5" />
                   </a>
@@ -146,7 +146,7 @@ export default function PerplexityReviewPage() {
               </section>
 
               {/* WHY PERPLEXITY IS DIFFERENT */}
-              <section className="bg-gradient-to-br from-zinc-50 to-teal-50 dark:from-zinc-900 dark:to-teal-900/10 p-8 rounded-[4px] border border-[#E7E3DB] dark:border-teal-800/30">
+              <section className="bg-[#FFFFFF] dark:bg-[#1B1A17] p-8 rounded-[4px] border border-[#E7E3DB] dark:border-[#2B2924]">
                 <h2 className="text-2xl font-bold text-zinc-900 dark:text-white mb-6">Why Perplexity is Different</h2>
                 <p className="text-zinc-700 dark:text-zinc-300 mb-6">
                   Perplexity combines search and AI rather than functioning only as a conversational chatbot. Its core differentiators include:

@@ -9,13 +9,13 @@ export default function Footer() {
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[#E7E3DB] dark:border-[#2B2924]">
 
-          {/* Publication Name & Short Description */}
-          <div className="md:col-span-6 flex flex-col gap-3.5 max-w-md">
+          {/* Publication Name & Editorial Colophon */}
+          <div className="md:col-span-5 flex flex-col gap-4 max-w-md">
             <Link
               href="/"
-              className="inline-flex items-center gap-2.5 text-[#252522] dark:text-[#F2EFE9]"
+              className="inline-flex items-center gap-2.5 text-[#252522] dark:text-[#F2EFE9] group w-fit"
             >
-              <span className="w-7 h-7 rounded-[3px] bg-[#252522] dark:bg-[#F2EFE9] text-[#F8F7F3] dark:text-[#141412] font-heading font-bold text-xs flex items-center justify-center tracking-tight">
+              <span className="w-8 h-8 rounded-[4px] bg-[#252522] dark:bg-[#F2EFE9] text-[#F8F7F3] dark:text-[#141412] font-heading font-bold text-xs flex items-center justify-center tracking-tight group-hover:bg-[#C87550] dark:group-hover:bg-[#C87550] dark:group-hover:text-white transition-colors">
                 DT
               </span>
               <span className="font-heading font-bold text-lg tracking-tight">
@@ -24,7 +24,7 @@ export default function Footer() {
             </Link>
 
             <p className="text-sm text-[#5E5B54] dark:text-[#B5B1A8] leading-relaxed">
-              An independent digital publication exploring artificial intelligence, modern software engineering, and honest notes from building in public.
+              An independent digital publication exploring artificial intelligence, modern software engineering, startup craft, and honest field notes from building in public.
             </p>
 
             {/* Social Links */}
@@ -33,7 +33,7 @@ export default function Footer() {
                 href="https://twitter.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 rounded-[3px] border border-[#E7E3DB] dark:border-[#2B2924] bg-[#F8F7F3] dark:bg-[#141412] hover:border-[#C87550] flex items-center justify-center text-[#252522] dark:text-[#F2EFE9] hover:text-[#C87550] transition-colors"
+                className="w-9 h-9 rounded-[4px] border border-[#E7E3DB] dark:border-[#2B2924] bg-[#F8F7F3] dark:bg-[#141412] hover:border-[#C87550] flex items-center justify-center text-[#252522] dark:text-[#F2EFE9] hover:text-[#C87550] transition-colors"
                 aria-label="X / Twitter"
               >
                 <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
@@ -44,7 +44,7 @@ export default function Footer() {
                 href="https://linkedin.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 rounded-[3px] border border-[#E7E3DB] dark:border-[#2B2924] bg-[#F8F7F3] dark:bg-[#141412] hover:border-[#C87550] flex items-center justify-center text-[#252522] dark:text-[#F2EFE9] hover:text-[#C87550] transition-colors"
+                className="w-9 h-9 rounded-[4px] border border-[#E7E3DB] dark:border-[#2B2924] bg-[#F8F7F3] dark:bg-[#141412] hover:border-[#C87550] flex items-center justify-center text-[#252522] dark:text-[#F2EFE9] hover:text-[#C87550] transition-colors"
                 aria-label="LinkedIn"
               >
                 <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
@@ -55,7 +55,7 @@ export default function Footer() {
                 href="https://github.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 rounded-[3px] border border-[#E7E3DB] dark:border-[#2B2924] bg-[#F8F7F3] dark:bg-[#141412] hover:border-[#C87550] flex items-center justify-center text-[#252522] dark:text-[#F2EFE9] hover:text-[#C87550] transition-colors"
+                className="w-9 h-9 rounded-[4px] border border-[#E7E3DB] dark:border-[#2B2924] bg-[#F8F7F3] dark:bg-[#141412] hover:border-[#C87550] flex items-center justify-center text-[#252522] dark:text-[#F2EFE9] hover:text-[#C87550] transition-colors"
                 aria-label="GitHub"
               >
                 <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
@@ -66,9 +66,9 @@ export default function Footer() {
           </div>
 
           {/* 4 Main Sections */}
-          <div className="md:col-span-3 flex flex-col gap-3">
+          <div className="md:col-span-2 flex flex-col gap-3">
             <h3 className="font-heading text-xs uppercase tracking-[0.08em] font-semibold text-[#252522] dark:text-[#F2EFE9]">
-              Sections
+              Navigation
             </h3>
             <ul className="flex flex-col gap-2.5 text-sm font-medium">
               {siteConfig.navLinks.map((item) => (
@@ -81,8 +81,42 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Legal & About */}
+          {/* Topic Desks */}
           <div className="md:col-span-3 flex flex-col gap-3">
+            <h3 className="font-heading text-xs uppercase tracking-[0.08em] font-semibold text-[#252522] dark:text-[#F2EFE9]">
+              Editorial Desks
+            </h3>
+            <ul className="flex flex-col gap-2.5 text-sm font-medium">
+              <li>
+                <Link href="/tech-articles?category=ai-tech#articles" className="hover:text-[#C87550] transition-colors">
+                  AI &amp; Tech
+                </Link>
+              </li>
+              <li>
+                <Link href="/tech-articles?category=startups-biz#articles" className="hover:text-[#C87550] transition-colors">
+                  Startups &amp; Biz
+                </Link>
+              </li>
+              <li>
+                <Link href="/tech-articles?category=design-growth#articles" className="hover:text-[#C87550] transition-colors">
+                  Design &amp; Growth
+                </Link>
+              </li>
+              <li>
+                <Link href="/ai-hub/tools" className="hover:text-[#C87550] transition-colors">
+                  AI Tools Directory
+                </Link>
+              </li>
+              <li>
+                <Link href="/learn" className="hover:text-[#C87550] transition-colors">
+                  Open Study Library
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Legal & About */}
+          <div className="md:col-span-2 flex flex-col gap-3">
             <h3 className="font-heading text-xs uppercase tracking-[0.08em] font-semibold text-[#252522] dark:text-[#F2EFE9]">
               Information
             </h3>
