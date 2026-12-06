@@ -1,7 +1,6 @@
 import React from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
 import type { Metadata } from "next";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -144,14 +143,14 @@ export default async function ArticleDetailPage({
             </p>
 
             {/* Metadata Bar */}
-            <div className="pt-6 border-t border-[#E7E3DB] dark:border-[#2B2924] flex flex-wrap items-center justify-between gap-4 text-xs text-[#5E5B54] dark:text-[#B5B1A8]">
+            <div className="pt-6 border-t border-[#E7E3DB] dark:border-[#2C2B26] flex flex-wrap items-center justify-between gap-4 text-xs text-[#77746D] dark:text-[#A6A39B]">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-full bg-[#252522] dark:bg-[#F2EFE9] text-[#F8F7F3] dark:text-[#141412] font-heading font-bold flex items-center justify-center text-sm">
+                <div className="w-9 h-9 bg-[#252522] dark:bg-[#F8F7F3] text-[#F8F7F3] dark:text-[#252522] font-heading font-bold flex items-center justify-center text-sm">
                   {article.author.name.charAt(0)}
                 </div>
                 <div>
-                  <p className="font-heading font-semibold text-[#252522] dark:text-[#F2EFE9] text-sm">{article.author.name}</p>
-                  <p className="text-[#5E5B54] dark:text-[#B5B1A8] text-xs">{article.author.role}</p>
+                  <p className="font-heading font-semibold text-[#252522] dark:text-[#F8F7F3] text-sm">{article.author.name}</p>
+                  <p className="text-[#77746D] dark:text-[#A6A39B] text-xs">{article.author.role}</p>
                 </div>
               </div>
 
@@ -161,29 +160,6 @@ export default async function ArticleDetailPage({
                 <span>{article.readTime}</span>
               </div>
             </div>
-
-            {/* Editorial Cover Visual */}
-            <figure className="mt-8 border border-[#E7E3DB] dark:border-[#2B2924] bg-[#EEEAE2] dark:bg-[#24221E] overflow-hidden">
-              <div className="relative aspect-[21/9] w-full">
-                <Image
-                  src={
-                    article.categorySlug === "ai-tech"
-                      ? "/images/editorial/ai-frontier.jpg"
-                      : article.categorySlug === "startups-biz"
-                      ? "/images/editorial/tech-workspace.jpg"
-                      : "/images/editorial/web-engineering.jpg"
-                  }
-                  alt={article.coverAlt || article.title}
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 896px"
-                  className="object-cover"
-                />
-              </div>
-              <figcaption className="px-4 py-2 text-xs text-[#5E5B54] dark:text-[#B5B1A8] bg-[#F8F7F3] dark:bg-[#141412] border-t border-[#E7E3DB] dark:border-[#2B2924]">
-                {article.coverAlt}
-              </figcaption>
-            </figure>
 
           </div>
         </header>

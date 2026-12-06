@@ -91,11 +91,11 @@ const GuideContent = ({ slug }: { slug: string }) => {
           <h2>Bad prompt vs Better prompt</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-8">
             <div className="bg-red-50 dark:bg-red-900/10 p-6 rounded-[4px] border border-red-100 dark:border-red-500/20">
-              <h3 className="text-red-800 dark:text-red-400 font-bold text-lg mb-3">Bad Prompt ❌</h3>
+              <h3 className="text-red-800 dark:text-red-400 font-bold text-lg mb-3">Bad Prompt</h3>
               <p className="text-red-900 dark:text-red-200 italic mb-0">"Write a post about productivity."</p>
             </div>
             <div className="bg-green-50 dark:bg-green-900/10 p-6 rounded-[4px] border border-green-100 dark:border-green-500/20">
-              <h3 className="text-green-800 dark:text-green-400 font-bold text-lg mb-3">Better Prompt ✅</h3>
+              <h3 className="text-green-800 dark:text-green-400 font-bold text-lg mb-3">Better Prompt</h3>
               <p className="text-green-900 dark:text-green-200 italic mb-0">"Act as a time-management expert. Write a short LinkedIn post (under 150 words) sharing 3 practical tips for avoiding afternoon burnout. Use an encouraging tone."</p>
             </div>
           </div>

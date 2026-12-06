@@ -427,7 +427,7 @@ export default async function LearnSubjectMasterPage({
 
                   {ex.solutionHints && (
                     <div className="pt-4 border-t border-neutral-100 dark:border-neutral-800/80 text-xs font-mono text-neutral-500">
-                      💡 <strong>Hint:</strong> {renderInlineFormatting(ex.solutionHints)}
+                      <strong className="text-[#C87550]">Hint:</strong> {renderInlineFormatting(ex.solutionHints)}
                     </div>
                   )}
                 </div>

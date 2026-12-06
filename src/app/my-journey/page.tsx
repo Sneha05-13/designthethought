@@ -1,12 +1,13 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import NewsletterSignup from "@/components/editorial/NewsletterSignup";
 import JsonLd, { buildBreadcrumbSchema } from "@/components/seo/JsonLd";
 import { buildPageMetadata } from "@/lib/seo";
-import { journeyEntries, JourneyEntry } from "@/data/myJourneyData";
+import { journeyEntries } from "@/data/myJourneyData";
 import { siteConfig } from "@/lib/siteConfig";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -15,51 +16,6 @@ export const metadata: Metadata = buildPageMetadata({
     "Authentic notes from building Design The Thought—covering software workflows, real experiments, technical hurdles, and practical lessons.",
   path: "/my-journey",
 });
-
-function JourneyCard({ entry }: { entry: JourneyEntry }) {
-  return (
-    <article className="group bg-[#F8F7F3] dark:bg-[#141412] border border-[#E7E3DB] dark:border-[#2B2924] p-6 sm:p-7 hover:border-[#C87550] editorial-card flex flex-col justify-between">
-      <div>
-        <div className="flex flex-wrap items-center gap-2.5 font-heading text-xs uppercase tracking-[0.08em] font-medium text-[#5E5B54] dark:text-[#B5B1A8] mb-3">
-          <span className="px-2.5 py-0.5 rounded-[3px] bg-[#EEEAE2] dark:bg-[#24221E] text-[#C87550] font-semibold">
-            {entry.theme}
-          </span>
-          <span>{entry.date}</span>
-          <span>·</span>
-          <span>{entry.readTime}</span>
-        </div>
-
-        <h3 className="font-heading text-2xl font-bold text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] transition-colors mb-2.5 leading-snug">
-          <Link href={`/my-journey/${entry.slug}`}>{entry.title}</Link>
-        </h3>
-
-        <p className="text-base text-[#5E5B54] dark:text-[#B5B1A8] leading-[1.68] mb-5">
-          {entry.subtitle}
-        </p>
-      </div>
-
-      <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#E7E3DB] dark:border-[#2B2924]">
-        <div className="flex flex-wrap gap-1.5">
-          {entry.toolsUsed.map((tool) => (
-            <span
-              key={tool}
-              className="text-xs font-medium px-2.5 py-0.5 rounded-[3px] bg-[#FFFFFF] dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-[#2B2924] text-[#5E5B54] dark:text-[#B5B1A8]"
-            >
-              {tool}
-            </span>
-          ))}
-        </div>
-        <Link
-          href={`/my-journey/${entry.slug}`}
-          className="font-heading text-xs font-semibold text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] inline-flex items-center gap-1 transition-colors"
-        >
-          <span>Read journal note</span>
-          <span>&rarr;</span>
-        </Link>
-      </div>
-    </article>
-  );
-}
 
 export default function MyJourneyPage() {
   const breadcrumbsSchema = buildBreadcrumbSchema(
@@ -75,297 +31,299 @@ export default function MyJourneyPage() {
   const uniqueTools = Array.from(new Set(journeyEntries.flatMap((e) => e.toolsUsed)));
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8F7F3] dark:bg-[#141412] text-[#252522] dark:text-[#F2EFE9] transition-colors">
+    <div className="min-h-screen flex flex-col bg-[#F8F7F3] dark:bg-[#141412] text-[#252522] dark:text-[#F8F7F3] transition-colors">
       <JsonLd data={breadcrumbsSchema} />
       <Navbar />
 
       <main className="flex-1">
-        {/* Journal Story Intro Hero */}
-        <section className="pt-12 sm:pt-16 pb-14 border-b border-[#E7E3DB] dark:border-[#2B2924] bg-[#FFFFFF] dark:bg-[#1B1A17]">
+        {/* 1. TEXT-ONLY PERSONAL MONOGRAPH HEADER (#FFFFFF) */}
+        <section className="pt-12 sm:pt-16 pb-14 bg-[#FFFFFF] dark:bg-[#1B1B18] border-b border-[#E7E3DB] dark:border-[#2C2B26]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
               <div className="lg:col-span-7">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[4px] bg-[#F8F7F3] dark:bg-[#141412] border border-[#E7E3DB] dark:border-[#2B2924] mb-4">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#C87550]" />
-                  <span className="font-heading text-[11px] uppercase tracking-[0.1em] text-[#5E5B54] dark:text-[#B5B1A8] font-semibold">
-                    Personal Journal &amp; Build-in-Public Notes
+                <div className="flex items-center gap-3 mb-5">
+                  <span className="w-7 h-[2px] bg-[#C87550]" />
+                  <span className="font-heading text-xs uppercase tracking-[0.14em] font-bold text-[#C87550]">
+                    Personal Journal · Build Notes &amp; Reflections
                   </span>
                 </div>
-                <h1 className="font-heading text-4xl sm:text-5xl lg:text-[54px] font-bold tracking-tight text-[#252522] dark:text-[#F2EFE9] leading-[1.1] mb-5">
-                  Notes From Building, Testing &amp; Learning
+                <h1 className="font-heading text-[44px] sm:text-[52px] lg:text-[56px] font-extrabold tracking-[-0.03em] text-[#252522] dark:text-[#F8F7F3] leading-[1.06] mb-5">
+                  Notes From Building &amp;
+                  <br />
+                  <span className="text-[#85866A]">Learning in Public.</span>
                 </h1>
-                <p className="text-base sm:text-lg text-[#5E5B54] dark:text-[#B5B1A8] leading-[1.7] max-w-2xl mb-7">
-                  An unfiltered record of building Design The Thought from scratch, testing AI developer workflows in real projects, observing what holds up outside demos, and turning messy trials into durable craft.
+                <p className="text-base sm:text-[17px] text-[#77746D] dark:text-[#A6A39B] leading-[1.72] max-w-2xl mb-8">
+                  Authentic logs from building Design The Thought from scratch, testing AI coding workflows in daily editors, observing where experiments broke down, and turning messy trials into clearer habits.
                 </p>
 
-                <div className="flex flex-wrap gap-3 mb-8">
-                  <a
-                    href="#timeline"
-                    className="px-5 py-2.5 rounded-[4px] bg-[#252522] dark:bg-[#F2EFE9] text-[#F8F7F3] dark:text-[#141412] font-heading text-sm font-semibold hover:bg-[#C87550] dark:hover:bg-[#C87550] dark:hover:text-white transition-colors"
-                  >
-                    Explore Journey Timeline &darr;
-                  </a>
-                  <Link
-                    href="/learn/build-projects"
-                    className="px-5 py-2.5 rounded-[4px] border border-[#E7E3DB] dark:border-[#2B2924] bg-[#F8F7F3] dark:bg-[#141412] font-heading text-sm font-semibold text-[#252522] dark:text-[#F2EFE9] hover:border-[#C87550] transition-colors"
-                  >
-                    Project Build Guides
-                  </Link>
-                </div>
-
-                {/* Story Snapshot */}
-                <div className="pt-5 border-t border-[#E7E3DB] dark:border-[#2B2924] grid grid-cols-3 gap-4 text-xs">
-                  <div>
-                    <span className="font-heading text-lg font-bold text-[#252522] dark:text-[#F2EFE9] block">
-                      {journeyEntries.length}
-                    </span>
-                    <span className="text-[#5E5B54] dark:text-[#B5B1A8] font-medium">Field Notes</span>
-                  </div>
-                  <div>
-                    <span className="font-heading text-lg font-bold text-[#252522] dark:text-[#F2EFE9] block">
-                      2
-                    </span>
-                    <span className="text-[#5E5B54] dark:text-[#B5B1A8] font-medium">Narrative Tracks</span>
-                  </div>
-                  <div>
-                    <span className="font-heading text-lg font-bold text-[#252522] dark:text-[#F2EFE9] block">
-                      {uniqueTools.length}
-                    </span>
-                    <span className="text-[#5E5B54] dark:text-[#B5B1A8] font-medium">Tools Tested</span>
-                  </div>
-                </div>
+                <a
+                  href="#timeline"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#252522] dark:bg-[#F8F7F3] text-[#F8F7F3] dark:text-[#252522] font-heading text-xs uppercase tracking-[0.1em] font-bold hover:bg-[#C87550] dark:hover:bg-[#C87550] dark:hover:text-white transition-colors"
+                >
+                  Explore Journey Timeline &darr;
+                </a>
               </div>
 
-              <div className="lg:col-span-5">
-                <figure className="border border-[#E7E3DB] dark:border-[#2B2924] bg-[#EEEAE2] dark:bg-[#24221E] overflow-hidden group">
-                  <div className="relative h-64 sm:h-72 w-full overflow-hidden">
-                    <Image
-                      src="/images/editorial/journey-journal.jpg"
-                      alt="Open linen notebook with fountain pen and architectural ruler on pale wood desk"
-                      fill
-                      priority
-                      sizes="(max-width: 1024px) 100vw, 40vw"
-                      className="object-cover group-hover:scale-[1.02] transition-transform duration-700"
-                    />
-                  </div>
-                  <figcaption className="px-4 py-2.5 text-xs text-[#5E5B54] dark:text-[#B5B1A8] bg-[#F8F7F3] dark:bg-[#141412] border-t border-[#E7E3DB] dark:border-[#2B2924] flex items-center justify-between">
-                    <span>Field Notes · Reflections &amp; Experiments</span>
-                    <span className="font-heading text-[11px] uppercase tracking-[0.08em] font-semibold text-[#C87550]">
-                      Notebook
-                    </span>
-                  </figcaption>
-                </figure>
-              </div>
-            </div>
-          </div>
-        </section>
+              {/* Right Pull-Quote & Tested Tools Note */}
+              <aside className="lg:col-span-5 bg-[#F8F7F3] dark:bg-[#141412] border border-[#E7E3DB] dark:border-[#2C2B26] border-l-2 border-l-[#C87550] p-7">
+                <span className="font-heading text-[11px] uppercase tracking-[0.12em] font-bold text-[#C87550] block mb-3">
+                  Field Notebook Ethos
+                </span>
+                <blockquote className="font-heading text-xl font-bold text-[#252522] dark:text-[#F8F7F3] leading-snug mb-5">
+                  &ldquo;Real progress rarely looks neat while it happens. Keep the messy experiments—they hold the sharpest lessons.&rdquo;
+                </blockquote>
 
-        {/* Chronological Journey Timeline */}
-        <section id="timeline" className="py-16 border-b border-[#E7E3DB] dark:border-[#2B2924] scroll-mt-24">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-              {/* Left Manifesto & Stack */}
-              <div className="lg:col-span-4 lg:sticky lg:top-24 space-y-6">
-                <div>
-                  <span className="font-heading text-xs uppercase tracking-[0.08em] text-[#C87550] font-semibold block mb-1.5">
-                    Milestones
-                  </span>
-                  <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#252522] dark:text-[#F2EFE9] mb-3">
-                    How the Work Evolved
-                  </h2>
-                  <p className="text-sm sm:text-base text-[#5E5B54] dark:text-[#B5B1A8] leading-[1.68]">
-                    Every entry follows the same simple template: why I tried it, what actually broke or slowed me down, and what lesson carried forward.
-                  </p>
-                </div>
-
-                <div className="p-5 bg-[#FFFFFF] dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-[#2B2924]">
-                  <span className="font-heading text-[11px] uppercase tracking-[0.08em] text-[#C87550] font-semibold block mb-3">
-                    Tools Explored Along the Way
+                <div className="pt-4 border-t border-[#E7E3DB] dark:border-[#2C2B26]">
+                  <span className="font-heading text-[11px] uppercase tracking-[0.1em] font-bold text-[#85866A] block mb-2.5">
+                    Tools Explored Across Logs
                   </span>
                   <div className="flex flex-wrap gap-1.5">
                     {uniqueTools.map((tool) => (
                       <span
                         key={tool}
-                        className="text-xs font-medium px-2.5 py-1 rounded-[3px] bg-[#F8F7F3] dark:bg-[#141412] border border-[#E7E3DB] dark:border-[#2B2924] text-[#252522] dark:text-[#F2EFE9]"
+                        className="text-xs font-medium px-2.5 py-0.5 bg-[#FFFFFF] dark:bg-[#1B1B18] border border-[#E7E3DB] dark:border-[#2C2B26] text-[#77746D] dark:text-[#A6A39B]"
                       >
                         {tool}
                       </span>
                     ))}
                   </div>
                 </div>
-              </div>
-
-              {/* Right Vertical Timeline */}
-              <div className="lg:col-span-8 relative pl-6 sm:pl-8 border-l-2 border-[#E7E3DB] dark:border-[#2B2924] space-y-8">
-                {journeyEntries.map((entry, idx) => {
-                  const keyLesson = entry.sections.find((s) => s.heading === "Key Lessons Learned");
-                  return (
-                    <article key={entry.slug} className="relative group">
-                      <span
-                        aria-hidden="true"
-                        className="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-[#F8F7F3] dark:bg-[#141412] border-2 border-[#C87550] group-hover:bg-[#C87550] transition-colors"
-                      />
-                      <div className="bg-[#FFFFFF] dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-[#2B2924] hover:border-[#C87550] editorial-card p-6 sm:p-7">
-                        <div className="flex flex-wrap items-center justify-between gap-2 font-heading text-xs uppercase tracking-[0.08em] text-[#5E5B54] dark:text-[#B5B1A8] mb-3">
-                          <div className="flex items-center gap-2">
-                            <span className="font-bold text-[#C87550]">
-                              Milestone 0{idx + 1}
-                            </span>
-                            <span>·</span>
-                            <span className="px-2 py-0.5 rounded-[3px] bg-[#EEEAE2] dark:bg-[#24221E] text-[#252522] dark:text-[#F2EFE9] font-semibold">
-                              {entry.track}
-                            </span>
-                          </div>
-                          <span>
-                            {entry.date} · {entry.readTime}
-                          </span>
-                        </div>
-
-                        <h3 className="font-heading text-2xl font-bold text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] transition-colors mb-2 leading-snug">
-                          <Link href={`/my-journey/${entry.slug}`}>{entry.title}</Link>
-                        </h3>
-
-                        <p className="text-sm sm:text-base text-[#5E5B54] dark:text-[#B5B1A8] leading-[1.68] mb-4">
-                          {entry.subtitle}
-                        </p>
-
-                        {keyLesson && (
-                          <div className="p-4 bg-[#F8F7F3] dark:bg-[#141412] border-l-2 border-[#C87550] mb-4">
-                            <span className="font-heading text-[10px] uppercase tracking-[0.08em] font-semibold text-[#C87550] block mb-1">
-                              Core Takeaway
-                            </span>
-                            <p className="text-xs sm:text-sm text-[#252522]/90 dark:text-[#F2EFE9]/90 leading-relaxed line-clamp-2">
-                              {keyLesson.body}
-                            </p>
-                          </div>
-                        )}
-
-                        <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#E7E3DB] dark:border-[#2B2924]">
-                          <div className="flex flex-wrap gap-1.5">
-                            {entry.toolsUsed.map((tool) => (
-                              <span
-                                key={tool}
-                                className="text-[11px] font-medium px-2 py-0.5 rounded-[3px] bg-[#F8F7F3] dark:bg-[#141412] border border-[#E7E3DB] dark:border-[#2B2924] text-[#5E5B54] dark:text-[#B5B1A8]"
-                              >
-                                {tool}
-                              </span>
-                            ))}
-                          </div>
-                          <Link
-                            href={`/my-journey/${entry.slug}`}
-                            className="font-heading text-xs font-semibold text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550]"
-                          >
-                            Read full log &rarr;
-                          </Link>
-                        </div>
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
+              </aside>
             </div>
           </div>
         </section>
 
-        {/* Tech Journey & Personal Journey Tracks */}
-        <section className="py-16 bg-[#FFFFFF] dark:bg-[#1B1A17] border-b border-[#E7E3DB] dark:border-[#2B2924]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-            {/* Tech Journey */}
+        {/* 2. STORYTELLING TIMELINE (#F8F7F3) */}
+        <section id="timeline" className="py-16 sm:py-20 bg-[#F8F7F3] dark:bg-[#141412] border-b border-[#E7E3DB] dark:border-[#2C2B26] scroll-mt-24">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="pb-4 mb-12 border-b-2 border-[#252522] dark:border-[#3A3934] flex items-end justify-between">
+              <div>
+                <span className="font-heading text-xs uppercase tracking-[0.12em] text-[#C87550] font-bold block mb-1">
+                  Chronicle
+                </span>
+                <h2 className="font-heading text-[28px] sm:text-[36px] font-extrabold text-[#252522] dark:text-[#F8F7F3]">
+                  Chapters &amp; Milestones
+                </h2>
+              </div>
+              <span className="hidden sm:inline font-heading text-xs font-bold text-[#85866A]">
+                {journeyEntries.length} Journal Notes
+              </span>
+            </div>
+
+            <div className="border-l border-[#E7E3DB] dark:border-[#2C2B26] pl-6 sm:pl-10 space-y-12">
+              {journeyEntries.map((entry, idx) => {
+                const worked = entry.sections.find((s) => s.heading === "What Worked Well");
+                const learned = entry.sections.find((s) => s.heading === "Key Lessons Learned");
+
+                return (
+                  <article
+                    key={entry.slug}
+                    className="relative group bg-[#FFFFFF] dark:bg-[#1B1B18] border border-[#E7E3DB] dark:border-[#2C2B26] hover:border-[#C87550] p-7 sm:p-9 transition-colors"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="absolute -left-[31px] sm:-left-[47px] top-9 w-3 h-3 bg-[#C87550]"
+                    />
+
+                    <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-[#E7E3DB] dark:border-[#2C2B26] text-xs font-heading uppercase tracking-[0.08em]">
+                      <div className="flex items-center gap-3 font-bold">
+                        <span className="text-[#C87550]">Chapter 0{idx + 1}</span>
+                        <span className="text-[#E7E3DB] dark:text-[#2C2B26]">/</span>
+                        <span className="text-[#85866A]">{entry.track}</span>
+                        <span className="text-[#E7E3DB] dark:text-[#2C2B26]">/</span>
+                        <span className="text-[#77746D]">{entry.theme}</span>
+                      </div>
+                      <span className="font-semibold text-[#77746D] dark:text-[#A6A39B]">
+                        {entry.date} · {entry.readTime}
+                      </span>
+                    </div>
+
+                    <h3 className="font-heading text-2xl sm:text-[30px] font-extrabold text-[#252522] dark:text-[#F8F7F3] group-hover:text-[#C87550] transition-colors leading-snug mb-3">
+                      <Link href={`/my-journey/${entry.slug}`}>{entry.title}</Link>
+                    </h3>
+
+                    <p className="text-base sm:text-[17px] text-[#77746D] dark:text-[#A6A39B] leading-[1.7] mb-6 max-w-3xl">
+                      {entry.subtitle}
+                    </p>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                      {worked && (
+                        <div className="pl-4 border-l-2 border-[#85866A]">
+                          <span className="font-heading text-[11px] uppercase tracking-[0.1em] font-bold text-[#85866A] block mb-1">
+                            What Held Up
+                          </span>
+                          <p className="text-sm text-[#77746D] dark:text-[#A6A39B] leading-[1.68] line-clamp-3">
+                            {worked.body}
+                          </p>
+                        </div>
+                      )}
+                      {learned && (
+                        <div className="pl-4 border-l-2 border-[#C87550]">
+                          <span className="font-heading text-[11px] uppercase tracking-[0.1em] font-bold text-[#C87550] block mb-1">
+                            Key Takeaway
+                          </span>
+                          <p className="text-sm text-[#77746D] dark:text-[#A6A39B] leading-[1.68] line-clamp-3">
+                            {learned.body}
+                          </p>
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="pt-4 border-t border-[#E7E3DB] dark:border-[#2C2B26] flex flex-wrap items-center justify-between gap-4">
+                      <div className="flex flex-wrap gap-1.5">
+                        {entry.toolsUsed.map((tool) => (
+                          <span
+                            key={tool}
+                            className="text-xs font-medium px-2.5 py-0.5 bg-[#F8F7F3] dark:bg-[#141412] border border-[#E7E3DB] dark:border-[#2C2B26] text-[#77746D] dark:text-[#A6A39B]"
+                          >
+                            {tool}
+                          </span>
+                        ))}
+                      </div>
+                      <Link
+                        href={`/my-journey/${entry.slug}`}
+                        className="font-heading text-xs uppercase tracking-[0.1em] font-bold text-[#252522] dark:text-[#F8F7F3] group-hover:text-[#C87550] inline-flex items-center gap-1"
+                      >
+                        <span>Read full journal note</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </Link>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* 3. TRACK DIRECTORY SPLIT (#FFFFFF) */}
+        <section className="py-16 bg-[#FFFFFF] dark:bg-[#1B1B18] border-b border-[#E7E3DB] dark:border-[#2C2B26]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
             <div>
-              <div className="pb-4 mb-7 border-b border-[#E7E3DB] dark:border-[#2B2924]">
-                <span className="font-heading text-xs uppercase tracking-[0.08em] text-[#C87550] font-semibold block mb-1">
+              <div className="pb-3 mb-2 border-b-2 border-[#252522] dark:border-[#3A3934]">
+                <span className="font-heading text-xs uppercase tracking-[0.12em] font-bold text-[#C87550] block mb-1">
                   Tech Journey
                 </span>
-                <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#252522] dark:text-[#F2EFE9]">
-                  Projects, Tools &amp; Daily Workflows
+                <h2 className="font-heading text-2xl sm:text-[28px] font-extrabold text-[#252522] dark:text-[#F8F7F3]">
+                  Projects &amp; Daily Workflows
                 </h2>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="divide-y divide-[#E7E3DB] dark:divide-[#2C2B26]">
                 {techEntries.map((entry) => (
-                  <JourneyCard key={entry.slug} entry={entry} />
+                  <Link
+                    key={entry.slug}
+                    href={`/my-journey/${entry.slug}`}
+                    className="group py-5 block"
+                  >
+                    <div className="flex items-center justify-between text-xs font-heading font-bold text-[#85866A] mb-1">
+                      <span className="text-[#C87550]">{entry.theme}</span>
+                      <span>{entry.date}</span>
+                    </div>
+                    <h3 className="font-heading text-xl font-bold text-[#252522] dark:text-[#F8F7F3] group-hover:text-[#C87550] group-hover:underline underline-offset-4 transition-colors mb-1.5">
+                      {entry.title}
+                    </h3>
+                    <p className="text-[15px] text-[#77746D] dark:text-[#A6A39B] leading-[1.65]">
+                      {entry.subtitle}
+                    </p>
+                  </Link>
                 ))}
               </div>
             </div>
 
-            {/* Personal Journey */}
             <div>
-              <div className="pb-4 mb-7 border-b border-[#E7E3DB] dark:border-[#2B2924]">
-                <span className="font-heading text-xs uppercase tracking-[0.08em] text-[#C87550] font-semibold block mb-1">
+              <div className="pb-3 mb-2 border-b-2 border-[#252522] dark:border-[#3A3934]">
+                <span className="font-heading text-xs uppercase tracking-[0.12em] font-bold text-[#85866A] block mb-1">
                   Personal Journey
                 </span>
-                <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#252522] dark:text-[#F2EFE9]">
-                  Experiments, Hurdles &amp; Lessons Learned
+                <h2 className="font-heading text-2xl sm:text-[28px] font-extrabold text-[#252522] dark:text-[#F8F7F3]">
+                  Experiments &amp; Lessons Learned
                 </h2>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="divide-y divide-[#E7E3DB] dark:divide-[#2C2B26]">
                 {personalEntries.map((entry) => (
-                  <JourneyCard key={entry.slug} entry={entry} />
+                  <Link
+                    key={entry.slug}
+                    href={`/my-journey/${entry.slug}`}
+                    className="group py-5 block"
+                  >
+                    <div className="flex items-center justify-between text-xs font-heading font-bold text-[#85866A] mb-1">
+                      <span className="text-[#C87550]">{entry.theme}</span>
+                      <span>{entry.date}</span>
+                    </div>
+                    <h3 className="font-heading text-xl font-bold text-[#252522] dark:text-[#F8F7F3] group-hover:text-[#C87550] group-hover:underline underline-offset-4 transition-colors mb-1.5">
+                      {entry.title}
+                    </h3>
+                    <p className="text-[15px] text-[#77746D] dark:text-[#A6A39B] leading-[1.65]">
+                      {entry.subtitle}
+                    </p>
+                  </Link>
                 ))}
               </div>
             </div>
           </div>
         </section>
 
-        {/* Connected Resources */}
-        <section className="py-14 bg-[#EEEAE2]/65 dark:bg-[#161513]">
+        {/* 4. CONNECTED READING RESOURCES (#F8F7F3) */}
+        <section className="py-14 bg-[#F8F7F3] dark:bg-[#141412]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="pb-4 mb-7 border-b border-[#E7E3DB] dark:border-[#2B2924]">
-              <span className="font-heading text-xs uppercase tracking-[0.08em] text-[#C87550] font-semibold block mb-1">
-                Continue Exploring
+            <div className="pb-4 mb-8 border-b border-[#E7E3DB] dark:border-[#2C2B26]">
+              <span className="font-heading text-xs uppercase tracking-[0.12em] text-[#85866A] font-bold block mb-1">
+                Continue Reading
               </span>
-              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#252522] dark:text-[#F2EFE9]">
-                Connected Notes &amp; Study Paths
+              <h2 className="font-heading text-[26px] sm:text-[32px] font-extrabold text-[#252522] dark:text-[#F8F7F3]">
+                Related Articles &amp; Learning Guides
               </h2>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <Link
                 href="/articles/building-in-public-with-ai"
-                className="group p-6 bg-[#FFFFFF] dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-[#2B2924] hover:border-[#C87550] editorial-card"
+                className="group p-6 bg-[#FFFFFF] dark:bg-[#1B1B18] border border-[#E7E3DB] dark:border-[#2C2B26] hover:border-[#C87550] transition-colors"
               >
-                <span className="font-heading text-xs uppercase tracking-[0.08em] font-semibold text-[#C87550] block mb-1.5">
+                <span className="font-heading text-xs uppercase tracking-[0.1em] font-bold text-[#C87550] block mb-2">
                   Engineering Notes
                 </span>
-                <h3 className="font-heading text-lg font-bold text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] transition-colors mb-1.5">
+                <h3 className="font-heading text-xl font-bold text-[#252522] dark:text-[#F8F7F3] group-hover:text-[#C87550] transition-colors mb-2">
                   Building With AI APIs
                 </h3>
-                <p className="text-sm text-[#5E5B54] dark:text-[#B5B1A8] leading-[1.65]">
+                <p className="text-sm text-[#77746D] dark:text-[#A6A39B] leading-[1.65]">
                   Real lessons on response latency, keeping monthly token costs low, and reliability.
                 </p>
               </Link>
 
               <Link
                 href="/learn/tech-careers"
-                className="group p-6 bg-[#FFFFFF] dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-[#2B2924] hover:border-[#C87550] editorial-card"
+                className="group p-6 bg-[#FFFFFF] dark:bg-[#1B1B18] border border-[#E7E3DB] dark:border-[#2C2B26] hover:border-[#C87550] transition-colors"
               >
-                <span className="font-heading text-xs uppercase tracking-[0.08em] font-semibold text-[#C87550] block mb-1.5">
-                  Career Reflections &amp; Guidance
+                <span className="font-heading text-xs uppercase tracking-[0.1em] font-bold text-[#C87550] block mb-2">
+                  Career Reflections
                 </span>
-                <h3 className="font-heading text-lg font-bold text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] transition-colors mb-1.5">
+                <h3 className="font-heading text-xl font-bold text-[#252522] dark:text-[#F8F7F3] group-hover:text-[#C87550] transition-colors mb-2">
                   Tech Careers Roadmap
                 </h3>
-                <p className="text-sm text-[#5E5B54] dark:text-[#B5B1A8] leading-[1.65]">
+                <p className="text-sm text-[#77746D] dark:text-[#A6A39B] leading-[1.65]">
                   Honest lessons on escaping tutorial loops, structuring portfolios, and working remotely.
                 </p>
               </Link>
 
               <Link
                 href="/learn/build-projects"
-                className="group p-6 bg-[#FFFFFF] dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-[#2B2924] hover:border-[#C87550] editorial-card"
+                className="group p-6 bg-[#FFFFFF] dark:bg-[#1B1B18] border border-[#E7E3DB] dark:border-[#2C2B26] hover:border-[#C87550] transition-colors"
               >
-                <span className="font-heading text-xs uppercase tracking-[0.08em] font-semibold text-[#C87550] block mb-1.5">
+                <span className="font-heading text-xs uppercase tracking-[0.1em] font-bold text-[#C87550] block mb-2">
                   Hands-On Building
                 </span>
-                <h3 className="font-heading text-lg font-bold text-[#252522] dark:text-[#F2EFE9] group-hover:text-[#C87550] transition-colors mb-1.5">
+                <h3 className="font-heading text-xl font-bold text-[#252522] dark:text-[#F8F7F3] group-hover:text-[#C87550] transition-colors mb-2">
                   Project Guides &amp; Build Notes
                 </h3>
-                <p className="text-sm text-[#5E5B54] dark:text-[#B5B1A8] leading-[1.65]">
+                <p className="text-sm text-[#77746D] dark:text-[#A6A39B] leading-[1.65]">
                   Practical walkthroughs for scoping small software builds and deploying cleanly.
                 </p>
               </Link>
             </div>
           </div>
         </section>
+
+        <NewsletterSignup />
       </main>
 
       <Footer />

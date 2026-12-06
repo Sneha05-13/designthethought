@@ -148,7 +148,7 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
       </head>
       <body
-        className={`${manrope.variable} ${inter.variable} ${geistMono.variable} min-h-full flex flex-col bg-[#F8F7F3] dark:bg-[#141412] text-[#252522] dark:text-[#F2EFE9] selection:bg-[#C87550] selection:text-white font-sans antialiased`}
+        className={`${manrope.variable} ${inter.variable} ${geistMono.variable} min-h-full flex flex-col bg-[#F8F7F3] dark:bg-[#141412] text-[#252522] dark:text-[#F8F7F3] selection:bg-[#C87550] selection:text-white font-sans antialiased`}
       >
         <ThemeProvider>
           {children}

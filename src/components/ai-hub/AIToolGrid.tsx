@@ -55,14 +55,14 @@ export default function AIToolGrid() {
               aria-label="Search AI tools"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="block w-full pl-10 pr-10 py-2.5 border border-[#E7E3DB] dark:border-[#2B2924] rounded-[4px] bg-[#F8F7F3] dark:bg-[#141412] text-[#252522] dark:text-[#F2EFE9] placeholder-[#77746D] focus:outline-hidden focus:border-[#C87550] transition-colors text-sm"
+              className="block w-full pl-10 pr-10 py-2.5 border border-[#E7E3DB] dark:border-[#2C2B26] bg-[#F8F7F3] dark:bg-[#141412] text-[#252522] dark:text-[#F8F7F3] placeholder-[#77746D] focus:outline-hidden focus:border-[#C87550] transition-colors text-sm"
             />
             {search && (
               <button
                 type="button"
                 onClick={() => setSearch("")}
                 aria-label="Clear search"
-                className="absolute inset-y-0 right-0 pr-3 flex items-center text-[#77746D] hover:text-[#252522] dark:hover:text-[#F2EFE9] cursor-pointer"
+                className="absolute inset-y-0 right-0 pr-3 flex items-center text-[#77746D] hover:text-[#252522] dark:hover:text-[#F8F7F3] cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -74,30 +74,30 @@ export default function AIToolGrid() {
               type="button"
               onClick={() => setFeaturedOnly((prev) => !prev)}
               aria-pressed={featuredOnly}
-              className={`px-3.5 py-2 rounded-[4px] font-heading text-xs font-semibold border transition-colors cursor-pointer ${
+              className={`px-3.5 py-2 font-heading text-xs font-bold border transition-colors cursor-pointer ${
                 featuredOnly
                   ? "bg-[#C87550] border-[#C87550] text-white"
-                  : "bg-[#F8F7F3] dark:bg-[#141412] border-[#E7E3DB] dark:border-[#2B2924] text-[#5E5B54] dark:text-[#B5B1A8] hover:border-[#C87550] hover:text-[#252522] dark:hover:text-[#F2EFE9]"
+                  : "bg-[#F8F7F3] dark:bg-[#141412] border-[#E7E3DB] dark:border-[#2C2B26] text-[#77746D] dark:text-[#A6A39B] hover:border-[#C87550] hover:text-[#252522] dark:hover:text-[#F8F7F3]"
               }`}
             >
               Featured Picks Only
             </button>
-            <span className="font-heading text-xs font-semibold text-[#5E5B54] dark:text-[#B5B1A8]">
+            <span className="font-heading text-xs font-semibold text-[#77746D] dark:text-[#A6A39B]">
               {filteredTools.length} {filteredTools.length === 1 ? "Tool" : "Tools"}
             </span>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 pt-4 border-t border-[#E7E3DB] dark:border-[#2B2924]">
+        <div className="flex flex-wrap items-center gap-2 pt-4 border-t border-[#E7E3DB] dark:border-[#2C2B26]">
           {categories.map((cat) => (
             <button
               key={cat.label}
               type="button"
               onClick={() => setActiveCategory(cat.label)}
-              className={`px-3.5 py-1.5 rounded-[4px] font-heading text-xs font-semibold transition-colors cursor-pointer ${
+              className={`px-3.5 py-1.5 font-heading text-xs font-semibold transition-colors cursor-pointer ${
                 activeCategory === cat.label
-                  ? "bg-[#252522] dark:bg-[#F2EFE9] text-[#F8F7F3] dark:text-[#141412]"
-                  : "bg-[#F8F7F3] dark:bg-[#141412] text-[#5E5B54] dark:text-[#B5B1A8] border border-[#E7E3DB] dark:border-[#2B2924] hover:border-[#C87550] hover:text-[#252522] dark:hover:text-[#F2EFE9]"
+                  ? "bg-[#252522] dark:bg-[#F8F7F3] text-[#F8F7F3] dark:text-[#252522]"
+                  : "bg-[#F8F7F3] dark:bg-[#141412] text-[#77746D] dark:text-[#A6A39B] border border-[#E7E3DB] dark:border-[#2C2B26] hover:border-[#C87550] hover:text-[#252522] dark:hover:text-[#F8F7F3]"
               }`}
             >
               {cat.label} ({cat.count})

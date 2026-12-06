@@ -26,29 +26,29 @@ export default function AIGuidesPage() {
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8F7F3] dark:bg-[#141412] text-[#252522] dark:text-[#F2EFE9] transition-colors">
+    <div className="min-h-screen flex flex-col bg-[#F7F5F0] dark:bg-[#141412] text-[#252522] dark:text-[#F7F5F0] transition-colors">
       <JsonLd data={breadcrumbsSchema} />
       <Navbar />
       <AIHubSubnav />
 
       <main className="flex-1">
-        <section className="pt-12 sm:pt-14 pb-10 border-b border-[#E7E3DB] dark:border-[#2B2924] bg-[#FFFFFF] dark:bg-[#1B1A17]">
+        <section className="pt-12 sm:pt-14 pb-10 border-b-2 border-[#252522] dark:border-[#3E3D37] bg-[#FFFFFF] dark:bg-[#1B1B18]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <nav className="flex items-center gap-2 font-heading text-xs uppercase tracking-[0.08em] text-[#77746D] dark:text-[#A6A299] mb-5" aria-label="Breadcrumb">
-              <Link href="/" className="hover:text-[#252522] dark:hover:text-[#F2EFE9]">Home</Link>
+            <nav className="flex items-center gap-2 font-heading text-xs uppercase tracking-[0.08em] text-[#5C5A52] dark:text-[#B9B5AA] mb-5" aria-label="Breadcrumb">
+              <Link href="/" className="hover:text-[#C87550] transition-colors">Home</Link>
               <span>/</span>
-              <Link href="/ai-hub" className="hover:text-[#252522] dark:hover:text-[#F2EFE9]">AI Hub</Link>
+              <Link href="/ai-hub" className="hover:text-[#C87550] transition-colors">AI Hub</Link>
               <span>/</span>
-              <span className="text-[#252522] dark:text-[#F2EFE9] font-medium">Applications &amp; Guides</span>
+              <span className="text-[#252522] dark:text-[#F7F5F0] font-bold">Applications &amp; Guides</span>
             </nav>
 
-            <span className="font-heading text-xs uppercase tracking-[0.1em] text-[#C87550] font-semibold block mb-2">
+            <span className="font-heading text-xs uppercase tracking-[0.14em] text-[#C87550] font-bold block mb-2">
               Practical Workflows
             </span>
-            <h1 className="font-heading text-3xl sm:text-5xl font-bold tracking-tight text-[#252522] dark:text-[#F2EFE9] leading-[1.15] mb-3">
+            <h1 className="font-heading text-3xl sm:text-5xl font-extrabold tracking-tight text-[#252522] dark:text-[#F7F5F0] leading-[1.12] mb-3">
               Learn AI by Using It Well
             </h1>
-            <p className="text-base sm:text-lg text-[#5E5B54] dark:text-[#B5B1A8] leading-[1.7] max-w-2xl">
+            <p className="text-base sm:text-lg text-[#5C5A52] dark:text-[#B9B5AA] leading-[1.7] max-w-2xl">
               Step-by-step tutorials on prompting frameworks, writing assistance, study methods, and practical everyday AI workflows.
             </p>
           </div>
@@ -64,7 +64,7 @@ export default function AIGuidesPage() {
           <div className="mt-12 text-center">
             <Link
               href="/ai-hub"
-              className="inline-flex px-5 py-2.5 rounded-[4px] border border-[#E7E3DB] dark:border-[#2B2924] bg-[#FFFFFF] dark:bg-[#1B1A17] text-xs font-heading font-semibold text-[#252522] dark:text-[#F2EFE9] hover:border-[#C87550] transition-colors"
+              className="inline-flex px-5 py-2.5 border border-[#252522] dark:border-[#3E3D37] bg-[#FFFFFF] dark:bg-[#1B1B18] text-xs uppercase tracking-[0.08em] font-heading font-bold text-[#252522] dark:text-[#F7F5F0] hover:border-[#C87550] hover:text-[#C87550] transition-colors"
             >
               &larr; Back to AI Hub
             </Link>
