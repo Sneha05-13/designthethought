@@ -17,7 +17,6 @@ An editorial technology publication and AI discovery platform built with Next.js
 - [Environment Variables](#environment-variables)
 - [Project Structure](#project-structure)
 - [Contributing](#contributing)
-- [License](#license)
 
 ## Project Description
 
@@ -106,7 +105,3 @@ Never commit `.env.local` or secrets (`.env*` files are excluded by `.gitignore`
 
 1. Fork the repo and create a feature branch (`git checkout -b fix/your-change`).
 2. Keep changes focused and run `npx tsc --noEmit`, `npm run lint`, and `npm run build` before submitting a PR.
-
-## License
-
-This repository is marked `"private": true` in [package.json](package.json) and has no `LICENSE` file. All rights remain reserved unless a license is added by the repository owner.
