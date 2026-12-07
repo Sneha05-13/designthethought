@@ -43,11 +43,11 @@ export default function AIToolGrid() {
   return (
     <div>
       {/* Discovery Filter Bar */}
-      <div className="mb-10 p-5 sm:p-6 bg-[#FFFFFF] dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-[#2B2924] space-y-5">
+      <div className="mb-10 p-5 sm:p-6 rounded-2xl bg-[#FFFFFF] dark:bg-[#151822] border border-[#DFE3EE] dark:border-[#252A3B] space-y-5">
         <div className="flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between">
           <div className="relative flex-1 max-w-xl">
             <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-              <Search className="h-4 w-4 text-[#77746D]" />
+              <Search className="h-4 w-4 text-[#7C8191]" />
             </div>
             <input
               type="text"
@@ -55,14 +55,14 @@ export default function AIToolGrid() {
               aria-label="Search AI tools"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="block w-full pl-10 pr-10 py-2.5 border border-[#E7E3DB] dark:border-[#2C2B26] bg-[#F8F7F3] dark:bg-[#141412] text-[#252522] dark:text-[#F8F7F3] placeholder-[#77746D] focus:outline-hidden focus:border-[#C87550] transition-colors text-sm"
+              className="block w-full pl-10 pr-10 py-2.5 rounded-full border border-[#DFE3EE] dark:border-[#252A3B] bg-[#F7F8FA] dark:bg-[#0E1016] text-[#161822] dark:text-[#F5F6FA] placeholder-[#7C8191] focus:outline-hidden focus:border-[#2B4EFF] transition-colors text-sm"
             />
             {search && (
               <button
                 type="button"
                 onClick={() => setSearch("")}
                 aria-label="Clear search"
-                className="absolute inset-y-0 right-0 pr-3 flex items-center text-[#77746D] hover:text-[#252522] dark:hover:text-[#F8F7F3] cursor-pointer"
+                className="absolute inset-y-0 right-0 pr-3 flex items-center text-[#7C8191] hover:text-[#161822] dark:hover:text-[#F5F6FA] cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -74,30 +74,30 @@ export default function AIToolGrid() {
               type="button"
               onClick={() => setFeaturedOnly((prev) => !prev)}
               aria-pressed={featuredOnly}
-              className={`px-3.5 py-2 font-heading text-xs font-bold border transition-colors cursor-pointer ${
+              className={`px-4 py-2 rounded-full font-heading text-xs font-bold border transition-colors cursor-pointer ${
                 featuredOnly
-                  ? "bg-[#C87550] border-[#C87550] text-white"
-                  : "bg-[#F8F7F3] dark:bg-[#141412] border-[#E7E3DB] dark:border-[#2C2B26] text-[#77746D] dark:text-[#A6A39B] hover:border-[#C87550] hover:text-[#252522] dark:hover:text-[#F8F7F3]"
+                  ? "bg-[#2B4EFF] border-[#2B4EFF] text-white"
+                  : "bg-[#F7F8FA] dark:bg-[#0E1016] border-[#DFE3EE] dark:border-[#252A3B] text-[#5E6270] dark:text-[#A9AEBE] hover:border-[#2B4EFF] hover:text-[#161822] dark:hover:text-[#F5F6FA]"
               }`}
             >
               Featured Picks Only
             </button>
-            <span className="font-heading text-xs font-semibold text-[#77746D] dark:text-[#A6A39B]">
+            <span className="font-mono text-xs font-semibold text-[#5E6270] dark:text-[#A9AEBE]">
               {filteredTools.length} {filteredTools.length === 1 ? "Tool" : "Tools"}
             </span>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 pt-4 border-t border-[#E7E3DB] dark:border-[#2C2B26]">
+        <div className="flex flex-wrap items-center gap-2 pt-4 border-t border-[#DFE3EE] dark:border-[#252A3B]">
           {categories.map((cat) => (
             <button
               key={cat.label}
               type="button"
               onClick={() => setActiveCategory(cat.label)}
-              className={`px-3.5 py-1.5 font-heading text-xs font-semibold transition-colors cursor-pointer ${
+              className={`px-3.5 py-1.5 rounded-full font-heading text-xs font-semibold transition-colors cursor-pointer ${
                 activeCategory === cat.label
-                  ? "bg-[#252522] dark:bg-[#F8F7F3] text-[#F8F7F3] dark:text-[#252522]"
-                  : "bg-[#F8F7F3] dark:bg-[#141412] text-[#77746D] dark:text-[#A6A39B] border border-[#E7E3DB] dark:border-[#2C2B26] hover:border-[#C87550] hover:text-[#252522] dark:hover:text-[#F8F7F3]"
+                  ? "bg-[#161822] dark:bg-[#F5F6FA] text-[#F7F8FA] dark:text-[#161822]"
+                  : "bg-[#F7F8FA] dark:bg-[#0E1016] text-[#5E6270] dark:text-[#A9AEBE] border border-[#DFE3EE] dark:border-[#252A3B] hover:border-[#2B4EFF] hover:text-[#161822] dark:hover:text-[#F5F6FA]"
               }`}
             >
               {cat.label} ({cat.count})
@@ -112,7 +112,7 @@ export default function AIToolGrid() {
                 setActiveCategory("All");
                 setFeaturedOnly(false);
               }}
-              className="ml-auto font-heading text-xs font-semibold text-[#C87550] hover:underline cursor-pointer"
+              className="ml-auto font-heading text-xs font-semibold text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline cursor-pointer"
             >
               Reset filters
             </button>
@@ -127,14 +127,14 @@ export default function AIToolGrid() {
           ))}
         </div>
       ) : (
-        <div className="text-center py-16 px-6 bg-[#FFFFFF] dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-[#2B2924]">
-          <span className="font-heading text-xs uppercase tracking-[0.08em] text-[#C87550] font-semibold block mb-2">
+        <div className="text-center py-16 px-6 rounded-2xl bg-[#FFFFFF] dark:bg-[#151822] border border-[#DFE3EE] dark:border-[#252A3B]">
+          <span className="font-mono text-xs uppercase tracking-[0.08em] text-[#2B4EFF] font-semibold block mb-2">
             Empty Result
           </span>
-          <p className="font-heading text-lg font-bold text-[#252522] dark:text-[#F2EFE9] mb-1">
+          <p className="font-heading text-lg font-bold text-[#161822] dark:text-[#F5F6FA] mb-1">
             No matching AI tools found
           </p>
-          <p className="text-sm text-[#5E5B54] dark:text-[#B5B1A8] mb-5 max-w-md mx-auto">
+          <p className="text-sm text-[#5E6270] dark:text-[#A9AEBE] mb-5 max-w-md mx-auto">
             Try clearing your keyword search or switching back to all tool categories.
           </p>
           <button
@@ -144,7 +144,7 @@ export default function AIToolGrid() {
               setActiveCategory("All");
               setFeaturedOnly(false);
             }}
-            className="px-4 py-2 rounded-[4px] bg-[#252522] dark:bg-[#F2EFE9] text-[#F8F7F3] dark:text-[#141412] font-heading text-xs font-semibold hover:bg-[#C87550] dark:hover:bg-[#C87550] dark:hover:text-white transition-colors cursor-pointer"
+            className="px-5 py-2.5 rounded-full bg-[#161822] dark:bg-[#2B4EFF] text-white font-heading text-xs font-bold hover:bg-[#2B4EFF] transition-colors cursor-pointer"
           >
             Show All {aiTools.length} Tools
           </button>

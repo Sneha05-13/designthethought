@@ -171,11 +171,11 @@ export default async function LearnReadingPage({
     });
 
     return (
-      <div className="min-h-screen flex flex-col bg-[#FAFAFA] dark:bg-[#0B0D13] text-[#12141A] dark:text-[#F3F4F6] transition-colors">
+      <div className="min-h-screen w-full overflow-x-clip flex flex-col bg-[#EAECF5] dark:bg-[#090C12] text-[#172033] dark:text-[#F5F6FA] transition-colors">
         <JsonLd data={[breadcrumbsSchema, chapterSchema]} />
         <Navbar />
 
-        <main className="flex-1">
+        <main className="flex-1 w-full px-3 sm:px-6 lg:px-8 pt-4 pb-8 space-y-8">
           <ChapterReadingView
             subject={subject}
             chapter={chapter}
@@ -223,25 +223,25 @@ export default async function LearnReadingPage({
   });
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAFAFA] dark:bg-[#0B0D13] text-[#12141A] dark:text-[#F3F4F6] transition-colors">
+    <div className="min-h-screen w-full overflow-x-clip flex flex-col bg-[#EAECF5] dark:bg-[#090C12] text-[#172033] dark:text-[#F5F6FA] transition-colors">
       <JsonLd data={[breadcrumbsSchema, guideSchema]} />
       <Navbar />
 
-      <main className="flex-1">
+      <main className="flex-1 w-full px-3 sm:px-6 lg:px-8 pt-4 pb-8 space-y-8">
 
         {/* Guide Masthead */}
-        <header className="pt-12 sm:pt-16 pb-12 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#0E111A] transition-colors">
+        <header className="w-full max-w-[1600px] mx-auto rounded-[28px] sm:rounded-[34px] border border-[#BDC7D8] dark:border-[#242C40] bg-[#D4DBE6] dark:bg-[#111622] py-10 sm:py-14 shadow-[0_18px_50px_-24px_rgba(22,30,52,0.14)] transition-colors">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
 
             {/* Breadcrumb Navigation */}
-            <nav className="flex items-center gap-2 text-2xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400 mb-6" aria-label="Breadcrumb">
-              <Link href="/" className="hover:text-neutral-900 dark:hover:text-white transition-colors">Home</Link>
+            <nav className="flex items-center gap-2 text-2xs font-mono uppercase tracking-widest text-[#7C8191] dark:text-[#9BA1B4] mb-6" aria-label="Breadcrumb">
+              <Link href="/" className="hover:text-[#161822] dark:hover:text-white transition-colors">Home</Link>
               <span className="text-neutral-300 dark:text-neutral-700">/</span>
-              <Link href="/learn" className="hover:text-neutral-900 dark:hover:text-white transition-colors">Learn</Link>
+              <Link href="/learn" className="hover:text-[#161822] dark:hover:text-white transition-colors">Learn</Link>
               <span className="text-neutral-300 dark:text-neutral-700">/</span>
-              <Link href={`/learn/${category.slug}`} className="hover:text-neutral-900 dark:hover:text-white transition-colors">{category.shortTitle}</Link>
+              <Link href={`/learn/${category.slug}`} className="hover:text-[#161822] dark:hover:text-white transition-colors">{category.shortTitle}</Link>
               <span className="text-neutral-300 dark:text-neutral-700">/</span>
-              <span className="text-neutral-900 dark:text-neutral-100 font-bold truncate max-w-[200px]">{guide.title}</span>
+              <span className="text-[#161822] dark:text-[#F5F6FA] font-bold truncate max-w-[200px]">{guide.title}</span>
             </nav>
 
             <div className="flex items-center gap-2 mb-3">
@@ -251,17 +251,17 @@ export default async function LearnReadingPage({
               </span>
             </div>
 
-            <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-neutral-950 dark:text-white leading-[1.1] mb-5">
+            <h1 className="font-heading text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#161822] dark:text-white leading-[1.1] mb-5">
               {guide.title}
             </h1>
 
-            <p className="text-base sm:text-lg text-neutral-600 dark:text-neutral-300 leading-relaxed font-normal mb-6">
+            <p className="text-base sm:text-lg text-[#5E6270] dark:text-[#9BA1B4] leading-relaxed font-normal mb-6">
               {renderInlineFormatting(guide.subtitle)}
             </p>
 
             {/* Meta Strip */}
-            <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-neutral-200/80 dark:border-neutral-800/80 text-xs font-mono text-neutral-500">
-              <span className="px-2.5 py-1 border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 text-neutral-800 dark:text-neutral-200 font-semibold">
+            <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-[#DFE3EE]/80 dark:border-[#252A3B]/80 text-xs font-mono text-[#7C8191]">
+              <span className="px-2.5 py-1 border border-[#DFE3EE] dark:border-[#252A3B] bg-[#ECEFF5] dark:bg-[#1D2130] text-[#161822] dark:text-[#F5F6FA] font-semibold">
                 {guide.level}
               </span>
               <span>•</span>
@@ -274,14 +274,15 @@ export default async function LearnReadingPage({
         </header>
 
         {/* Guide Content Layout */}
-        <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+        <article className="w-full max-w-[1600px] mx-auto rounded-[28px] sm:rounded-[32px] border border-[#C6D0E0] dark:border-[#232A3C] bg-[#F5F7FB] dark:bg-[#131826] px-6 sm:px-10 py-10 sm:py-14 shadow-[0_12px_40px_-24px_rgba(22,30,52,0.12)]">
+          <div className="max-w-4xl mx-auto">
 
           {/* What You Will Learn Box */}
-          <div className="mb-12 border border-neutral-200/90 dark:border-neutral-800/80 bg-white dark:bg-[#11141E] p-6 sm:p-8">
+          <div className="mb-12 border border-[#DFE3EE]/90 dark:border-[#252A3B]/80 bg-white dark:bg-[#151822] p-6 sm:p-8">
             <span className="text-2xs font-mono uppercase tracking-widest font-bold text-blue-600 dark:text-blue-400 block mb-3">
               Key Learning Objectives
             </span>
-            <ul className="space-y-2.5 text-sm sm:text-base text-neutral-800 dark:text-neutral-200">
+            <ul className="space-y-2.5 text-sm sm:text-base text-[#161822] dark:text-[#F5F6FA]">
               {guide.whatYouWillLearn.map((item, i) => (
                 <li key={i} className="flex items-start gap-3">
                   <span className="text-blue-600 dark:text-blue-400 font-mono text-xs mt-1">✓</span>
@@ -291,7 +292,7 @@ export default async function LearnReadingPage({
             </ul>
 
             {guide.prerequisites && (
-              <div className="mt-6 pt-4 border-t border-neutral-100 dark:border-neutral-800/80 text-xs font-mono text-neutral-500">
+              <div className="mt-6 pt-4 border-t border-neutral-100 dark:border-[#252A3B]/80 text-xs font-mono text-[#7C8191]">
                 <strong>Prerequisites:</strong> {guide.prerequisites.join(" • ")}
               </div>
             )}
@@ -301,7 +302,7 @@ export default async function LearnReadingPage({
           <div className="space-y-12">
             {guide.sections.map((section, idx) => (
               <section key={section.id || idx} className="space-y-5">
-                <h2 className="font-serif text-2xl sm:text-3xl font-bold text-neutral-950 dark:text-white tracking-tight pb-3 border-b border-neutral-200 dark:border-neutral-800">
+                <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#161822] dark:text-white tracking-tight pb-3 border-b border-[#DFE3EE] dark:border-[#252A3B]">
                   {section.heading}
                 </h2>
 
@@ -309,8 +310,8 @@ export default async function LearnReadingPage({
 
                 {/* Code Snippet */}
                 {section.codeSnippet && (
-                  <div className="my-6 border border-neutral-200 dark:border-neutral-800 overflow-hidden bg-neutral-900 text-neutral-100">
-                    <div className="flex items-center justify-between px-4 py-2 border-b border-neutral-800 bg-neutral-950 text-2xs font-mono text-neutral-400">
+                  <div className="my-6 border border-[#DFE3EE] dark:border-[#252A3B] overflow-hidden bg-neutral-900 text-neutral-100">
+                    <div className="flex items-center justify-between px-4 py-2 border-b border-[#252A3B] bg-[#161822] text-2xs font-mono text-neutral-400">
                       <span>{section.codeSnippet.language.toUpperCase()}</span>
                       {section.codeSnippet.caption && (
                         <span>{section.codeSnippet.caption}</span>
@@ -328,7 +329,7 @@ export default async function LearnReadingPage({
                     <span className="text-2xs font-mono uppercase tracking-widest font-bold text-blue-600 dark:text-blue-400 block mb-2">
                       Practical Best Practices
                     </span>
-                    <ul className="space-y-2 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 font-sans">
+                    <ul className="space-y-2 text-xs sm:text-sm text-neutral-700 dark:text-[#9BA1B4] font-sans">
                       {section.tips.map((tip, i) => (
                         <li key={i} className="flex items-start gap-2">
                           <span className="text-blue-600 font-mono text-xs mt-0.5">•</span>
@@ -343,10 +344,10 @@ export default async function LearnReadingPage({
           </div>
 
           {/* Guide Footer & Related */}
-          <div className="mt-16 pt-8 border-t border-neutral-200 dark:border-neutral-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="mt-16 pt-8 border-t border-[#DFE3EE] dark:border-[#252A3B] flex flex-col sm:flex-row items-center justify-between gap-4">
             <Link
               href={`/learn/${category.slug}`}
-              className="text-xs font-mono uppercase tracking-wider font-bold text-neutral-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors flex items-center gap-1.5"
+              className="text-xs font-mono uppercase tracking-wider font-bold text-[#161822] dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors flex items-center gap-1.5"
             >
               <span>&larr;</span>
               <span>Back to {category.title} Syllabus</span>
@@ -354,7 +355,7 @@ export default async function LearnReadingPage({
 
             <Link
               href="/learn"
-              className="text-xs font-mono uppercase tracking-wider font-bold text-neutral-500 hover:text-neutral-950 dark:hover:text-white transition-colors"
+              className="text-xs font-mono uppercase tracking-wider font-bold text-[#7C8191] hover:text-[#161822] dark:hover:text-white transition-colors"
             >
               All Learning Tracks &rarr;
             </Link>
@@ -362,8 +363,8 @@ export default async function LearnReadingPage({
 
           {/* Related Guides in this category */}
           {relatedGuides.length > 0 && (
-            <div className="mt-14 pt-10 border-t border-neutral-200 dark:border-neutral-800">
-              <span className="text-2xs font-mono uppercase tracking-widest font-bold text-neutral-500 block mb-4">
+            <div className="mt-14 pt-10 border-t border-[#DFE3EE] dark:border-[#252A3B]">
+              <span className="text-2xs font-mono uppercase tracking-widest font-bold text-[#7C8191] block mb-4">
                 Recommended Next Reads in {category.title}
               </span>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -371,12 +372,12 @@ export default async function LearnReadingPage({
                   <Link
                     key={rel.slug}
                     href={`/learn/${rel.categorySlug}/${rel.slug}`}
-                    className="p-5 border border-neutral-200/90 dark:border-neutral-800/80 bg-white dark:bg-[#11141E] hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors"
+                    className="p-5 border border-[#DFE3EE]/90 dark:border-[#252A3B]/80 bg-white dark:bg-[#151822] hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors"
                   >
                     <span className="text-2xs font-mono text-neutral-400 block mb-1">
                       {rel.level} • {rel.readTime}
                     </span>
-                    <h3 className="font-serif text-lg font-bold text-neutral-950 dark:text-white">
+                    <h3 className="font-heading text-lg font-bold text-[#161822] dark:text-white">
                       {rel.title}
                     </h3>
                   </Link>
@@ -385,14 +386,11 @@ export default async function LearnReadingPage({
             </div>
           )}
 
+          </div>
         </article>
 
         {/* Newsletter Section */}
-        <section className="py-16 sm:py-20 border-t border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#0E111A] transition-colors">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <NewsletterSignup />
-          </div>
-        </section>
+        <NewsletterSignup />
 
       </main>
 

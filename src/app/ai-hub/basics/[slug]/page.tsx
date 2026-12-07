@@ -69,7 +69,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 const TopicContent = ({ slug }: { slug: string }) => {
-  const baseClasses = "[&>h2]:font-heading [&>h2]:text-2xl [&>h2]:font-bold [&>h2]:text-[#252522] dark:[&>h2]:text-[#F2EFE9] [&>h2]:mt-10 [&>h2]:mb-4 [&>p]:text-[#252522]/90 dark:[&>p]:text-[#F2EFE9]/90 [&>p]:leading-[1.75] [&>p]:mb-6 [&>p]:text-base sm:[&>p]:text-[17px] [&>ul]:list-disc [&>ul]:pl-6 [&>ul]:mb-6 [&>ul>li]:mb-3 [&>ul>li]:text-[#252522]/90 dark:[&>ul>li]:text-[#F2EFE9]/90 [&>ul>li]:text-base sm:[&>ul>li]:text-[17px] [&>ol]:list-decimal [&>ol]:pl-6 [&>ol]:mb-6 [&>ol>li]:mb-3 [&>ol>li]:text-[#252522]/90 dark:[&>ol>li]:text-[#F2EFE9]/90 [&>ol>li]:text-base sm:[&>ol>li]:text-[17px] [&>strong]:font-semibold [&>strong]:text-[#252522] dark:[&>strong]:text-[#F2EFE9]";
+  const baseClasses = "[&>h2]:font-heading [&>h2]:text-2xl [&>h2]:font-bold [&>h2]:text-[#161822] dark:[&>h2]:text-[#F5F6FA] [&>h2]:mt-10 [&>h2]:mb-4 [&>p]:text-[#161822]/90 dark:[&>p]:text-[#F5F6FA]/90 [&>p]:leading-[1.75] [&>p]:mb-6 [&>p]:text-base sm:[&>p]:text-[17px] [&>ul]:list-disc [&>ul]:pl-6 [&>ul]:mb-6 [&>ul>li]:mb-3 [&>ul>li]:text-[#161822]/90 dark:[&>ul>li]:text-[#F5F6FA]/90 [&>ul>li]:text-base sm:[&>ul>li]:text-[17px] [&>ol]:list-decimal [&>ol]:pl-6 [&>ol]:mb-6 [&>ol>li]:mb-3 [&>ol>li]:text-[#161822]/90 dark:[&>ol>li]:text-[#F5F6FA]/90 [&>ol>li]:text-base sm:[&>ol>li]:text-[17px] [&>strong]:font-semibold [&>strong]:text-[#161822] dark:[&>strong]:text-[#F5F6FA]";
 
   switch (slug) {
     case "what-is-artificial-intelligence":
@@ -197,7 +197,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
           <p>
             Think of these terms as nesting dolls:
           </p>
-          <div className="bg-purple-50 dark:bg-purple-900/10 p-6 rounded-[4px] border border-purple-100 dark:border-purple-500/20 my-8 text-center text-lg font-medium text-purple-900 dark:text-purple-200">
+          <div className="bg-purple-50 dark:bg-purple-900/10 p-6 rounded-2xl border border-purple-100 dark:border-purple-500/20 my-8 text-center text-lg font-medium text-purple-900 dark:text-purple-200">
             <strong>Artificial Intelligence</strong> (The broad goal) <br/>
             &darr;<br/>
             <strong>Machine Learning</strong> (The method of learning from data) <br/>
@@ -213,7 +213,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
             While traditional AI mostly analyzes data to make a prediction or classification, <strong>Generative AI</strong> takes things a step further. It uses the patterns it learned during training to create entirely new, original content.
           </p>
           <p>
-            Generative AI can create new text, images, audio, video, and even computer code. If you want to learn more about how this specific type of AI works, check out our guide on <Link href="/ai-hub/basics/what-is-generative-ai" className="text-[#C87550] dark:text-[#D88A66] hover:underline">What Is Generative AI?</Link>
+            Generative AI can create new text, images, audio, video, and even computer code. If you want to learn more about how this specific type of AI works, check out our guide on <Link href="/ai-hub/basics/what-is-generative-ai" className="text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline">What Is Generative AI?</Link>
           </p>
 
           <h2>How AI Can Help Students</h2>
@@ -248,7 +248,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
             <li><strong>Content repurposing:</strong> Taking a long script and automatically turning it into a Twitter thread.</li>
           </ul>
           <p>
-            Tools designed specifically for creators, like <Link href="/ai-hub/tools" className="text-[#C87550] dark:text-[#D88A66] hover:underline">Design The Thought AI Hub</Link>, are built around these exact concepts, offering AI-assisted workflows to generate and manage high-quality content faster.
+            Tools designed specifically for creators, like <Link href="/ai-hub/tools" className="text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline">Design The Thought AI Hub</Link>, are built around these exact concepts, offering AI-assisted workflows to generate and manage high-quality content faster.
           </p>
 
           <h2>How AI Can Help Businesses</h2>
@@ -334,15 +334,15 @@ const TopicContent = ({ slug }: { slug: string }) => {
             Let&apos;s clear up some widespread misconceptions:
           </p>
           <div className="space-y-4 my-6">
-            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#E7E3DB] dark:border-white/10">
+            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DFE3EE] dark:border-white/10">
               <p className="font-bold text-red-500 mb-1">Myth: AI understands everything like a human.</p>
               <p className="text-zinc-700 dark:text-zinc-300 mb-0"><strong>Reality:</strong> AI systems process mathematical patterns. They do not have true understanding or consciousness, and they can easily make silly mistakes.</p>
             </div>
-            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#E7E3DB] dark:border-white/10">
+            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DFE3EE] dark:border-white/10">
               <p className="font-bold text-red-500 mb-1">Myth: AI always gives correct answers.</p>
               <p className="text-zinc-700 dark:text-zinc-300 mb-0"><strong>Reality:</strong> AI outputs should always be verified. They are statistical guessing engines and can confidently hallucinate false information.</p>
             </div>
-            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#E7E3DB] dark:border-white/10">
+            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DFE3EE] dark:border-white/10">
               <p className="font-bold text-red-500 mb-1">Myth: You need to be an AI expert to use AI.</p>
               <p className="text-zinc-700 dark:text-zinc-300 mb-0"><strong>Reality:</strong> Beginners can easily start with simple conversational tools and no-code workflows. You don&apos;t need to know the math to use the product.</p>
             </div>
@@ -392,21 +392,21 @@ const TopicContent = ({ slug }: { slug: string }) => {
             The best way to understand AI is to use it. Don&apos;t be intimidated by the technical jargon. Start experimenting with simple tools, try out small projects, and gradually build your knowledge. You are already taking the perfect first step!
           </p>
 
-          <div className="mt-12 pt-8 border-t border-[#E7E3DB] dark:border-white/10">
+          <div className="mt-12 pt-8 border-t border-[#DFE3EE] dark:border-white/10">
             <h3 className="text-xl font-bold text-zinc-900 dark:text-white mb-4">Continue Learning</h3>
             <ul className="space-y-2 !list-none !pl-0">
               <li>
-                <Link href="/ai-hub/basics/what-is-generative-ai" className="inline-flex items-center text-[#C87550] dark:text-[#D88A66] hover:underline font-medium">
+                <Link href="/ai-hub/basics/what-is-generative-ai" className="inline-flex items-center text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline font-medium">
                   <ChevronRight className="w-4 h-4 mr-1" /> What Is Generative AI?
                 </Link>
               </li>
               <li>
-                <Link href="/ai-hub/basics/what-is-ai-automation" className="inline-flex items-center text-[#C87550] dark:text-[#D88A66] hover:underline font-medium">
+                <Link href="/ai-hub/basics/what-is-ai-automation" className="inline-flex items-center text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline font-medium">
                   <ChevronRight className="w-4 h-4 mr-1" /> What Is AI Automation?
                 </Link>
               </li>
               <li>
-                <Link href="/ai-hub/basics/what-is-ai-vision" className="inline-flex items-center text-[#C87550] dark:text-[#D88A66] hover:underline font-medium">
+                <Link href="/ai-hub/basics/what-is-ai-vision" className="inline-flex items-center text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline font-medium">
                   <ChevronRight className="w-4 h-4 mr-1" /> What Is AI Vision?
                 </Link>
               </li>
@@ -468,32 +468,32 @@ const TopicContent = ({ slug }: { slug: string }) => {
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="bg-zinc-100 dark:bg-zinc-800">
-                  <th className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Traditional AI</th>
-                  <th className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Generative AI</th>
+                  <th className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Traditional AI</th>
+                  <th className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Generative AI</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300">
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300">
                     <strong>Primary Goal:</strong> Classify, predict, detect, or recommend based on data.
                   </td>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300">
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300">
                     <strong>Primary Goal:</strong> Create new content based on a prompt.
                   </td>
                 </tr>
                 <tr>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300">
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300">
                     <strong>Example Task:</strong> Detecting if an email is spam or not.
                   </td>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300">
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300">
                     <strong>Example Task:</strong> Writing a polite email to a customer.
                   </td>
                 </tr>
                 <tr>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300">
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300">
                     <strong>Output Type:</strong> Numbers, categories, or labels (e.g., &quot;80% match&quot;).
                   </td>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300">
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300">
                     <strong>Output Type:</strong> Text, images, audio, video, or code.
                   </td>
                 </tr>
@@ -533,7 +533,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
             LLMs generate text by predicting the next most logical word (or &quot;token&quot;) in a sequence, over and over again, incredibly fast. Because they have seen so much language during training, they appear to reason, summarize, and converse naturally. However, it is important to remember that they do not truly &quot;understand&quot; language the way a human does; they are performing highly advanced pattern matching.
           </p>
           <p>
-            To learn more about the broader concepts, you can read our guide on <Link href="/ai-hub/basics/what-is-artificial-intelligence" className="text-[#C87550] dark:text-[#D88A66] hover:underline">What Is Artificial Intelligence?</Link>
+            To learn more about the broader concepts, you can read our guide on <Link href="/ai-hub/basics/what-is-artificial-intelligence" className="text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline">What Is Artificial Intelligence?</Link>
           </p>
 
           <h2>Types of Generative AI</h2>
@@ -605,7 +605,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
             <li><strong>Ask for revisions:</strong> If the first result isn&apos;t quite right, reply and ask it to adjust the tone or expand on a specific point.</li>
           </ul>
 
-          <div className="bg-purple-50 dark:bg-purple-900/10 p-6 rounded-[4px] border border-purple-100 dark:border-purple-500/20 my-6 text-zinc-900 dark:text-white">
+          <div className="bg-purple-50 dark:bg-purple-900/10 p-6 rounded-2xl border border-purple-100 dark:border-purple-500/20 my-6 text-zinc-900 dark:text-white">
             <p className="font-bold mb-2">A Simple Prompt Template:</p>
             <p className="font-mono text-sm sm:text-base">
               [Goal] + [Context] + [Audience] + [Tone] + [Format] + [Constraints]
@@ -660,7 +660,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
             <li>Repurposing long-form content (like a podcast) into short-form content (like a Twitter thread).</li>
           </ul>
           <p>
-            Tools like <Link href="/ai-hub/tools" className="text-[#C87550] dark:text-[#D88A66] hover:underline">our curated AI directory</Link> are specifically designed for this workflow, helping creators easily turn a basic idea or image into structured, ready-to-use content elements without wrestling with complex prompts.
+            Tools like <Link href="/ai-hub/tools" className="text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline">our curated AI directory</Link> are specifically designed for this workflow, helping creators easily turn a basic idea or image into structured, ready-to-use content elements without wrestling with complex prompts.
           </p>
 
           <h2>Generative AI for Developers</h2>
@@ -793,19 +793,19 @@ const TopicContent = ({ slug }: { slug: string }) => {
             Let&apos;s separate fact from fiction:
           </p>
           <div className="space-y-4 my-6">
-            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#E7E3DB] dark:border-white/10">
+            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DFE3EE] dark:border-white/10">
               <p className="font-bold text-red-500 mb-1">Myth: Generative AI always gives correct answers.</p>
               <p className="text-zinc-700 dark:text-zinc-300 mb-0"><strong>Reality:</strong> It can and will generate incorrect or misleading information (hallucinations) with total confidence.</p>
             </div>
-            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#E7E3DB] dark:border-white/10">
+            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DFE3EE] dark:border-white/10">
               <p className="font-bold text-red-500 mb-1">Myth: Generative AI understands everything like a human.</p>
               <p className="text-zinc-700 dark:text-zinc-300 mb-0"><strong>Reality:</strong> Its capabilities come from massive scale, complex model architecture, and pattern matching—not from human-like sentient understanding.</p>
             </div>
-            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#E7E3DB] dark:border-white/10">
+            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DFE3EE] dark:border-white/10">
               <p className="font-bold text-red-500 mb-1">Myth: AI-generated content needs no human review.</p>
               <p className="text-zinc-700 dark:text-zinc-300 mb-0"><strong>Reality:</strong> Important outputs should always be reviewed, edited, and verified by a human before being used.</p>
             </div>
-            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#E7E3DB] dark:border-white/10">
+            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DFE3EE] dark:border-white/10">
               <p className="font-bold text-red-500 mb-1">Myth: You need to be a programmer to use Generative AI.</p>
               <p className="text-zinc-700 dark:text-zinc-300 mb-0"><strong>Reality:</strong> You do not need to code! The vast majority of generative AI tools have simple, chat-based interfaces anyone can use.</p>
             </div>
@@ -847,12 +847,12 @@ const TopicContent = ({ slug }: { slug: string }) => {
             </div>
           </div>
 
-          <div className="bg-[#F8F7F3] dark:bg-zinc-800/50 p-6 rounded-[4px] border border-[#E7E3DB] dark:border-white/10 my-8">
+          <div className="bg-[#F7F8FA] dark:bg-zinc-800/50 p-6 rounded-2xl border border-[#DFE3EE] dark:border-white/10 my-8">
             <h3 className="font-bold text-lg mb-3">Sources &amp; Further Reading</h3>
             <ul className="text-sm space-y-2 mb-0">
-              <li><a href="https://www.ibm.com/topics/generative-ai" target="_blank" rel="noopener noreferrer" className="text-[#C87550] dark:text-[#D88A66] hover:underline">IBM: What is Generative AI?</a></li>
-              <li><a href="https://cloud.google.com/use-cases/generative-ai" target="_blank" rel="noopener noreferrer" className="text-[#C87550] dark:text-[#D88A66] hover:underline">Google Cloud: Generative AI Concepts</a></li>
-              <li><a href="https://www.microsoft.com/en-us/ai" target="_blank" rel="noopener noreferrer" className="text-[#C87550] dark:text-[#D88A66] hover:underline">Microsoft AI Resources</a></li>
+              <li><a href="https://www.ibm.com/topics/generative-ai" target="_blank" rel="noopener noreferrer" className="text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline">IBM: What is Generative AI?</a></li>
+              <li><a href="https://cloud.google.com/use-cases/generative-ai" target="_blank" rel="noopener noreferrer" className="text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline">Google Cloud: Generative AI Concepts</a></li>
+              <li><a href="https://www.microsoft.com/en-us/ai" target="_blank" rel="noopener noreferrer" className="text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline">Microsoft AI Resources</a></li>
             </ul>
           </div>
 
@@ -864,21 +864,21 @@ const TopicContent = ({ slug }: { slug: string }) => {
             The absolute best way to understand Generative AI is to learn the basics, experiment with real tools, acknowledge their limitations, and start building things yourself. Tools like Contentian are built on this exact philosophy—helping you learn and create with AI safely and effectively.
           </p>
 
-          <div className="mt-12 pt-8 border-t border-[#E7E3DB] dark:border-white/10">
+          <div className="mt-12 pt-8 border-t border-[#DFE3EE] dark:border-white/10">
             <h3 className="text-xl font-bold text-zinc-900 dark:text-white mb-4">Continue Learning</h3>
             <ul className="space-y-2 !list-none !pl-0">
               <li>
-                <Link href="/ai-hub/basics/what-is-artificial-intelligence" className="inline-flex items-center text-[#C87550] dark:text-[#D88A66] hover:underline font-medium">
+                <Link href="/ai-hub/basics/what-is-artificial-intelligence" className="inline-flex items-center text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline font-medium">
                   <ChevronRight className="w-4 h-4 mr-1" /> What Is Artificial Intelligence?
                 </Link>
               </li>
               <li>
-                <Link href="/ai-hub/basics/what-is-ai-automation" className="inline-flex items-center text-[#C87550] dark:text-[#D88A66] hover:underline font-medium">
+                <Link href="/ai-hub/basics/what-is-ai-automation" className="inline-flex items-center text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline font-medium">
                   <ChevronRight className="w-4 h-4 mr-1" /> What Is AI Automation?
                 </Link>
               </li>
               <li>
-                <Link href="/ai-hub/basics/what-is-ai-vision" className="inline-flex items-center text-[#C87550] dark:text-[#D88A66] hover:underline font-medium">
+                <Link href="/ai-hub/basics/what-is-ai-vision" className="inline-flex items-center text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline font-medium">
                   <ChevronRight className="w-4 h-4 mr-1" /> What Is AI Vision?
                 </Link>
               </li>
@@ -894,7 +894,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
           <p>
             You open ChatGPT and type:
           </p>
-          <p className="italic bg-[#F8F7F3] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#E7E3DB] dark:border-white/10">
+          <p className="italic bg-[#F7F8FA] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#DFE3EE] dark:border-white/10">
             &quot;Explain JavaScript promises like I&apos;m a beginner.&quot;
           </p>
           <p>
@@ -903,7 +903,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
           <p>
             Then you ask:
           </p>
-          <p className="italic bg-[#F8F7F3] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#E7E3DB] dark:border-white/10">
+          <p className="italic bg-[#F7F8FA] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#DFE3EE] dark:border-white/10">
             &quot;Now give me a simple example.&quot;
           </p>
           <p>
@@ -918,16 +918,16 @@ const TopicContent = ({ slug }: { slug: string }) => {
             A <strong>Large Language Model (LLM)</strong> is a machine-learning model designed to process and generate human language. Let&apos;s break that down:
           </p>
           <div className="grid gap-4 md:grid-cols-3 my-8">
-            <div className="p-5 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#E7E3DB] dark:border-white/10">
-              <h3 className="font-bold text-lg mb-2 text-[#C87550] dark:text-[#D88A66]">LARGE</h3>
+            <div className="p-5 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DFE3EE] dark:border-white/10">
+              <h3 className="font-bold text-lg mb-2 text-[#2B4EFF] dark:text-[#5D7BFF]">LARGE</h3>
               <p className="text-sm text-zinc-700 dark:text-zinc-300 mb-0">Trained using very large datasets (massive amounts of text) and huge numbers of model parameters. There is no single universal numerical threshold for &quot;large.&quot;</p>
             </div>
-            <div className="p-5 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#E7E3DB] dark:border-white/10">
-              <h3 className="font-bold text-lg mb-2 text-[#C87550] dark:text-[#D88A66]">LANGUAGE</h3>
+            <div className="p-5 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DFE3EE] dark:border-white/10">
+              <h3 className="font-bold text-lg mb-2 text-[#2B4EFF] dark:text-[#5D7BFF]">LANGUAGE</h3>
               <p className="text-sm text-zinc-700 dark:text-zinc-300 mb-0">Designed primarily to work with language and related text-based tasks (like writing, summarizing, or translating).</p>
             </div>
-            <div className="p-5 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#E7E3DB] dark:border-white/10">
-              <h3 className="font-bold text-lg mb-2 text-[#C87550] dark:text-[#D88A66]">MODEL</h3>
+            <div className="p-5 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DFE3EE] dark:border-white/10">
+              <h3 className="font-bold text-lg mb-2 text-[#2B4EFF] dark:text-[#5D7BFF]">MODEL</h3>
               <p className="text-sm text-zinc-700 dark:text-zinc-300 mb-0">A trained mathematical system that learns patterns from data rather than following strict human-programmed rules.</p>
             </div>
           </div>
@@ -965,7 +965,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
           <p>
             The high-level workflow from building the model to getting an answer looks like this:
           </p>
-          <div className="bg-purple-50 dark:bg-purple-900/10 p-6 rounded-[4px] border border-purple-100 dark:border-purple-500/20 my-8 text-center text-sm md:text-base font-medium text-purple-900 dark:text-purple-200 overflow-hidden">
+          <div className="bg-purple-50 dark:bg-purple-900/10 p-6 rounded-2xl border border-purple-100 dark:border-purple-500/20 my-8 text-center text-sm md:text-base font-medium text-purple-900 dark:text-purple-200 overflow-hidden">
             <strong>Training Data</strong><br/>
             &darr;<br/>
             <strong>Tokenization</strong><br/>
@@ -1123,22 +1123,22 @@ const TopicContent = ({ slug }: { slug: string }) => {
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="bg-zinc-100 dark:bg-zinc-800">
-                  <th className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Search Engine (e.g., Google)</th>
-                  <th className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">LLM (e.g., ChatGPT)</th>
+                  <th className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Search Engine (e.g., Google)</th>
+                  <th className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">LLM (e.g., ChatGPT)</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300">Retrieves information from indexed sources.</td>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300">Generates responses based on learned statistical patterns.</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300">Retrieves information from indexed sources.</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300">Generates responses based on learned statistical patterns.</td>
                 </tr>
                 <tr>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300">Excellent for finding verified, current information.</td>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300">Excellent for summarizing and transforming information.</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300">Excellent for finding verified, current information.</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300">Excellent for summarizing and transforming information.</td>
                 </tr>
                 <tr>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300">Provides links and sources.</td>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300">Can produce entirely new text, but may not provide sources natively.</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300">Provides links and sources.</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300">Can produce entirely new text, but may not provide sources natively.</td>
                 </tr>
               </tbody>
             </table>
@@ -1155,7 +1155,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
             <strong>Generative AI</strong> is the broad category of models that generate new content (text, images, audio, video).
           </p>
           <p>
-            <strong>Large Language Models (LLMs)</strong> are a specific type of generative model primarily focused on language and text. To see the bigger picture, explore <Link href="/ai-hub/basics/what-is-generative-ai" className="text-[#C87550] dark:text-[#D88A66] hover:underline">What Is Generative AI?</Link>
+            <strong>Large Language Models (LLMs)</strong> are a specific type of generative model primarily focused on language and text. To see the bigger picture, explore <Link href="/ai-hub/basics/what-is-generative-ai" className="text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline">What Is Generative AI?</Link>
           </p>
 
           <h2>LLMs vs AI Agents</h2>
@@ -1199,7 +1199,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
             For creators, LLMs are game-changers for avoiding the &quot;blank page.&quot; They are used to generate ideas, headlines, captions, blog outlines, and to repurpose long content into short-form formats.
           </p>
           <p>
-            At <Link href="/ai-hub" className="text-[#C87550] dark:text-[#D88A66] hover:underline">Contentian AI Hub</Link>, we use AI-assisted generation specifically to help creators turn rough ideas or images into polished content elements like titles and descriptions, dramatically speeding up the workflow.
+            At <Link href="/ai-hub" className="text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline">Contentian AI Hub</Link>, we use AI-assisted generation specifically to help creators turn rough ideas or images into polished content elements like titles and descriptions, dramatically speeding up the workflow.
           </p>
 
           <h2>How LLMs Are Used by Developers</h2>
@@ -1226,15 +1226,15 @@ const TopicContent = ({ slug }: { slug: string }) => {
             Ready to dive deeper? Follow this roadmap:
           </p>
           <ol>
-            <li><strong>Step 1:</strong> Understand <Link href="/ai-hub/basics/what-is-artificial-intelligence" className="text-[#C87550] dark:text-[#D88A66] hover:underline">basic AI</Link>.</li>
-            <li><strong>Step 2:</strong> Understand <Link href="/ai-hub/basics/what-is-generative-ai" className="text-[#C87550] dark:text-[#D88A66] hover:underline">Generative AI</Link>.</li>
+            <li><strong>Step 1:</strong> Understand <Link href="/ai-hub/basics/what-is-artificial-intelligence" className="text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline">basic AI</Link>.</li>
+            <li><strong>Step 2:</strong> Understand <Link href="/ai-hub/basics/what-is-generative-ai" className="text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline">Generative AI</Link>.</li>
             <li><strong>Step 3:</strong> Learn what tokens and context windows mean.</li>
             <li><strong>Step 4:</strong> Learn basic prompting techniques.</li>
             <li><strong>Step 5:</strong> Experiment with different LLMs (try the exact same prompt in three different tools).</li>
             <li><strong>Step 6:</strong> Compare their outputs.</li>
             <li><strong>Step 7:</strong> Build a small LLM-powered project using no-code tools.</li>
             <li><strong>Step 8:</strong> Learn APIs and frameworks (if you code).</li>
-            <li><strong>Step 9:</strong> Explore advanced topics like Retrieval-Augmented Generation (RAG) and <Link href="/ai-hub/basics/what-is-ai-automation" className="text-[#C87550] dark:text-[#D88A66] hover:underline">AI Automation</Link>.</li>
+            <li><strong>Step 9:</strong> Explore advanced topics like Retrieval-Augmented Generation (RAG) and <Link href="/ai-hub/basics/what-is-ai-automation" className="text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline">AI Automation</Link>.</li>
           </ol>
 
           <h2>Beginner LLM Project Ideas</h2>
@@ -1253,19 +1253,19 @@ const TopicContent = ({ slug }: { slug: string }) => {
 
           <h2>Common LLM Myths</h2>
           <div className="space-y-4 my-6">
-            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#E7E3DB] dark:border-white/10">
+            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DFE3EE] dark:border-white/10">
               <p className="font-bold text-red-500 mb-1">Myth: LLMs store every website they have ever seen.</p>
               <p className="text-zinc-700 dark:text-zinc-300 mb-0"><strong>Reality:</strong> Training involves learning statistical patterns from datasets. The architecture is more complex than simply storing a searchable copy of the internet.</p>
             </div>
-            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#E7E3DB] dark:border-white/10">
+            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DFE3EE] dark:border-white/10">
               <p className="font-bold text-red-500 mb-1">Myth: LLMs understand everything like humans.</p>
               <p className="text-zinc-700 dark:text-zinc-300 mb-0"><strong>Reality:</strong> They process patterns and context but do not have human-like understanding, reasoning, or consciousness.</p>
             </div>
-            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#E7E3DB] dark:border-white/10">
+            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DFE3EE] dark:border-white/10">
               <p className="font-bold text-red-500 mb-1">Myth: LLMs always know the latest information.</p>
               <p className="text-zinc-700 dark:text-zinc-300 mb-0"><strong>Reality:</strong> Current information depends entirely on the model&apos;s cutoff date, integrated tools, and retrieval systems.</p>
             </div>
-            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#E7E3DB] dark:border-white/10">
+            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DFE3EE] dark:border-white/10">
               <p className="font-bold text-red-500 mb-1">Myth: The biggest model is always the best model.</p>
               <p className="text-zinc-700 dark:text-zinc-300 mb-0"><strong>Reality:</strong> Model quality depends heavily on the task, architecture, training data quality, context, and evaluation methods.</p>
             </div>
@@ -1323,12 +1323,12 @@ const TopicContent = ({ slug }: { slug: string }) => {
             </div>
           </div>
 
-          <div className="bg-[#F8F7F3] dark:bg-zinc-800/50 p-6 rounded-[4px] border border-[#E7E3DB] dark:border-white/10 my-8">
+          <div className="bg-[#F7F8FA] dark:bg-zinc-800/50 p-6 rounded-2xl border border-[#DFE3EE] dark:border-white/10 my-8">
             <h3 className="font-bold text-lg mb-3">Sources &amp; Further Reading</h3>
             <ul className="text-sm space-y-2 mb-0">
-              <li><a href="https://www.nist.gov/itl/ai-risk-management-framework/ai-glossary" target="_blank" rel="noopener noreferrer" className="text-[#C87550] dark:text-[#D88A66] hover:underline">NIST: Large Language Model glossary</a></li>
-              <li><a href="https://developers.google.com/machine-learning/resources/intro-llms" target="_blank" rel="noopener noreferrer" className="text-[#C87550] dark:text-[#D88A66] hover:underline">Google Machine Learning: Introduction to Large Language Models</a></li>
-              <li><a href="https://developers.google.com/machine-learning/resources/transformers-llms" target="_blank" rel="noopener noreferrer" className="text-[#C87550] dark:text-[#D88A66] hover:underline">Google Machine Learning: Transformers and LLMs</a></li>
+              <li><a href="https://www.nist.gov/itl/ai-risk-management-framework/ai-glossary" target="_blank" rel="noopener noreferrer" className="text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline">NIST: Large Language Model glossary</a></li>
+              <li><a href="https://developers.google.com/machine-learning/resources/intro-llms" target="_blank" rel="noopener noreferrer" className="text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline">Google Machine Learning: Introduction to Large Language Models</a></li>
+              <li><a href="https://developers.google.com/machine-learning/resources/transformers-llms" target="_blank" rel="noopener noreferrer" className="text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline">Google Machine Learning: Transformers and LLMs</a></li>
             </ul>
           </div>
 
@@ -1340,21 +1340,21 @@ const TopicContent = ({ slug }: { slug: string }) => {
             Start with the basics, experiment with prompts, understand their limitations, and gradually move toward building your own AI-powered projects. The best way to learn is by doing—so open up an LLM and start experimenting!
           </p>
 
-          <div className="mt-12 pt-8 border-t border-[#E7E3DB] dark:border-white/10">
+          <div className="mt-12 pt-8 border-t border-[#DFE3EE] dark:border-white/10">
             <h3 className="text-xl font-bold text-zinc-900 dark:text-white mb-4">Continue Learning</h3>
             <ul className="space-y-2 !list-none !pl-0">
               <li>
-                <Link href="/ai-hub/basics/what-is-artificial-intelligence" className="inline-flex items-center text-[#C87550] dark:text-[#D88A66] hover:underline font-medium">
+                <Link href="/ai-hub/basics/what-is-artificial-intelligence" className="inline-flex items-center text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline font-medium">
                   <ChevronRight className="w-4 h-4 mr-1" /> What Is Artificial Intelligence?
                 </Link>
               </li>
               <li>
-                <Link href="/ai-hub/basics/what-is-generative-ai" className="inline-flex items-center text-[#C87550] dark:text-[#D88A66] hover:underline font-medium">
+                <Link href="/ai-hub/basics/what-is-generative-ai" className="inline-flex items-center text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline font-medium">
                   <ChevronRight className="w-4 h-4 mr-1" /> What Is Generative AI?
                 </Link>
               </li>
               <li>
-                <Link href="/ai-hub/basics/what-is-ai-automation" className="inline-flex items-center text-[#C87550] dark:text-[#D88A66] hover:underline font-medium">
+                <Link href="/ai-hub/basics/what-is-ai-automation" className="inline-flex items-center text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline font-medium">
                   <ChevronRight className="w-4 h-4 mr-1" /> What Is AI Automation?
                 </Link>
               </li>
@@ -1409,7 +1409,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
           <p>
             Despite the word &quot;engineering,&quot; it is not about using complicated programming jargon or secret code words. The core goal is combining:
           </p>
-          <div className="bg-[#EEEAE2] dark:bg-indigo-900/10 p-6 rounded-[4px] border border-[#E7E3DB] dark:border-indigo-500/20 my-6 text-center text-lg font-bold text-indigo-900 dark:text-indigo-200">
+          <div className="bg-[#ECEFF5] dark:bg-indigo-900/10 p-6 rounded-2xl border border-[#DFE3EE] dark:border-indigo-500/20 my-6 text-center text-lg font-bold text-indigo-900 dark:text-indigo-200">
             Clear Intent + Useful Context + Desired Outcome + Appropriate Constraints
           </div>
 
@@ -1473,19 +1473,19 @@ const TopicContent = ({ slug }: { slug: string }) => {
           </p>
 
           <h3>Example 1 — Writing</h3>
-          <div className="bg-[#F8F7F3] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#E7E3DB] dark:border-white/10 mb-6">
+          <div className="bg-[#F7F8FA] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#DFE3EE] dark:border-white/10 mb-6">
             <p className="mb-2"><strong>Basic:</strong> <br/><span className="italic text-zinc-600 dark:text-zinc-400">&quot;Write a blog about AI.&quot;</span></p>
             <p className="mb-0"><strong>Better:</strong> <br/><span className="italic text-indigo-700 dark:text-indigo-300">&quot;Write a beginner-friendly 1200-word article explaining Generative AI to college students. Use simple language, H2 headings, practical examples, and include a short FAQ at the end.&quot;</span></p>
           </div>
 
           <h3>Example 2 — Coding</h3>
-          <div className="bg-[#F8F7F3] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#E7E3DB] dark:border-white/10 mb-6">
+          <div className="bg-[#F7F8FA] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#DFE3EE] dark:border-white/10 mb-6">
             <p className="mb-2"><strong>Basic:</strong> <br/><span className="italic text-zinc-600 dark:text-zinc-400">&quot;Fix this code.&quot;</span></p>
             <p className="mb-0"><strong>Better:</strong> <br/><span className="italic text-indigo-700 dark:text-indigo-300">&quot;You are helping a beginner debug this JavaScript function. Explain the error first, then provide the corrected code, and briefly explain what changed.&quot;</span></p>
           </div>
 
           <h3>Example 3 — Content Creation</h3>
-          <div className="bg-[#F8F7F3] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#E7E3DB] dark:border-white/10 mb-8">
+          <div className="bg-[#F7F8FA] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#DFE3EE] dark:border-white/10 mb-8">
             <p className="mb-2"><strong>Basic:</strong> <br/><span className="italic text-zinc-600 dark:text-zinc-400">&quot;Give me Instagram captions.&quot;</span></p>
             <p className="mb-0"><strong>Better:</strong> <br/><span className="italic text-indigo-700 dark:text-indigo-300">&quot;Generate 5 short Instagram captions for a premium mobile phone store launching a new smartphone. Use a modern but friendly tone. Avoid excessive emojis. Keep each caption under 80 words.&quot;</span></p>
           </div>
@@ -1545,7 +1545,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
           <p>
             Sometimes describing what you want is harder than just showing an example. Providing examples is an excellent way to force the AI to follow a specific pattern.
           </p>
-          <div className="bg-[#F8F7F3] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#E7E3DB] dark:border-white/10 my-6">
+          <div className="bg-[#F7F8FA] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#DFE3EE] dark:border-white/10 my-6">
             <p className="font-mono text-sm mb-0">
               Input: &quot;Productivity app&quot;<br/>
               Output: &quot;Plan smarter, get more done.&quot;<br/><br/>
@@ -1567,18 +1567,18 @@ const TopicContent = ({ slug }: { slug: string }) => {
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="bg-zinc-100 dark:bg-zinc-800">
-                  <th className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Zero-Shot Prompting</th>
-                  <th className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Few-Shot Prompting</th>
+                  <th className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Zero-Shot Prompting</th>
+                  <th className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Few-Shot Prompting</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300">You give the AI the task with <strong>zero</strong> previous examples.</td>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300">You give the AI the task with <strong>a few</strong> previous examples to guide it.</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300">You give the AI the task with <strong>zero</strong> previous examples.</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300">You give the AI the task with <strong>a few</strong> previous examples to guide it.</td>
                 </tr>
                 <tr>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300">Best for simple, straightforward tasks.</td>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300">Best for tasks requiring a highly specific format, tone, or complex pattern.</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300">Best for simple, straightforward tasks.</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300">Best for tasks requiring a highly specific format, tone, or complex pattern.</td>
                 </tr>
               </tbody>
             </table>
@@ -1611,34 +1611,34 @@ const TopicContent = ({ slug }: { slug: string }) => {
             <table className="w-full text-left border-collapse text-sm">
               <thead>
                 <tr className="bg-zinc-100 dark:bg-zinc-800">
-                  <th className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Problem</th>
-                  <th className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">How to Fix It (Refinement)</th>
+                  <th className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Problem</th>
+                  <th className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">How to Fix It (Refinement)</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">Too generic</td>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Add context and specify your exact target audience.</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-medium">Too generic</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Add context and specify your exact target audience.</td>
                 </tr>
                 <tr>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">Too long</td>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Specify a strict maximum word count or paragraph limit.</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-medium">Too long</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Specify a strict maximum word count or paragraph limit.</td>
                 </tr>
                 <tr>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">Wrong tone</td>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Explicitly describe the desired tone (e.g., &quot;professional but friendly&quot;).</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-medium">Wrong tone</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Explicitly describe the desired tone (e.g., &quot;professional but friendly&quot;).</td>
                 </tr>
                 <tr>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">Wrong format</td>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Specify the exact structure (e.g., &quot;Use bullet points&quot;).</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-medium">Wrong format</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Specify the exact structure (e.g., &quot;Use bullet points&quot;).</td>
                 </tr>
                 <tr>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">Missed a requirement</td>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">State the requirement clearly and explicitly at the end of the prompt.</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-medium">Missed a requirement</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">State the requirement clearly and explicitly at the end of the prompt.</td>
                 </tr>
                 <tr>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">Factually uncertain</td>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Ask the AI for its sources and independently verify important claims.</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-medium">Factually uncertain</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Ask the AI for its sources and independently verify important claims.</td>
                 </tr>
               </tbody>
             </table>
@@ -1670,19 +1670,19 @@ const TopicContent = ({ slug }: { slug: string }) => {
             Here are a few reusable prompt templates you can adapt for your own needs:
           </p>
           <div className="space-y-4 my-6">
-            <div className="p-4 bg-[#F8F7F3] dark:bg-zinc-800/50 rounded-xl border border-[#E7E3DB] dark:border-white/10">
+            <div className="p-4 bg-[#F7F8FA] dark:bg-zinc-800/50 rounded-xl border border-[#DFE3EE] dark:border-white/10">
               <h3 className="text-sm font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-2">Template 1: Learning</h3>
               <p className="italic text-zinc-800 dark:text-zinc-200 mb-0">&quot;Explain [TOPIC] to a beginner who knows [BACKGROUND]. Use [EXAMPLE TYPE]. Keep the explanation [LENGTH]. End with [DESIRED OUTPUT].&quot;</p>
             </div>
-            <div className="p-4 bg-[#F8F7F3] dark:bg-zinc-800/50 rounded-xl border border-[#E7E3DB] dark:border-white/10">
+            <div className="p-4 bg-[#F7F8FA] dark:bg-zinc-800/50 rounded-xl border border-[#DFE3EE] dark:border-white/10">
               <h3 className="text-sm font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-2">Template 2: Content Creation</h3>
               <p className="italic text-zinc-800 dark:text-zinc-200 mb-0">&quot;Create [CONTENT TYPE] about [TOPIC] for [AUDIENCE]. Use a [TONE] tone. Keep it under [LIMIT]. Include [REQUIREMENTS]. Avoid [THINGS TO AVOID].&quot;</p>
             </div>
-            <div className="p-4 bg-[#F8F7F3] dark:bg-zinc-800/50 rounded-xl border border-[#E7E3DB] dark:border-white/10">
+            <div className="p-4 bg-[#F7F8FA] dark:bg-zinc-800/50 rounded-xl border border-[#DFE3EE] dark:border-white/10">
               <h3 className="text-sm font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-2">Template 3: Coding Assistance</h3>
               <p className="italic text-zinc-800 dark:text-zinc-200 mb-0">&quot;You are helping me understand [TECHNOLOGY]. My goal is [GOAL]. Here is my code: [PASTE CODE]. First explain the problem simply. Then provide the corrected version. Then explain the changes.&quot;</p>
             </div>
-            <div className="p-4 bg-[#F8F7F3] dark:bg-zinc-800/50 rounded-xl border border-[#E7E3DB] dark:border-white/10">
+            <div className="p-4 bg-[#F7F8FA] dark:bg-zinc-800/50 rounded-xl border border-[#DFE3EE] dark:border-white/10">
               <h3 className="text-sm font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-2">Template 4: Research</h3>
               <p className="italic text-zinc-800 dark:text-zinc-200 mb-0">&quot;Help me understand [TOPIC]. Separate established facts from uncertain claims. Where possible, identify reliable sources I can verify.&quot;</p>
             </div>
@@ -1695,11 +1695,11 @@ const TopicContent = ({ slug }: { slug: string }) => {
           <p>
             For example, instead of struggling with an empty page, a creator can use a structured prompt like:
           </p>
-          <div className="bg-[#F8F7F3] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#E7E3DB] dark:border-white/10 my-4">
+          <div className="bg-[#F7F8FA] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#DFE3EE] dark:border-white/10 my-4">
             <p className="italic mb-0">&quot;I am creating a Pinterest pin about a minimalist digital planner. Give me 3 catchy, SEO-friendly titles and a 2-sentence description that includes relevant keywords. Make it inspiring.&quot;</p>
           </div>
           <p>
-            Tools like <Link href="/ai-hub/tools" className="text-[#C87550] dark:text-[#D88A66] hover:underline">Contentian AI Tools</Link> are built to handle exactly this kind of structured generation, helping users turn raw ideas or uploaded images into polished content elements without needing to write complex manual prompts every time.
+            Tools like <Link href="/ai-hub/tools" className="text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline">Contentian AI Tools</Link> are built to handle exactly this kind of structured generation, helping users turn raw ideas or uploaded images into polished content elements without needing to write complex manual prompts every time.
           </p>
 
           <h2>Prompt Engineering for Students</h2>
@@ -1717,7 +1717,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
           <p>
             <strong>Practical Coding Prompt Example:</strong>
           </p>
-          <div className="bg-[#F8F7F3] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#E7E3DB] dark:border-white/10 my-4">
+          <div className="bg-[#F7F8FA] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#DFE3EE] dark:border-white/10 my-4">
             <p className="italic mb-0">&quot;Review the following Python function for potential security vulnerabilities. List any issues in bullet points, then provide a refactored version of the function that follows modern best practices.&quot;</p>
           </div>
 
@@ -1818,13 +1818,13 @@ const TopicContent = ({ slug }: { slug: string }) => {
           <p>
             Want to see the difference firsthand? Try this quick exercise. Open an AI tool and send this basic prompt:
           </p>
-          <div className="bg-[#F8F7F3] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#E7E3DB] dark:border-white/10 my-4">
+          <div className="bg-[#F7F8FA] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#DFE3EE] dark:border-white/10 my-4">
             <p className="italic mb-0">&quot;Give me ideas for a website.&quot;</p>
           </div>
           <p>
             Review the answer. Now, start a new chat and improve it by adding specific details:
           </p>
-          <div className="bg-[#F8F7F3] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#E7E3DB] dark:border-white/10 my-4">
+          <div className="bg-[#F7F8FA] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#DFE3EE] dark:border-white/10 my-4">
             <p className="italic mb-0">&quot;I am a beginner web developer looking for portfolio project ideas. Give me 3 ideas for a simple e-commerce website aimed at local coffee shops. Describe the main goal of each site, list 3 required features, and suggest a clean, modern design style. Format the output with clear bullet points.&quot;</p>
           </div>
           <p>
@@ -1833,23 +1833,23 @@ const TopicContent = ({ slug }: { slug: string }) => {
 
           <h2>Myths About Prompt Engineering</h2>
           <div className="space-y-4 my-6">
-            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#E7E3DB] dark:border-white/10">
+            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DFE3EE] dark:border-white/10">
               <p className="font-bold text-red-500 mb-1">Myth: There is one perfect prompt.</p>
               <p className="text-zinc-700 dark:text-zinc-300 mb-0"><strong>Reality:</strong> Good prompting depends heavily on the specific task, the model being used, and the desired outcome.</p>
             </div>
-            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#E7E3DB] dark:border-white/10">
+            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DFE3EE] dark:border-white/10">
               <p className="font-bold text-red-500 mb-1">Myth: Long prompts are always better.</p>
               <p className="text-zinc-700 dark:text-zinc-300 mb-0"><strong>Reality:</strong> Relevant, focused information matters much more than unnecessary length.</p>
             </div>
-            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#E7E3DB] dark:border-white/10">
+            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DFE3EE] dark:border-white/10">
               <p className="font-bold text-red-500 mb-1">Myth: You need coding knowledge.</p>
               <p className="text-zinc-700 dark:text-zinc-300 mb-0"><strong>Reality:</strong> Basic, highly effective prompting is based on clear natural language and can be learned without writing any code.</p>
             </div>
-            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#E7E3DB] dark:border-white/10">
+            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DFE3EE] dark:border-white/10">
               <p className="font-bold text-red-500 mb-1">Myth: Prompt engineering guarantees correct answers.</p>
               <p className="text-zinc-700 dark:text-zinc-300 mb-0"><strong>Reality:</strong> Prompting vastly improves instruction adherence and output format, but it cannot guarantee absolute factual accuracy.</p>
             </div>
-            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#E7E3DB] dark:border-white/10">
+            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DFE3EE] dark:border-white/10">
               <p className="font-bold text-red-500 mb-1">Myth: You need special secret words.</p>
               <p className="text-zinc-700 dark:text-zinc-300 mb-0"><strong>Reality:</strong> Clear goals, useful context, and iterative refinement are far more important than any &quot;secret hack&quot; phrases.</p>
             </div>
@@ -1903,11 +1903,11 @@ const TopicContent = ({ slug }: { slug: string }) => {
             </div>
           </div>
 
-          <div className="bg-[#F8F7F3] dark:bg-zinc-800/50 p-6 rounded-[4px] border border-[#E7E3DB] dark:border-white/10 my-8">
+          <div className="bg-[#F7F8FA] dark:bg-zinc-800/50 p-6 rounded-2xl border border-[#DFE3EE] dark:border-white/10 my-8">
             <h3 className="font-bold text-lg mb-3">Sources &amp; Further Reading</h3>
             <ul className="text-sm space-y-2 mb-0">
-              <li><a href="https://platform.openai.com/docs/guides/prompt-engineering" target="_blank" rel="noopener noreferrer" className="text-[#C87550] dark:text-[#D88A66] hover:underline">OpenAI: Prompt Engineering Guide</a></li>
-              <li><a href="https://cloud.google.com/vertex-ai/docs/generative-ai/learn/prompt-design-strategies" target="_blank" rel="noopener noreferrer" className="text-[#C87550] dark:text-[#D88A66] hover:underline">Google AI: Prompt Design Strategies</a></li>
+              <li><a href="https://platform.openai.com/docs/guides/prompt-engineering" target="_blank" rel="noopener noreferrer" className="text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline">OpenAI: Prompt Engineering Guide</a></li>
+              <li><a href="https://cloud.google.com/vertex-ai/docs/generative-ai/learn/prompt-design-strategies" target="_blank" rel="noopener noreferrer" className="text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline">Google AI: Prompt Design Strategies</a></li>
             </ul>
           </div>
 
@@ -1919,26 +1919,26 @@ const TopicContent = ({ slug }: { slug: string }) => {
             The absolute best way to learn is to experiment. Follow the cycle: <strong>Ask &rarr; Review &rarr; Refine &rarr; Repeat</strong>. Start experimenting with simple tasks today!
           </p>
 
-          <div className="mt-12 pt-8 border-t border-[#E7E3DB] dark:border-white/10">
+          <div className="mt-12 pt-8 border-t border-[#DFE3EE] dark:border-white/10">
             <h3 className="text-xl font-bold text-zinc-900 dark:text-white mb-4">Continue Learning</h3>
             <ul className="space-y-2 !list-none !pl-0">
               <li>
-                <Link href="/ai-hub/basics/what-is-artificial-intelligence" className="inline-flex items-center text-[#C87550] dark:text-[#D88A66] hover:underline font-medium">
+                <Link href="/ai-hub/basics/what-is-artificial-intelligence" className="inline-flex items-center text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline font-medium">
                   <ChevronRight className="w-4 h-4 mr-1" /> What Is Artificial Intelligence?
                 </Link>
               </li>
               <li>
-                <Link href="/ai-hub/basics/what-is-generative-ai" className="inline-flex items-center text-[#C87550] dark:text-[#D88A66] hover:underline font-medium">
+                <Link href="/ai-hub/basics/what-is-generative-ai" className="inline-flex items-center text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline font-medium">
                   <ChevronRight className="w-4 h-4 mr-1" /> What Is Generative AI?
                 </Link>
               </li>
               <li>
-                <Link href="/ai-hub/basics/what-are-large-language-models" className="inline-flex items-center text-[#C87550] dark:text-[#D88A66] hover:underline font-medium">
+                <Link href="/ai-hub/basics/what-are-large-language-models" className="inline-flex items-center text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline font-medium">
                   <ChevronRight className="w-4 h-4 mr-1" /> What Are Large Language Models?
                 </Link>
               </li>
               <li>
-                <Link href="/ai-hub/basics/what-is-ai-automation" className="inline-flex items-center text-[#C87550] dark:text-[#D88A66] hover:underline font-medium">
+                <Link href="/ai-hub/basics/what-is-ai-automation" className="inline-flex items-center text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline font-medium">
                   <ChevronRight className="w-4 h-4 mr-1" /> What Is AI Automation?
                 </Link>
               </li>
@@ -2079,7 +2079,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
             Content creators can use AI Vision to dramatically speed up their workflow. AI can help creators understand images, identify the subject of a photo, extract text from screenshots, or automatically generate descriptive captions for accessibility.
           </p>
           <p>
-            For instance, if you have a folder of reference images, AI can help organize that visual content or suggest new ideas based on what it sees. Features like <Link href="/ai-hub/tools" className="text-[#C87550] dark:text-[#D88A66] hover:underline">Contentian&apos;s curated tools</Link> are closely related to these kinds of AI capabilities, making it easier to turn visual inspiration into structured content.
+            For instance, if you have a folder of reference images, AI can help organize that visual content or suggest new ideas based on what it sees. Features like <Link href="/ai-hub/tools" className="text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline">Contentian&apos;s curated tools</Link> are closely related to these kinds of AI capabilities, making it easier to turn visual inspiration into structured content.
           </p>
 
           <h2>AI Vision for Students and Beginners</h2>
@@ -2146,7 +2146,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
             If you want to dive deeper, follow this practical roadmap:
           </p>
           <ol>
-            <li><strong>Step 1: Understand AI basics:</strong> Read introductory materials (like our <Link href="/ai-hub/basics/what-is-artificial-intelligence" className="text-[#C87550] dark:text-[#D88A66] hover:underline">What Is AI?</Link> guide).</li>
+            <li><strong>Step 1: Understand AI basics:</strong> Read introductory materials (like our <Link href="/ai-hub/basics/what-is-artificial-intelligence" className="text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline">What Is AI?</Link> guide).</li>
             <li><strong>Step 2: Learn how digital images work:</strong> Understand that images are grids of pixels with color values.</li>
             <li><strong>Step 3: Understand basic machine learning:</strong> Learn how models are trained using data.</li>
             <li><strong>Step 4: Explore existing AI vision tools:</strong> Play with consumer AI chatbots that support image uploads.</li>
@@ -2316,7 +2316,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
             <li><strong>Content planning:</strong> Organizing a content calendar for the month.</li>
           </ul>
           <p>
-            For example, <Link href="/ai-hub/tools" className="text-[#C87550] dark:text-[#D88A66] hover:underline">Contentian&apos;s curated tools</Link> allows creators to quickly generate structured, high-quality content without staring at a blank page. It acts as an AI-powered assistant to streamline the writing process.
+            For example, <Link href="/ai-hub/tools" className="text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline">Contentian&apos;s curated tools</Link> allows creators to quickly generate structured, high-quality content without staring at a blank page. It acts as an AI-powered assistant to streamline the writing process.
           </p>
 
           <h2>Benefits of AI Automation</h2>
@@ -2346,7 +2346,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
 
           <h2>AI Automation vs AI Agents</h2>
           <p>
-            You might hear the terms "AI automation" and "<Link href="/ai-hub/basics/what-are-ai-agents" className="text-[#C87550] dark:text-[#D88A66] hover:underline">AI agents</Link>" used together. While they are related, they are not the same.
+            You might hear the terms "AI automation" and "<Link href="/ai-hub/basics/what-are-ai-agents" className="text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline">AI agents</Link>" used together. While they are related, they are not the same.
           </p>
           <p>
             AI automation usually refers to a fixed workflow. It takes an input, processes it, and gives an output. It follows the steps you designed for it.
@@ -2360,7 +2360,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
             Getting started is easier than you think. Here is a practical step-by-step roadmap:
           </p>
           <ol>
-            <li><strong>Step 1 — Understand AI basics:</strong> Familiarize yourself with how AI models like ChatGPT work. Explore the <Link href="/ai-hub" className="text-[#C87550] dark:text-[#D88A66] hover:underline">AI Hub</Link> for foundational knowledge.</li>
+            <li><strong>Step 1 — Understand AI basics:</strong> Familiarize yourself with how AI models like ChatGPT work. Explore the <Link href="/ai-hub" className="text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline">AI Hub</Link> for foundational knowledge.</li>
             <li><strong>Step 2 — Explore AI tools:</strong> Try out user-friendly automation platforms like Zapier or Make.</li>
             <li><strong>Step 3 — Identify repetitive tasks:</strong> Look at your day. What do you do over and over again? (e.g., saving attachments from emails).</li>
             <li><strong>Step 4 — Build a simple workflow:</strong> Connect two apps. For example, connect your email to a spreadsheet and tell the AI to extract data.</li>
@@ -2371,7 +2371,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
           <p>
             If you want to start building, here is the most fundamental, reliable workflow pattern:
           </p>
-          <div className="bg-[#EEEAE2] dark:bg-indigo-900/10 p-6 rounded-[4px] border border-[#E7E3DB] dark:border-indigo-500/20 my-8 text-center text-lg font-medium text-indigo-900 dark:text-indigo-200">
+          <div className="bg-[#ECEFF5] dark:bg-indigo-900/10 p-6 rounded-2xl border border-[#DFE3EE] dark:border-indigo-500/20 my-8 text-center text-lg font-medium text-indigo-900 dark:text-indigo-200">
             Idea <br/>↓<br/> AI Generation <br/>↓<br/> Draft <br/>↓<br/> Human Review <br/>↓<br/> Final Output
           </div>
           <p>
@@ -2457,7 +2457,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
             <li><strong>Generation:</strong> Generate a response using both the user&apos;s question and the retrieved information.</li>
           </ul>
 
-          <div className="bg-[#EEEAE2] dark:bg-indigo-900/10 p-6 rounded-[4px] border border-[#E7E3DB] dark:border-indigo-500/20 my-6 text-center">
+          <div className="bg-[#ECEFF5] dark:bg-indigo-900/10 p-6 rounded-2xl border border-[#DFE3EE] dark:border-indigo-500/20 my-6 text-center">
             <h3 className="font-bold text-lg mb-4 text-indigo-900 dark:text-indigo-200">The Simple Flow</h3>
             <p className="text-sm font-mono text-indigo-800 dark:text-indigo-300 mb-0 leading-loose">
               User Question<br/>
@@ -2512,13 +2512,13 @@ const TopicContent = ({ slug }: { slug: string }) => {
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-8">
-            <div className="bg-red-50 dark:bg-red-900/10 p-6 rounded-[4px] border border-red-100 dark:border-red-500/20 text-center">
+            <div className="bg-red-50 dark:bg-red-900/10 p-6 rounded-2xl border border-red-100 dark:border-red-500/20 text-center">
               <h3 className="text-red-800 dark:text-red-400 font-bold text-lg mb-3">Without RAG</h3>
               <p className="text-red-900 dark:text-red-200 text-sm font-mono mb-0 leading-loose">
                 User Question<br/>&darr;<br/>LLM<br/>&darr;<br/>Answer
               </p>
             </div>
-            <div className="bg-green-50 dark:bg-green-900/10 p-6 rounded-[4px] border border-green-100 dark:border-green-500/20 text-center">
+            <div className="bg-green-50 dark:bg-green-900/10 p-6 rounded-2xl border border-green-100 dark:border-green-500/20 text-center">
               <h3 className="text-green-800 dark:text-green-400 font-bold text-lg mb-3">With RAG</h3>
               <p className="text-green-900 dark:text-green-200 text-sm font-mono mb-0 leading-loose">
                 User Question<br/>&darr;<br/>Retriever<br/>&darr;<br/>Relevant Information<br/>&darr;<br/>LLM + Context<br/>&darr;<br/>Answer
@@ -2530,36 +2530,36 @@ const TopicContent = ({ slug }: { slug: string }) => {
             <table className="w-full text-left border-collapse text-sm">
               <thead>
                 <tr className="bg-zinc-100 dark:bg-zinc-800">
-                  <th className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Feature</th>
-                  <th className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Standard LLM</th>
-                  <th className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">LLM with RAG</th>
+                  <th className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Feature</th>
+                  <th className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Standard LLM</th>
+                  <th className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">LLM with RAG</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">Knowledge source</td>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Internal training data</td>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Internal data + Retrieved external data</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-medium">Knowledge source</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Internal training data</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Internal data + Retrieved external data</td>
                 </tr>
                 <tr>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">Private data</td>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Cannot access private data</td>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Can securely access authorized private data</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-medium">Private data</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Cannot access private data</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Can securely access authorized private data</td>
                 </tr>
                 <tr>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">Fresh information</td>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Frozen at the time of training</td>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Can access real-time or frequently updated info</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-medium">Fresh information</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Frozen at the time of training</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Can access real-time or frequently updated info</td>
                 </tr>
                 <tr>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">Citations</td>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Difficult to cite exact sources reliably</td>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Can cite the specific retrieved documents</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-medium">Citations</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Difficult to cite exact sources reliably</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Can cite the specific retrieved documents</td>
                 </tr>
                 <tr>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">Control over source data</td>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">None (controlled by the AI creator)</td>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">High (you control the database/knowledge store)</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-medium">Control over source data</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">None (controlled by the AI creator)</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">High (you control the database/knowledge store)</td>
                 </tr>
               </tbody>
             </table>
@@ -2570,7 +2570,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
             Building a RAG pipeline requires two distinct phases: <strong>Data Preparation</strong> (getting the documents ready) and <strong>Retrieval/Generation</strong> (answering the user&apos;s question).
           </p>
 
-          <div className="bg-[#F8F7F3] dark:bg-zinc-800/50 p-6 rounded-[4px] border border-[#E7E3DB] dark:border-white/10 my-6 text-center text-sm font-mono text-zinc-700 dark:text-zinc-300 leading-loose">
+          <div className="bg-[#F7F8FA] dark:bg-zinc-800/50 p-6 rounded-2xl border border-[#DFE3EE] dark:border-white/10 my-6 text-center text-sm font-mono text-zinc-700 dark:text-zinc-300 leading-loose">
             Documents &rarr; Chunking &rarr; Embeddings / Indexing &rarr; <strong>Knowledge Store</strong><br/>
             &darr;<br/>
             User Query &rarr; Retrieval &rarr; Relevant Chunks &rarr; Prompt + Context &rarr; LLM &rarr; Generated Response
@@ -2656,13 +2656,13 @@ const TopicContent = ({ slug }: { slug: string }) => {
           <p>
             The retrieved information is injected into the prompt as <strong>context</strong>.
           </p>
-          <div className="bg-[#F8F7F3] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#E7E3DB] dark:border-white/10 my-4 text-sm font-mono text-zinc-800 dark:text-zinc-200">
+          <div className="bg-[#F7F8FA] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#DFE3EE] dark:border-white/10 my-4 text-sm font-mono text-zinc-800 dark:text-zinc-200">
             <span className="text-zinc-500">System Instruction:</span> Answer the user&apos;s question using ONLY the provided context.<br/><br/>
             <span className="text-zinc-500">Retrieved Context:</span> &quot;Customers can request a refund within 30 days of purchase provided the item is unopened...&quot;<br/><br/>
             <span className="text-zinc-500">User Question:</span> What is the refund period?
           </div>
           <p>
-            This is where RAG connects directly to <Link href="/ai-hub/basics/what-is-prompt-engineering" className="text-[#C87550] dark:text-[#D88A66] hover:underline">Prompt Engineering</Link>. The structure of this augmented prompt determines how well the LLM utilizes the retrieved information.
+            This is where RAG connects directly to <Link href="/ai-hub/basics/what-is-prompt-engineering" className="text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline">Prompt Engineering</Link>. The structure of this augmented prompt determines how well the LLM utilizes the retrieved information.
           </p>
 
           <h2>Step 8 — Generation</h2>
@@ -2680,10 +2680,10 @@ const TopicContent = ({ slug }: { slug: string }) => {
           </p>
 
           <div className="flex justify-center my-8">
-            <div className="bg-[#F8F7F3] dark:bg-zinc-800/80 p-8 rounded-[4px] border border-[#E7E3DB] dark:border-zinc-700 shadow-sm max-w-2xl w-full text-center">
+            <div className="bg-[#F7F8FA] dark:bg-zinc-800/80 p-8 rounded-2xl border border-[#DFE3EE] dark:border-zinc-700 shadow-sm max-w-2xl w-full text-center">
               <div className="text-sm font-bold text-zinc-500 mb-2">USER</div>
               <div className="text-xl mb-4">&darr;</div>
-              <div className="bg-indigo-100 dark:bg-indigo-900/50 p-3 rounded-lg border border-[#E7E3DB] dark:border-indigo-700 inline-block px-8 text-indigo-900 dark:text-indigo-100">User Query</div>
+              <div className="bg-indigo-100 dark:bg-indigo-900/50 p-3 rounded-lg border border-[#DFE3EE] dark:border-indigo-700 inline-block px-8 text-indigo-900 dark:text-indigo-100">User Query</div>
               <div className="text-xl my-4">&darr;</div>
               <div className="bg-blue-100 dark:bg-blue-900/50 p-3 rounded-lg border border-blue-200 dark:border-blue-700 inline-block px-8 text-blue-900 dark:text-blue-100">Retriever</div>
               <div className="text-xl my-4">&darr; &uarr;</div>
@@ -2728,7 +2728,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
           <p>
             One of the greatest benefits of a RAG application is that it can be designed to show exactly where the retrieved information came from.
           </p>
-          <div className="bg-[#F8F7F3] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#E7E3DB] dark:border-white/10 my-4 text-sm">
+          <div className="bg-[#F7F8FA] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#DFE3EE] dark:border-white/10 my-4 text-sm">
             <p className="mb-2"><strong>Answer:</strong> Refunds are available within 30 days.</p>
             <p className="mb-0 text-zinc-500"><strong>Source:</strong> <em>Refund_Policy_2023.pdf (Section 4)</em></p>
           </div>
@@ -2766,31 +2766,31 @@ const TopicContent = ({ slug }: { slug: string }) => {
             <table className="w-full text-left border-collapse text-sm">
               <thead>
                 <tr className="bg-zinc-100 dark:bg-zinc-800">
-                  <th className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Feature</th>
-                  <th className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">RAG</th>
-                  <th className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Fine-Tuning</th>
+                  <th className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Feature</th>
+                  <th className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">RAG</th>
+                  <th className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Fine-Tuning</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">Purpose</td>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Add factual external knowledge at query time</td>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Change model behavior, tone, or format</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-medium">Purpose</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Add factual external knowledge at query time</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Change model behavior, tone, or format</td>
                 </tr>
                 <tr>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">Training required</td>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">None (uses a pre-trained base model)</td>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Requires additional training rounds</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-medium">Training required</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">None (uses a pre-trained base model)</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Requires additional training rounds</td>
                 </tr>
                 <tr>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">Updating information</td>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Easy (just update the database)</td>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Hard (must retrain the model)</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-medium">Updating information</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Easy (just update the database)</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Hard (must retrain the model)</td>
                 </tr>
                 <tr>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">Cost / Complexity</td>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Relatively low (database/API costs)</td>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">High (compute and data curation costs)</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-medium">Cost / Complexity</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Relatively low (database/API costs)</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">High (compute and data curation costs)</td>
                 </tr>
               </tbody>
             </table>
@@ -2801,7 +2801,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
 
           <h2>RAG vs Long Context</h2>
           <p>
-            Recent LLMs support massive <Link href="/ai-hub/basics/what-are-large-language-models" className="text-[#C87550] dark:text-[#D88A66] hover:underline">context windows</Link>, capable of reading entire books at once. Why use RAG if you can just paste the whole document into the prompt?
+            Recent LLMs support massive <Link href="/ai-hub/basics/what-are-large-language-models" className="text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline">context windows</Link>, capable of reading entire books at once. Why use RAG if you can just paste the whole document into the prompt?
           </p>
           <p>
             While pasting everything (Long Context) is great for analyzing a single large document, RAG is necessary when dealing with thousands of documents. You cannot paste 5,000 PDFs into a single prompt. RAG retrieves <em>only the most relevant</em> pieces to send to the model, ensuring efficiency and cost control.
@@ -2811,7 +2811,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
           <p>
             Search (like Google or internal enterprise search) finds relevant documents. RAG goes one step further: it retrieves relevant documents <em>and then</em> uses an LLM to read those documents and generate a conversational answer.
           </p>
-          <div className="bg-[#F8F7F3] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#E7E3DB] dark:border-white/10 my-4 text-sm font-mono text-zinc-700 dark:text-zinc-300">
+          <div className="bg-[#F7F8FA] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#DFE3EE] dark:border-white/10 my-4 text-sm font-mono text-zinc-700 dark:text-zinc-300">
             <span className="font-bold">Search:</span> Query &rarr; List of Results<br/><br/>
             <span className="font-bold">RAG:</span> Query &rarr; Retrieval &rarr; Context &rarr; LLM &rarr; Generated Answer
           </div>
@@ -2828,34 +2828,34 @@ const TopicContent = ({ slug }: { slug: string }) => {
             <table className="w-full text-left border-collapse text-sm">
               <thead>
                 <tr className="bg-zinc-100 dark:bg-zinc-800">
-                  <th className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Problem</th>
-                  <th className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Common Cause</th>
+                  <th className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Problem</th>
+                  <th className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Common Cause</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">Wrong information retrieved</td>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Poor retrieval/search setup or bad embeddings.</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-medium">Wrong information retrieved</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Poor retrieval/search setup or bad embeddings.</td>
                 </tr>
                 <tr>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">Answer lacks context</td>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Chunks are too small or retrieval limit is too low.</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-medium">Answer lacks context</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Chunks are too small or retrieval limit is too low.</td>
                 </tr>
                 <tr>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">Too much irrelevant info</td>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Chunks are too large or retrieval settings are overly broad.</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-medium">Too much irrelevant info</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Chunks are too large or retrieval settings are overly broad.</td>
                 </tr>
                 <tr>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">Hallucinated answer</td>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Missing context, poor prompt instructions, or model ignores context.</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-medium">Hallucinated answer</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Missing context, poor prompt instructions, or model ignores context.</td>
                 </tr>
                 <tr>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">Outdated answer</td>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Knowledge source/database has not been updated.</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-medium">Outdated answer</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Knowledge source/database has not been updated.</td>
                 </tr>
                 <tr>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">Slow response time</td>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Massive retrieval pipeline or a slow LLM generation speed.</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-medium">Slow response time</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Massive retrieval pipeline or a slow LLM generation speed.</td>
                 </tr>
               </tbody>
             </table>
@@ -2911,23 +2911,23 @@ const TopicContent = ({ slug }: { slug: string }) => {
 
           <h2>Common RAG Myths</h2>
           <div className="space-y-4 my-6">
-            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#E7E3DB] dark:border-white/10">
+            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DFE3EE] dark:border-white/10">
               <p className="font-bold text-red-500 mb-1">Myth: RAG eliminates hallucinations.</p>
               <p className="text-zinc-700 dark:text-zinc-300 mb-0"><strong>Reality:</strong> RAG reduces unsupported answers by grounding the model, but it cannot guarantee every answer is 100% correct.</p>
             </div>
-            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#E7E3DB] dark:border-white/10">
+            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DFE3EE] dark:border-white/10">
               <p className="font-bold text-red-500 mb-1">Myth: RAG means training the LLM on your documents.</p>
               <p className="text-zinc-700 dark:text-zinc-300 mb-0"><strong>Reality:</strong> RAG retrieves external info at query time; it does <em>not</em> require retraining the base model.</p>
             </div>
-            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#E7E3DB] dark:border-white/10">
+            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DFE3EE] dark:border-white/10">
               <p className="font-bold text-red-500 mb-1">Myth: Every RAG system uses a vector database.</p>
               <p className="text-zinc-700 dark:text-zinc-300 mb-0"><strong>Reality:</strong> RAG can use vector embeddings, simple keyword search, or hybrid retrieval methods.</p>
             </div>
-            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#E7E3DB] dark:border-white/10">
+            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DFE3EE] dark:border-white/10">
               <p className="font-bold text-red-500 mb-1">Myth: RAG automatically provides citations.</p>
               <p className="text-zinc-700 dark:text-zinc-300 mb-0"><strong>Reality:</strong> Citations depend entirely on how the developer builds the application to track and display sources.</p>
             </div>
-            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#E7E3DB] dark:border-white/10">
+            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DFE3EE] dark:border-white/10">
               <p className="font-bold text-red-500 mb-1">Myth: More retrieved documents always mean better answers.</p>
               <p className="text-zinc-700 dark:text-zinc-300 mb-0"><strong>Reality:</strong> Irrelevant or excessive context can confuse the model and make the generated answer worse.</p>
             </div>
@@ -2977,11 +2977,11 @@ const TopicContent = ({ slug }: { slug: string }) => {
             </div>
           </div>
 
-          <div className="bg-[#F8F7F3] dark:bg-zinc-800/50 p-6 rounded-[4px] border border-[#E7E3DB] dark:border-white/10 my-8">
+          <div className="bg-[#F7F8FA] dark:bg-zinc-800/50 p-6 rounded-2xl border border-[#DFE3EE] dark:border-white/10 my-8">
             <h3 className="font-bold text-lg mb-3">Sources &amp; Further Reading</h3>
             <ul className="text-sm space-y-2 mb-0">
-              <li><a href="https://aws.amazon.com/what-is/retrieval-augmented-generation/" target="_blank" rel="noopener noreferrer" className="text-[#C87550] dark:text-[#D88A66] hover:underline">AWS: What Is RAG?</a></li>
-              <li><a href="https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview" target="_blank" rel="noopener noreferrer" className="text-[#C87550] dark:text-[#D88A66] hover:underline">Microsoft Learn: Retrieval-Augmented Generation</a></li>
+              <li><a href="https://aws.amazon.com/what-is/retrieval-augmented-generation/" target="_blank" rel="noopener noreferrer" className="text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline">AWS: What Is RAG?</a></li>
+              <li><a href="https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview" target="_blank" rel="noopener noreferrer" className="text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline">Microsoft Learn: Retrieval-Augmented Generation</a></li>
             </ul>
           </div>
 
@@ -2993,26 +2993,26 @@ const TopicContent = ({ slug }: { slug: string }) => {
             The key idea for developers is simple: <strong>Retrieve &rarr; Ground &rarr; Generate &rarr; Verify</strong>.
           </p>
 
-          <div className="mt-12 pt-8 border-t border-[#E7E3DB] dark:border-white/10">
+          <div className="mt-12 pt-8 border-t border-[#DFE3EE] dark:border-white/10">
             <h3 className="text-xl font-bold text-zinc-900 dark:text-white mb-4">Continue Learning</h3>
             <ul className="space-y-2 !list-none !pl-0">
               <li>
-                <Link href="/ai-hub/basics/what-is-artificial-intelligence" className="inline-flex items-center text-[#C87550] dark:text-[#D88A66] hover:underline font-medium">
+                <Link href="/ai-hub/basics/what-is-artificial-intelligence" className="inline-flex items-center text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline font-medium">
                   <ChevronRight className="w-4 h-4 mr-1" /> What Is Artificial Intelligence?
                 </Link>
               </li>
               <li>
-                <Link href="/ai-hub/basics/what-is-generative-ai" className="inline-flex items-center text-[#C87550] dark:text-[#D88A66] hover:underline font-medium">
+                <Link href="/ai-hub/basics/what-is-generative-ai" className="inline-flex items-center text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline font-medium">
                   <ChevronRight className="w-4 h-4 mr-1" /> What Is Generative AI?
                 </Link>
               </li>
               <li>
-                <Link href="/ai-hub/basics/what-are-large-language-models" className="inline-flex items-center text-[#C87550] dark:text-[#D88A66] hover:underline font-medium">
+                <Link href="/ai-hub/basics/what-are-large-language-models" className="inline-flex items-center text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline font-medium">
                   <ChevronRight className="w-4 h-4 mr-1" /> What Are Large Language Models?
                 </Link>
               </li>
               <li>
-                <Link href="/ai-hub/basics/what-is-prompt-engineering" className="inline-flex items-center text-[#C87550] dark:text-[#D88A66] hover:underline font-medium">
+                <Link href="/ai-hub/basics/what-is-prompt-engineering" className="inline-flex items-center text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline font-medium">
                   <ChevronRight className="w-4 h-4 mr-1" /> What Is Prompt Engineering?
                 </Link>
               </li>
@@ -3069,12 +3069,12 @@ const TopicContent = ({ slug }: { slug: string }) => {
             Think of the difference like this:
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
-            <div className="bg-[#F8F7F3] dark:bg-zinc-800/50 p-6 rounded-[4px] border border-[#E7E3DB] dark:border-white/10">
+            <div className="bg-[#F7F8FA] dark:bg-zinc-800/50 p-6 rounded-2xl border border-[#DFE3EE] dark:border-white/10">
               <h3 className="font-bold text-lg mb-2">Chatbot</h3>
               <p className="mb-2"><strong>You ask:</strong> &quot;What&apos;s the weather?&quot;</p>
               <p className="mb-0 text-zinc-600 dark:text-zinc-400">It answers immediately based on its data or a quick search.</p>
             </div>
-            <div className="bg-[#F8F7F3] dark:bg-zinc-800/50 p-6 rounded-[4px] border border-[#E7E3DB] dark:border-white/10">
+            <div className="bg-[#F7F8FA] dark:bg-zinc-800/50 p-6 rounded-2xl border border-[#DFE3EE] dark:border-white/10">
               <h3 className="font-bold text-lg mb-2">Agent</h3>
               <p className="mb-2"><strong>You ask:</strong> &quot;Plan my weekend trip to Goa.&quot;</p>
               <p className="mb-0 text-zinc-600 dark:text-zinc-400">It gathers info, compares hotel options, checks constraints, builds an itinerary, and asks you for confirmation before booking.</p>
@@ -3089,26 +3089,26 @@ const TopicContent = ({ slug }: { slug: string }) => {
             <table className="w-full text-left border-collapse text-sm">
               <thead>
                 <tr className="bg-zinc-100 dark:bg-zinc-800">
-                  <th className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white w-1/2">Standard Chatbot</th>
-                  <th className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white w-1/2">AI Agent</th>
+                  <th className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white w-1/2">Standard Chatbot</th>
+                  <th className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white w-1/2">AI Agent</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Primarily responds to messages</td>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Goal-oriented</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Primarily responds to messages</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Goal-oriented</td>
                 </tr>
                 <tr>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Usually reactive to user prompts</td>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Can plan multiple steps ahead</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Usually reactive to user prompts</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Can plan multiple steps ahead</td>
                 </tr>
                 <tr>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">May not take external actions</td>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Can use external tools (APIs, browsers)</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">May not take external actions</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Can use external tools (APIs, browsers)</td>
                 </tr>
                 <tr>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Often completes one interaction at a time</td>
-                  <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Can inspect results and continue working</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Often completes one interaction at a time</td>
+                  <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Can inspect results and continue working</td>
                 </tr>
               </tbody>
             </table>
@@ -3132,13 +3132,13 @@ const TopicContent = ({ slug }: { slug: string }) => {
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
-            <div className="bg-[#EEEAE2] dark:bg-indigo-900/10 p-6 rounded-[4px] border border-[#E7E3DB] dark:border-indigo-500/20 text-center">
+            <div className="bg-[#ECEFF5] dark:bg-indigo-900/10 p-6 rounded-2xl border border-[#DFE3EE] dark:border-indigo-500/20 text-center">
               <h3 className="font-bold text-lg mb-4 text-indigo-900 dark:text-indigo-200">Traditional Automation</h3>
               <p className="text-sm font-mono text-indigo-800 dark:text-indigo-300 mb-0 leading-loose">
                 Trigger<br/>&darr;<br/>Step 1<br/>&darr;<br/>Step 2<br/>&darr;<br/>Step 3<br/>&darr;<br/>Finish
               </p>
             </div>
-            <div className="bg-purple-50 dark:bg-purple-900/10 p-6 rounded-[4px] border border-purple-100 dark:border-purple-500/20 text-center">
+            <div className="bg-purple-50 dark:bg-purple-900/10 p-6 rounded-2xl border border-purple-100 dark:border-purple-500/20 text-center">
               <h3 className="font-bold text-lg mb-4 text-purple-900 dark:text-purple-200">AI Agent</h3>
               <p className="text-sm font-mono text-purple-800 dark:text-purple-300 mb-0 leading-loose">
                 Goal<br/>&darr;<br/>Understand situation<br/>&darr;<br/>Choose next step<br/>&darr;<br/>Use tool<br/>&darr;<br/>Observe result<br/>&darr;<br/>Decide next step (Repeat)
@@ -3159,35 +3159,35 @@ const TopicContent = ({ slug }: { slug: string }) => {
           <p>An agentic system is typically made up of several key pieces:</p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 my-6 text-sm">
-            <div className="p-4 bg-[#F8F7F3] dark:bg-zinc-800 rounded-xl border border-[#E7E3DB] dark:border-zinc-700">
+            <div className="p-4 bg-[#F7F8FA] dark:bg-zinc-800 rounded-xl border border-[#DFE3EE] dark:border-zinc-700">
               <div className="font-bold mb-1">1. Model</div>
               <div className="text-zinc-600 dark:text-zinc-400">The LLM that provides reasoning and language capabilities.</div>
             </div>
-            <div className="p-4 bg-[#F8F7F3] dark:bg-zinc-800 rounded-xl border border-[#E7E3DB] dark:border-zinc-700">
+            <div className="p-4 bg-[#F7F8FA] dark:bg-zinc-800 rounded-xl border border-[#DFE3EE] dark:border-zinc-700">
               <div className="font-bold mb-1">2. Goal / Instructions</div>
               <div className="text-zinc-600 dark:text-zinc-400">The system prompt defining what the agent should accomplish.</div>
             </div>
-            <div className="p-4 bg-[#F8F7F3] dark:bg-zinc-800 rounded-xl border border-[#E7E3DB] dark:border-zinc-700">
+            <div className="p-4 bg-[#F7F8FA] dark:bg-zinc-800 rounded-xl border border-[#DFE3EE] dark:border-zinc-700">
               <div className="font-bold mb-1">3. Tools</div>
               <div className="text-zinc-600 dark:text-zinc-400">Functions that allow the agent to interact with external systems.</div>
             </div>
-            <div className="p-4 bg-[#F8F7F3] dark:bg-zinc-800 rounded-xl border border-[#E7E3DB] dark:border-zinc-700">
+            <div className="p-4 bg-[#F7F8FA] dark:bg-zinc-800 rounded-xl border border-[#DFE3EE] dark:border-zinc-700">
               <div className="font-bold mb-1">4. Context / State</div>
               <div className="text-zinc-600 dark:text-zinc-400">Information kept during the current task (what it has done so far).</div>
             </div>
-            <div className="p-4 bg-[#F8F7F3] dark:bg-zinc-800 rounded-xl border border-[#E7E3DB] dark:border-zinc-700">
+            <div className="p-4 bg-[#F7F8FA] dark:bg-zinc-800 rounded-xl border border-[#DFE3EE] dark:border-zinc-700">
               <div className="font-bold mb-1">5. Memory</div>
               <div className="text-zinc-600 dark:text-zinc-400">Where applicable, allows relevant info to persist across sessions.</div>
             </div>
-            <div className="p-4 bg-[#F8F7F3] dark:bg-zinc-800 rounded-xl border border-[#E7E3DB] dark:border-zinc-700">
+            <div className="p-4 bg-[#F7F8FA] dark:bg-zinc-800 rounded-xl border border-[#DFE3EE] dark:border-zinc-700">
               <div className="font-bold mb-1">6. Orchestration</div>
               <div className="text-zinc-600 dark:text-zinc-400">The loop that controls planning, tool selection, and execution.</div>
             </div>
-            <div className="p-4 bg-[#F8F7F3] dark:bg-zinc-800 rounded-xl border border-[#E7E3DB] dark:border-zinc-700">
+            <div className="p-4 bg-[#F7F8FA] dark:bg-zinc-800 rounded-xl border border-[#DFE3EE] dark:border-zinc-700">
               <div className="font-bold mb-1">7. Guardrails</div>
               <div className="text-zinc-600 dark:text-zinc-400">Rules that restrict unsafe, expensive, or unwanted actions.</div>
             </div>
-            <div className="p-4 bg-[#F8F7F3] dark:bg-zinc-800 rounded-xl border border-[#E7E3DB] dark:border-zinc-700">
+            <div className="p-4 bg-[#F7F8FA] dark:bg-zinc-800 rounded-xl border border-[#DFE3EE] dark:border-zinc-700">
               <div className="font-bold mb-1">8. Evaluation</div>
               <div className="text-zinc-600 dark:text-zinc-400">Monitoring to measure whether the agent performs the task correctly.</div>
             </div>
@@ -3238,7 +3238,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
             <li>Business systems (Salesforce, Jira)</li>
             <li>Web browsers</li>
           </ul>
-          <div className="text-center font-bold text-xl my-6 text-[#C87550] dark:text-[#D88A66]">
+          <div className="text-center font-bold text-xl my-6 text-[#2B4EFF] dark:text-[#5D7BFF]">
             LLM + Tools = Ability to reason + act
           </div>
           <p>
@@ -3301,7 +3301,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
 
           <h2>AI Agents + RAG</h2>
           <p>
-            How does RAG fit into this? <Link href="/ai-hub/basics/what-is-rag" className="text-[#C87550] dark:text-[#D88A66] hover:underline">Retrieval-Augmented Generation (RAG)</Link> is simply one component (a tool) inside an agentic system.
+            How does RAG fit into this? <Link href="/ai-hub/basics/what-is-rag" className="text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline">Retrieval-Augmented Generation (RAG)</Link> is simply one component (a tool) inside an agentic system.
           </p>
           <p>
             If an agent receives the goal: <em>&quot;Find our company&apos;s refund policy and explain it to the customer,&quot;</em> the agent will decide to use its Retrieval tool, fetch the relevant PDF, pass that context to the model, and generate the answer. RAG provides the information; the agent decides when and how to use it.
@@ -3309,7 +3309,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
 
           <h2>AI Agents + LLMs</h2>
           <p>
-            To clarify the relationship: The <Link href="/ai-hub/basics/what-are-large-language-models" className="text-[#C87550] dark:text-[#D88A66] hover:underline">Large Language Model (LLM)</Link> is the &quot;brain&quot; (the language and reasoning component). The AI Agent is the larger system built <em>around</em> the model.
+            To clarify the relationship: The <Link href="/ai-hub/basics/what-are-large-language-models" className="text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline">Large Language Model (LLM)</Link> is the &quot;brain&quot; (the language and reasoning component). The AI Agent is the larger system built <em>around</em> the model.
           </p>
           <p>
             <strong>Agent System = LLM + Tools + Instructions + State + Orchestration + Guardrails</strong>
@@ -3317,7 +3317,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
 
           <h2>AI Agents + Prompt Engineering</h2>
           <p>
-            The instructions you give an agent define its goal, role, available tools, constraints, and safety requirements. This relies heavily on <Link href="/ai-hub/basics/what-is-prompt-engineering" className="text-[#C87550] dark:text-[#D88A66] hover:underline">Prompt Engineering</Link>. However, writing a good prompt is only one piece of building a reliable agent system.
+            The instructions you give an agent define its goal, role, available tools, constraints, and safety requirements. This relies heavily on <Link href="/ai-hub/basics/what-is-prompt-engineering" className="text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline">Prompt Engineering</Link>. However, writing a good prompt is only one piece of building a reliable agent system.
           </p>
 
           <h2>Types of AI Agents</h2>
@@ -3442,7 +3442,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
           <p>
             This brings us to <strong>Human-in-the-Loop (HITL)</strong>.
           </p>
-          <div className="bg-[#F8F7F3] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#E7E3DB] dark:border-white/10 my-4 text-sm font-mono text-zinc-700 dark:text-zinc-300 text-center">
+          <div className="bg-[#F7F8FA] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#DFE3EE] dark:border-white/10 my-4 text-sm font-mono text-zinc-700 dark:text-zinc-300 text-center">
             Agent Plans &rarr; Prepares action &rarr; Human reviews &rarr; Approve / Reject &rarr; Agent continues
           </div>
           <p>
@@ -3451,15 +3451,15 @@ const TopicContent = ({ slug }: { slug: string }) => {
 
           <h2>AI Agents vs Workflows</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
-            <div className="p-4 bg-white dark:bg-zinc-800 rounded-xl border border-[#E7E3DB] dark:border-zinc-700">
+            <div className="p-4 bg-white dark:bg-zinc-800 rounded-xl border border-[#DFE3EE] dark:border-zinc-700">
               <h3 className="font-bold mb-2">Workflow</h3>
               <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-2">A predefined sequence of events.</p>
-              <div className="text-xs font-mono text-zinc-500 bg-zinc-100 dark:bg-[#1B1A17] p-2 rounded">Upload &rarr; Process &rarr; Save</div>
+              <div className="text-xs font-mono text-zinc-500 bg-zinc-100 dark:bg-[#151822] p-2 rounded">Upload &rarr; Process &rarr; Save</div>
             </div>
-            <div className="p-4 bg-white dark:bg-zinc-800 rounded-xl border border-[#E7E3DB] dark:border-zinc-700">
+            <div className="p-4 bg-white dark:bg-zinc-800 rounded-xl border border-[#DFE3EE] dark:border-zinc-700">
               <h3 className="font-bold mb-2">Agent</h3>
               <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-2">Dynamically chooses the next action.</p>
-              <div className="text-xs font-mono text-zinc-500 bg-zinc-100 dark:bg-[#1B1A17] p-2 rounded">Understand &rarr; Decide to Search &rarr; Inspect Result &rarr; Continue</div>
+              <div className="text-xs font-mono text-zinc-500 bg-zinc-100 dark:bg-[#151822] p-2 rounded">Understand &rarr; Decide to Search &rarr; Inspect Result &rarr; Continue</div>
             </div>
           </div>
           <p>Many real-world production systems actually combine both: a strict workflow that calls upon an agent for a specific flexible decision.</p>
@@ -3490,7 +3490,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
 
           <h2>When Should You Use An AI Agent?</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
-            <div className="bg-green-50 dark:bg-green-900/10 p-6 rounded-[4px] border border-green-100 dark:border-green-500/20">
+            <div className="bg-green-50 dark:bg-green-900/10 p-6 rounded-2xl border border-green-100 dark:border-green-500/20">
               <h3 className="font-bold text-green-800 dark:text-green-400 mb-3 text-lg">Use an agent when:</h3>
               <ul className="text-sm mb-0">
                 <li>The task has multiple interdependent steps.</li>
@@ -3500,7 +3500,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
                 <li>The workflow isn&apos;t completely predictable.</li>
               </ul>
             </div>
-            <div className="bg-red-50 dark:bg-red-900/10 p-6 rounded-[4px] border border-red-100 dark:border-red-500/20">
+            <div className="bg-red-50 dark:bg-red-900/10 p-6 rounded-2xl border border-red-100 dark:border-red-500/20">
               <h3 className="font-bold text-red-800 dark:text-red-400 mb-3 text-lg">Do NOT use an agent when:</h3>
               <ul className="text-sm mb-0">
                 <li>Simple deterministic automation (like Zapier) is enough.</li>
@@ -3528,19 +3528,19 @@ const TopicContent = ({ slug }: { slug: string }) => {
 
           <h2>Common Myths</h2>
           <div className="space-y-4 my-6">
-            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#E7E3DB] dark:border-white/10">
+            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DFE3EE] dark:border-white/10">
               <p className="font-bold text-red-500 mb-1">Myth: AI agents are completely autonomous.</p>
               <p className="text-zinc-700 dark:text-zinc-300 mb-0"><strong>Reality:</strong> Their autonomy heavily depends on system design, permissions, and guardrails.</p>
             </div>
-            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#E7E3DB] dark:border-white/10">
+            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DFE3EE] dark:border-white/10">
               <p className="font-bold text-red-500 mb-1">Myth: Every chatbot is an AI agent.</p>
               <p className="text-zinc-700 dark:text-zinc-300 mb-0"><strong>Reality:</strong> Some chatbots are simple reactive systems; others include backend agentic capabilities.</p>
             </div>
-            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#E7E3DB] dark:border-white/10">
+            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DFE3EE] dark:border-white/10">
               <p className="font-bold text-red-500 mb-1">Myth: AI agents always make better decisions than humans.</p>
               <p className="text-zinc-700 dark:text-zinc-300 mb-0"><strong>Reality:</strong> Agents frequently make logic mistakes and require appropriate oversight.</p>
             </div>
-            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#E7E3DB] dark:border-white/10">
+            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DFE3EE] dark:border-white/10">
               <p className="font-bold text-red-500 mb-1">Myth: Multi-agent systems are always better.</p>
               <p className="text-zinc-700 dark:text-zinc-300 mb-0"><strong>Reality:</strong> They add massive complexity and should only be used when specialization provides real value.</p>
             </div>
@@ -3590,12 +3590,12 @@ const TopicContent = ({ slug }: { slug: string }) => {
             </div>
           </div>
 
-          <div className="bg-[#F8F7F3] dark:bg-zinc-800/50 p-6 rounded-[4px] border border-[#E7E3DB] dark:border-white/10 my-8">
+          <div className="bg-[#F7F8FA] dark:bg-zinc-800/50 p-6 rounded-2xl border border-[#DFE3EE] dark:border-white/10 my-8">
             <h3 className="font-bold text-lg mb-3">Sources &amp; Further Reading</h3>
             <ul className="text-sm space-y-2 mb-0">
-              <li><a href="https://cloud.google.com/use-cases/ai-agents" target="_blank" rel="noopener noreferrer" className="text-[#C87550] dark:text-[#D88A66] hover:underline">Google Cloud: AI Agents</a></li>
-              <li><a href="https://aws.amazon.com/what-is/ai-agents/" target="_blank" rel="noopener noreferrer" className="text-[#C87550] dark:text-[#D88A66] hover:underline">AWS: What Are AI Agents?</a></li>
-              <li><a href="https://learn.microsoft.com/en-us/semantic-kernel/agents/" target="_blank" rel="noopener noreferrer" className="text-[#C87550] dark:text-[#D88A66] hover:underline">Microsoft AI Agent Documentation</a></li>
+              <li><a href="https://cloud.google.com/use-cases/ai-agents" target="_blank" rel="noopener noreferrer" className="text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline">Google Cloud: AI Agents</a></li>
+              <li><a href="https://aws.amazon.com/what-is/ai-agents/" target="_blank" rel="noopener noreferrer" className="text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline">AWS: What Are AI Agents?</a></li>
+              <li><a href="https://learn.microsoft.com/en-us/semantic-kernel/agents/" target="_blank" rel="noopener noreferrer" className="text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline">Microsoft AI Agent Documentation</a></li>
             </ul>
           </div>
 
@@ -3606,30 +3606,30 @@ const TopicContent = ({ slug }: { slug: string }) => {
           <p>
             The best way to truly understand agents is to build a small one yourself.
           </p>
-          <div className="bg-[#EEEAE2] dark:bg-indigo-900/10 p-4 rounded-xl border border-[#E7E3DB] dark:border-indigo-500/20 my-4 text-center text-indigo-900 dark:text-indigo-200 font-bold">
+          <div className="bg-[#ECEFF5] dark:bg-indigo-900/10 p-4 rounded-xl border border-[#DFE3EE] dark:border-indigo-500/20 my-4 text-center text-indigo-900 dark:text-indigo-200 font-bold">
             Start with: One goal + A few tools + Clear permissions + Human oversight
           </div>
 
-          <div className="mt-12 pt-8 border-t border-[#E7E3DB] dark:border-white/10">
+          <div className="mt-12 pt-8 border-t border-[#DFE3EE] dark:border-white/10">
             <h3 className="text-xl font-bold text-zinc-900 dark:text-white mb-4">Continue Learning</h3>
             <ul className="space-y-2 !list-none !pl-0">
               <li>
-                <Link href="/ai-hub/basics/what-is-artificial-intelligence" className="inline-flex items-center text-[#C87550] dark:text-[#D88A66] hover:underline font-medium">
+                <Link href="/ai-hub/basics/what-is-artificial-intelligence" className="inline-flex items-center text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline font-medium">
                   <ChevronRight className="w-4 h-4 mr-1" /> What Is Artificial Intelligence?
                 </Link>
               </li>
               <li>
-                <Link href="/ai-hub/basics/what-is-generative-ai" className="inline-flex items-center text-[#C87550] dark:text-[#D88A66] hover:underline font-medium">
+                <Link href="/ai-hub/basics/what-is-generative-ai" className="inline-flex items-center text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline font-medium">
                   <ChevronRight className="w-4 h-4 mr-1" /> What Is Generative AI?
                 </Link>
               </li>
               <li>
-                <Link href="/ai-hub/basics/what-is-prompt-engineering" className="inline-flex items-center text-[#C87550] dark:text-[#D88A66] hover:underline font-medium">
+                <Link href="/ai-hub/basics/what-is-prompt-engineering" className="inline-flex items-center text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline font-medium">
                   <ChevronRight className="w-4 h-4 mr-1" /> What Is Prompt Engineering?
                 </Link>
               </li>
               <li>
-                <Link href="/ai-hub/basics/what-is-rag" className="inline-flex items-center text-[#C87550] dark:text-[#D88A66] hover:underline font-medium">
+                <Link href="/ai-hub/basics/what-is-rag" className="inline-flex items-center text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline font-medium">
                   <ChevronRight className="w-4 h-4 mr-1" /> What Is RAG?
                 </Link>
               </li>
@@ -3674,74 +3674,75 @@ export default async function AIBasicsArticlePage({ params }: { params: Promise<
   });
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8F7F3] dark:bg-[#141412] text-[#252522] dark:text-[#F2EFE9] transition-colors">
+    <div className="min-h-screen w-full overflow-x-clip flex flex-col bg-[#EAECF5] dark:bg-[#090C12] text-[#172033] dark:text-[#F5F6FA] transition-colors">
       <JsonLd data={[breadcrumbsSchema, articleSchema]} />
       <Navbar />
       <AIHubSubnav />
-      <main className="flex-1">
+      <main className="flex-1 w-full px-3 sm:px-6 lg:px-8 pt-4 pb-8 space-y-8">
 
-        {/* Navigation & Breadcrumb */}
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-6">
-          <Link href="/ai-hub/basics" className="inline-flex items-center gap-2 font-heading text-xs font-semibold text-[#5E5B54] hover:text-[#C87550] dark:text-[#B5B1A8] transition-colors mb-6">
-            <ChevronLeft className="w-4 h-4" /> Back to AI Explained
-          </Link>
+        {/* Rounded Blue-Grey Header */}
+        <section className="w-full max-w-[1600px] mx-auto rounded-[28px] sm:rounded-[34px] border border-[#BDC7D8] dark:border-[#242C40] bg-[#D4DBE6] dark:bg-[#111622] px-6 sm:px-10 lg:px-12 py-10 sm:py-12 shadow-[0_18px_50px_-24px_rgba(22,30,52,0.14)]">
+          <div className="max-w-3xl mx-auto">
+            <Link href="/ai-hub/basics" className="inline-flex items-center gap-2 font-heading text-xs font-semibold text-[#4C566E] hover:text-[#2B4EFF] dark:text-[#9BA6BE] transition-colors mb-6">
+              <ChevronLeft className="w-4 h-4" /> Back to AI Explained
+            </Link>
 
-          <nav className="flex flex-wrap items-center font-heading text-xs uppercase tracking-[0.08em] text-[#5E5B54] dark:text-[#B5B1A8] font-medium mb-8">
-            <Link href="/" className="hover:text-[#C87550] transition-colors">
-              Home
-            </Link>
-            <ChevronRight className="w-3.5 h-3.5 mx-2 text-[#77746D]" />
-            <Link href="/ai-hub" className="hover:text-[#C87550] transition-colors">
-              AI Hub
-            </Link>
-            <ChevronRight className="w-3.5 h-3.5 mx-2 text-[#77746D]" />
-            <Link href="/ai-hub/basics" className="hover:text-[#C87550] transition-colors">
-              AI Explained
-            </Link>
-            <ChevronRight className="w-3.5 h-3.5 mx-2 text-[#77746D]" />
-            <span className="text-[#252522] dark:text-[#F2EFE9] truncate font-semibold">{topic.title}</span>
-          </nav>
+            <nav className="flex flex-wrap items-center font-heading text-xs uppercase tracking-[0.08em] text-[#4C566E] dark:text-[#9BA6BE] font-medium mb-8">
+              <Link href="/" className="hover:text-[#2B4EFF] transition-colors">
+                Home
+              </Link>
+              <ChevronRight className="w-3.5 h-3.5 mx-2 text-[#6B768E]" />
+              <Link href="/ai-hub" className="hover:text-[#2B4EFF] transition-colors">
+                AI Hub
+              </Link>
+              <ChevronRight className="w-3.5 h-3.5 mx-2 text-[#6B768E]" />
+              <Link href="/ai-hub/basics" className="hover:text-[#2B4EFF] transition-colors">
+                AI Explained
+              </Link>
+              <ChevronRight className="w-3.5 h-3.5 mx-2 text-[#6B768E]" />
+              <span className="text-[#172033] dark:text-[#F5F6FA] truncate font-semibold">{topic.title}</span>
+            </nav>
 
-          {/* Article Header */}
-          <div className="mb-10 border-b border-[#E7E3DB] dark:border-[#2B2924] pb-10">
             <div className="flex items-center gap-3 mb-5">
-              <span className="inline-block px-2.5 py-0.5 rounded-[3px] font-heading text-xs uppercase tracking-[0.08em] font-semibold border border-[#E7E3DB] dark:border-[#2B2924] text-[#C87550] bg-[#EEEAE2] dark:bg-[#24221E]">
+              <span className="inline-block px-3 py-1 rounded-full font-heading text-xs uppercase tracking-[0.08em] font-semibold border border-white/80 dark:border-[#2E3952] text-[#2B4EFF] dark:text-[#5D7BFF] bg-white/60 dark:bg-[#1D2538]">
                 AI Explained
               </span>
-              <span className="flex items-center gap-1 text-xs font-heading font-medium text-[#5E5B54] dark:text-[#B5B1A8]">
+              <span className="flex items-center gap-1 text-xs font-heading font-medium text-[#4C566E] dark:text-[#9BA6BE]">
                 <Clock className="w-3 h-3" /> {topic.readTime}
               </span>
             </div>
 
-            <h1 className="font-heading text-3xl md:text-4xl lg:text-[44px] font-bold tracking-tight text-[#252522] dark:text-[#F2EFE9] mb-5 leading-[1.14]">
+            <h1 className="font-heading text-3xl md:text-4xl lg:text-[44px] font-bold tracking-tight text-[#172033] dark:text-[#F5F6FA] mb-5 leading-[1.14]">
               {topic.title}
             </h1>
-            <p className="text-lg sm:text-xl text-[#5E5B54] dark:text-[#B5B1A8] leading-[1.68]">
+            <p className="text-lg sm:text-xl text-[#3F4A61] dark:text-[#A9B3C9] leading-[1.68]">
               {topic.description}
             </p>
           </div>
+        </section>
 
-          {/* Article Content */}
-          <article className="pb-16">
+        {/* Article Content Panel */}
+        <article className="w-full max-w-[1600px] mx-auto rounded-[28px] sm:rounded-[32px] border border-[#C6D0E0] dark:border-[#232A3C] bg-[#F5F7FB] dark:bg-[#131826] px-6 sm:px-10 py-10 sm:py-12 shadow-[0_12px_40px_-24px_rgba(22,30,52,0.12)]">
+          <div className="max-w-3xl mx-auto">
             <TopicContent slug={topic.slug} />
-          </article>
-        </div>
+          </div>
+        </article>
 
         {/* Topic Cluster Links */}
         <TopicClusterLinks currentPath={`/ai-hub/basics/${topic.slug}`} />
 
         {/* CTA */}
-        <section className="py-16 bg-[#EEEAE2]/65 dark:bg-[#1B1A17] border-y border-[#E7E3DB] dark:border-[#2B2924]">
-          <div className="max-w-4xl mx-auto px-4 text-center">
-            <span className="font-heading text-xs uppercase tracking-[0.08em] text-[#C87550] font-semibold block mb-2">
+        <section className="w-full max-w-[1600px] mx-auto rounded-[28px] sm:rounded-[32px] border border-[#C6D0E0] dark:border-[#232A3C] bg-[#D9E0EB] dark:bg-[#101521] py-12 px-6 text-center shadow-[0_12px_40px_-24px_rgba(22,30,52,0.12)]">
+          <div className="max-w-4xl mx-auto">
+            <span className="font-heading text-xs uppercase tracking-[0.08em] text-[#2B4EFF] dark:text-[#5D7BFF] font-semibold block mb-2">
               Explore Directory
             </span>
-            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#252522] dark:text-[#F2EFE9] mb-6">
+            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#172033] dark:text-[#F5F6FA] mb-6">
               Ready to Explore AI Tools?
             </h2>
             <Link
               href="/ai-hub/tools"
-              className="inline-flex px-6 py-3 rounded-[4px] bg-[#252522] dark:bg-[#F2EFE9] text-[#F8F7F3] dark:text-[#141412] font-heading text-sm font-semibold hover:bg-[#C87550] dark:hover:bg-[#C87550] dark:hover:text-white transition-colors"
+              className="inline-flex px-6 py-3 rounded-full bg-[#172033] dark:bg-[#F5F6FA] text-white dark:text-[#172033] font-heading text-sm font-semibold hover:bg-[#2B4EFF] dark:hover:bg-[#2B4EFF] dark:hover:text-white transition-colors"
             >
               Discover AI Tools &rarr;
             </Link>

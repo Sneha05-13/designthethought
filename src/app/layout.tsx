@@ -31,8 +31,8 @@ const geistMono = localFont({
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F8F7F3" },
-    { media: "(prefers-color-scheme: dark)", color: "#141412" },
+    { media: "(prefers-color-scheme: light)", color: "#EAECF5" },
+    { media: "(prefers-color-scheme: dark)", color: "#090C12" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -119,7 +119,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${manrope.variable} ${inter.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${manrope.variable} ${inter.variable} ${geistMono.variable} w-full h-full overflow-x-clip bg-[#EAECF5] dark:bg-[#090C12] antialiased`}
     >
       <head>
         <script
@@ -148,7 +148,7 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
       </head>
       <body
-        className={`${manrope.variable} ${inter.variable} ${geistMono.variable} min-h-full flex flex-col bg-[#F8F7F3] dark:bg-[#141412] text-[#252522] dark:text-[#F8F7F3] selection:bg-[#C87550] selection:text-white font-sans antialiased`}
+        className={`${manrope.variable} ${inter.variable} ${geistMono.variable} w-full min-h-full overflow-x-clip flex flex-col bg-[#EAECF5] dark:bg-[#090C12] text-[#172033] dark:text-[#F5F6FA] selection:bg-[#2B4EFF] selection:text-white font-sans antialiased`}
       >
         <ThemeProvider>
           {children}

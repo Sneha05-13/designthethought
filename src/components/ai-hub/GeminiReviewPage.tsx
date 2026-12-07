@@ -10,7 +10,7 @@ import {
 
 export default function GeminiReviewPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8F7F3] dark:bg-[#141412]">
+    <div className="min-h-screen w-full overflow-x-clip flex flex-col bg-[#EAECF5] dark:bg-[#090C12] text-[#172033] dark:text-[#F5F6FA] transition-colors">
       <Navbar />
       
       <script
@@ -25,7 +25,8 @@ export default function GeminiReviewPage() {
         }}
       />
 
-      <main className="flex-1">
+      <main className="flex-1 w-full px-3 sm:px-6 lg:px-8 pt-4 pb-8">
+        <div className="w-full max-w-[1600px] mx-auto rounded-[28px] sm:rounded-[34px] border border-[#C6D0E0] dark:border-[#232A3C] bg-[#F5F7FB] dark:bg-[#131826] px-4 sm:px-8 py-6 sm:py-10 shadow-[0_12px_40px_-24px_rgba(22,30,52,0.12)]">
         {/* Navigation & Breadcrumb */}
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6">
           <Link href="/ai-hub/tools" className="inline-flex items-center gap-2 text-sm font-medium text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors mb-8">
@@ -33,11 +34,11 @@ export default function GeminiReviewPage() {
           </Link>
           
           <nav className="flex flex-wrap items-center text-sm text-zinc-500 dark:text-zinc-400 font-medium mb-8">
-            <Link href="/ai-hub" className="hover:text-[#C87550] dark:hover:text-indigo-400 transition-colors">
+            <Link href="/ai-hub" className="hover:text-[#2B4EFF] dark:hover:text-indigo-400 transition-colors">
               AI Hub
             </Link>
             <ChevronRight className="w-4 h-4 mx-2 text-zinc-400" />
-            <Link href="/ai-hub/tools" className="hover:text-[#C87550] dark:hover:text-indigo-400 transition-colors">
+            <Link href="/ai-hub/tools" className="hover:text-[#2B4EFF] dark:hover:text-indigo-400 transition-colors">
               Tools
             </Link>
             <ChevronRight className="w-4 h-4 mx-2 text-zinc-400" />
@@ -45,11 +46,11 @@ export default function GeminiReviewPage() {
           </nav>
 
           {/* HERO SECTION */}
-          <div className="mb-12 border-b border-[#E7E3DB] dark:border-white/10 pb-10">
+          <div className="mb-12 border-b border-[#DFE3EE] dark:border-white/10 pb-10">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
               <div className="flex-1">
                 <div className="flex items-center gap-3 mb-6 flex-wrap">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border border-[#E7E3DB] dark:border-indigo-500/20 text-indigo-700 dark:text-indigo-300 bg-[#EEEAE2] dark:bg-[#EEEAE2]0/10">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border border-[#DFE3EE] dark:border-indigo-500/20 text-indigo-700 dark:text-indigo-300 bg-[#ECEFF5] dark:bg-[#ECEFF5]0/10">
                     AI Assistant / Productivity / Multimodal AI
                   </span>
                   <span className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-800 px-3 py-1 rounded-full">
@@ -87,13 +88,13 @@ export default function GeminiReviewPage() {
                     href="https://gemini.google.com" 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[4px] bg-[#252522] dark:bg-[#F2EFE9] hover:bg-[#C87550] dark:hover:bg-[#C87550] text-[#F8F7F3] dark:text-[#141412] dark:hover:text-white font-heading font-semibold text-sm transition-colors"
+                    className="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-[#161822] dark:bg-[#F5F6FA] hover:bg-[#2B4EFF] dark:hover:bg-[#2B4EFF] text-white dark:text-[#161822] dark:hover:text-white font-heading font-semibold text-sm transition-colors"
                   >
                     Visit Gemini <ExternalLink className="w-5 h-5" />
                   </a>
                   <Link 
                     href="/ai-hub/tools" 
-                    className="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-700 hover:bg-[#F8F7F3] dark:hover:bg-zinc-800 text-zinc-900 dark:text-white font-bold transition-all text-lg"
+                    className="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-white dark:bg-[#151822] border border-[#DFE3EE] dark:border-zinc-700 hover:bg-[#F7F8FA] dark:hover:bg-zinc-800 text-zinc-900 dark:text-white font-bold transition-all text-lg"
                   >
                     Back to AI Tools
                   </Link>
@@ -139,13 +140,13 @@ export default function GeminiReviewPage() {
                     { icon: <MessageSquare className="w-5 h-5" />, title: "Voice", desc: "Engage in spoken, conversational interactions.", useCase: "Practicing a language hands-free." },
                     { icon: <MonitorPlay className="w-5 h-5" />, title: "Connected Apps", desc: "Interact with YouTube and Maps.", useCase: "Summarizing a YouTube video." },
                   ].map((feature, i) => (
-                    <div key={i} className="bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-800 p-5 rounded-[4px] hover:border-blue-500/50 transition-colors shadow-sm">
+                    <div key={i} className="bg-white dark:bg-[#151822] border border-[#DFE3EE] dark:border-zinc-800 p-5 rounded-2xl hover:border-blue-500/50 transition-colors shadow-sm">
                       <div className="flex items-center gap-3 mb-2 text-blue-600 dark:text-blue-400">
                         {feature.icon}
                         <h3 className="font-bold text-zinc-900 dark:text-white">{feature.title}</h3>
                       </div>
                       <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-3">{feature.desc}</p>
-                      <div className="text-xs bg-[#F8F7F3] dark:bg-zinc-800/50 p-2 rounded-lg text-zinc-700 dark:text-zinc-300">
+                      <div className="text-xs bg-[#F7F8FA] dark:bg-zinc-800/50 p-2 rounded-lg text-zinc-700 dark:text-zinc-300">
                         <span className="font-semibold">Example:</span> {feature.useCase}
                       </div>
                     </div>
@@ -154,7 +155,7 @@ export default function GeminiReviewPage() {
               </section>
 
               {/* MULTIMODAL AI */}
-              <section className="bg-[#FFFFFF] dark:bg-[#1B1A17] p-8 rounded-[4px] border border-[#E7E3DB] dark:border-[#2B2924]">
+              <section className="bg-[#FFFFFF] dark:bg-[#151822] p-8 rounded-2xl border border-[#DFE3EE] dark:border-[#252A3B]">
                 <h2 className="text-2xl font-bold text-zinc-900 dark:text-white mb-4 flex items-center gap-2">
                   <ImageIcon className="w-7 h-7 text-blue-600 dark:text-blue-400" />
                   Multimodal AI
@@ -163,14 +164,14 @@ export default function GeminiReviewPage() {
                   Gemini was built from the ground up to be multimodal. This means it natively understands and works with combinations of text, images, voice, files, and camera input simultaneously, making it incredibly powerful for mixed-media tasks.
                 </p>
                 
-                <div className="bg-white dark:bg-[#1B1A17] p-5 rounded-[4px] shadow-sm border border-[#E7E3DB] dark:border-zinc-800">
+                <div className="bg-white dark:bg-[#151822] p-5 rounded-2xl shadow-sm border border-[#DFE3EE] dark:border-zinc-800">
                   <p className="text-xs text-zinc-500 font-bold uppercase mb-2">Example Workflow</p>
                   <div className="flex items-center gap-2 mb-2">
                     <span className="bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300 px-2 py-1 rounded text-xs font-bold border border-blue-200 dark:border-blue-800/50">Upload:</span>
                     <span className="text-sm font-medium text-zinc-900 dark:text-white">An image of a complex sales chart.</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="bg-indigo-100 dark:bg-indigo-900/30 text-indigo-800 dark:text-indigo-300 px-2 py-1 rounded text-xs font-bold border border-[#E7E3DB] dark:border-indigo-800/50">Ask:</span>
+                    <span className="bg-indigo-100 dark:bg-indigo-900/30 text-indigo-800 dark:text-indigo-300 px-2 py-1 rounded text-xs font-bold border border-[#DFE3EE] dark:border-indigo-800/50">Ask:</span>
                     <span className="text-sm font-medium text-zinc-900 dark:text-white">&quot;Explain this chart in simple language and find the highest revenue month.&quot;</span>
                   </div>
                 </div>
@@ -187,7 +188,7 @@ export default function GeminiReviewPage() {
               {/* GOOGLE ECOSYSTEM */}
               <section>
                 <h2 className="text-2xl font-bold text-zinc-900 dark:text-white mb-4 flex items-center gap-2">
-                  <Link2 className="w-7 h-7 text-[#C87550] dark:text-[#D88A66]" />
+                  <Link2 className="w-7 h-7 text-[#2B4EFF] dark:text-[#5D7BFF]" />
                   Google Workspace / Connected Apps
                 </h2>
                 <p className="text-zinc-700 dark:text-zinc-300 mb-4">
@@ -195,10 +196,10 @@ export default function GeminiReviewPage() {
                 </p>
                 <ul className="grid grid-cols-2 md:grid-cols-3 gap-3 mb-6">
                   {['Gmail', 'Google Drive', 'Google Docs', 'Google Calendar', 'Google Maps', 'YouTube'].map(app => (
-                    <li key={app} className="bg-zinc-100 dark:bg-zinc-800/50 px-4 py-2 rounded-lg text-sm font-medium text-zinc-900 dark:text-zinc-200 text-center border border-[#E7E3DB] dark:border-zinc-700">{app}</li>
+                    <li key={app} className="bg-zinc-100 dark:bg-zinc-800/50 px-4 py-2 rounded-lg text-sm font-medium text-zinc-900 dark:text-zinc-200 text-center border border-[#DFE3EE] dark:border-zinc-700">{app}</li>
                   ))}
                 </ul>
-                <div className="bg-[#F8F7F3] dark:bg-zinc-800 p-4 rounded-xl border border-[#E7E3DB] dark:border-zinc-700">
+                <div className="bg-[#F7F8FA] dark:bg-zinc-800 p-4 rounded-xl border border-[#DFE3EE] dark:border-zinc-700">
                   <span className="text-xs font-bold uppercase text-zinc-500 block mb-2">Practical Prompt Example</span>
                   <p className="text-sm font-medium text-zinc-900 dark:text-white">&quot;Find the emails from my manager last week and summarize the main action items, then check my Drive for the related project brief.&quot;</p>
                 </div>
@@ -220,15 +221,15 @@ export default function GeminiReviewPage() {
                   <p className="text-zinc-700 dark:text-zinc-300 mb-4">
                     Deep Research is a specialized capability designed for multi-step research tasks that go far beyond a simple question. It autonomously searches, synthesizes, and compiles data over several minutes to produce structured reports.
                   </p>
-                  <div className="bg-zinc-900 text-purple-400 p-4 rounded-[4px] font-mono text-sm mb-4">
+                  <div className="bg-zinc-900 text-purple-400 p-4 rounded-2xl font-mono text-sm mb-4">
                     <span className="opacity-50 mr-2">Input:</span> &quot;Research the current AI content creation landscape, compare the top 3 tools by pricing, and organize the findings into a structured report.&quot;
                   </div>
                   <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-zinc-500 dark:text-zinc-400">
-                    <span className="bg-white dark:bg-zinc-800 px-2 py-1 rounded border border-[#E7E3DB] dark:border-zinc-700">Question</span> &rarr;
-                    <span className="bg-white dark:bg-zinc-800 px-2 py-1 rounded border border-[#E7E3DB] dark:border-zinc-700">Research</span> &rarr;
-                    <span className="bg-white dark:bg-zinc-800 px-2 py-1 rounded border border-[#E7E3DB] dark:border-zinc-700">Gather information</span> &rarr;
-                    <span className="bg-white dark:bg-zinc-800 px-2 py-1 rounded border border-[#E7E3DB] dark:border-zinc-700">Synthesize</span> &rarr;
-                    <span className="bg-white dark:bg-zinc-800 px-2 py-1 rounded border border-[#E7E3DB] dark:border-zinc-700">Report</span>
+                    <span className="bg-white dark:bg-zinc-800 px-2 py-1 rounded border border-[#DFE3EE] dark:border-zinc-700">Question</span> &rarr;
+                    <span className="bg-white dark:bg-zinc-800 px-2 py-1 rounded border border-[#DFE3EE] dark:border-zinc-700">Research</span> &rarr;
+                    <span className="bg-white dark:bg-zinc-800 px-2 py-1 rounded border border-[#DFE3EE] dark:border-zinc-700">Gather information</span> &rarr;
+                    <span className="bg-white dark:bg-zinc-800 px-2 py-1 rounded border border-[#DFE3EE] dark:border-zinc-700">Synthesize</span> &rarr;
+                    <span className="bg-white dark:bg-zinc-800 px-2 py-1 rounded border border-[#DFE3EE] dark:border-zinc-700">Report</span>
                   </div>
                   <p className="text-xs text-zinc-500 mt-4 italic">Note: Availability and limits for Deep Research vary by plan.</p>
                 </div>
@@ -236,7 +237,7 @@ export default function GeminiReviewPage() {
 
               {/* GEMINI FOR WRITING & CODING */}
               <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="bg-zinc-100 dark:bg-zinc-800/50 p-6 rounded-[4px] border border-[#E7E3DB] dark:border-zinc-800">
+                <div className="bg-zinc-100 dark:bg-zinc-800/50 p-6 rounded-2xl border border-[#DFE3EE] dark:border-zinc-800">
                   <h3 className="text-lg font-bold text-zinc-900 dark:text-white mb-3 flex items-center gap-2">
                     <PenTool className="w-5 h-5 text-indigo-500" /> For Writing
                   </h3>
@@ -251,7 +252,7 @@ export default function GeminiReviewPage() {
                   </ul>
                 </div>
 
-                <div className="bg-zinc-100 dark:bg-zinc-800/50 p-6 rounded-[4px] border border-[#E7E3DB] dark:border-zinc-800">
+                <div className="bg-zinc-100 dark:bg-zinc-800/50 p-6 rounded-2xl border border-[#DFE3EE] dark:border-zinc-800">
                   <h3 className="text-lg font-bold text-zinc-900 dark:text-white mb-3 flex items-center gap-2">
                     <Code className="w-5 h-5 text-emerald-500" /> For Coding
                   </h3>
@@ -267,7 +268,7 @@ export default function GeminiReviewPage() {
               </section>
 
               {/* GEMINI FOR STUDENTS */}
-              <section className="bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-800 p-8 rounded-[4px] shadow-sm">
+              <section className="bg-white dark:bg-[#151822] border border-[#DFE3EE] dark:border-zinc-800 p-8 rounded-2xl shadow-sm">
                 <h2 className="text-2xl font-bold text-zinc-900 dark:text-white mb-4 flex items-center gap-2">
                   <GraduationCap className="w-7 h-7 text-blue-500" />
                   Gemini for Students
@@ -325,7 +326,7 @@ export default function GeminiReviewPage() {
               </section>
 
               {/* HOW TO GET STARTED & GET BETTER RESULTS */}
-              <section className="bg-zinc-900 text-white p-8 rounded-[4px] mt-12 shadow-2xl">
+              <section className="bg-zinc-900 text-white p-8 rounded-2xl mt-12 shadow-2xl">
                 <h2 className="text-3xl font-bold mb-6">How to get started</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
                   <div>
@@ -364,26 +365,26 @@ export default function GeminiReviewPage() {
                     <table className="w-full text-left border-collapse text-sm">
                       <thead>
                         <tr className="bg-zinc-100 dark:bg-zinc-800">
-                          <th className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Dimension</th>
-                          <th className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Neutral Comparison</th>
+                          <th className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Dimension</th>
+                          <th className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Neutral Comparison</th>
                         </tr>
                       </thead>
                       <tbody>
                         <tr>
-                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">Google ecosystem</td>
-                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Gemini natively integrates with Docs, Drive, and Gmail. ChatGPT does not.</td>
+                          <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-medium">Google ecosystem</td>
+                          <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Gemini natively integrates with Docs, Drive, and Gmail. ChatGPT does not.</td>
                         </tr>
                         <tr>
-                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">General-purpose use</td>
-                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Both are extremely capable everyday productivity assistants.</td>
+                          <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-medium">General-purpose use</td>
+                          <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Both are extremely capable everyday productivity assistants.</td>
                         </tr>
                         <tr>
-                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">Multimodal tasks</td>
-                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Gemini was built specifically to process video, images, and audio seamlessly alongside text.</td>
+                          <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-medium">Multimodal tasks</td>
+                          <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Gemini was built specifically to process video, images, and audio seamlessly alongside text.</td>
                         </tr>
                         <tr>
-                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">Coding & Research</td>
-                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Both offer strong coding, document, and Deep Research capabilities depending on the plan.</td>
+                          <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-medium">Coding & Research</td>
+                          <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Both offer strong coding, document, and Deep Research capabilities depending on the plan.</td>
                         </tr>
                       </tbody>
                     </table>
@@ -396,22 +397,22 @@ export default function GeminiReviewPage() {
                     <table className="w-full text-left border-collapse text-sm">
                       <thead>
                         <tr className="bg-zinc-100 dark:bg-zinc-800">
-                          <th className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Dimension</th>
-                          <th className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Neutral Comparison</th>
+                          <th className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Dimension</th>
+                          <th className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Neutral Comparison</th>
                         </tr>
                       </thead>
                       <tbody>
                         <tr>
-                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">Writing</td>
-                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Many users prefer Claude&apos;s writing tone for creative and long-form outputs.</td>
+                          <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-medium">Writing</td>
+                          <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Many users prefer Claude&apos;s writing tone for creative and long-form outputs.</td>
                         </tr>
                         <tr>
-                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">Long documents</td>
-                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Both have massive context windows, making them excellent for analyzing large files.</td>
+                          <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-medium">Long documents</td>
+                          <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Both have massive context windows, making them excellent for analyzing large files.</td>
                         </tr>
                         <tr>
-                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">General productivity</td>
-                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Gemini often edges out Claude for users who rely heavily on Google Workspace integrations.</td>
+                          <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-medium">General productivity</td>
+                          <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Gemini often edges out Claude for users who rely heavily on Google Workspace integrations.</td>
                         </tr>
                       </tbody>
                     </table>
@@ -435,7 +436,7 @@ export default function GeminiReviewPage() {
                     { task: "Analyze a chart", prompt: "What is the primary trend shown in this line graph?" },
                     { task: "Study for an exam", prompt: "Quiz me on modern European history." }
                   ].map((uc, i) => (
-                    <div key={i} className="bg-white dark:bg-[#1B1A17] p-4 rounded-xl border border-[#E7E3DB] dark:border-zinc-800 shadow-sm">
+                    <div key={i} className="bg-white dark:bg-[#151822] p-4 rounded-xl border border-[#DFE3EE] dark:border-zinc-800 shadow-sm">
                       <h4 className="font-bold text-zinc-900 dark:text-white mb-2">{uc.task}</h4>
                       <p className="text-sm font-mono text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/10 p-2 rounded mb-0">
                         &quot;{uc.prompt}&quot;
@@ -490,7 +491,7 @@ export default function GeminiReviewPage() {
               </section>
 
               {/* SOURCES */}
-              <section className="border-t border-[#E7E3DB] dark:border-zinc-800 pt-8 mt-12">
+              <section className="border-t border-[#DFE3EE] dark:border-zinc-800 pt-8 mt-12">
                 <h3 className="font-bold text-lg text-zinc-900 dark:text-white mb-4">Sources & Further Reading</h3>
                 <ul className="space-y-2 text-sm">
                   <li><a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" className="text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center">Google Gemini Official Page <ExternalLink className="w-3 h-3 ml-1" /></a></li>
@@ -505,7 +506,7 @@ export default function GeminiReviewPage() {
               
               {/* QUICK VERDICT */}
               {/* NOTE: Kept in normal document flow (no sticky/fixed) to prevent overlaps */}
-              <div className="bg-white dark:bg-[#1B1A17] p-6 rounded-[4px] border border-[#E7E3DB] dark:border-zinc-800 shadow-xl shadow-blue-500/5">
+              <div className="bg-white dark:bg-[#151822] p-6 rounded-2xl border border-[#DFE3EE] dark:border-zinc-800 shadow-xl shadow-blue-500/5">
                 <h3 className="text-xl font-bold text-zinc-900 dark:text-white mb-4 flex items-center gap-2">
                   <Zap className="w-5 h-5 text-blue-500" /> Quick Verdict
                 </h3>
@@ -548,7 +549,7 @@ export default function GeminiReviewPage() {
               </div>
 
               {/* EDITORIAL TAKE */}
-              <div className="bg-blue-50 dark:bg-blue-900/10 p-6 rounded-[4px] border border-blue-100 dark:border-blue-800/30">
+              <div className="bg-blue-50 dark:bg-blue-900/10 p-6 rounded-2xl border border-blue-100 dark:border-blue-800/30">
                 <h3 className="text-lg font-bold text-blue-900 dark:text-blue-200 mb-4">Design The Thought Take</h3>
                 <div className="space-y-4 text-sm text-blue-800 dark:text-blue-300">
                   <div>
@@ -574,7 +575,7 @@ export default function GeminiReviewPage() {
               </div>
 
               {/* PROS & CONS */}
-              <div className="bg-white dark:bg-[#1B1A17] p-6 rounded-[4px] border border-[#E7E3DB] dark:border-zinc-800">
+              <div className="bg-white dark:bg-[#151822] p-6 rounded-2xl border border-[#DFE3EE] dark:border-zinc-800">
                 <div className="mb-6">
                   <h3 className="font-bold text-green-600 dark:text-green-400 mb-3 flex items-center gap-2">
                     <CheckCircle2 className="w-5 h-5" /> Pros
@@ -603,7 +604,7 @@ export default function GeminiReviewPage() {
               </div>
 
               {/* PRICING */}
-              <div className="bg-white dark:bg-[#1B1A17] p-6 rounded-[4px] border border-[#E7E3DB] dark:border-zinc-800">
+              <div className="bg-white dark:bg-[#151822] p-6 rounded-2xl border border-[#DFE3EE] dark:border-zinc-800">
                 <h3 className="font-bold text-zinc-900 dark:text-white mb-4">Pricing Overview</h3>
                 <ul className="space-y-3 mb-4 text-sm text-zinc-700 dark:text-zinc-300">
                   <li className="flex items-center justify-between">
@@ -625,7 +626,7 @@ export default function GeminiReviewPage() {
               </div>
 
               {/* FINAL VERDICT */}
-              <div className="bg-zinc-900 text-white p-6 rounded-[4px] border border-zinc-800 shadow-2xl">
+              <div className="bg-zinc-900 text-white p-6 rounded-2xl border border-zinc-800 shadow-2xl">
                 <h3 className="text-xl font-bold mb-4 text-center">Is Gemini Worth Using?</h3>
                 <p className="text-zinc-300 text-sm text-center mb-6">
                   Gemini is a strong option for users who want an AI assistant closely connected to Google&apos;s ecosystem and who regularly work with text, images, files, research and productivity workflows.
@@ -659,26 +660,26 @@ export default function GeminiReviewPage() {
           </div>
 
           {/* RELATED CONTENT */}
-          <div className="border-t border-[#E7E3DB] dark:border-white/10 pt-12 pb-16">
+          <div className="border-t border-[#DFE3EE] dark:border-white/10 pt-12 pb-16">
             <h2 className="text-2xl font-bold text-zinc-900 dark:text-white mb-6">Learn More</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-              <Link href="/ai-hub/basics/what-are-large-language-models" className="p-4 bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-800 rounded-xl hover:border-blue-500 transition-colors group">
+              <Link href="/ai-hub/basics/what-are-large-language-models" className="p-4 bg-white dark:bg-[#151822] border border-[#DFE3EE] dark:border-zinc-800 rounded-xl hover:border-blue-500 transition-colors group">
                 <h4 className="font-bold text-zinc-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400">What Are LLMs?</h4>
                 <p className="text-sm text-zinc-500 mt-1">Understand the technology behind Gemini.</p>
               </Link>
-              <Link href="/ai-hub/basics/what-is-prompt-engineering" className="p-4 bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-800 rounded-xl hover:border-blue-500 transition-colors group">
+              <Link href="/ai-hub/basics/what-is-prompt-engineering" className="p-4 bg-white dark:bg-[#151822] border border-[#DFE3EE] dark:border-zinc-800 rounded-xl hover:border-blue-500 transition-colors group">
                 <h4 className="font-bold text-zinc-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400">Prompt Engineering</h4>
                 <p className="text-sm text-zinc-500 mt-1">Learn how to communicate with AI effectively.</p>
               </Link>
-              <Link href="/ai-hub/basics/what-is-artificial-intelligence" className="p-4 bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-800 rounded-xl hover:border-blue-500 transition-colors group">
+              <Link href="/ai-hub/basics/what-is-artificial-intelligence" className="p-4 bg-white dark:bg-[#151822] border border-[#DFE3EE] dark:border-zinc-800 rounded-xl hover:border-blue-500 transition-colors group">
                 <h4 className="font-bold text-zinc-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400">What Is AI?</h4>
                 <p className="text-sm text-zinc-500 mt-1">A beginner-friendly guide to artificial intelligence.</p>
               </Link>
-              <Link href="/ai-hub/basics/what-is-generative-ai" className="p-4 bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-800 rounded-xl hover:border-blue-500 transition-colors group">
+              <Link href="/ai-hub/basics/what-is-generative-ai" className="p-4 bg-white dark:bg-[#151822] border border-[#DFE3EE] dark:border-zinc-800 rounded-xl hover:border-blue-500 transition-colors group">
                 <h4 className="font-bold text-zinc-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400">Generative AI</h4>
                 <p className="text-sm text-zinc-500 mt-1">Explore the broader landscape of AI generation.</p>
               </Link>
-              <Link href="/ai-hub/basics/what-are-ai-agents" className="p-4 bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-800 rounded-xl hover:border-blue-500 transition-colors group">
+              <Link href="/ai-hub/basics/what-are-ai-agents" className="p-4 bg-white dark:bg-[#151822] border border-[#DFE3EE] dark:border-zinc-800 rounded-xl hover:border-blue-500 transition-colors group">
                 <h4 className="font-bold text-zinc-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400">What Are AI Agents?</h4>
                 <p className="text-sm text-zinc-500 mt-1">Learn how models use tools and autonomy.</p>
               </Link>
@@ -686,6 +687,7 @@ export default function GeminiReviewPage() {
           </div>
 
         </div>
+              </div>
       </main>
       <Footer />
     </div>

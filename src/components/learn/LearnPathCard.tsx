@@ -8,26 +8,31 @@ interface LearnPathCardProps {
 
 export default function LearnPathCard({ path }: LearnPathCardProps) {
   return (
-    <article className="border border-neutral-200/90 dark:border-neutral-800/80 bg-white dark:bg-[#11141E] p-6 sm:p-8 hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors">
-      <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-neutral-200/80 dark:border-neutral-800/80">
+    <article className="rounded-2xl border border-[#DFE3EE] dark:border-[#252A3B] bg-[#FFFFFF] dark:bg-[#151822] p-6 sm:p-8 editorial-card">
+      <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-[#DFE3EE] dark:border-[#252A3B]">
         <div className="max-w-2xl">
           <div className="flex items-center gap-2 mb-2">
-            <span className="w-1.5 h-1.5 bg-blue-600 dark:bg-blue-400" />
-            <span className="text-2xs font-mono uppercase tracking-widest font-bold text-blue-600 dark:text-blue-400">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#2B4EFF]" />
+            <span className="text-2xs font-heading uppercase tracking-widest font-bold text-[#2B4EFF] dark:text-[#5D7BFF]">
               {path.kicker}
             </span>
           </div>
-          <h3 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-neutral-950 dark:text-white mb-2">
+          <h3 className="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-[#161822] dark:text-[#F5F6FA] mb-2">
             {path.title}
           </h3>
-          <p className="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed font-normal">
+          <p className="text-sm text-[#5E6270] dark:text-[#9BA1B4] leading-relaxed font-normal">
             {path.tagline}
           </p>
         </div>
 
-        <div className="flex flex-col gap-1 text-xs font-mono text-neutral-500 lg:text-right shrink-0">
-          <div>Duration: <strong className="text-neutral-900 dark:text-white">{path.duration}</strong></div>
-          <div>Audience: <strong className="text-neutral-900 dark:text-white">{path.targetAudience}</strong></div>
+        <div className="flex flex-col gap-1 text-xs font-heading text-[#5E6270] dark:text-[#9BA1B4] lg:text-right shrink-0">
+          <div>
+            Duration: <strong className="text-[#161822] dark:text-[#F5F6FA]">{path.duration}</strong>
+          </div>
+          <div>
+            Audience:{" "}
+            <strong className="text-[#161822] dark:text-[#F5F6FA]">{path.targetAudience}</strong>
+          </div>
         </div>
       </div>
 
@@ -36,16 +41,16 @@ export default function LearnPathCard({ path }: LearnPathCardProps) {
         {path.steps.map((step, idx) => (
           <div
             key={idx}
-            className="p-4 border border-neutral-200 dark:border-neutral-800 bg-neutral-50/60 dark:bg-neutral-900/40 flex flex-col justify-between"
+            className="p-4 rounded-xl border border-[#DFE3EE] dark:border-[#252A3B] bg-[#F7F8FA] dark:bg-[#0E1016] flex flex-col justify-between"
           >
             <div>
-              <span className="text-[10px] font-mono uppercase tracking-widest text-blue-600 dark:text-blue-400 font-bold block mb-1">
+              <span className="text-[10px] font-heading uppercase tracking-widest text-[#2B4EFF] dark:text-[#5D7BFF] font-bold block mb-1">
                 {step.step}
               </span>
-              <h4 className="font-serif text-base font-bold text-neutral-900 dark:text-white mb-2">
+              <h4 className="font-heading text-base font-bold text-[#161822] dark:text-[#F5F6FA] mb-2">
                 {step.title}
               </h4>
-              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+              <p className="text-xs text-[#5E6270] dark:text-[#9BA1B4] leading-relaxed">
                 {step.description}
               </p>
             </div>
@@ -53,13 +58,13 @@ export default function LearnPathCard({ path }: LearnPathCardProps) {
         ))}
       </div>
 
-      <div className="pt-6 mt-6 border-t border-neutral-100 dark:border-neutral-800/80 flex items-center justify-between">
-        <span className="text-xs font-mono text-neutral-500">
-          Self-paced curriculum • Zero subscription lock-in
+      <div className="pt-6 mt-6 border-t border-[#DFE3EE] dark:border-[#252A3B] flex items-center justify-between">
+        <span className="text-xs font-heading text-[#5E6270] dark:text-[#9BA1B4]">
+          Self-paced curriculum · Zero subscription lock-in
         </span>
         <Link
           href={`/learn#categories`}
-          className="text-xs font-mono uppercase tracking-wider font-bold text-neutral-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 flex items-center gap-1.5 transition-colors"
+          className="text-xs font-heading uppercase tracking-wider font-bold text-[#161822] dark:text-[#F5F6FA] hover:text-[#2B4EFF] dark:hover:text-[#5D7BFF] flex items-center gap-1.5 transition-colors"
         >
           <span>Start This Path</span>
           <span>&rarr;</span>

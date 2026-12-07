@@ -166,112 +166,114 @@ export default async function AIToolPage({ params }: { params: Promise<{ slug: s
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8F7F3] dark:bg-[#141412] text-[#252522] dark:text-[#F2EFE9] transition-colors">
+    <div className="min-h-screen w-full overflow-x-clip flex flex-col bg-[#EAECF5] dark:bg-[#090C12] text-[#172033] dark:text-[#F5F6FA] transition-colors">
       <JsonLd data={[breadcrumbsSchema, articleSchema]} />
       <Navbar />
       <AIHubSubnav />
-      <main className="flex-1">
+      <main className="flex-1 w-full px-3 sm:px-6 lg:px-8 pt-4 pb-8 space-y-8">
         
-        {/* Navigation & Breadcrumb */}
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-6">
-          <Link href="/ai-hub/tools" className="inline-flex items-center gap-2 font-heading text-xs font-semibold text-[#5E5B54] hover:text-[#C87550] dark:text-[#B5B1A8] transition-colors mb-6">
-            <ChevronLeft className="w-4 h-4" /> Back to AI Tools
-          </Link>
-          
-          <nav className="flex flex-wrap items-center font-heading text-xs uppercase tracking-[0.08em] text-[#5E5B54] dark:text-[#B5B1A8] font-medium mb-8">
-            <Link href="/" className="hover:text-[#C87550] transition-colors">
-              Home
+        {/* Rounded Blue-Grey Tool Header */}
+        <section className="w-full max-w-[1600px] mx-auto rounded-[28px] sm:rounded-[34px] border border-[#BDC7D8] dark:border-[#242C40] bg-[#D4DBE6] dark:bg-[#111622] px-6 sm:px-10 lg:px-12 py-10 sm:py-12 shadow-[0_18px_50px_-24px_rgba(22,30,52,0.14)]">
+          <div className="max-w-4xl mx-auto">
+            <Link href="/ai-hub/tools" className="inline-flex items-center gap-2 font-heading text-xs font-semibold text-[#4C566E] hover:text-[#2B4EFF] dark:text-[#9BA6BE] transition-colors mb-6">
+              <ChevronLeft className="w-4 h-4" /> Back to AI Tools
             </Link>
-            <ChevronRight className="w-3.5 h-3.5 mx-2 text-[#77746D]" />
-            <Link href="/ai-hub" className="hover:text-[#C87550] transition-colors">
-              AI Hub
-            </Link>
-            <ChevronRight className="w-3.5 h-3.5 mx-2 text-[#77746D]" />
-            <Link href="/ai-hub/tools" className="hover:text-[#C87550] transition-colors">
-              AI Tools
-            </Link>
-            <ChevronRight className="w-3.5 h-3.5 mx-2 text-[#77746D]" />
-            <span className="text-[#252522] dark:text-[#F2EFE9] truncate font-semibold">{tool.name}</span>
-          </nav>
+            
+            <nav className="flex flex-wrap items-center font-heading text-xs uppercase tracking-[0.08em] text-[#4C566E] dark:text-[#9BA6BE] font-medium mb-8">
+              <Link href="/" className="hover:text-[#2B4EFF] transition-colors">
+                Home
+              </Link>
+              <ChevronRight className="w-3.5 h-3.5 mx-2 text-[#6B768E]" />
+              <Link href="/ai-hub" className="hover:text-[#2B4EFF] transition-colors">
+                AI Hub
+              </Link>
+              <ChevronRight className="w-3.5 h-3.5 mx-2 text-[#6B768E]" />
+              <Link href="/ai-hub/tools" className="hover:text-[#2B4EFF] transition-colors">
+                AI Tools
+              </Link>
+              <ChevronRight className="w-3.5 h-3.5 mx-2 text-[#6B768E]" />
+              <span className="text-[#172033] dark:text-[#F5F6FA] truncate font-semibold">{tool.name}</span>
+            </nav>
 
-          {/* Tool Header */}
-          <div className="mb-12 border-b border-[#E7E3DB] dark:border-[#2B2924] pb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div>
-              <div className="flex items-center gap-3 mb-5">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[3px] font-heading text-xs uppercase tracking-[0.08em] font-semibold border border-[#E7E3DB] dark:border-[#2B2924] text-[#C87550] bg-[#EEEAE2] dark:bg-[#24221E]">
-                  {tool.category}
-                </span>
-                <span className="inline-flex items-center gap-1.5 text-xs font-heading font-medium text-[#5E5B54] dark:text-[#B5B1A8] bg-[#FFFFFF] dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-[#2B2924] px-3 py-1 rounded-[3px]">
-                  <Tag className="w-3 h-3" /> {tool.pricing}
-                </span>
+            {/* Tool Header */}
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+              <div>
+                <div className="flex items-center gap-3 mb-5">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-heading text-xs uppercase tracking-[0.08em] font-semibold border border-white/80 dark:border-[#2E3952] text-[#2B4EFF] dark:text-[#5D7BFF] bg-white/60 dark:bg-[#1D2538]">
+                    {tool.category}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 text-xs font-heading font-medium text-[#4C566E] dark:text-[#9BA6BE] bg-white/60 dark:bg-[#171F30] border border-white/80 dark:border-[#2E3952] px-3 py-1 rounded-full">
+                    <Tag className="w-3 h-3" /> {tool.pricing}
+                  </span>
+                </div>
+                
+                <h1 className="font-heading text-4xl md:text-5xl font-bold tracking-tight text-[#172033] dark:text-[#F5F6FA] mb-4">
+                  {tool.name}
+                </h1>
+                <p className="text-lg sm:text-xl text-[#3F4A61] dark:text-[#A9B3C9] leading-[1.68] max-w-2xl">
+                  {tool.description}
+                </p>
               </div>
               
-              <h1 className="font-heading text-4xl md:text-5xl font-bold tracking-tight text-[#252522] dark:text-[#F2EFE9] mb-4">
-                {tool.name}
-              </h1>
-              <p className="text-lg sm:text-xl text-[#5E5B54] dark:text-[#B5B1A8] leading-[1.68] max-w-2xl">
-                {tool.description}
-              </p>
+              <a 
+                href={tool.website} 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#FFFFFF] dark:bg-[#2B4EFF] text-[#172033] dark:text-white font-heading text-sm font-semibold hover:bg-[#172033] hover:text-white dark:hover:bg-[#5D7BFF] transition-colors shadow-xs"
+              >
+                Visit Website <ExternalLink className="w-4 h-4" />
+              </a>
             </div>
-            
-            <a 
-              href={tool.website} 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[4px] bg-[#252522] dark:bg-[#F2EFE9] text-[#F8F7F3] dark:text-[#141412] font-heading text-sm font-semibold hover:bg-[#C87550] dark:hover:bg-[#C87550] dark:hover:text-white transition-colors"
-            >
-              Visit Website <ExternalLink className="w-4 h-4" />
-            </a>
           </div>
+        </section>
 
-          {/* Tool Content Details */}
-          <article className="pb-16 grid grid-cols-1 md:grid-cols-3 gap-10">
-            <div className="md:col-span-3 space-y-8">
+        {/* Tool Content Details */}
+        <article className="w-full max-w-[1600px] mx-auto rounded-[28px] sm:rounded-[32px] border border-[#C6D0E0] dark:border-[#232A3C] bg-[#F5F7FB] dark:bg-[#131826] px-6 sm:px-10 py-10 sm:py-12 shadow-[0_12px_40px_-24px_rgba(22,30,52,0.12)]">
+          <div className="max-w-4xl mx-auto space-y-8">
               
               <section>
-                <h2 className="font-heading text-2xl font-bold text-[#252522] dark:text-[#F2EFE9] mb-4 flex items-center gap-2">
-                  <CheckCircle2 className="w-5 h-5 text-[#C87550]" />
+                <h2 className="font-heading text-2xl font-bold text-[#161822] dark:text-[#F5F6FA] mb-4 flex items-center gap-2">
+                  <CheckCircle2 className="w-5 h-5 text-[#2B4EFF] dark:text-[#5D7BFF]" />
                   Why it is useful
                 </h2>
-                <div className="p-6 rounded-[4px] bg-[#FFFFFF] dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-[#2B2924] text-base sm:text-lg text-[#252522]/90 dark:text-[#F2EFE9]/90 leading-[1.7]">
+                <div className="p-6 rounded-2xl bg-[#FFFFFF] dark:bg-[#151822] border border-[#DFE3EE] dark:border-[#252A3B] text-base sm:text-lg text-[#161822]/90 dark:text-[#F5F6FA]/90 leading-[1.7]">
                   {tool.whyUseful}
                 </div>
               </section>
 
               <section>
-                <h2 className="font-heading text-2xl font-bold text-[#252522] dark:text-[#F2EFE9] mb-4">
+                <h2 className="font-heading text-2xl font-bold text-[#161822] dark:text-[#F5F6FA] mb-4">
                   Best for
                 </h2>
-                <div className="p-6 rounded-[4px] bg-[#EEEAE2]/70 dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-[#2B2924] text-base sm:text-lg text-[#252522]/90 dark:text-[#F2EFE9]/90 leading-[1.7]">
+                <div className="p-6 rounded-2xl bg-[#ECEFF5]/70 dark:bg-[#151822] border border-[#DFE3EE] dark:border-[#252A3B] text-base sm:text-lg text-[#161822]/90 dark:text-[#F5F6FA]/90 leading-[1.7]">
                   {tool.bestFor}
                 </div>
               </section>
 
               <section>
-                <h2 className="font-heading text-2xl font-bold text-[#252522] dark:text-[#F2EFE9] mb-4">
+                <h2 className="font-heading text-2xl font-bold text-[#161822] dark:text-[#F5F6FA] mb-4">
                   Getting started
                 </h2>
-                <div className="p-6 rounded-[4px] bg-[#FFFFFF] dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-[#2B2924] text-base sm:text-lg text-[#5E5B54] dark:text-[#B5B1A8] leading-[1.7]">
+                <div className="p-6 rounded-2xl bg-[#FFFFFF] dark:bg-[#151822] border border-[#DFE3EE] dark:border-[#252A3B] text-base sm:text-lg text-[#5E6270] dark:text-[#9BA1B4] leading-[1.7]">
                   {tool.gettingStarted}
                 </div>
               </section>
 
             </div>
-          </article>
-        </div>
+        </article>
 
         {/* CTA */}
-        <section className="py-16 bg-[#EEEAE2]/65 dark:bg-[#1B1A17] border-y border-[#E7E3DB] dark:border-[#2B2924]">
-          <div className="max-w-4xl mx-auto px-4 text-center">
-            <span className="font-heading text-xs uppercase tracking-[0.08em] text-[#C87550] font-semibold block mb-2">
+        <section className="w-full max-w-[1600px] mx-auto rounded-[28px] sm:rounded-[32px] border border-[#C6D0E0] dark:border-[#232A3C] bg-[#D9E0EB] dark:bg-[#101521] py-12 px-6 text-center shadow-[0_12px_40px_-24px_rgba(22,30,52,0.12)]">
+          <div className="max-w-4xl mx-auto">
+            <span className="font-heading text-xs uppercase tracking-[0.08em] text-[#2B4EFF] dark:text-[#5D7BFF] font-semibold block mb-2">
               Workflow Mastery
             </span>
-            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#252522] dark:text-[#F2EFE9] mb-6">
+            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#172033] dark:text-[#F5F6FA] mb-6">
               Want to Master AI Prompting?
             </h2>
             <Link
               href="/ai-hub/guides/prompt-engineering"
-              className="inline-flex px-6 py-3 rounded-[4px] bg-[#252522] dark:bg-[#F2EFE9] text-[#F8F7F3] dark:text-[#141412] font-heading text-sm font-semibold hover:bg-[#C87550] dark:hover:bg-[#C87550] dark:hover:text-white transition-colors"
+              className="inline-flex px-6 py-3 rounded-full bg-[#172033] dark:bg-[#F5F6FA] text-white dark:text-[#172033] font-heading text-sm font-semibold hover:bg-[#2B4EFF] dark:hover:bg-[#2B4EFF] dark:hover:text-white transition-colors"
             >
               Read Prompting Guide &rarr;
             </Link>

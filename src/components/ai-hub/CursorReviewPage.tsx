@@ -9,7 +9,7 @@ import {
 
 export default function CursorReviewPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8F7F3] dark:bg-[#141412]">
+    <div className="min-h-screen w-full overflow-x-clip flex flex-col bg-[#EAECF5] dark:bg-[#090C12] text-[#172033] dark:text-[#F5F6FA] transition-colors">
       <Navbar />
       
       <script
@@ -24,7 +24,8 @@ export default function CursorReviewPage() {
         }}
       />
 
-      <main className="flex-1">
+      <main className="flex-1 w-full px-3 sm:px-6 lg:px-8 pt-4 pb-8">
+        <div className="w-full max-w-[1600px] mx-auto rounded-[28px] sm:rounded-[34px] border border-[#C6D0E0] dark:border-[#232A3C] bg-[#F5F7FB] dark:bg-[#131826] px-4 sm:px-8 py-6 sm:py-10 shadow-[0_12px_40px_-24px_rgba(22,30,52,0.12)]">
         {/* Navigation & Breadcrumb */}
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6">
           <Link href="/ai-hub/tools" className="inline-flex items-center gap-2 text-sm font-medium text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors mb-8">
@@ -32,11 +33,11 @@ export default function CursorReviewPage() {
           </Link>
           
           <nav className="flex flex-wrap items-center text-sm text-zinc-500 dark:text-zinc-400 font-medium mb-8">
-            <Link href="/ai-hub" className="hover:text-[#C87550] dark:hover:text-indigo-400 transition-colors">
+            <Link href="/ai-hub" className="hover:text-[#2B4EFF] dark:hover:text-indigo-400 transition-colors">
               AI Hub
             </Link>
             <ChevronRight className="w-4 h-4 mx-2 text-zinc-400" />
-            <Link href="/ai-hub/tools" className="hover:text-[#C87550] dark:hover:text-indigo-400 transition-colors">
+            <Link href="/ai-hub/tools" className="hover:text-[#2B4EFF] dark:hover:text-indigo-400 transition-colors">
               Tools
             </Link>
             <ChevronRight className="w-4 h-4 mx-2 text-zinc-400" />
@@ -44,11 +45,11 @@ export default function CursorReviewPage() {
           </nav>
 
           {/* HERO SECTION */}
-          <div className="mb-12 border-b border-[#E7E3DB] dark:border-white/10 pb-10">
+          <div className="mb-12 border-b border-[#DFE3EE] dark:border-white/10 pb-10">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
               <div className="flex-1">
                 <div className="flex items-center gap-3 mb-6 flex-wrap">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border border-[#E7E3DB] dark:border-indigo-500/20 text-indigo-700 dark:text-indigo-300 bg-[#EEEAE2] dark:bg-[#EEEAE2]0/10">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border border-[#DFE3EE] dark:border-indigo-500/20 text-indigo-700 dark:text-indigo-300 bg-[#ECEFF5] dark:bg-[#ECEFF5]0/10">
                     AI Coding / Developer Tools
                   </span>
                 </div>
@@ -83,13 +84,13 @@ export default function CursorReviewPage() {
                     href="https://cursor.com" 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[4px] bg-[#252522] dark:bg-[#F2EFE9] hover:bg-[#C87550] dark:hover:bg-[#C87550] text-[#F8F7F3] dark:text-[#141412] dark:hover:text-white font-heading font-semibold text-sm transition-colors"
+                    className="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-[#161822] dark:bg-[#F5F6FA] hover:bg-[#2B4EFF] dark:hover:bg-[#2B4EFF] text-white dark:text-[#161822] dark:hover:text-white font-heading font-semibold text-sm transition-colors"
                   >
                     Visit Cursor <ExternalLink className="w-5 h-5" />
                   </a>
                   <Link 
                     href="/ai-hub/tools" 
-                    className="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-700 hover:bg-[#F8F7F3] dark:hover:bg-zinc-800 text-zinc-900 dark:text-white font-bold transition-all text-lg"
+                    className="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-white dark:bg-[#151822] border border-[#DFE3EE] dark:border-zinc-700 hover:bg-[#F7F8FA] dark:hover:bg-zinc-800 text-zinc-900 dark:text-white font-bold transition-all text-lg"
                   >
                     Back to AI Tools
                   </Link>
@@ -116,7 +117,7 @@ export default function CursorReviewPage() {
                   </p>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm font-mono mt-6">
-                  <div className="bg-zinc-100 dark:bg-zinc-800/50 p-5 rounded-[4px] border border-[#E7E3DB] dark:border-zinc-700">
+                  <div className="bg-zinc-100 dark:bg-zinc-800/50 p-5 rounded-2xl border border-[#DFE3EE] dark:border-zinc-700">
                     <h4 className="font-bold text-zinc-900 dark:text-white mb-3 flex items-center gap-2"><Layout className="w-4 h-4"/> Traditional Coding</h4>
                     <div className="flex flex-col gap-1 text-zinc-600 dark:text-zinc-400">
                       <span>Think</span><span className="text-zinc-400">&darr;</span>
@@ -126,14 +127,14 @@ export default function CursorReviewPage() {
                       <span className="text-zinc-900 dark:text-white font-bold">Repeat</span>
                     </div>
                   </div>
-                  <div className="bg-[#EEEAE2] dark:bg-indigo-900/10 p-5 rounded-[4px] border border-[#E7E3DB] dark:border-indigo-800/50">
-                    <h4 className="font-bold text-indigo-900 dark:text-[#D88A66] mb-3 flex items-center gap-2"><Sparkles className="w-4 h-4"/> AI-Assisted Coding</h4>
+                  <div className="bg-[#ECEFF5] dark:bg-indigo-900/10 p-5 rounded-2xl border border-[#DFE3EE] dark:border-indigo-800/50">
+                    <h4 className="font-bold text-indigo-900 dark:text-[#5D7BFF] mb-3 flex items-center gap-2"><Sparkles className="w-4 h-4"/> AI-Assisted Coding</h4>
                     <div className="flex flex-col gap-1 text-indigo-800 dark:text-indigo-300">
-                      <span>Describe task</span><span className="text-[#C87550]/50">&darr;</span>
-                      <span>AI understands context</span><span className="text-[#C87550]/50">&darr;</span>
-                      <span>AI edits code</span><span className="text-[#C87550]/50">&darr;</span>
-                      <span>Run / test</span><span className="text-[#C87550]/50">&darr;</span>
-                      <span>Review</span><span className="text-[#C87550]/50">&darr;</span>
+                      <span>Describe task</span><span className="text-[#2B4EFF]/50">&darr;</span>
+                      <span>AI understands context</span><span className="text-[#2B4EFF]/50">&darr;</span>
+                      <span>AI edits code</span><span className="text-[#2B4EFF]/50">&darr;</span>
+                      <span>Run / test</span><span className="text-[#2B4EFF]/50">&darr;</span>
+                      <span>Review</span><span className="text-[#2B4EFF]/50">&darr;</span>
                       <span className="text-indigo-900 dark:text-indigo-200 font-bold">Iterate</span>
                     </div>
                   </div>
@@ -141,7 +142,7 @@ export default function CursorReviewPage() {
               </section>
 
               {/* WHY CURSOR IS DIFFERENT */}
-              <section className="bg-[#FFFFFF] dark:bg-[#1B1A17] p-8 rounded-[4px] border border-[#E7E3DB] dark:border-[#2B2924]">
+              <section className="bg-[#FFFFFF] dark:bg-[#151822] p-8 rounded-2xl border border-[#DFE3EE] dark:border-[#252A3B]">
                 <h2 className="text-2xl font-bold text-zinc-900 dark:text-white mb-6">Why Cursor is Different</h2>
                 <p className="text-zinc-700 dark:text-zinc-300 mb-6">
                   Cursor is designed around AI actively <em>participating</em> in the development workflow, rather than simply autocompleting the next line of code or forcing you to copy-paste from a browser window.
@@ -161,18 +162,18 @@ export default function CursorReviewPage() {
               {/* HOW CURSOR WORKS */}
               <section>
                 <h2 className="text-3xl font-bold text-zinc-900 dark:text-white mb-6">How Cursor Works</h2>
-                <div className="bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-800 p-6 rounded-[4px] shadow-sm mb-6">
+                <div className="bg-white dark:bg-[#151822] border border-[#DFE3EE] dark:border-zinc-800 p-6 rounded-2xl shadow-sm mb-6">
                   <p className="text-zinc-700 dark:text-zinc-300 mb-6">
                     Cursor&apos;s Agent can inspect the codebase, make changes, run commands, and help verify the result. 
                   </p>
-                  <div className="flex flex-wrap items-center gap-2 text-xs font-mono font-bold text-zinc-600 dark:text-zinc-400 bg-[#F8F7F3] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#E7E3DB] dark:border-zinc-700">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-mono font-bold text-zinc-600 dark:text-zinc-400 bg-[#F7F8FA] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#DFE3EE] dark:border-zinc-700">
                     <span>Understand</span> &rarr;
                     <span>Plan</span> &rarr;
                     <span>Edit</span> &rarr;
                     <span>Run</span> &rarr;
                     <span>Test</span> &rarr;
                     <span>Review</span> &rarr;
-                    <span className="text-[#C87550] dark:text-[#D88A66]">Iterate</span>
+                    <span className="text-[#2B4EFF] dark:text-[#5D7BFF]">Iterate</span>
                   </div>
                   <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-4 italic border-l-2 border-amber-500 pl-3">
                     Important: Do not imply that every task is automatically correct. The AI handles the heavy lifting, but human review is still absolutely vital.
@@ -189,7 +190,7 @@ export default function CursorReviewPage() {
                   Agent mode is what makes Cursor feel like a pair programmer rather than just an autocomplete tool. 
                 </p>
                 
-                <div className="bg-zinc-900 text-white p-6 rounded-[4px] shadow-xl border border-zinc-800 mb-6">
+                <div className="bg-zinc-900 text-white p-6 rounded-2xl shadow-xl border border-zinc-800 mb-6">
                   <h3 className="font-bold mb-4 text-indigo-300">Cursor Agent can:</h3>
                   <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-zinc-300 list-disc pl-4 mb-6">
                     <li>Search the entire codebase</li>
@@ -225,36 +226,36 @@ export default function CursorReviewPage() {
               {/* AGENTIC CODING */}
               <section className="space-y-6">
                 <h2 className="text-3xl font-bold text-zinc-900 dark:text-white mb-2">Agentic Coding</h2>
-                <p className="text-xl text-[#C87550] dark:text-[#D88A66] font-medium">
+                <p className="text-xl text-[#2B4EFF] dark:text-[#5D7BFF] font-medium">
                   &quot;Agentic coding means directing an AI agent to perform software-development tasks rather than manually writing every line yourself.&quot;
                 </p>
                 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
-                  <div className="bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-800 p-5 rounded-[4px]">
+                  <div className="bg-white dark:bg-[#151822] border border-[#DFE3EE] dark:border-zinc-800 p-5 rounded-2xl">
                     <h4 className="font-bold text-zinc-900 dark:text-white mb-2 text-sm uppercase tracking-wider">1. You Provide</h4>
                     <p className="text-sm text-zinc-600 dark:text-zinc-400 font-mono">Goal + Context + Constraints</p>
                   </div>
-                  <div className="bg-[#EEEAE2] dark:bg-indigo-900/10 border border-[#E7E3DB] dark:border-indigo-800/30 p-5 rounded-[4px]">
+                  <div className="bg-[#ECEFF5] dark:bg-indigo-900/10 border border-[#DFE3EE] dark:border-indigo-800/30 p-5 rounded-2xl">
                     <h4 className="font-bold text-indigo-900 dark:text-indigo-300 mb-2 text-sm uppercase tracking-wider">2. Agent Executes</h4>
-                    <p className="text-sm text-indigo-700 dark:text-[#D88A66] font-mono">Plans + Searches + Edits + Runs + Verifies</p>
+                    <p className="text-sm text-indigo-700 dark:text-[#5D7BFF] font-mono">Plans + Searches + Edits + Runs + Verifies</p>
                   </div>
-                  <div className="bg-emerald-50 dark:bg-emerald-900/10 border border-emerald-200 dark:border-emerald-800/30 p-5 rounded-[4px]">
+                  <div className="bg-emerald-50 dark:bg-emerald-900/10 border border-emerald-200 dark:border-emerald-800/30 p-5 rounded-2xl">
                     <h4 className="font-bold text-emerald-900 dark:text-emerald-300 mb-2 text-sm uppercase tracking-wider">3. Developer Finalizes</h4>
                     <p className="text-sm text-emerald-700 dark:text-emerald-400 font-mono">Reviews + Tests + Approves</p>
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-bold text-zinc-500 bg-zinc-100 dark:bg-zinc-800 p-6 rounded-[4px] mt-4">
-                  <span className="bg-white dark:bg-[#1B1A17] px-3 py-1.5 rounded-lg shadow-sm">Goal</span> &rarr;
+                <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-bold text-zinc-500 bg-zinc-100 dark:bg-zinc-800 p-6 rounded-2xl mt-4">
+                  <span className="bg-white dark:bg-[#151822] px-3 py-1.5 rounded-lg shadow-sm">Goal</span> &rarr;
                   <span className="bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300 px-3 py-1.5 rounded-lg shadow-sm">AI Agent</span> &rarr;
-                  <span className="bg-white dark:bg-[#1B1A17] px-3 py-1.5 rounded-lg shadow-sm">Tools</span> &rarr;
-                  <span className="bg-white dark:bg-[#1B1A17] px-3 py-1.5 rounded-lg shadow-sm">Code Changes</span> &rarr;
-                  <span className="bg-white dark:bg-[#1B1A17] px-3 py-1.5 rounded-lg shadow-sm">Verification</span> &rarr;
+                  <span className="bg-white dark:bg-[#151822] px-3 py-1.5 rounded-lg shadow-sm">Tools</span> &rarr;
+                  <span className="bg-white dark:bg-[#151822] px-3 py-1.5 rounded-lg shadow-sm">Code Changes</span> &rarr;
+                  <span className="bg-white dark:bg-[#151822] px-3 py-1.5 rounded-lg shadow-sm">Verification</span> &rarr;
                   <span className="bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300 px-3 py-1.5 rounded-lg shadow-sm">Developer Review</span>
                 </div>
 
                 <p className="text-sm mt-4">
-                  <Link href="/ai-hub/basics/what-are-ai-agents" className="text-[#C87550] dark:text-[#D88A66] hover:underline font-medium inline-flex items-center gap-1">
+                  <Link href="/ai-hub/basics/what-are-ai-agents" className="text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline font-medium inline-flex items-center gap-1">
                     Learn more about AI Agents <ChevronRight className="w-4 h-4" />
                   </Link>
                 </p>
@@ -304,7 +305,7 @@ export default function CursorReviewPage() {
                   <p className="text-zinc-700 dark:text-zinc-300 mb-4">
                     Cursor excels at improving existing code. You can ask it to remove duplication, break down massive components, improve typings, or simplify logic.
                   </p>
-                  <div className="bg-zinc-100 dark:bg-zinc-800 p-3 rounded-lg text-sm font-mono text-zinc-700 dark:text-zinc-300 mb-3 border border-[#E7E3DB] dark:border-zinc-700">
+                  <div className="bg-zinc-100 dark:bg-zinc-800 p-3 rounded-lg text-sm font-mono text-zinc-700 dark:text-zinc-300 mb-3 border border-[#DFE3EE] dark:border-zinc-700">
                     &quot;Refactor this component without changing its current behavior or UI.&quot;
                   </div>
                   <div className="flex gap-2 text-xs font-bold text-teal-600 dark:text-teal-400 uppercase tracking-wider">
@@ -331,7 +332,7 @@ export default function CursorReviewPage() {
               <section>
                 <h2 className="text-3xl font-bold text-zinc-900 dark:text-white mb-6">Plan / Ask / Debug Modes</h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                  <div className="bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-800 p-5 rounded-[4px]">
+                  <div className="bg-white dark:bg-[#151822] border border-[#DFE3EE] dark:border-zinc-800 p-5 rounded-2xl">
                     <h4 className="font-bold text-zinc-900 dark:text-white mb-3 flex items-center gap-2"><MessageSquare className="w-4 h-4 text-blue-500"/> ASK</h4>
                     <p className="text-xs font-bold text-zinc-500 uppercase mb-2">Best for:</p>
                     <ul className="text-sm text-zinc-700 dark:text-zinc-300 space-y-1">
@@ -340,7 +341,7 @@ export default function CursorReviewPage() {
                       <li>Exploration</li>
                     </ul>
                   </div>
-                  <div className="bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-800 p-5 rounded-[4px]">
+                  <div className="bg-white dark:bg-[#151822] border border-[#DFE3EE] dark:border-zinc-800 p-5 rounded-2xl">
                     <h4 className="font-bold text-zinc-900 dark:text-white mb-3 flex items-center gap-2"><Compass className="w-4 h-4 text-teal-500"/> PLAN</h4>
                     <p className="text-xs font-bold text-zinc-500 uppercase mb-2">Best for:</p>
                     <ul className="text-sm text-zinc-700 dark:text-zinc-300 space-y-1">
@@ -349,7 +350,7 @@ export default function CursorReviewPage() {
                       <li>Before implementation</li>
                     </ul>
                   </div>
-                  <div className="bg-[#EEEAE2] dark:bg-indigo-900/10 border border-[#E7E3DB] dark:border-indigo-800/30 p-5 rounded-[4px]">
+                  <div className="bg-[#ECEFF5] dark:bg-indigo-900/10 border border-[#DFE3EE] dark:border-indigo-800/30 p-5 rounded-2xl">
                     <h4 className="font-bold text-indigo-900 dark:text-indigo-300 mb-3 flex items-center gap-2"><Sparkles className="w-4 h-4 text-indigo-500"/> AGENT</h4>
                     <p className="text-xs font-bold text-indigo-400 uppercase mb-2">Best for:</p>
                     <ul className="text-sm text-indigo-800 dark:text-indigo-200 space-y-1">
@@ -358,7 +359,7 @@ export default function CursorReviewPage() {
                       <li>Multi-file changes</li>
                     </ul>
                   </div>
-                  <div className="bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-800 p-5 rounded-[4px]">
+                  <div className="bg-white dark:bg-[#151822] border border-[#DFE3EE] dark:border-zinc-800 p-5 rounded-2xl">
                     <h4 className="font-bold text-zinc-900 dark:text-white mb-3 flex items-center gap-2"><Bug className="w-4 h-4 text-red-500"/> DEBUG</h4>
                     <p className="text-xs font-bold text-zinc-500 uppercase mb-2">Best for:</p>
                     <ul className="text-sm text-zinc-700 dark:text-zinc-300 space-y-1">
@@ -371,7 +372,7 @@ export default function CursorReviewPage() {
               </section>
 
               {/* CLOUD AGENTS & MULTI-AGENT */}
-              <section className="bg-zinc-900 text-white p-8 rounded-[4px] shadow-2xl border border-zinc-800">
+              <section className="bg-zinc-900 text-white p-8 rounded-2xl shadow-2xl border border-zinc-800">
                 <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
                   <Cloud className="w-6 h-6 text-cyan-400" /> Cloud Agents
                 </h2>
@@ -406,10 +407,10 @@ export default function CursorReviewPage() {
                   <p className="text-zinc-700 dark:text-zinc-300 mb-4 text-sm">
                     Beginners should <strong>not</strong> start by asking, <em>&quot;Build me a complete startup.&quot;</em> Instead, use it to accelerate learning. Ask it to explain unfamiliar files, build one component at a time, or debug specific assignments.
                   </p>
-                  <div className="flex flex-wrap items-center gap-2 text-xs font-mono bg-zinc-100 dark:bg-zinc-800/50 p-3 rounded-lg border border-[#E7E3DB] dark:border-zinc-700 text-zinc-600 dark:text-zinc-400 mb-3">
-                    <span>Learn basics</span> &rarr; <span>Build small project</span> &rarr; <span>Use Cursor</span> &rarr; <span>Read generated code</span> &rarr; <span>Test</span> &rarr; <span className="text-[#C87550] dark:text-[#D88A66] font-bold">Improve</span>
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-mono bg-zinc-100 dark:bg-zinc-800/50 p-3 rounded-lg border border-[#DFE3EE] dark:border-zinc-700 text-zinc-600 dark:text-zinc-400 mb-3">
+                    <span>Learn basics</span> &rarr; <span>Build small project</span> &rarr; <span>Use Cursor</span> &rarr; <span>Read generated code</span> &rarr; <span>Test</span> &rarr; <span className="text-[#2B4EFF] dark:text-[#5D7BFF] font-bold">Improve</span>
                   </div>
-                  <p className="text-sm font-mono bg-[#EEEAE2] dark:bg-indigo-900/10 p-3 rounded-xl border border-[#E7E3DB] dark:border-indigo-800/30 text-indigo-800 dark:text-indigo-300">
+                  <p className="text-sm font-mono bg-[#ECEFF5] dark:bg-indigo-900/10 p-3 rounded-xl border border-[#DFE3EE] dark:border-indigo-800/30 text-indigo-800 dark:text-indigo-300">
                     &quot;Explain this React component line by line, then suggest one small improvement.&quot;
                   </p>
                 </div>
@@ -444,9 +445,9 @@ export default function CursorReviewPage() {
                     { task: "Write tests", prompt: "Write unit tests for the authentication utility functions.", why: "Generates boilerplate mocks easily." },
                     { task: "Improve accessibility", prompt: "Update this form to ensure it meets ARIA standards.", why: "Applies standard best practices quickly." }
                   ].map((uc, i) => (
-                    <div key={i} className="bg-white dark:bg-[#1B1A17] p-5 rounded-xl border border-[#E7E3DB] dark:border-zinc-800 shadow-sm flex flex-col h-full hover:border-indigo-500/50 transition-colors">
+                    <div key={i} className="bg-white dark:bg-[#151822] p-5 rounded-xl border border-[#DFE3EE] dark:border-zinc-800 shadow-sm flex flex-col h-full hover:border-indigo-500/50 transition-colors">
                       <h4 className="font-bold text-zinc-900 dark:text-white mb-2 text-sm">{uc.task}</h4>
-                      <p className="text-xs font-mono text-indigo-700 dark:text-[#D88A66] bg-[#EEEAE2] dark:bg-indigo-900/10 p-2 rounded mb-3 flex-grow border border-[#E7E3DB] dark:border-indigo-800/30">
+                      <p className="text-xs font-mono text-indigo-700 dark:text-[#5D7BFF] bg-[#ECEFF5] dark:bg-indigo-900/10 p-2 rounded mb-3 flex-grow border border-[#DFE3EE] dark:border-indigo-800/30">
                         &quot;{uc.prompt}&quot;
                       </p>
                       <p className="text-xs text-zinc-600 dark:text-zinc-400 font-medium"><strong>Why it helps:</strong> {uc.why}</p>
@@ -464,7 +465,7 @@ export default function CursorReviewPage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-6">
                   <div>
                     <h3 className="text-lg font-bold text-zinc-900 dark:text-white mb-3">The Formula</h3>
-                    <div className="flex flex-col gap-2 font-mono text-sm text-zinc-700 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800/50 p-4 rounded-xl border border-[#E7E3DB] dark:border-zinc-700">
+                    <div className="flex flex-col gap-2 font-mono text-sm text-zinc-700 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800/50 p-4 rounded-xl border border-[#DFE3EE] dark:border-zinc-700">
                       <span className="font-bold">Goal</span>
                       <span className="text-zinc-400">+</span>
                       <span className="font-bold">Context</span>
@@ -485,44 +486,44 @@ export default function CursorReviewPage() {
                 </div>
                 <p className="text-sm text-zinc-600 dark:text-zinc-400">
                   Constraints prevent the AI from importing unnecessary libraries or rewriting functioning code. 
-                  <Link href="/ai-hub/basics/what-is-prompt-engineering" className="text-[#C87550] dark:text-[#D88A66] hover:underline ml-1">Learn more about Prompt Engineering.</Link>
+                  <Link href="/ai-hub/basics/what-is-prompt-engineering" className="text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline ml-1">Learn more about Prompt Engineering.</Link>
                 </p>
               </section>
 
               {/* EXAMPLE WORKFLOW */}
-              <section className="bg-[#F8F7F3] dark:bg-[#1B1A17] p-8 rounded-[4px] border border-[#E7E3DB] dark:border-zinc-800">
+              <section className="bg-[#F7F8FA] dark:bg-[#151822] p-8 rounded-2xl border border-[#DFE3EE] dark:border-zinc-800">
                 <h2 className="text-2xl font-bold text-zinc-900 dark:text-white mb-6">Example Workflow</h2>
-                <div className="mb-6 bg-white dark:bg-zinc-800 p-4 rounded-xl border border-[#E7E3DB] dark:border-zinc-700 inline-block">
+                <div className="mb-6 bg-white dark:bg-zinc-800 p-4 rounded-xl border border-[#DFE3EE] dark:border-zinc-700 inline-block">
                   <span className="text-xs font-bold text-indigo-500 uppercase block mb-1">The Task</span>
                   <span className="font-mono text-sm text-zinc-900 dark:text-white">&quot;Add a contact form to my portfolio.&quot;</span>
                 </div>
-                <ol className="space-y-4 text-sm text-zinc-700 dark:text-zinc-300 relative border-l-2 border-[#E7E3DB] dark:border-indigo-800 ml-3 pl-6">
+                <ol className="space-y-4 text-sm text-zinc-700 dark:text-zinc-300 relative border-l-2 border-[#DFE3EE] dark:border-indigo-800 ml-3 pl-6">
                   <li className="relative">
-                    <span className="absolute -left-[33px] top-0.5 bg-indigo-100 dark:bg-indigo-900 text-[#C87550] dark:text-[#D88A66] font-bold w-6 h-6 rounded-full flex items-center justify-center text-xs border border-indigo-300 dark:border-indigo-700">1</span>
+                    <span className="absolute -left-[33px] top-0.5 bg-indigo-100 dark:bg-indigo-900 text-[#2B4EFF] dark:text-[#5D7BFF] font-bold w-6 h-6 rounded-full flex items-center justify-center text-xs border border-indigo-300 dark:border-indigo-700">1</span>
                     <strong>Ask Cursor to inspect the project.</strong> Identify existing UI components.
                   </li>
                   <li className="relative">
-                    <span className="absolute -left-[33px] top-0.5 bg-indigo-100 dark:bg-indigo-900 text-[#C87550] dark:text-[#D88A66] font-bold w-6 h-6 rounded-full flex items-center justify-center text-xs border border-indigo-300 dark:border-indigo-700">2</span>
+                    <span className="absolute -left-[33px] top-0.5 bg-indigo-100 dark:bg-indigo-900 text-[#2B4EFF] dark:text-[#5D7BFF] font-bold w-6 h-6 rounded-full flex items-center justify-center text-xs border border-indigo-300 dark:border-indigo-700">2</span>
                     <strong>Ask it to create a plan.</strong> How will it handle state and API routes?
                   </li>
                   <li className="relative">
-                    <span className="absolute -left-[33px] top-0.5 bg-indigo-100 dark:bg-indigo-900 text-[#C87550] dark:text-[#D88A66] font-bold w-6 h-6 rounded-full flex items-center justify-center text-xs border border-indigo-300 dark:border-indigo-700">3</span>
+                    <span className="absolute -left-[33px] top-0.5 bg-indigo-100 dark:bg-indigo-900 text-[#2B4EFF] dark:text-[#5D7BFF] font-bold w-6 h-6 rounded-full flex items-center justify-center text-xs border border-indigo-300 dark:border-indigo-700">3</span>
                     <strong>Review the plan.</strong> Make manual adjustments if necessary.
                   </li>
                   <li className="relative">
-                    <span className="absolute -left-[33px] top-0.5 bg-indigo-100 dark:bg-indigo-900 text-[#C87550] dark:text-[#D88A66] font-bold w-6 h-6 rounded-full flex items-center justify-center text-xs border border-indigo-300 dark:border-indigo-700">4</span>
+                    <span className="absolute -left-[33px] top-0.5 bg-indigo-100 dark:bg-indigo-900 text-[#2B4EFF] dark:text-[#5D7BFF] font-bold w-6 h-6 rounded-full flex items-center justify-center text-xs border border-indigo-300 dark:border-indigo-700">4</span>
                     <strong>Let Agent implement the feature.</strong> It writes the frontend component and backend route.
                   </li>
                   <li className="relative">
-                    <span className="absolute -left-[33px] top-0.5 bg-indigo-100 dark:bg-indigo-900 text-[#C87550] dark:text-[#D88A66] font-bold w-6 h-6 rounded-full flex items-center justify-center text-xs border border-indigo-300 dark:border-indigo-700">5</span>
+                    <span className="absolute -left-[33px] top-0.5 bg-indigo-100 dark:bg-indigo-900 text-[#2B4EFF] dark:text-[#5D7BFF] font-bold w-6 h-6 rounded-full flex items-center justify-center text-xs border border-indigo-300 dark:border-indigo-700">5</span>
                     <strong>Run the project.</strong> Test the form manually in the browser.
                   </li>
                   <li className="relative">
-                    <span className="absolute -left-[33px] top-0.5 bg-indigo-100 dark:bg-indigo-900 text-[#C87550] dark:text-[#D88A66] font-bold w-6 h-6 rounded-full flex items-center justify-center text-xs border border-indigo-300 dark:border-indigo-700">6</span>
+                    <span className="absolute -left-[33px] top-0.5 bg-indigo-100 dark:bg-indigo-900 text-[#2B4EFF] dark:text-[#5D7BFF] font-bold w-6 h-6 rounded-full flex items-center justify-center text-xs border border-indigo-300 dark:border-indigo-700">6</span>
                     <strong>Ask Cursor to fix errors.</strong> Paste any server logs into the chat.
                   </li>
                   <li className="relative">
-                    <span className="absolute -left-[33px] top-0.5 bg-indigo-100 dark:bg-indigo-900 text-[#C87550] dark:text-[#D88A66] font-bold w-6 h-6 rounded-full flex items-center justify-center text-xs border border-indigo-300 dark:border-indigo-700">7</span>
+                    <span className="absolute -left-[33px] top-0.5 bg-indigo-100 dark:bg-indigo-900 text-[#2B4EFF] dark:text-[#5D7BFF] font-bold w-6 h-6 rounded-full flex items-center justify-center text-xs border border-indigo-300 dark:border-indigo-700">7</span>
                     <strong>Review the final diff.</strong> Accept the changes and commit.
                   </li>
                 </ol>
@@ -539,26 +540,26 @@ export default function CursorReviewPage() {
                     <table className="w-full text-left border-collapse text-sm">
                       <thead>
                         <tr className="bg-zinc-100 dark:bg-zinc-800">
-                          <th className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Feature</th>
-                          <th className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Cursor</th>
-                          <th className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">GitHub Copilot</th>
+                          <th className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Feature</th>
+                          <th className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Cursor</th>
+                          <th className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">GitHub Copilot</th>
                         </tr>
                       </thead>
                       <tbody>
                         <tr>
-                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">Core Philosophy</td>
-                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">AI-first environment; AI acts as an autonomous agent.</td>
-                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">AI assistant plugged into your existing IDE (VS Code/Visual Studio).</td>
+                          <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-medium">Core Philosophy</td>
+                          <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">AI-first environment; AI acts as an autonomous agent.</td>
+                          <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">AI assistant plugged into your existing IDE (VS Code/Visual Studio).</td>
                         </tr>
                         <tr>
-                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">Codebase Context</td>
-                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Deep integration and file searching natively built-in.</td>
-                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Strong enterprise GitHub integration, improving workspace context.</td>
+                          <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-medium">Codebase Context</td>
+                          <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Deep integration and file searching natively built-in.</td>
+                          <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Strong enterprise GitHub integration, improving workspace context.</td>
                         </tr>
                         <tr>
-                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">Multi-file Edits</td>
-                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Can autonomously edit multiple files at once.</td>
-                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Historically focused on single-file suggestions, though evolving rapidly.</td>
+                          <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-medium">Multi-file Edits</td>
+                          <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Can autonomously edit multiple files at once.</td>
+                          <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Historically focused on single-file suggestions, though evolving rapidly.</td>
                         </tr>
                       </tbody>
                     </table>
@@ -572,21 +573,21 @@ export default function CursorReviewPage() {
                     <table className="w-full text-left border-collapse text-sm">
                       <thead>
                         <tr className="bg-zinc-100 dark:bg-zinc-800">
-                          <th className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Focus</th>
-                          <th className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Cursor</th>
-                          <th className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Claude Code</th>
+                          <th className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Focus</th>
+                          <th className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Cursor</th>
+                          <th className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Claude Code</th>
                         </tr>
                       </thead>
                       <tbody>
                         <tr>
-                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">Environment</td>
-                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Full Visual Studio Code fork (GUI).</td>
-                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Command-line interface (CLI) terminal tool.</td>
+                          <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-medium">Environment</td>
+                          <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Full Visual Studio Code fork (GUI).</td>
+                          <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Command-line interface (CLI) terminal tool.</td>
                         </tr>
                         <tr>
-                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">Beginner Friendliness</td>
-                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Very high. Visual diffs and chat UI.</td>
-                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Requires comfort with terminal workflows.</td>
+                          <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-medium">Beginner Friendliness</td>
+                          <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Very high. Visual diffs and chat UI.</td>
+                          <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Requires comfort with terminal workflows.</td>
                         </tr>
                       </tbody>
                     </table>
@@ -597,7 +598,7 @@ export default function CursorReviewPage() {
                 <div>
                   <h2 className="text-3xl font-bold text-zinc-900 dark:text-white mb-4">Cursor vs ChatGPT</h2>
                   <p className="text-zinc-700 dark:text-zinc-300 mb-2">
-                    <Link href="/ai-hub/tools/chatgpt" className="text-[#C87550] dark:text-[#D88A66] hover:underline font-bold">ChatGPT</Link> is excellent for explaining concepts, planning architecture, and discussing code logic in a vacuum.
+                    <Link href="/ai-hub/tools/chatgpt" className="text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline font-bold">ChatGPT</Link> is excellent for explaining concepts, planning architecture, and discussing code logic in a vacuum.
                   </p>
                   <p className="text-zinc-700 dark:text-zinc-300 mb-2">
                     <strong>Cursor</strong> is designed to work directly inside your development environment, reading your actual files and executing the plan directly. Together, they complement each other perfectly.
@@ -606,15 +607,15 @@ export default function CursorReviewPage() {
               </section>
 
               {/* DESIGN THE THOUGHT WORKFLOW */}
-              <section className="bg-[#EEEAE2]/65 dark:bg-[#1B1A17] p-6 rounded-[4px] border border-[#E7E3DB] dark:border-[#2B2924]">
+              <section className="bg-[#ECEFF5]/65 dark:bg-[#151822] p-6 rounded-2xl border border-[#DFE3EE] dark:border-[#252A3B]">
                 <h3 className="font-bold text-indigo-900 dark:text-indigo-300 mb-2">From Learning AI to Building With AI</h3>
-                <p className="text-sm text-indigo-800 dark:text-[#D88A66] mb-4">
-                  Design The Thought AI Hub is designed to help beginners learn core concepts like <Link href="/ai-hub/basics/what-are-ai-agents" className="underline hover:text-[#C87550]">Agents</Link> and <Link href="/ai-hub/basics/what-are-large-language-models" className="underline hover:text-[#C87550]">LLMs</Link>. Cursor is the perfect example of taking those concepts out of the browser and putting them directly into a practical software development workflow.
+                <p className="text-sm text-indigo-800 dark:text-[#5D7BFF] mb-4">
+                  Design The Thought AI Hub is designed to help beginners learn core concepts like <Link href="/ai-hub/basics/what-are-ai-agents" className="underline hover:text-[#2B4EFF]">Agents</Link> and <Link href="/ai-hub/basics/what-are-large-language-models" className="underline hover:text-[#2B4EFF]">LLMs</Link>. Cursor is the perfect example of taking those concepts out of the browser and putting them directly into a practical software development workflow.
                 </p>
               </section>
 
               {/* LIMITATIONS & RESPONSIBLE AI */}
-              <section className="bg-zinc-100 dark:bg-zinc-800/50 p-6 rounded-[4px] border border-[#E7E3DB] dark:border-zinc-700 space-y-6">
+              <section className="bg-zinc-100 dark:bg-zinc-800/50 p-6 rounded-2xl border border-[#DFE3EE] dark:border-zinc-700 space-y-6">
                 <div>
                   <h2 className="text-xl font-bold text-zinc-900 dark:text-white mb-3 flex items-center gap-2">
                     <AlertTriangle className="w-5 h-5 text-amber-500" /> Limitations & Responsible AI
@@ -664,12 +665,12 @@ export default function CursorReviewPage() {
               </section>
 
               {/* SOURCES */}
-              <section className="border-t border-[#E7E3DB] dark:border-zinc-800 pt-8 mt-12">
+              <section className="border-t border-[#DFE3EE] dark:border-zinc-800 pt-8 mt-12">
                 <h3 className="font-bold text-lg text-zinc-900 dark:text-white mb-4">Sources & Further Reading</h3>
                 <ul className="space-y-2 text-sm">
-                  <li><a href="https://cursor.com/features" target="_blank" rel="noopener noreferrer" className="text-[#C87550] dark:text-[#D88A66] hover:underline inline-flex items-center">Cursor Features & Capabilities <ExternalLink className="w-3 h-3 ml-1" /></a></li>
-                  <li><a href="https://docs.cursor.com/" target="_blank" rel="noopener noreferrer" className="text-[#C87550] dark:text-[#D88A66] hover:underline inline-flex items-center">Official Cursor Documentation <ExternalLink className="w-3 h-3 ml-1" /></a></li>
-                  <li><a href="https://cursor.com/pricing" target="_blank" rel="noopener noreferrer" className="text-[#C87550] dark:text-[#D88A66] hover:underline inline-flex items-center">Cursor Pricing Details <ExternalLink className="w-3 h-3 ml-1" /></a></li>
+                  <li><a href="https://cursor.com/features" target="_blank" rel="noopener noreferrer" className="text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline inline-flex items-center">Cursor Features & Capabilities <ExternalLink className="w-3 h-3 ml-1" /></a></li>
+                  <li><a href="https://docs.cursor.com/" target="_blank" rel="noopener noreferrer" className="text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline inline-flex items-center">Official Cursor Documentation <ExternalLink className="w-3 h-3 ml-1" /></a></li>
+                  <li><a href="https://cursor.com/pricing" target="_blank" rel="noopener noreferrer" className="text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline inline-flex items-center">Cursor Pricing Details <ExternalLink className="w-3 h-3 ml-1" /></a></li>
                 </ul>
               </section>
 
@@ -679,7 +680,7 @@ export default function CursorReviewPage() {
             <div className="lg:col-span-1 space-y-8">
               
               {/* QUICK VERDICT */}
-              <div className="bg-white dark:bg-[#1B1A17] p-6 rounded-[4px] border border-[#E7E3DB] dark:border-zinc-800 shadow-xl shadow-indigo-500/5 relative">
+              <div className="bg-white dark:bg-[#151822] p-6 rounded-2xl border border-[#DFE3EE] dark:border-zinc-800 shadow-xl shadow-indigo-500/5 relative">
                 <h3 className="text-xl font-bold text-zinc-900 dark:text-white mb-4 flex items-center gap-2">
                   <Zap className="w-5 h-5 text-indigo-500" /> Quick Verdict
                 </h3>
@@ -721,7 +722,7 @@ export default function CursorReviewPage() {
               </div>
 
               {/* EDITORIAL TAKE */}
-              <div className="bg-[#EEEAE2] dark:bg-indigo-900/10 p-6 rounded-[4px] border border-[#E7E3DB] dark:border-indigo-800/30">
+              <div className="bg-[#ECEFF5] dark:bg-indigo-900/10 p-6 rounded-2xl border border-[#DFE3EE] dark:border-indigo-800/30">
                 <h3 className="text-lg font-bold text-indigo-900 dark:text-indigo-200 mb-4">Design The Thought Take</h3>
                 <p className="text-sm text-indigo-800 dark:text-indigo-300 mb-4 italic">
                   Cursor is particularly interesting because it moves AI from a chat window directly into the development workflow.
@@ -749,7 +750,7 @@ export default function CursorReviewPage() {
               </div>
 
               {/* PROS & CONS */}
-              <div className="bg-white dark:bg-[#1B1A17] p-6 rounded-[4px] border border-[#E7E3DB] dark:border-zinc-800">
+              <div className="bg-white dark:bg-[#151822] p-6 rounded-2xl border border-[#DFE3EE] dark:border-zinc-800">
                 <div className="mb-6">
                   <h3 className="font-bold text-green-600 dark:text-green-400 mb-3 flex items-center gap-2">
                     <CheckCircle2 className="w-5 h-5" /> Pros
@@ -777,7 +778,7 @@ export default function CursorReviewPage() {
               </div>
 
               {/* PRICING */}
-              <div className="bg-white dark:bg-[#1B1A17] p-6 rounded-[4px] border border-[#E7E3DB] dark:border-zinc-800">
+              <div className="bg-white dark:bg-[#151822] p-6 rounded-2xl border border-[#DFE3EE] dark:border-zinc-800">
                 <h3 className="font-bold text-zinc-900 dark:text-white mb-4">Pricing Overview</h3>
                 <p className="text-zinc-700 dark:text-zinc-300 text-sm mb-4">
                   Cursor offers free/freemium and paid plans, with usage limits and premium AI model access varying heavily by tier.
@@ -791,7 +792,7 @@ export default function CursorReviewPage() {
               </div>
 
               {/* HOW TO GET STARTED */}
-              <div className="bg-zinc-100 dark:bg-zinc-800/50 p-6 rounded-[4px] border border-[#E7E3DB] dark:border-zinc-800">
+              <div className="bg-zinc-100 dark:bg-zinc-800/50 p-6 rounded-2xl border border-[#DFE3EE] dark:border-zinc-800">
                 <h3 className="font-bold text-zinc-900 dark:text-white mb-4">How to Get Started</h3>
                 <ol className="space-y-3 text-sm text-zinc-700 dark:text-zinc-300 mb-6 font-medium">
                   <li>1. Install Cursor</li>
@@ -801,7 +802,7 @@ export default function CursorReviewPage() {
                   <li>5. Review the changes visually</li>
                   <li>6. Run and test the application</li>
                 </ol>
-                <div className="bg-white dark:bg-[#1B1A17] p-3 rounded-lg border border-[#E7E3DB] dark:border-zinc-700">
+                <div className="bg-white dark:bg-[#151822] p-3 rounded-lg border border-[#DFE3EE] dark:border-zinc-700">
                   <span className="text-xs font-bold text-indigo-500 uppercase block mb-1">First Prompt Idea</span>
                   <p className="text-xs font-mono text-zinc-600 dark:text-zinc-400">
                     &quot;Explain the structure of this project and tell me which files I should understand first.&quot;
@@ -810,7 +811,7 @@ export default function CursorReviewPage() {
               </div>
 
               {/* FINAL VERDICT */}
-              <div className="bg-zinc-900 text-white p-6 rounded-[4px] border border-zinc-800 shadow-2xl">
+              <div className="bg-zinc-900 text-white p-6 rounded-2xl border border-zinc-800 shadow-2xl">
                 <h3 className="text-xl font-bold mb-4 text-center">Is Cursor Worth Using?</h3>
                 <p className="text-zinc-300 text-sm text-center mb-6">
                   Yes — especially if you build software and want AI to become part of your actual development workflow. Its biggest advantage is helping you move from an idea to implementation, debugging, and iteration.
@@ -848,37 +849,38 @@ export default function CursorReviewPage() {
           </div>
 
           {/* RELATED CONTENT */}
-          <div className="border-t border-[#E7E3DB] dark:border-white/10 pt-12 pb-16">
+          <div className="border-t border-[#DFE3EE] dark:border-white/10 pt-12 pb-16">
             <h2 className="text-2xl font-bold text-zinc-900 dark:text-white mb-6">Related Content</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <Link href="/ai-hub/basics/what-are-ai-agents" className="p-4 bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-800 rounded-xl hover:border-indigo-500 transition-colors group">
-                <h4 className="font-bold text-sm text-zinc-900 dark:text-white group-hover:text-[#C87550] dark:group-hover:text-indigo-400">What are AI Agents?</h4>
+              <Link href="/ai-hub/basics/what-are-ai-agents" className="p-4 bg-white dark:bg-[#151822] border border-[#DFE3EE] dark:border-zinc-800 rounded-xl hover:border-indigo-500 transition-colors group">
+                <h4 className="font-bold text-sm text-zinc-900 dark:text-white group-hover:text-[#2B4EFF] dark:group-hover:text-indigo-400">What are AI Agents?</h4>
               </Link>
-              <Link href="/ai-hub/basics/what-is-prompt-engineering" className="p-4 bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-800 rounded-xl hover:border-indigo-500 transition-colors group">
-                <h4 className="font-bold text-sm text-zinc-900 dark:text-white group-hover:text-[#C87550] dark:group-hover:text-indigo-400">Prompt Engineering</h4>
+              <Link href="/ai-hub/basics/what-is-prompt-engineering" className="p-4 bg-white dark:bg-[#151822] border border-[#DFE3EE] dark:border-zinc-800 rounded-xl hover:border-indigo-500 transition-colors group">
+                <h4 className="font-bold text-sm text-zinc-900 dark:text-white group-hover:text-[#2B4EFF] dark:group-hover:text-indigo-400">Prompt Engineering</h4>
               </Link>
-              <Link href="/ai-hub/basics/what-are-large-language-models" className="p-4 bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-800 rounded-xl hover:border-indigo-500 transition-colors group">
-                <h4 className="font-bold text-sm text-zinc-900 dark:text-white group-hover:text-[#C87550] dark:group-hover:text-indigo-400">What Are LLMs?</h4>
+              <Link href="/ai-hub/basics/what-are-large-language-models" className="p-4 bg-white dark:bg-[#151822] border border-[#DFE3EE] dark:border-zinc-800 rounded-xl hover:border-indigo-500 transition-colors group">
+                <h4 className="font-bold text-sm text-zinc-900 dark:text-white group-hover:text-[#2B4EFF] dark:group-hover:text-indigo-400">What Are LLMs?</h4>
               </Link>
-              <Link href="/ai-hub/tools/chatgpt" className="p-4 bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-800 rounded-xl hover:border-indigo-500 transition-colors group">
-                <h4 className="font-bold text-sm text-zinc-900 dark:text-white group-hover:text-[#C87550] dark:group-hover:text-indigo-400">ChatGPT Review</h4>
+              <Link href="/ai-hub/tools/chatgpt" className="p-4 bg-white dark:bg-[#151822] border border-[#DFE3EE] dark:border-zinc-800 rounded-xl hover:border-indigo-500 transition-colors group">
+                <h4 className="font-bold text-sm text-zinc-900 dark:text-white group-hover:text-[#2B4EFF] dark:group-hover:text-indigo-400">ChatGPT Review</h4>
               </Link>
-              <Link href="/ai-hub/tools/claude" className="p-4 bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-800 rounded-xl hover:border-indigo-500 transition-colors group">
-                <h4 className="font-bold text-sm text-zinc-900 dark:text-white group-hover:text-[#C87550] dark:group-hover:text-indigo-400">Claude Review</h4>
+              <Link href="/ai-hub/tools/claude" className="p-4 bg-white dark:bg-[#151822] border border-[#DFE3EE] dark:border-zinc-800 rounded-xl hover:border-indigo-500 transition-colors group">
+                <h4 className="font-bold text-sm text-zinc-900 dark:text-white group-hover:text-[#2B4EFF] dark:group-hover:text-indigo-400">Claude Review</h4>
               </Link>
-              <Link href="/ai-hub/tools/gemini" className="p-4 bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-800 rounded-xl hover:border-indigo-500 transition-colors group">
-                <h4 className="font-bold text-sm text-zinc-900 dark:text-white group-hover:text-[#C87550] dark:group-hover:text-indigo-400">Gemini Review</h4>
+              <Link href="/ai-hub/tools/gemini" className="p-4 bg-white dark:bg-[#151822] border border-[#DFE3EE] dark:border-zinc-800 rounded-xl hover:border-indigo-500 transition-colors group">
+                <h4 className="font-bold text-sm text-zinc-900 dark:text-white group-hover:text-[#2B4EFF] dark:group-hover:text-indigo-400">Gemini Review</h4>
               </Link>
-              <Link href="/ai-hub/tools/perplexity" className="p-4 bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-800 rounded-xl hover:border-indigo-500 transition-colors group">
-                <h4 className="font-bold text-sm text-zinc-900 dark:text-white group-hover:text-[#C87550] dark:group-hover:text-indigo-400">Perplexity Review</h4>
+              <Link href="/ai-hub/tools/perplexity" className="p-4 bg-white dark:bg-[#151822] border border-[#DFE3EE] dark:border-zinc-800 rounded-xl hover:border-indigo-500 transition-colors group">
+                <h4 className="font-bold text-sm text-zinc-900 dark:text-white group-hover:text-[#2B4EFF] dark:group-hover:text-indigo-400">Perplexity Review</h4>
               </Link>
-              <Link href="/ai-hub/tools/canva" className="p-4 bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-800 rounded-xl hover:border-indigo-500 transition-colors group">
-                <h4 className="font-bold text-sm text-zinc-900 dark:text-white group-hover:text-[#C87550] dark:group-hover:text-indigo-400">Canva Review</h4>
+              <Link href="/ai-hub/tools/canva" className="p-4 bg-white dark:bg-[#151822] border border-[#DFE3EE] dark:border-zinc-800 rounded-xl hover:border-indigo-500 transition-colors group">
+                <h4 className="font-bold text-sm text-zinc-900 dark:text-white group-hover:text-[#2B4EFF] dark:group-hover:text-indigo-400">Canva Review</h4>
               </Link>
             </div>
           </div>
 
         </div>
+              </div>
       </main>
       <Footer />
     </div>

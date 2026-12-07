@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 const GuideContent = ({ slug }: { slug: string }) => {
-  const baseClasses = "[&>h2]:font-heading [&>h2]:text-2xl [&>h2]:font-bold [&>h2]:text-[#252522] dark:[&>h2]:text-[#F2EFE9] [&>h2]:mt-10 [&>h2]:mb-4 [&>p]:text-[#252522]/90 dark:[&>p]:text-[#F2EFE9]/90 [&>p]:leading-[1.75] [&>p]:mb-6 [&>p]:text-base sm:[&>p]:text-[17px] [&>ul]:list-disc [&>ul]:pl-6 [&>ul]:mb-6 [&>ul>li]:mb-3 [&>ul>li]:text-[#252522]/90 dark:[&>ul>li]:text-[#F2EFE9]/90 [&>ul>li]:text-base sm:[&>ul>li]:text-[17px] [&>ol]:list-decimal [&>ol]:pl-6 [&>ol]:mb-6 [&>ol>li]:mb-3 [&>ol>li]:text-[#252522]/90 dark:[&>ol>li]:text-[#F2EFE9]/90 [&>ol>li]:text-base sm:[&>ol>li]:text-[17px] [&>strong]:font-semibold [&>strong]:text-[#252522] dark:[&>strong]:text-[#F2EFE9]";
+  const baseClasses = "[&>h2]:font-heading [&>h2]:text-2xl [&>h2]:font-bold [&>h2]:text-[#161822] dark:[&>h2]:text-[#F5F6FA] [&>h2]:mt-10 [&>h2]:mb-4 [&>p]:text-[#161822]/90 dark:[&>p]:text-[#F5F6FA]/90 [&>p]:leading-[1.75] [&>p]:mb-6 [&>p]:text-base sm:[&>p]:text-[17px] [&>ul]:list-disc [&>ul]:pl-6 [&>ul]:mb-6 [&>ul>li]:mb-3 [&>ul>li]:text-[#161822]/90 dark:[&>ul>li]:text-[#F5F6FA]/90 [&>ul>li]:text-base sm:[&>ul>li]:text-[17px] [&>ol]:list-decimal [&>ol]:pl-6 [&>ol]:mb-6 [&>ol>li]:mb-3 [&>ol>li]:text-[#161822]/90 dark:[&>ol>li]:text-[#F5F6FA]/90 [&>ol>li]:text-base sm:[&>ol>li]:text-[17px] [&>strong]:font-semibold [&>strong]:text-[#161822] dark:[&>strong]:text-[#F5F6FA]";
 
   switch (slug) {
     case "ai-for-beginners":
@@ -54,9 +54,9 @@ const GuideContent = ({ slug }: { slug: string }) => {
           <p>AI coding tools (like Cursor, GitHub Copilot) act as intelligent programming assistants. They can autocomplete code, explain complex algorithms, find bugs, and even write entire functions based on plain English instructions.</p>
           
           <h2>Where beginners can start</h2>
-          <div className="bg-[#EEEAE2] dark:bg-indigo-900/20 p-6 sm:p-8 rounded-[4px] border border-[#E7E3DB] dark:border-indigo-500/20 my-8">
-            <h3 className="text-indigo-900 dark:text-indigo-300 font-bold text-xl mb-4">Quick Start Checklist</h3>
-            <ul className="mb-0 [&>li]:text-indigo-900 dark:[&>li]:text-indigo-200">
+          <div className="bg-[#ECEFF5] dark:bg-[#1D2130] p-6 sm:p-8 rounded-2xl border border-[#DFE3EE] dark:border-[#252A3B] my-8">
+            <h3 className="text-[#161822] dark:text-[#F5F6FA] font-heading font-bold text-xl mb-4">Quick Start Checklist</h3>
+            <ul className="mb-0 [&>li]:text-[#161822]/90 dark:[&>li]:text-[#F5F6FA]/90">
               <li><strong>Play around:</strong> Open a free tool like ChatGPT and try asking it to explain a complex topic simply.</li>
               <li><strong>Be specific:</strong> Don't just say "write an email". Say "write a polite, 3-sentence email to my boss asking for next Friday off."</li>
               <li><strong>Iterate:</strong> If the first answer isn't perfect, tell the AI what to fix. Treat it like a collaborative conversation.</li>
@@ -258,58 +258,59 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
   });
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8F7F3] dark:bg-[#141412] text-[#252522] dark:text-[#F2EFE9] transition-colors">
+    <div className="min-h-screen w-full overflow-x-clip flex flex-col bg-[#EAECF5] dark:bg-[#090C12] text-[#172033] dark:text-[#F5F6FA] transition-colors">
       <JsonLd data={[breadcrumbsSchema, articleSchema]} />
       <Navbar />
       <AIHubSubnav />
-      <main className="flex-1">
+      <main className="flex-1 w-full px-3 sm:px-6 lg:px-8 pt-4 pb-8 space-y-8">
         
-        {/* Navigation & Breadcrumb */}
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-6">
-          <Link href="/ai-hub/guides" className="inline-flex items-center gap-2 font-heading text-xs font-semibold text-[#5E5B54] hover:text-[#C87550] dark:text-[#B5B1A8] transition-colors mb-6">
-            <ChevronLeft className="w-4 h-4" /> Back to AI Guides
-          </Link>
-          
-          <nav className="flex flex-wrap items-center font-heading text-xs uppercase tracking-[0.08em] text-[#5E5B54] dark:text-[#B5B1A8] font-medium mb-8" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-[#C87550] transition-colors">
-              Home
+        {/* Rounded Blue-Grey Header */}
+        <section className="w-full max-w-[1600px] mx-auto rounded-[28px] sm:rounded-[34px] border border-[#BDC7D8] dark:border-[#242C40] bg-[#D4DBE6] dark:bg-[#111622] px-6 sm:px-10 lg:px-12 py-10 sm:py-12 shadow-[0_18px_50px_-24px_rgba(22,30,52,0.14)]">
+          <div className="max-w-3xl mx-auto">
+            <Link href="/ai-hub/guides" className="inline-flex items-center gap-2 font-heading text-xs font-semibold text-[#4C566E] hover:text-[#2B4EFF] dark:text-[#9BA6BE] transition-colors mb-6">
+              <ChevronLeft className="w-4 h-4" /> Back to AI Guides
             </Link>
-            <ChevronRight className="w-3.5 h-3.5 mx-2 text-[#77746D]" />
-            <Link href="/ai-hub" className="hover:text-[#C87550] transition-colors">
-              AI Hub
-            </Link>
-            <ChevronRight className="w-3.5 h-3.5 mx-2 text-[#77746D]" />
-            <Link href="/ai-hub/guides" className="hover:text-[#C87550] transition-colors">
-              AI Guides
-            </Link>
-            <ChevronRight className="w-3.5 h-3.5 mx-2 text-[#77746D]" />
-            <span className="text-[#252522] dark:text-[#F2EFE9] truncate font-semibold">{guide.title}</span>
-          </nav>
+            
+            <nav className="flex flex-wrap items-center font-heading text-xs uppercase tracking-[0.08em] text-[#4C566E] dark:text-[#9BA6BE] font-medium mb-8" aria-label="Breadcrumb">
+              <Link href="/" className="hover:text-[#2B4EFF] transition-colors">
+                Home
+              </Link>
+              <ChevronRight className="w-3.5 h-3.5 mx-2 text-[#6B768E]" />
+              <Link href="/ai-hub" className="hover:text-[#2B4EFF] transition-colors">
+                AI Hub
+              </Link>
+              <ChevronRight className="w-3.5 h-3.5 mx-2 text-[#6B768E]" />
+              <Link href="/ai-hub/guides" className="hover:text-[#2B4EFF] transition-colors">
+                AI Guides
+              </Link>
+              <ChevronRight className="w-3.5 h-3.5 mx-2 text-[#6B768E]" />
+              <span className="text-[#172033] dark:text-[#F5F6FA] truncate font-semibold">{guide.title}</span>
+            </nav>
 
-          {/* Article Header */}
-          <div className="mb-10 border-b border-[#E7E3DB] dark:border-[#2B2924] pb-10">
             <div className="flex items-center gap-3 mb-5">
-              <span className="inline-block px-2.5 py-0.5 rounded-[3px] font-heading text-xs uppercase tracking-[0.08em] font-semibold border border-[#E7E3DB] dark:border-[#2B2924] text-[#C87550] bg-[#EEEAE2] dark:bg-[#24221E]">
+              <span className="inline-block px-3 py-1 rounded-full font-heading text-xs uppercase tracking-[0.08em] font-semibold border border-white/80 dark:border-[#2E3952] text-[#2B4EFF] dark:text-[#5D7BFF] bg-white/60 dark:bg-[#1D2538]">
                 {guide.category}
               </span>
-              <span className="flex items-center gap-1 text-xs font-heading font-medium text-[#5E5B54] dark:text-[#B5B1A8]">
+              <span className="flex items-center gap-1 text-xs font-heading font-medium text-[#4C566E] dark:text-[#9BA6BE]">
                 <Clock className="w-3 h-3" /> {guide.readTime}
               </span>
             </div>
             
-            <h1 className="font-heading text-3xl md:text-4xl lg:text-[44px] font-bold tracking-tight text-[#252522] dark:text-[#F2EFE9] mb-5 leading-[1.14]">
+            <h1 className="font-heading text-3xl md:text-4xl lg:text-[44px] font-bold tracking-tight text-[#172033] dark:text-[#F5F6FA] mb-5 leading-[1.14]">
               {guide.title}
             </h1>
-            <p className="text-lg sm:text-xl text-[#5E5B54] dark:text-[#B5B1A8] leading-[1.68]">
+            <p className="text-lg sm:text-xl text-[#3F4A61] dark:text-[#A9B3C9] leading-[1.68]">
               {guide.description}
             </p>
           </div>
+        </section>
 
-          {/* Article Content */}
-          <article className="pb-16">
+        {/* Article Content Panel */}
+        <article className="w-full max-w-[1600px] mx-auto rounded-[28px] sm:rounded-[32px] border border-[#C6D0E0] dark:border-[#232A3C] bg-[#F5F7FB] dark:bg-[#131826] px-6 sm:px-10 py-10 sm:py-12 shadow-[0_12px_40px_-24px_rgba(22,30,52,0.12)]">
+          <div className="max-w-3xl mx-auto">
             <GuideContent slug={guide.slug} />
-          </article>
-        </div>
+          </div>
+        </article>
 
         <TopicClusterLinks
           currentPath={`/ai-hub/guides/${guide.slug}`}
@@ -317,20 +318,20 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
         />
 
         {/* CTA */}
-        <section className="py-16 bg-[#EEEAE2]/65 dark:bg-[#1B1A17] border-y border-[#E7E3DB] dark:border-[#2B2924]">
-          <div className="max-w-4xl mx-auto px-4 text-center">
-            <span className="font-heading text-xs uppercase tracking-[0.08em] text-[#C87550] font-semibold block mb-2">
+        <section className="w-full max-w-[1600px] mx-auto rounded-[28px] sm:rounded-[32px] border border-[#C6D0E0] dark:border-[#232A3C] bg-[#D9E0EB] dark:bg-[#101521] py-12 px-6 text-center shadow-[0_12px_40px_-24px_rgba(22,30,52,0.12)]">
+          <div className="max-w-4xl mx-auto">
+            <span className="font-heading text-xs uppercase tracking-[0.08em] text-[#2B4EFF] dark:text-[#5D7BFF] font-semibold block mb-2">
               Curated Directory
             </span>
-            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#252522] dark:text-[#F2EFE9] mb-4">
+            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#172033] dark:text-[#F5F6FA] mb-4">
               Discover AI Tools
             </h2>
-            <p className="text-base text-[#5E5B54] dark:text-[#B5B1A8] mb-7 max-w-xl mx-auto">
+            <p className="text-base text-[#3F4A61] dark:text-[#A9B3C9] mb-7 max-w-xl mx-auto">
               Explore curated AI tools for writing, research, design, and development.
             </p>
             <Link
               href="/ai-hub/tools"
-              className="inline-flex px-6 py-3 rounded-[4px] bg-[#252522] dark:bg-[#F2EFE9] text-[#F8F7F3] dark:text-[#141412] font-heading text-sm font-semibold hover:bg-[#C87550] dark:hover:bg-[#C87550] dark:hover:text-white transition-colors"
+              className="inline-flex px-6 py-3 rounded-full bg-[#172033] dark:bg-[#F5F6FA] text-white dark:text-[#172033] font-heading text-sm font-semibold hover:bg-[#2B4EFF] dark:hover:bg-[#2B4EFF] dark:hover:text-white transition-colors"
             >
               Explore Directory &rarr;
             </Link>

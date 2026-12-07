@@ -10,7 +10,7 @@ import {
 
 export default function CanvaReviewPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8F7F3] dark:bg-[#141412]">
+    <div className="min-h-screen w-full overflow-x-clip flex flex-col bg-[#EAECF5] dark:bg-[#090C12] text-[#172033] dark:text-[#F5F6FA] transition-colors">
       <Navbar />
       
       <script
@@ -25,7 +25,8 @@ export default function CanvaReviewPage() {
         }}
       />
 
-      <main className="flex-1">
+      <main className="flex-1 w-full px-3 sm:px-6 lg:px-8 pt-4 pb-8">
+        <div className="w-full max-w-[1600px] mx-auto rounded-[28px] sm:rounded-[34px] border border-[#C6D0E0] dark:border-[#232A3C] bg-[#F5F7FB] dark:bg-[#131826] px-4 sm:px-8 py-6 sm:py-10 shadow-[0_12px_40px_-24px_rgba(22,30,52,0.12)]">
         {/* Navigation & Breadcrumb */}
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6">
           <Link href="/ai-hub/tools" className="inline-flex items-center gap-2 text-sm font-medium text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors mb-8">
@@ -33,11 +34,11 @@ export default function CanvaReviewPage() {
           </Link>
           
           <nav className="flex flex-wrap items-center text-sm text-zinc-500 dark:text-zinc-400 font-medium mb-8">
-            <Link href="/ai-hub" className="hover:text-[#C87550] dark:hover:text-indigo-400 transition-colors">
+            <Link href="/ai-hub" className="hover:text-[#2B4EFF] dark:hover:text-indigo-400 transition-colors">
               AI Hub
             </Link>
             <ChevronRight className="w-4 h-4 mx-2 text-zinc-400" />
-            <Link href="/ai-hub/tools" className="hover:text-[#C87550] dark:hover:text-indigo-400 transition-colors">
+            <Link href="/ai-hub/tools" className="hover:text-[#2B4EFF] dark:hover:text-indigo-400 transition-colors">
               Tools
             </Link>
             <ChevronRight className="w-4 h-4 mx-2 text-zinc-400" />
@@ -45,7 +46,7 @@ export default function CanvaReviewPage() {
           </nav>
 
           {/* HERO SECTION */}
-          <div className="mb-12 border-b border-[#E7E3DB] dark:border-white/10 pb-10">
+          <div className="mb-12 border-b border-[#DFE3EE] dark:border-white/10 pb-10">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
               <div className="flex-1">
                 <div className="flex items-center gap-3 mb-6 flex-wrap">
@@ -84,13 +85,13 @@ export default function CanvaReviewPage() {
                     href="https://www.canva.com" 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[4px] bg-[#252522] dark:bg-[#F2EFE9] hover:bg-[#C87550] dark:hover:bg-[#C87550] text-[#F8F7F3] dark:text-[#141412] dark:hover:text-white font-heading font-semibold text-sm transition-colors"
+                    className="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-[#161822] dark:bg-[#F5F6FA] hover:bg-[#2B4EFF] dark:hover:bg-[#2B4EFF] text-white dark:text-[#161822] dark:hover:text-white font-heading font-semibold text-sm transition-colors"
                   >
                     Visit Canva <ExternalLink className="w-5 h-5" />
                   </a>
                   <Link 
                     href="/ai-hub/tools" 
-                    className="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-700 hover:bg-[#F8F7F3] dark:hover:bg-zinc-800 text-zinc-900 dark:text-white font-bold transition-all text-lg"
+                    className="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-white dark:bg-[#151822] border border-[#DFE3EE] dark:border-zinc-700 hover:bg-[#F7F8FA] dark:hover:bg-zinc-800 text-zinc-900 dark:text-white font-bold transition-all text-lg"
                   >
                     Back to AI Tools
                   </Link>
@@ -117,7 +118,7 @@ export default function CanvaReviewPage() {
                   </p>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm font-mono mt-6">
-                  <div className="bg-zinc-100 dark:bg-zinc-800/50 p-5 rounded-[4px] border border-[#E7E3DB] dark:border-zinc-700">
+                  <div className="bg-zinc-100 dark:bg-zinc-800/50 p-5 rounded-2xl border border-[#DFE3EE] dark:border-zinc-700">
                     <h4 className="font-bold text-zinc-900 dark:text-white mb-3 flex items-center gap-2"><Layout className="w-4 h-4"/> Traditional Canva</h4>
                     <div className="flex flex-col gap-1 text-zinc-600 dark:text-zinc-400">
                       <span>Template / Blank Design</span><span className="text-zinc-400">&darr;</span>
@@ -125,7 +126,7 @@ export default function CanvaReviewPage() {
                       <span className="text-zinc-900 dark:text-white font-bold">Export</span>
                     </div>
                   </div>
-                  <div className="bg-cyan-50 dark:bg-cyan-900/10 p-5 rounded-[4px] border border-cyan-200 dark:border-cyan-800/50">
+                  <div className="bg-cyan-50 dark:bg-cyan-900/10 p-5 rounded-2xl border border-cyan-200 dark:border-cyan-800/50">
                     <h4 className="font-bold text-cyan-900 dark:text-cyan-400 mb-3 flex items-center gap-2"><Sparkles className="w-4 h-4"/> AI-Assisted Canva</h4>
                     <div className="flex flex-col gap-1 text-cyan-800 dark:text-cyan-300">
                       <span>Idea / Prompt</span><span className="text-cyan-600/50">&darr;</span>
@@ -139,7 +140,7 @@ export default function CanvaReviewPage() {
               </section>
 
               {/* WHY CANVA IS DIFFERENT */}
-              <section className="bg-[#FFFFFF] dark:bg-[#1B1A17] p-8 rounded-[4px] border border-[#E7E3DB] dark:border-[#2B2924]">
+              <section className="bg-[#FFFFFF] dark:bg-[#151822] p-8 rounded-2xl border border-[#DFE3EE] dark:border-[#252A3B]">
                 <h2 className="text-2xl font-bold text-zinc-900 dark:text-white mb-6">Why Canva is Different</h2>
                 <p className="text-zinc-700 dark:text-zinc-300 mb-6">
                   Canva combines AI features directly within a powerful visual editor containing templates, design elements, and content workflows. This means users can generate something with AI and then manually edit individual design elements immediately.
@@ -159,11 +160,11 @@ export default function CanvaReviewPage() {
               {/* CANVA AI */}
               <section>
                 <h2 className="text-3xl font-bold text-zinc-900 dark:text-white mb-6">Canva AI</h2>
-                <div className="bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-800 p-6 rounded-[4px] shadow-sm mb-6">
+                <div className="bg-white dark:bg-[#151822] border border-[#DFE3EE] dark:border-zinc-800 p-6 rounded-2xl shadow-sm mb-6">
                   <p className="text-zinc-700 dark:text-zinc-300 mb-4">
                     Think of Canva AI as a conversational creative workflow. You can start with an idea, a prompt, a rough concept, a goal, or even existing content, and refine the result through conversation and manual editing.
                   </p>
-                  <div className="bg-[#F8F7F3] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#E7E3DB] dark:border-zinc-700 mb-4">
+                  <div className="bg-[#F7F8FA] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#DFE3EE] dark:border-zinc-700 mb-4">
                     <span className="text-xs font-bold uppercase text-zinc-500 block mb-2">Example Concept</span>
                     <p className="text-sm font-medium text-zinc-900 dark:text-white">&quot;I need an Instagram launch post for my new digital planner. Make it minimal, premium and targeted at students.&quot;</p>
                   </div>
@@ -201,7 +202,7 @@ export default function CanvaReviewPage() {
                   <p className="text-zinc-700 dark:text-zinc-300 mb-4">
                     Canva can generate complete designs from a simple prompt—perfect for Instagram posts, presentations, posters, flyers, and social campaigns. 
                   </p>
-                  <div className="bg-zinc-900 text-purple-400 p-4 rounded-[4px] font-mono text-sm mb-4">
+                  <div className="bg-zinc-900 text-purple-400 p-4 rounded-2xl font-mono text-sm mb-4">
                     <span className="opacity-50 mr-2">Input:</span> &quot;Create a modern Instagram carousel explaining 5 beginner AI tools. Use a clean purple and white visual style.&quot;
                   </div>
                   <p className="text-sm text-zinc-600 dark:text-zinc-400">
@@ -211,7 +212,7 @@ export default function CanvaReviewPage() {
               </section>
 
               {/* AI IMAGE GENERATION */}
-              <section className="bg-zinc-900 text-white p-8 rounded-[4px] shadow-2xl">
+              <section className="bg-zinc-900 text-white p-8 rounded-2xl shadow-2xl">
                 <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
                   <ImageIcon className="w-6 h-6 text-cyan-400" /> AI Image Generation
                 </h2>
@@ -240,16 +241,16 @@ export default function CanvaReviewPage() {
                 <p className="text-zinc-700 dark:text-zinc-300 mb-4">
                   Canva&apos;s AI writing capabilities allow you to generate captions, headlines, descriptions, blog drafts, presentation copy, and summaries directly onto your canvas.
                 </p>
-                <div className="bg-[#F8F7F3] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#E7E3DB] dark:border-zinc-700 mb-6">
+                <div className="bg-[#F7F8FA] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#DFE3EE] dark:border-zinc-700 mb-6">
                   <p className="text-sm font-medium text-zinc-900 dark:text-white">&quot;Write 5 Instagram captions for a new digital planner. Tone: friendly, aesthetic and concise.&quot;</p>
                 </div>
                 
                 {/* EDITORIAL WORKFLOW */}
-                <div className="bg-[#EEEAE2] dark:bg-indigo-900/10 p-5 rounded-[4px] border border-[#E7E3DB] dark:border-indigo-800/30 flex flex-col sm:flex-row gap-4 items-center justify-between">
+                <div className="bg-[#ECEFF5] dark:bg-indigo-900/10 p-5 rounded-2xl border border-[#DFE3EE] dark:border-indigo-800/30 flex flex-col sm:flex-row gap-4 items-center justify-between">
                   <div className="text-sm text-indigo-900 dark:text-indigo-200">
                     <strong>Design The Thought AI Hub</strong> curates tools that help you craft platform-focused copy, while <strong>Canva</strong> is perfect for placing that generated text directly into visual designs.
                   </div>
-                  <Link href="/ai-hub/tools" className="shrink-0 px-4 py-2 bg-[#252522] hover:bg-[#C87550] text-white rounded-lg font-medium transition-colors text-sm text-center">
+                  <Link href="/ai-hub/tools" className="shrink-0 px-4 py-2 bg-[#161822] hover:bg-[#2B4EFF] text-white rounded-lg font-medium transition-colors text-sm text-center">
                     Explore AI Tools
                   </Link>
                 </div>
@@ -268,10 +269,10 @@ export default function CanvaReviewPage() {
                     { tool: "Magic Edit", desc: "Brush an area and prompt the AI to replace it.", use: "Changing a shirt color or adding an object to a desk." },
                     { tool: "Magic Expand", desc: "AI outpainting that expands the borders of an image.", use: "Fixing tightly cropped photos to fit a wider layout." }
                   ].map((feature, i) => (
-                    <div key={i} className="bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-800 p-5 rounded-xl">
+                    <div key={i} className="bg-white dark:bg-[#151822] border border-[#DFE3EE] dark:border-zinc-800 p-5 rounded-xl">
                       <h4 className="font-bold text-zinc-900 dark:text-white mb-2">{feature.tool}</h4>
                       <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-3">{feature.desc}</p>
-                      <p className="text-xs text-zinc-500 font-medium bg-[#F8F7F3] dark:bg-zinc-800 p-2 rounded"><strong>Best for:</strong> {feature.use}</p>
+                      <p className="text-xs text-zinc-500 font-medium bg-[#F7F8FA] dark:bg-zinc-800 p-2 rounded"><strong>Best for:</strong> {feature.use}</p>
                     </div>
                   ))}
                 </div>
@@ -318,7 +319,7 @@ export default function CanvaReviewPage() {
               </section>
 
               {/* BRAND WORKFLOWS */}
-              <section className="bg-zinc-900 text-white p-8 rounded-[4px] shadow-lg border border-zinc-800">
+              <section className="bg-zinc-900 text-white p-8 rounded-2xl shadow-lg border border-zinc-800">
                 <h2 className="text-2xl font-bold mb-4">Brand Workflows</h2>
                 <p className="text-zinc-300 mb-6">
                   For creators and businesses, AI is only useful if it aligns with your visual identity. Canva excels by applying brand colors, fonts, templates, and strict style rules to AI-generated assets.
@@ -347,7 +348,7 @@ export default function CanvaReviewPage() {
                   <p className="text-zinc-700 dark:text-zinc-300 mb-3 text-sm">
                     Perfect for Instagram carousels, Pinterest pins, YouTube thumbnails, Reels, digital products, and media kits. The ability to resize templates for different platforms instantly is a massive time-saver.
                   </p>
-                  <div className="flex flex-wrap items-center gap-2 text-xs font-mono bg-zinc-100 dark:bg-zinc-800/50 p-3 rounded-lg border border-[#E7E3DB] dark:border-zinc-700">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-mono bg-zinc-100 dark:bg-zinc-800/50 p-3 rounded-lg border border-[#DFE3EE] dark:border-zinc-700">
                     <span>Idea</span> &rarr; <span>Content</span> &rarr; <span>Design</span> &rarr; <span>Brand</span> &rarr; <span>Publish</span>
                   </div>
                 </div>
@@ -360,7 +361,7 @@ export default function CanvaReviewPage() {
                   <p className="text-zinc-700 dark:text-zinc-300 text-sm mb-2">
                     Use Canva for engaging presentations, assignments, infographics, study notes, posters, and project documentation. 
                   </p>
-                  <p className="text-xs font-mono bg-[#F8F7F3] dark:bg-zinc-800 p-2 rounded text-zinc-700 dark:text-zinc-300 inline-block">
+                  <p className="text-xs font-mono bg-[#F7F8FA] dark:bg-zinc-800 p-2 rounded text-zinc-700 dark:text-zinc-300 inline-block">
                     &quot;Create a presentation explaining the Incremental Model in Software Engineering.&quot;
                   </p>
                 </div>
@@ -377,19 +378,19 @@ export default function CanvaReviewPage() {
               </section>
 
               {/* AI + CANVA WORKFLOW */}
-              <section className="bg-[#EEEAE2]/65 dark:bg-[#1B1A17] p-8 rounded-[4px] border border-[#E7E3DB] dark:border-[#2B2924] mt-12">
+              <section className="bg-[#ECEFF5]/65 dark:bg-[#151822] p-8 rounded-2xl border border-[#DFE3EE] dark:border-[#252A3B] mt-12">
                 <h2 className="text-2xl font-bold text-indigo-900 dark:text-indigo-100 mb-6">AI + Canva: From Idea to Publish</h2>
                 <div className="flex flex-col md:flex-row gap-6">
                   <div className="flex-1 space-y-4">
-                    <div className="bg-white dark:bg-[#1B1A17] p-4 rounded-xl shadow-sm">
+                    <div className="bg-white dark:bg-[#151822] p-4 rounded-xl shadow-sm">
                       <div className="text-xs font-bold text-indigo-500 uppercase mb-1">1. Describe Idea</div>
                       <p className="text-sm font-medium text-zinc-800 dark:text-zinc-200">&quot;I want to create a Pinterest post about a cute strawberry picnic wallpaper.&quot;</p>
                     </div>
-                    <div className="bg-white dark:bg-[#1B1A17] p-4 rounded-xl shadow-sm border-l-4 border-indigo-500">
+                    <div className="bg-white dark:bg-[#151822] p-4 rounded-xl shadow-sm border-l-4 border-indigo-500">
                       <div className="text-xs font-bold text-indigo-500 uppercase mb-1">2. AI Prompting</div>
                       <p className="text-sm text-zinc-700 dark:text-zinc-300">Generates optimized Title + Description + Hashtags perfectly formatted for the platform.</p>
                     </div>
-                    <div className="bg-white dark:bg-[#1B1A17] p-4 rounded-xl shadow-sm border-l-4 border-cyan-500">
+                    <div className="bg-white dark:bg-[#151822] p-4 rounded-xl shadow-sm border-l-4 border-cyan-500">
                       <div className="text-xs font-bold text-cyan-500 uppercase mb-1">3. Canva</div>
                       <p className="text-sm text-zinc-700 dark:text-zinc-300">Take that text into Canva to create, customize, and export the beautiful visual design.</p>
                     </div>
@@ -406,7 +407,7 @@ export default function CanvaReviewPage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   <div>
                     <h3 className="text-lg font-bold text-zinc-900 dark:text-white mb-3">The Formula</h3>
-                    <div className="flex flex-col gap-2 font-mono text-sm text-zinc-700 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800/50 p-4 rounded-xl border border-[#E7E3DB] dark:border-zinc-700">
+                    <div className="flex flex-col gap-2 font-mono text-sm text-zinc-700 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800/50 p-4 rounded-xl border border-[#DFE3EE] dark:border-zinc-700">
                       <span className="font-bold">Goal</span>
                       <span className="text-zinc-400">+</span>
                       <span className="font-bold">Format</span>
@@ -420,7 +421,7 @@ export default function CanvaReviewPage() {
                   </div>
                   <div>
                     <h3 className="text-lg font-bold text-zinc-900 dark:text-white mb-3">Good Example</h3>
-                    <p className="text-sm font-mono bg-zinc-100 dark:bg-zinc-800/50 p-4 rounded-xl text-zinc-700 dark:text-zinc-300 border border-[#E7E3DB] dark:border-zinc-700">
+                    <p className="text-sm font-mono bg-zinc-100 dark:bg-zinc-800/50 p-4 rounded-xl text-zinc-700 dark:text-zinc-300 border border-[#DFE3EE] dark:border-zinc-700">
                       &quot;Create a Pinterest pin for a printable budget planner. Audience: college students. Style: minimal, pastel, clean. Format: vertical Pinterest pin. Headline: Simple Budget Planner.&quot;
                     </p>
                   </div>
@@ -439,26 +440,26 @@ export default function CanvaReviewPage() {
                     <table className="w-full text-left border-collapse text-sm">
                       <thead>
                         <tr className="bg-zinc-100 dark:bg-zinc-800">
-                          <th className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Feature</th>
-                          <th className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Canva</th>
-                          <th className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Adobe Express</th>
+                          <th className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Feature</th>
+                          <th className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Canva</th>
+                          <th className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Adobe Express</th>
                         </tr>
                       </thead>
                       <tbody>
                         <tr>
-                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">Ease of Use</td>
-                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Unmatched beginner friendliness.</td>
-                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Very easy, slightly more pro-leaning UI.</td>
+                          <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-medium">Ease of Use</td>
+                          <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Unmatched beginner friendliness.</td>
+                          <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Very easy, slightly more pro-leaning UI.</td>
                         </tr>
                         <tr>
-                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">AI Features</td>
-                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Magic Studio handles writing, images, and video.</td>
-                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Powered by Adobe Firefly (excellent for safe commercial AI images).</td>
+                          <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-medium">AI Features</td>
+                          <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Magic Studio handles writing, images, and video.</td>
+                          <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Powered by Adobe Firefly (excellent for safe commercial AI images).</td>
                         </tr>
                         <tr>
-                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">Ecosystem</td>
-                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Massive standalone template library.</td>
-                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Connects seamlessly to Photoshop & Illustrator.</td>
+                          <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-medium">Ecosystem</td>
+                          <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Massive standalone template library.</td>
+                          <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Connects seamlessly to Photoshop & Illustrator.</td>
                         </tr>
                       </tbody>
                     </table>
@@ -471,21 +472,21 @@ export default function CanvaReviewPage() {
                     <table className="w-full text-left border-collapse text-sm">
                       <thead>
                         <tr className="bg-zinc-100 dark:bg-zinc-800">
-                          <th className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Focus</th>
-                          <th className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Canva</th>
-                          <th className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Figma</th>
+                          <th className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Focus</th>
+                          <th className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Canva</th>
+                          <th className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Figma</th>
                         </tr>
                       </thead>
                       <tbody>
                         <tr>
-                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">Primary Use</td>
-                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Broad visual content creation, social media, marketing.</td>
-                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">UI/UX design, app prototyping, product design.</td>
+                          <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-medium">Primary Use</td>
+                          <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Broad visual content creation, social media, marketing.</td>
+                          <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">UI/UX design, app prototyping, product design.</td>
                         </tr>
                         <tr>
-                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700 font-medium">Professional Workflows</td>
-                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Template-driven, highly accessible.</td>
-                          <td className="p-3 border border-[#E7E3DB] dark:border-zinc-700">Advanced vector editing, complex design systems, developer handoff.</td>
+                          <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-medium">Professional Workflows</td>
+                          <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Template-driven, highly accessible.</td>
+                          <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Advanced vector editing, complex design systems, developer handoff.</td>
                         </tr>
                       </tbody>
                     </table>
@@ -518,7 +519,7 @@ export default function CanvaReviewPage() {
                     { task: "Product Launch", prompt: "Instagram stories for a new candle launch.", why: "Ensures brand colors and fonts match across all assets." },
                     { task: "Interactive Quiz", prompt: "Create a simple quiz about typography.", why: "Canva Code makes it interactive without programming." }
                   ].map((uc, i) => (
-                    <div key={i} className="bg-white dark:bg-[#1B1A17] p-5 rounded-xl border border-[#E7E3DB] dark:border-zinc-800 shadow-sm flex flex-col h-full hover:border-cyan-500/50 transition-colors">
+                    <div key={i} className="bg-white dark:bg-[#151822] p-5 rounded-xl border border-[#DFE3EE] dark:border-zinc-800 shadow-sm flex flex-col h-full hover:border-cyan-500/50 transition-colors">
                       <h4 className="font-bold text-zinc-900 dark:text-white mb-2 text-sm">{uc.task}</h4>
                       <p className="text-xs font-mono text-cyan-700 dark:text-cyan-400 bg-cyan-50 dark:bg-cyan-900/10 p-2 rounded mb-3 flex-grow">
                         &quot;{uc.prompt}&quot;
@@ -530,7 +531,7 @@ export default function CanvaReviewPage() {
               </section>
 
               {/* LIMITATIONS & PRIVACY */}
-              <section className="bg-zinc-100 dark:bg-zinc-800/50 p-6 rounded-[4px] border border-[#E7E3DB] dark:border-zinc-700 my-8 space-y-6">
+              <section className="bg-zinc-100 dark:bg-zinc-800/50 p-6 rounded-2xl border border-[#DFE3EE] dark:border-zinc-700 my-8 space-y-6">
                 <div>
                   <h2 className="text-xl font-bold text-zinc-900 dark:text-white mb-3 flex items-center gap-2">
                     <AlertTriangle className="w-5 h-5 text-amber-500" /> Limitations & Responsible AI
@@ -547,7 +548,7 @@ export default function CanvaReviewPage() {
                   </p>
                 </div>
                 
-                <div className="pt-6 border-t border-[#E7E3DB] dark:border-zinc-700">
+                <div className="pt-6 border-t border-[#DFE3EE] dark:border-zinc-700">
                   <h2 className="text-lg font-bold text-zinc-900 dark:text-white mb-2">Privacy</h2>
                   <p className="text-sm text-zinc-700 dark:text-zinc-300">
                     Users should understand how their content is handled. Canva states that user content is not used to improve AI-powered features when it is inconsistent with applicable privacy controls. Always review Canva&apos;s current privacy settings if you are working with sensitive or proprietary business data.
@@ -585,7 +586,7 @@ export default function CanvaReviewPage() {
               </section>
 
               {/* SOURCES */}
-              <section className="border-t border-[#E7E3DB] dark:border-zinc-800 pt-8 mt-12">
+              <section className="border-t border-[#DFE3EE] dark:border-zinc-800 pt-8 mt-12">
                 <h3 className="font-bold text-lg text-zinc-900 dark:text-white mb-4">Sources & Further Reading</h3>
                 <ul className="space-y-2 text-sm">
                   <li><a href="https://www.canva.com/magic/" target="_blank" rel="noopener noreferrer" className="text-cyan-600 dark:text-cyan-400 hover:underline inline-flex items-center">Canva Magic Studio Official Site <ExternalLink className="w-3 h-3 ml-1" /></a></li>
@@ -601,7 +602,7 @@ export default function CanvaReviewPage() {
               
               {/* QUICK VERDICT */}
               {/* NOTE: Normal document flow, no sticky/fixed/absolute positioning to prevent overlap */}
-              <div className="bg-white dark:bg-[#1B1A17] p-6 rounded-[4px] border border-[#E7E3DB] dark:border-zinc-800 shadow-xl shadow-cyan-500/5 relative">
+              <div className="bg-white dark:bg-[#151822] p-6 rounded-2xl border border-[#DFE3EE] dark:border-zinc-800 shadow-xl shadow-cyan-500/5 relative">
                 <h3 className="text-xl font-bold text-zinc-900 dark:text-white mb-4 flex items-center gap-2">
                   <Zap className="w-5 h-5 text-cyan-500" /> Quick Verdict
                 </h3>
@@ -643,7 +644,7 @@ export default function CanvaReviewPage() {
               </div>
 
               {/* EDITORIAL TAKE */}
-              <div className="bg-cyan-50 dark:bg-cyan-900/10 p-6 rounded-[4px] border border-cyan-100 dark:border-cyan-800/30">
+              <div className="bg-cyan-50 dark:bg-cyan-900/10 p-6 rounded-2xl border border-cyan-100 dark:border-cyan-800/30">
                 <h3 className="text-lg font-bold text-cyan-900 dark:text-cyan-200 mb-4">Design The Thought Take</h3>
                 <div className="space-y-4 text-sm text-cyan-800 dark:text-cyan-300">
                   <div>
@@ -668,7 +669,7 @@ export default function CanvaReviewPage() {
               </div>
 
               {/* PROS & CONS */}
-              <div className="bg-white dark:bg-[#1B1A17] p-6 rounded-[4px] border border-[#E7E3DB] dark:border-zinc-800">
+              <div className="bg-white dark:bg-[#151822] p-6 rounded-2xl border border-[#DFE3EE] dark:border-zinc-800">
                 <div className="mb-6">
                   <h3 className="font-bold text-green-600 dark:text-green-400 mb-3 flex items-center gap-2">
                     <CheckCircle2 className="w-5 h-5" /> Pros
@@ -696,7 +697,7 @@ export default function CanvaReviewPage() {
               </div>
 
               {/* PRICING */}
-              <div className="bg-white dark:bg-[#1B1A17] p-6 rounded-[4px] border border-[#E7E3DB] dark:border-zinc-800">
+              <div className="bg-white dark:bg-[#151822] p-6 rounded-2xl border border-[#DFE3EE] dark:border-zinc-800">
                 <h3 className="font-bold text-zinc-900 dark:text-white mb-4">Pricing Overview</h3>
                 <p className="text-zinc-700 dark:text-zinc-300 text-sm mb-4">
                   Canva offers free and paid plans. AI access, usage limits, and premium features vary heavily by plan and can change over time.
@@ -712,7 +713,7 @@ export default function CanvaReviewPage() {
               </div>
 
               {/* HOW TO GET STARTED */}
-              <div className="bg-zinc-100 dark:bg-zinc-800/50 p-6 rounded-[4px] border border-[#E7E3DB] dark:border-zinc-800">
+              <div className="bg-zinc-100 dark:bg-zinc-800/50 p-6 rounded-2xl border border-[#DFE3EE] dark:border-zinc-800">
                 <h3 className="font-bold text-zinc-900 dark:text-white mb-4">How to Get Started</h3>
                 <ol className="space-y-3 text-sm text-zinc-700 dark:text-zinc-300 mb-4 font-medium">
                   <li>1. Create a Canva account</li>
@@ -725,7 +726,7 @@ export default function CanvaReviewPage() {
               </div>
 
               {/* FINAL VERDICT */}
-              <div className="bg-zinc-900 text-white p-6 rounded-[4px] border border-zinc-800 shadow-2xl">
+              <div className="bg-zinc-900 text-white p-6 rounded-2xl border border-zinc-800 shadow-2xl">
                 <h3 className="text-xl font-bold mb-4 text-center">Is Canva Worth Using?</h3>
                 <p className="text-zinc-300 text-sm text-center mb-6">
                   Yes — especially for creators, students, marketers, small businesses and beginners who want to move from an idea to polished visual content without learning complex software.
@@ -763,37 +764,38 @@ export default function CanvaReviewPage() {
           </div>
 
           {/* RELATED CONTENT */}
-          <div className="border-t border-[#E7E3DB] dark:border-white/10 pt-12 pb-16">
+          <div className="border-t border-[#DFE3EE] dark:border-white/10 pt-12 pb-16">
             <h2 className="text-2xl font-bold text-zinc-900 dark:text-white mb-6">Related Content</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <Link href="/ai-hub/basics/what-is-prompt-engineering" className="p-4 bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-800 rounded-xl hover:border-cyan-500 transition-colors group">
+              <Link href="/ai-hub/basics/what-is-prompt-engineering" className="p-4 bg-white dark:bg-[#151822] border border-[#DFE3EE] dark:border-zinc-800 rounded-xl hover:border-cyan-500 transition-colors group">
                 <h4 className="font-bold text-sm text-zinc-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-400">Prompt Engineering</h4>
               </Link>
-              <Link href="/ai-hub/basics/what-is-generative-ai" className="p-4 bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-800 rounded-xl hover:border-cyan-500 transition-colors group">
+              <Link href="/ai-hub/basics/what-is-generative-ai" className="p-4 bg-white dark:bg-[#151822] border border-[#DFE3EE] dark:border-zinc-800 rounded-xl hover:border-cyan-500 transition-colors group">
                 <h4 className="font-bold text-sm text-zinc-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-400">Generative AI</h4>
               </Link>
-              <Link href="/ai-hub/basics/what-are-large-language-models" className="p-4 bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-800 rounded-xl hover:border-cyan-500 transition-colors group">
+              <Link href="/ai-hub/basics/what-are-large-language-models" className="p-4 bg-white dark:bg-[#151822] border border-[#DFE3EE] dark:border-zinc-800 rounded-xl hover:border-cyan-500 transition-colors group">
                 <h4 className="font-bold text-sm text-zinc-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-400">What Are LLMs?</h4>
               </Link>
-              <Link href="/ai-hub/basics/what-are-ai-agents" className="p-4 bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-800 rounded-xl hover:border-cyan-500 transition-colors group">
+              <Link href="/ai-hub/basics/what-are-ai-agents" className="p-4 bg-white dark:bg-[#151822] border border-[#DFE3EE] dark:border-zinc-800 rounded-xl hover:border-cyan-500 transition-colors group">
                 <h4 className="font-bold text-sm text-zinc-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-400">AI Agents</h4>
               </Link>
-              <Link href="/ai-hub/tools/chatgpt" className="p-4 bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-800 rounded-xl hover:border-cyan-500 transition-colors group">
+              <Link href="/ai-hub/tools/chatgpt" className="p-4 bg-white dark:bg-[#151822] border border-[#DFE3EE] dark:border-zinc-800 rounded-xl hover:border-cyan-500 transition-colors group">
                 <h4 className="font-bold text-sm text-zinc-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-400">ChatGPT Review</h4>
               </Link>
-              <Link href="/ai-hub/tools/claude" className="p-4 bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-800 rounded-xl hover:border-cyan-500 transition-colors group">
+              <Link href="/ai-hub/tools/claude" className="p-4 bg-white dark:bg-[#151822] border border-[#DFE3EE] dark:border-zinc-800 rounded-xl hover:border-cyan-500 transition-colors group">
                 <h4 className="font-bold text-sm text-zinc-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-400">Claude Review</h4>
               </Link>
-              <Link href="/ai-hub/tools/gemini" className="p-4 bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-800 rounded-xl hover:border-cyan-500 transition-colors group">
+              <Link href="/ai-hub/tools/gemini" className="p-4 bg-white dark:bg-[#151822] border border-[#DFE3EE] dark:border-zinc-800 rounded-xl hover:border-cyan-500 transition-colors group">
                 <h4 className="font-bold text-sm text-zinc-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-400">Gemini Review</h4>
               </Link>
-              <Link href="/ai-hub/tools/perplexity" className="p-4 bg-white dark:bg-[#1B1A17] border border-[#E7E3DB] dark:border-zinc-800 rounded-xl hover:border-cyan-500 transition-colors group">
+              <Link href="/ai-hub/tools/perplexity" className="p-4 bg-white dark:bg-[#151822] border border-[#DFE3EE] dark:border-zinc-800 rounded-xl hover:border-cyan-500 transition-colors group">
                 <h4 className="font-bold text-sm text-zinc-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-400">Perplexity Review</h4>
               </Link>
             </div>
           </div>
 
         </div>
+              </div>
       </main>
       <Footer />
     </div>

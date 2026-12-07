@@ -21,34 +21,33 @@ export default function AIHubSubnav() {
   };
 
   return (
-    <div className="sticky top-16 sm:top-[76px] z-30 w-full bg-[#F7F5F0]/95 dark:bg-[#141412]/95 border-b border-[#EAE5DB] dark:border-[#2D2C27] transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex h-12 items-center justify-between gap-4 overflow-x-auto no-scrollbar">
-
-          <div className="hidden sm:flex items-center gap-2 font-heading text-[13px] font-medium shrink-0">
+    <div className="w-full px-3 sm:px-6 lg:px-8 pt-3">
+      <div className="w-full max-w-[1600px] mx-auto rounded-full border border-[#BDC7D8] dark:border-[#242C40] bg-[#E2E7F0] dark:bg-[#131926] px-4 sm:px-6 py-2 transition-colors">
+        <div className="flex items-center justify-between gap-4 overflow-x-auto no-scrollbar">
+          <div className="hidden sm:flex items-center gap-2 font-mono text-xs font-medium shrink-0">
             <Link
               href="/"
-              className="text-[#5C5A52] dark:text-[#B9B5AA] hover:text-[#252522] dark:hover:text-[#F7F5F0] transition-colors"
+              className="text-[#4C566E] dark:text-[#9BA6BE] hover:text-[#2B4EFF] transition-colors"
             >
               Home
             </Link>
-            <span className="text-[#D4CCC0] dark:border-[#2D2C27]">/</span>
-            <Link href="/ai-hub" className="text-[#C87550] font-bold">
+            <span className="text-[#AEB8CB] dark:text-[#2A334B]">/</span>
+            <Link href="/ai-hub" className="text-[#2B4EFF] dark:text-[#5D7BFF] font-bold">
               AI Hub
             </Link>
           </div>
 
-          <nav className="flex items-center gap-1.5 shrink-0 py-1" aria-label="AI Hub sections">
+          <nav className="flex items-center gap-1.5 shrink-0" aria-label="AI Hub sections">
             {subnavItems.map((item) => {
               const active = isActive(item.href, item.exact);
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`px-3 py-1.5 font-heading text-[13px] font-semibold transition-colors whitespace-nowrap ${
+                  className={`px-3.5 py-1.5 rounded-full font-heading text-xs font-semibold transition-colors whitespace-nowrap ${
                     active
-                      ? "bg-[#252522] dark:bg-[#F7F5F0] text-[#F7F5F0] dark:text-[#252522]"
-                      : "text-[#5C5A52] dark:text-[#B9B5AA] hover:text-[#252522] dark:hover:text-[#F7F5F0] hover:bg-[#EAE5DB] dark:hover:bg-[#24231E]"
+                      ? "bg-[#172033] dark:bg-[#2B4EFF] text-white"
+                      : "text-[#4C566E] dark:text-[#A9B3C9] hover:text-[#172033] dark:hover:text-[#F5F6FA] hover:bg-white/60 dark:hover:bg-[#1D2538]"
                   }`}
                   aria-current={active ? "page" : undefined}
                 >
@@ -57,7 +56,6 @@ export default function AIHubSubnav() {
               );
             })}
           </nav>
-
         </div>
       </div>
     </div>
