@@ -4,39 +4,39 @@ import { siteConfig } from "@/lib/siteConfig";
 
 export default function Footer() {
   return (
-    <div className="w-full px-3 sm:px-6 lg:px-8 pt-2 pb-6 sm:pb-8 mt-auto">
-      <footer className="w-full max-w-[1600px] mx-auto rounded-[28px] sm:rounded-[34px] border border-[#BCC6D8] dark:border-[#242C40] bg-[#CFD7E4] dark:bg-[#111622] text-[#3F4A61] dark:text-[#A9B3C9] px-6 sm:px-10 lg:px-12 pt-12 pb-8 shadow-[0_14px_40px_-22px_rgba(22,30,52,0.14)] transition-colors">
-        {/* Top Branding & Publication Identity */}
-        <div className="pb-9 mb-9 border-b border-[#B7C1D4] dark:border-[#262F44] flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+    <footer className="w-full bg-[#EAF3FA] dark:bg-[#13222F] border-t border-[#DCE8F1] dark:border-[#24384A] text-[#687A89] dark:text-[#9BB0C2] pt-14 pb-10 mt-auto transition-colors">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Top Branding & Editorial Identity */}
+        <div className="pb-9 mb-9 border-b border-[#DCE8F1] dark:border-[#24384A] flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div>
-            <span className="font-mono text-[11px] uppercase tracking-[0.14em] font-semibold text-[#2B4EFF] dark:text-[#5D7BFF] block mb-2">
-              Creative Technology × Digital Publication
+            <span className="font-heading text-xs uppercase tracking-[0.12em] font-semibold text-[#527D9D] dark:text-[#7DAAC9] block mb-2">
+              Independent Digital Publication
             </span>
             <Link
               href="/"
-              className="font-heading text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-[-0.03em] text-[#172033] dark:text-[#F5F6FA] hover:text-[#2B4EFF] dark:hover:text-[#5D7BFF] transition-colors leading-none inline-block"
+              className="font-heading text-2xl sm:text-3xl font-extrabold tracking-tight text-[#283D50] dark:text-[#EAF2F8] hover:text-[#527D9D] dark:hover:text-[#7DAAC9] transition-colors inline-block"
             >
-              Design The Thought<span className="text-[#2B4EFF]">.</span>
+              Design The Thought
             </Link>
           </div>
-          <p className="font-heading text-sm sm:text-base font-medium text-[#3F4A61] dark:text-[#A9B3C9] max-w-md leading-relaxed">
+          <p className="text-sm sm:text-base text-[#687A89] dark:text-[#9BB0C2] max-w-md leading-relaxed">
             {siteConfig.description}
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-[#B7C1D4] dark:border-[#262F44]">
-          {/* Short Platform Summary & Existing Social Media Links */}
-          <div className="md:col-span-4 flex flex-col gap-5">
-            <div className="inline-flex items-center gap-2.5 text-[#172033] dark:text-[#F5F6FA] w-fit">
-              <span className="w-8 h-8 rounded-full bg-[#172033] dark:bg-[#2B4EFF] text-white font-heading font-extrabold text-xs flex items-center justify-center tracking-tight">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-[#DCE8F1] dark:border-[#24384A]">
+          {/* Publication Summary & Social Links */}
+          <div className="md:col-span-4 flex flex-col gap-4">
+            <div className="inline-flex items-center gap-2.5 text-[#283D50] dark:text-[#EAF2F8] w-fit">
+              <span className="w-7 h-7 rounded-[6px] bg-[#283D50] dark:bg-[#7DAAC9] text-[#F4F9FD] dark:text-[#0F1821] font-heading font-extrabold text-[11px] flex items-center justify-center">
                 DT
               </span>
               <span className="font-heading text-sm font-bold">{siteConfig.tagline}</span>
             </div>
 
-            <p className="text-sm text-[#434E66] dark:text-[#A9B3C9] leading-[1.7]">
-              An independent publication covering artificial intelligence, technical reporting,
-              startup strategy, personal build notes, and everyday science discoveries.
+            <p className="text-sm text-[#687A89] dark:text-[#9BB0C2] leading-[1.7]">
+              Thoughtful essays covering artificial intelligence, software craftsmanship, startup
+              thinking, open computer science guides, and personal build notes.
             </p>
 
             {/* Social Links (From siteConfig) */}
@@ -45,7 +45,7 @@ export default function Footer() {
                 href="https://twitter.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full border border-[#B2BDD0] dark:border-[#2C364F] bg-white/55 dark:bg-[#192133] hover:border-[#2B4EFF] hover:bg-[#2B4EFF] hover:text-white flex items-center justify-center text-[#172033] dark:text-[#F5F6FA] transition-colors"
+                className="w-9 h-9 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] hover:border-[#527D9D] hover:text-[#527D9D] flex items-center justify-center text-[#283D50] dark:text-[#EAF2F8] transition-colors"
                 aria-label="X / Twitter"
               >
                 <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
@@ -56,7 +56,7 @@ export default function Footer() {
                 href="https://linkedin.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full border border-[#B2BDD0] dark:border-[#2C364F] bg-white/55 dark:bg-[#192133] hover:border-[#2B4EFF] hover:bg-[#2B4EFF] hover:text-white flex items-center justify-center text-[#172033] dark:text-[#F5F6FA] transition-colors"
+                className="w-9 h-9 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] hover:border-[#527D9D] hover:text-[#527D9D] flex items-center justify-center text-[#283D50] dark:text-[#EAF2F8] transition-colors"
                 aria-label="LinkedIn"
               >
                 <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
@@ -67,7 +67,7 @@ export default function Footer() {
                 href="https://github.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full border border-[#B2BDD0] dark:border-[#2C364F] bg-white/55 dark:bg-[#192133] hover:border-[#2B4EFF] hover:bg-[#2B4EFF] hover:text-white flex items-center justify-center text-[#172033] dark:text-[#F5F6FA] transition-colors"
+                className="w-9 h-9 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] hover:border-[#527D9D] hover:text-[#527D9D] flex items-center justify-center text-[#283D50] dark:text-[#EAF2F8] transition-colors"
                 aria-label="GitHub"
               >
                 <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
@@ -77,15 +77,18 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Main 5 Navigation Links */}
+          {/* Main Navigation */}
           <div className="md:col-span-3 flex flex-col gap-3">
-            <h3 className="font-mono text-xs uppercase tracking-[0.12em] font-semibold text-[#172033] dark:text-[#F5F6FA]">
-              Navigation
+            <h3 className="font-heading text-xs uppercase tracking-[0.1em] font-bold text-[#283D50] dark:text-[#EAF2F8]">
+              Sections
             </h3>
-            <ul className="flex flex-col gap-2.5 text-sm font-heading font-semibold text-[#232D42] dark:text-[#D5DDF0]">
+            <ul className="flex flex-col gap-2.5 text-sm font-heading font-semibold text-[#283D50] dark:text-[#EAF2F8]">
               {siteConfig.navLinks.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="hover:text-[#2B4EFF] dark:hover:text-[#5D7BFF] transition-colors">
+                  <Link
+                    href={item.href}
+                    className="hover:text-[#527D9D] dark:hover:text-[#7DAAC9] transition-colors"
+                  >
                     {item.label}
                   </Link>
                 </li>
@@ -93,16 +96,16 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Editorial Sections & Library */}
+          {/* Topics & Resources */}
           <div className="md:col-span-3 flex flex-col gap-3">
-            <h3 className="font-mono text-xs uppercase tracking-[0.12em] font-semibold text-[#172033] dark:text-[#F5F6FA]">
-              Topics &amp; Resources
+            <h3 className="font-heading text-xs uppercase tracking-[0.1em] font-bold text-[#283D50] dark:text-[#EAF2F8]">
+              Topics &amp; Library
             </h3>
-            <ul className="flex flex-col gap-2.5 text-sm font-medium text-[#3F4A61] dark:text-[#A9B3C9]">
+            <ul className="flex flex-col gap-2.5 text-sm font-medium">
               <li>
                 <Link
                   href="/tech-articles?category=ai-tech#articles"
-                  className="hover:text-[#2B4EFF] dark:hover:text-[#5D7BFF] transition-colors"
+                  className="hover:text-[#283D50] dark:hover:text-[#EAF2F8] transition-colors"
                 >
                   AI &amp; Tech
                 </Link>
@@ -110,7 +113,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/tech-articles?category=startups-biz#articles"
-                  className="hover:text-[#2B4EFF] dark:hover:text-[#5D7BFF] transition-colors"
+                  className="hover:text-[#283D50] dark:hover:text-[#EAF2F8] transition-colors"
                 >
                   Startups &amp; Biz
                 </Link>
@@ -118,7 +121,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/tech-articles?category=design-growth#articles"
-                  className="hover:text-[#2B4EFF] dark:hover:text-[#5D7BFF] transition-colors"
+                  className="hover:text-[#283D50] dark:hover:text-[#EAF2F8] transition-colors"
                 >
                   Design &amp; Growth
                 </Link>
@@ -126,7 +129,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/ai-hub/tools"
-                  className="hover:text-[#2B4EFF] dark:hover:text-[#5D7BFF] transition-colors"
+                  className="hover:text-[#283D50] dark:hover:text-[#EAF2F8] transition-colors"
                 >
                   AI Tools Directory
                 </Link>
@@ -134,7 +137,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/learn"
-                  className="hover:text-[#2B4EFF] dark:hover:text-[#5D7BFF] transition-colors"
+                  className="hover:text-[#283D50] dark:hover:text-[#EAF2F8] transition-colors"
                 >
                   Study Library
                 </Link>
@@ -142,17 +145,17 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Existing Legal & Info Pages */}
+          {/* Information Pages */}
           <div className="md:col-span-2 flex flex-col gap-3">
-            <h3 className="font-mono text-xs uppercase tracking-[0.12em] font-semibold text-[#172033] dark:text-[#F5F6FA]">
+            <h3 className="font-heading text-xs uppercase tracking-[0.1em] font-bold text-[#283D50] dark:text-[#EAF2F8]">
               Information
             </h3>
-            <ul className="flex flex-col gap-2.5 text-sm font-medium text-[#3F4A61] dark:text-[#A9B3C9]">
+            <ul className="flex flex-col gap-2.5 text-sm font-medium">
               {siteConfig.legalLinks.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="hover:text-[#2B4EFF] dark:hover:text-[#5D7BFF] transition-colors"
+                    className="hover:text-[#283D50] dark:hover:text-[#EAF2F8] transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -161,7 +164,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/disclosure"
-                  className="hover:text-[#2B4EFF] dark:hover:text-[#5D7BFF] transition-colors"
+                  className="hover:text-[#283D50] dark:hover:text-[#EAF2F8] transition-colors"
                 >
                   Disclosure
                 </Link>
@@ -170,22 +173,24 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom Copyright & Technical Index */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#535E75] dark:text-[#7E8496]">
+        {/* Bottom Copyright */}
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#687A89] dark:text-[#9BB0C2]">
           <p>&copy; {new Date().getFullYear()} Design The Thought. All rights reserved.</p>
           <div className="flex items-center gap-4 font-mono">
-            <Link href="/sitemap.xml" className="hover:text-[#172033] dark:hover:text-[#F5F6FA] transition-colors">
+            <Link href="/sitemap.xml" className="hover:text-[#283D50] dark:hover:text-[#EAF2F8] transition-colors">
               Sitemap
             </Link>
             <span>·</span>
-            <Link href="/robots.txt" className="hover:text-[#172033] dark:hover:text-[#F5F6FA] transition-colors">
+            <Link href="/robots.txt" className="hover:text-[#283D50] dark:hover:text-[#EAF2F8] transition-colors">
               Robots
             </Link>
             <span>·</span>
-            <span className="text-[#2B4EFF] dark:text-[#5D7BFF] font-semibold">designthethought.com</span>
+            <span className="text-[#527D9D] dark:text-[#7DAAC9] font-semibold">
+              designthethought.com
+            </span>
           </div>
         </div>
-      </footer>
-    </div>
+      </div>
+    </footer>
   );
 }

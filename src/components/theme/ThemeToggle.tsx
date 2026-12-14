@@ -13,7 +13,7 @@ export default function ThemeToggle() {
 
   if (!mounted) {
     return (
-      <div className="w-9 h-9 rounded-full border border-[#DFE3EE] dark:border-[#252A3B] bg-[#FFFFFF] dark:bg-[#151822]" />
+      <div className="w-9 h-9 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821]" />
     );
   }
 
@@ -21,7 +21,7 @@ export default function ThemeToggle() {
     <button
       onClick={toggleTheme}
       type="button"
-      className="relative w-9 h-9 inline-flex items-center justify-center rounded-full text-[#5E6270] dark:text-[#A9AEBE] hover:text-[#161822] dark:hover:text-[#F5F6FA] hover:border-[#2B4EFF] bg-[#FFFFFF] dark:bg-[#151822] border border-[#DFE3EE] dark:border-[#252A3B] transition-colors cursor-pointer"
+      className="relative w-9 h-9 inline-flex items-center justify-center rounded-[6px] text-[#687A89] dark:text-[#9BB0C2] hover:text-[#283D50] dark:hover:text-[#EAF2F8] hover:border-[#A9CCE5] bg-[#F4F9FD] dark:bg-[#0F1821] border border-[#DCE8F1] dark:border-[#24384A] transition-colors cursor-pointer"
       aria-label={`Switch to ${resolvedTheme === "dark" ? "light" : "dark"} mode`}
       title={`Switch to ${resolvedTheme === "dark" ? "light" : "dark"} mode`}
     >

@@ -24,47 +24,47 @@ export default function PrivacyPolicyPage() {
   );
 
   return (
-    <div className="min-h-screen w-full overflow-x-clip flex flex-col bg-[#EAECF5] dark:bg-[#090C12] text-[#172033] dark:text-[#F5F6FA] transition-colors">
+    <div className="min-h-screen w-full overflow-x-clip flex flex-col bg-[#F4F9FD] dark:bg-[#0F1821] text-[#283D50] dark:text-[#EAF2F8] transition-colors">
       <JsonLd data={breadcrumbsSchema} />
       <Navbar />
 
-      <main className="flex-1 w-full px-3 sm:px-6 lg:px-8 pt-4 pb-8 space-y-8">
-        <header className="w-full max-w-[1600px] mx-auto rounded-[28px] sm:rounded-[34px] border border-[#BDC7D8] dark:border-[#242C40] bg-[#D4DBE6] dark:bg-[#111622] px-6 sm:px-10 lg:px-12 py-10 sm:py-14 shadow-[0_18px_50px_-24px_rgba(22,30,52,0.14)]">
+      <main className="flex-1 w-full">
+        <header className="w-full bg-[#F4F9FD] dark:bg-[#0F1821] px-4 sm:px-6 lg:px-10 py-12 sm:py-16">
           <div className="max-w-3xl mx-auto">
             <nav
-              className="flex items-center gap-2 text-xs font-heading tracking-[0.08em] uppercase text-[#4C566E] dark:text-[#9BA6BE] mb-5"
+              className="flex items-center gap-2 text-xs font-heading tracking-[0.08em] uppercase text-[#687A89] dark:text-[#9BB0C2] mb-5"
               aria-label="Breadcrumb"
             >
-              <Link href="/" className="hover:text-[#2B4EFF] transition-colors">
+              <Link href="/" className="hover:text-[#527D9D] transition-colors">
                 Home
               </Link>
-              <span className="text-[#AEB8CB] dark:text-[#2B354C]">/</span>
-              <span className="text-[#172033] dark:text-[#F5F6FA] font-semibold">
+              <span className="text-[#A9CCE5] dark:text-[#2B354C]">/</span>
+              <span className="text-[#283D50] dark:text-[#EAF2F8] font-semibold">
                 Privacy Policy
               </span>
             </nav>
 
-            <span className="text-xs font-heading uppercase tracking-[0.12em] font-bold text-[#2B4EFF] dark:text-[#5D7BFF] mb-2 block">
+            <span className="text-xs font-heading uppercase tracking-[0.12em] font-bold text-[#527D9D] dark:text-[#7DAAC9] mb-2 block">
               Legal &amp; Transparency
             </span>
-            <h1 className="font-heading text-3xl sm:text-4xl lg:text-[46px] font-extrabold tracking-tight text-[#172033] dark:text-[#F5F6FA] mb-3 leading-[1.12]">
+            <h1 className="font-heading text-3xl sm:text-4xl lg:text-[46px] font-extrabold tracking-tight text-[#283D50] dark:text-[#EAF2F8] mb-3 leading-[1.12]">
               Privacy Policy
             </h1>
-            <p className="text-xs font-heading text-[#535E75] dark:text-[#9BA6BE]">
+            <p className="text-xs font-heading text-[#687A89] dark:text-[#9BB0C2]">
               Published: November 2026 · Design The Thought Colophon
             </p>
           </div>
         </header>
 
-        <section className="w-full max-w-[1600px] mx-auto rounded-[28px] sm:rounded-[32px] border border-[#C6D0E0] dark:border-[#232A3C] bg-[#F5F7FB] dark:bg-[#131826] px-6 sm:px-10 lg:px-12 py-10 sm:py-12 shadow-[0_12px_40px_-24px_rgba(22,30,52,0.12)]">
-          <div className="max-w-3xl mx-auto space-y-8 text-[#172033]/90 dark:text-[#F5F6FA]/90">
-            <div className="p-5 rounded-2xl bg-[#FFFFFF] dark:bg-[#151822] border-l-4 border-l-[#2B4EFF] border border-[#DFE3EE] dark:border-[#252A3B] text-xs font-heading leading-relaxed">
+        <section className="w-full border-t border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] px-4 sm:px-6 lg:px-10 py-12 sm:py-16">
+          <div className="max-w-3xl mx-auto space-y-8 text-[#283D50]/90 dark:text-[#EAF2F8]/90">
+            <div className="p-5 rounded-2xl bg-[#FFFFFF] dark:bg-[#15212C] border-l-4 border-l-[#527D9D] border border-[#DCE8F1] dark:border-[#24384A] text-xs font-heading leading-relaxed">
               <strong>Notice:</strong> This privacy disclosure outlines our transparent data
               stewardship principles across Design The Thought and the integrated AI Hub directory.
             </div>
 
             <div>
-              <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#161822] dark:text-[#F5F6FA] mb-3">
+              <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#283D50] dark:text-[#EAF2F8] mb-3">
                 1. Information We Collect
               </h2>
               <p className="text-base leading-[1.72] mb-3">
@@ -73,7 +73,7 @@ export default function PrivacyPolicyPage() {
               </p>
               <ul className="list-none pl-0 space-y-2.5 text-sm leading-relaxed">
                 <li className="flex items-start gap-2.5">
-                  <span className="text-[#2B4EFF] font-bold mt-0.5">—</span>
+                  <span className="text-[#527D9D] font-bold mt-0.5">—</span>
                   <span>
                     <strong>Newsletter Subscriptions:</strong> When you voluntarily join our weekly
                     editorial briefing, we store your email address solely to deliver requested
@@ -81,7 +81,7 @@ export default function PrivacyPolicyPage() {
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <span className="text-[#2B4EFF] font-bold mt-0.5">—</span>
+                  <span className="text-[#527D9D] font-bold mt-0.5">—</span>
                   <span>
                     <strong>Aggregated Analytics:</strong> We employ privacy-first analytics to
                     measure readership volume, referring sites, and aggregate search terms without
@@ -89,7 +89,7 @@ export default function PrivacyPolicyPage() {
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <span className="text-[#2B4EFF] font-bold mt-0.5">—</span>
+                  <span className="text-[#527D9D] font-bold mt-0.5">—</span>
                   <span>
                     <strong>Reader Preferences:</strong> When you toggle dark or light mode, your
                     preference is preserved locally in browser storage (
@@ -100,7 +100,7 @@ export default function PrivacyPolicyPage() {
             </div>
 
             <div>
-              <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#161822] dark:text-[#F5F6FA] mb-3">
+              <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#283D50] dark:text-[#EAF2F8] mb-3">
                 2. How We Use Information
               </h2>
               <p className="text-base leading-[1.72]">
@@ -111,7 +111,7 @@ export default function PrivacyPolicyPage() {
             </div>
 
             <div>
-              <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#161822] dark:text-[#F5F6FA] mb-3">
+              <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#283D50] dark:text-[#EAF2F8] mb-3">
                 3. Affiliate and Partner Links
               </h2>
               <p className="text-base leading-[1.72] mb-3">
@@ -119,7 +119,7 @@ export default function PrivacyPolicyPage() {
                 consult our full{" "}
                 <Link
                   href="/disclosure"
-                  className="text-[#2B4EFF] dark:text-[#5D7BFF] font-medium underline underline-offset-2"
+                  className="text-[#527D9D] dark:text-[#7DAAC9] font-medium underline underline-offset-2"
                 >
                   Affiliate &amp; Advertising Disclosure
                 </Link>{" "}
@@ -127,8 +127,8 @@ export default function PrivacyPolicyPage() {
               </p>
             </div>
 
-            <div className="pt-6 border-t border-[#DFE3EE] dark:border-[#252A3B]">
-              <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#161822] dark:text-[#F5F6FA] mb-3">
+            <div className="pt-6 border-t border-[#DCE8F1] dark:border-[#24384A]">
+              <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#283D50] dark:text-[#EAF2F8] mb-3">
                 4. Correspondence
               </h2>
               <p className="text-base leading-[1.72]">
@@ -136,7 +136,7 @@ export default function PrivacyPolicyPage() {
                 through the{" "}
                 <Link
                   href="/contact"
-                  className="text-[#2B4EFF] dark:text-[#5D7BFF] font-medium underline underline-offset-2"
+                  className="text-[#527D9D] dark:text-[#7DAAC9] font-medium underline underline-offset-2"
                 >
                   Editorial Contact Desk
                 </Link>

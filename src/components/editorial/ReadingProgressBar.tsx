@@ -35,7 +35,7 @@ export default function ReadingProgressBar() {
         className="h-full transition-[width] duration-75"
         style={{
           width: `${progress}%`,
-          background: "linear-gradient(90deg, #2B4EFF 0%, #6D4AFF 100%)",
+          backgroundColor: "#527D9D",
         }}
       />
     </div>

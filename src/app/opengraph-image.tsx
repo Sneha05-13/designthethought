@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Design The Thought — Creative Technology & Digital Publication";
+export const alt = "Design The Thought — Warm Blue Digital Publication";
 export const size = {
   width: 1200,
   height: 630,
@@ -18,10 +18,10 @@ export default async function Image() {
           flexDirection: "column",
           alignItems: "flex-start",
           justifyContent: "space-between",
-          backgroundColor: "#F7F8FA",
+          backgroundColor: "#F4F9FD",
           padding: "76px 80px",
           fontFamily: "system-ui, -apple-system, sans-serif",
-          border: "1px solid #DFE3EE",
+          border: "1px solid #DCE8F1",
         }}
       >
         <div
@@ -35,12 +35,12 @@ export default async function Image() {
             style={{
               width: "44px",
               height: "44px",
-              borderRadius: "9999px",
-              backgroundColor: "#161822",
+              borderRadius: "8px",
+              backgroundColor: "#283D50",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              color: "#FFFFFF",
+              color: "#F4F9FD",
               fontSize: "18px",
               fontWeight: 700,
             }}
@@ -49,7 +49,7 @@ export default async function Image() {
           </div>
           <div
             style={{
-              color: "#161822",
+              color: "#283D50",
               fontSize: "26px",
               fontWeight: 700,
               letterSpacing: "-0.4px",
@@ -69,29 +69,29 @@ export default async function Image() {
         >
           <div
             style={{
-              color: "#2B4EFF",
+              color: "#527D9D",
               fontSize: "18px",
               fontWeight: 700,
               letterSpacing: "2px",
               textTransform: "uppercase",
             }}
           >
-            Creative Technology &amp; Digital Publication
+            Independent Technology Publication
           </div>
           <div
             style={{
-              color: "#161822",
+              color: "#283D50",
               fontSize: "62px",
               fontWeight: 700,
               lineHeight: 1.1,
               letterSpacing: "-1.5px",
             }}
           >
-            Think. Build. Stay Curious.
+            Stay Curious. Discover More.
           </div>
           <div
             style={{
-              color: "#5E6270",
+              color: "#687A89",
               fontSize: "24px",
               fontWeight: 400,
               lineHeight: 1.45,
@@ -107,9 +107,9 @@ export default async function Image() {
             alignItems: "center",
             justifyContent: "space-between",
             width: "100%",
-            borderTop: "1px solid #DFE3EE",
+            borderTop: "1px solid #DCE8F1",
             paddingTop: "28px",
-            color: "#5E6270",
+            color: "#687A89",
             fontSize: "18px",
             fontWeight: 600,
           }}

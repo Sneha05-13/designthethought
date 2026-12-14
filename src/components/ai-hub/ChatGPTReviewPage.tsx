@@ -10,7 +10,7 @@ import {
 
 export default function ChatGPTReviewPage() {
   return (
-    <div className="min-h-screen w-full overflow-x-clip flex flex-col bg-[#EAECF5] dark:bg-[#090C12] text-[#172033] dark:text-[#F5F6FA] transition-colors">
+    <div className="min-h-screen w-full overflow-x-clip flex flex-col bg-[#F4F9FD] dark:bg-[#0F1821] text-[#283D50] dark:text-[#EAF2F8] transition-colors">
       <Navbar />
       
       <script
@@ -25,8 +25,8 @@ export default function ChatGPTReviewPage() {
         }}
       />
 
-      <main className="flex-1 w-full px-3 sm:px-6 lg:px-8 pt-4 pb-8">
-        <div className="w-full max-w-[1600px] mx-auto rounded-[28px] sm:rounded-[34px] border border-[#C6D0E0] dark:border-[#232A3C] bg-[#F5F7FB] dark:bg-[#131826] px-4 sm:px-8 py-6 sm:py-10 shadow-[0_12px_40px_-24px_rgba(22,30,52,0.12)]">
+      <main className="flex-1 w-full bg-[#FFFFFF] dark:bg-[#15212C] border-t border-[#DCE8F1] dark:border-[#24384A]">
+        <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
         {/* Navigation & Breadcrumb */}
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6">
           <Link href="/ai-hub/tools" className="inline-flex items-center gap-2 text-sm font-medium text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors mb-8">
@@ -34,11 +34,11 @@ export default function ChatGPTReviewPage() {
           </Link>
           
           <nav className="flex flex-wrap items-center text-sm text-zinc-500 dark:text-zinc-400 font-medium mb-8">
-            <Link href="/ai-hub" className="hover:text-[#2B4EFF] dark:hover:text-indigo-400 transition-colors">
+            <Link href="/ai-hub" className="hover:text-[#527D9D] dark:hover:text-indigo-400 transition-colors">
               AI Hub
             </Link>
             <ChevronRight className="w-4 h-4 mx-2 text-zinc-400" />
-            <Link href="/ai-hub/tools" className="hover:text-[#2B4EFF] dark:hover:text-indigo-400 transition-colors">
+            <Link href="/ai-hub/tools" className="hover:text-[#527D9D] dark:hover:text-indigo-400 transition-colors">
               Tools
             </Link>
             <ChevronRight className="w-4 h-4 mx-2 text-zinc-400" />
@@ -46,11 +46,11 @@ export default function ChatGPTReviewPage() {
           </nav>
 
           {/* 1. HERO SECTION */}
-          <div className="mb-12 border-b border-[#DFE3EE] dark:border-white/10 pb-10">
+          <div className="mb-12 border-b border-[#DCE8F1] dark:border-white/10 pb-10">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
               <div className="flex-1">
                 <div className="flex items-center gap-3 mb-6 flex-wrap">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border border-[#DFE3EE] dark:border-indigo-500/20 text-indigo-700 dark:text-indigo-300 bg-[#ECEFF5] dark:bg-[#ECEFF5]0/10">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border border-[#DCE8F1] dark:border-indigo-500/20 text-indigo-700 dark:text-indigo-300 bg-[#E5F1FA] dark:bg-[#E5F1FA]0/10">
                     AI Assistant / Productivity / Writing / Coding
                   </span>
                   <span className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-800 px-3 py-1 rounded-full">
@@ -88,13 +88,13 @@ export default function ChatGPTReviewPage() {
                     href="https://chatgpt.com" 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-[#161822] dark:bg-[#F5F6FA] hover:bg-[#2B4EFF] dark:hover:bg-[#2B4EFF] text-white dark:text-[#161822] dark:hover:text-white font-heading font-semibold text-sm transition-colors"
+                    className="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-[#283D50] dark:bg-[#EAF2F8] hover:bg-[#527D9D] dark:hover:bg-[#527D9D] text-white dark:text-[#283D50] dark:hover:text-white font-heading font-semibold text-sm transition-colors"
                   >
                     Visit ChatGPT <ExternalLink className="w-5 h-5" />
                   </a>
                   <Link 
                     href="/ai-hub/tools" 
-                    className="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-white dark:bg-[#151822] border border-[#DFE3EE] dark:border-zinc-700 hover:bg-[#F7F8FA] dark:hover:bg-zinc-800 text-zinc-900 dark:text-white font-bold transition-all text-lg"
+                    className="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-white dark:bg-[#15212C] border border-[#DCE8F1] dark:border-zinc-700 hover:bg-[#F4F9FD] dark:hover:bg-zinc-800 text-zinc-900 dark:text-white font-bold transition-all text-lg"
                   >
                     Back to AI Tools
                   </Link>
@@ -158,13 +158,13 @@ export default function ChatGPTReviewPage() {
                     { icon: <BrainCircuit className="w-5 h-5" />, title: "Custom GPTs", desc: "Create specialized versions of ChatGPT.", useCase: "Building a custom math tutor." },
                     { icon: <Zap className="w-5 h-5" />, title: "Web Search", desc: "Directly fetch real-time data from the internet.", useCase: "Checking today's stock market news." },
                   ].map((feature, i) => (
-                    <div key={i} className="bg-white dark:bg-[#151822] border border-[#DFE3EE] dark:border-zinc-800 p-5 rounded-2xl hover:border-indigo-500/50 transition-colors">
-                      <div className="flex items-center gap-3 mb-2 text-[#2B4EFF] dark:text-[#5D7BFF]">
+                    <div key={i} className="bg-white dark:bg-[#15212C] border border-[#DCE8F1] dark:border-zinc-800 p-5 rounded-2xl hover:border-indigo-500/50 transition-colors">
+                      <div className="flex items-center gap-3 mb-2 text-[#527D9D] dark:text-[#7DAAC9]">
                         {feature.icon}
                         <h3 className="font-bold text-zinc-900 dark:text-white">{feature.title}</h3>
                       </div>
                       <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-3">{feature.desc}</p>
-                      <div className="text-xs bg-[#F7F8FA] dark:bg-zinc-800/50 p-2 rounded-lg text-zinc-700 dark:text-zinc-300">
+                      <div className="text-xs bg-[#F4F9FD] dark:bg-zinc-800/50 p-2 rounded-lg text-zinc-700 dark:text-zinc-300">
                         <span className="font-semibold">Example:</span> {feature.useCase}
                       </div>
                     </div>
@@ -173,7 +173,7 @@ export default function ChatGPTReviewPage() {
               </section>
 
               {/* 5. CHATGPT FOR STUDENTS */}
-              <section className="bg-[#FFFFFF] dark:bg-[#151822] p-8 rounded-2xl border border-[#DFE3EE] dark:border-[#252A3B]">
+              <section className="bg-[#FFFFFF] dark:bg-[#15212C] p-8 rounded-2xl border border-[#DCE8F1] dark:border-[#24384A]">
                 <h2 className="text-2xl font-bold text-zinc-900 dark:text-white mb-4 flex items-center gap-2">
                   <GraduationCap className="w-7 h-7 text-blue-600 dark:text-blue-400" />
                   ChatGPT for Students
@@ -181,19 +181,19 @@ export default function ChatGPTReviewPage() {
                 <p className="text-zinc-700 dark:text-zinc-300 mb-6">
                   ChatGPT is an incredible personalized tutor. Students can use it to explain difficult concepts, create study plans, generate practice questions, summarize notes, review writing, explain code, or brainstorm project ideas.
                 </p>
-                <div className="bg-white dark:bg-[#151822] p-5 rounded-2xl shadow-sm border border-[#DFE3EE] dark:border-zinc-800">
+                <div className="bg-white dark:bg-[#15212C] p-5 rounded-2xl shadow-sm border border-[#DCE8F1] dark:border-zinc-800">
                   <h4 className="font-bold text-sm text-zinc-500 uppercase tracking-wider mb-3">Example Study Workflow</h4>
                   <div className="space-y-3 font-mono text-sm">
                     <div className="bg-blue-50 dark:bg-blue-900/20 text-blue-900 dark:text-blue-200 p-3 rounded-lg">
                       <span className="opacity-50 mr-2">You:</span> &quot;Explain recursion to a beginner.&quot;
                     </div>
-                    <div className="bg-[#F7F8FA] dark:bg-zinc-800 text-zinc-900 dark:text-zinc-200 p-3 rounded-lg">
+                    <div className="bg-[#F4F9FD] dark:bg-zinc-800 text-zinc-900 dark:text-zinc-200 p-3 rounded-lg">
                       <span className="opacity-50 mr-2">You:</span> &quot;Give me a simple example.&quot;
                     </div>
-                    <div className="bg-[#F7F8FA] dark:bg-zinc-800 text-zinc-900 dark:text-zinc-200 p-3 rounded-lg">
+                    <div className="bg-[#F4F9FD] dark:bg-zinc-800 text-zinc-900 dark:text-zinc-200 p-3 rounded-lg">
                       <span className="opacity-50 mr-2">You:</span> &quot;Now quiz me on it.&quot;
                     </div>
-                    <div className="bg-[#F7F8FA] dark:bg-zinc-800 text-zinc-900 dark:text-zinc-200 p-3 rounded-lg">
+                    <div className="bg-[#F4F9FD] dark:bg-zinc-800 text-zinc-900 dark:text-zinc-200 p-3 rounded-lg">
                       <span className="opacity-50 mr-2">You:</span> &quot;Check my answer and give me a harder question.&quot;
                     </div>
                   </div>
@@ -203,7 +203,7 @@ export default function ChatGPTReviewPage() {
               {/* 6. CHATGPT FOR DEVELOPERS */}
               <section>
                 <h2 className="text-2xl font-bold text-zinc-900 dark:text-white mb-4 flex items-center gap-2">
-                  <Code className="w-7 h-7 text-[#2B4EFF] dark:text-[#5D7BFF]" />
+                  <Code className="w-7 h-7 text-[#527D9D] dark:text-[#7DAAC9]" />
                   ChatGPT for Developers
                 </h2>
                 <p className="text-zinc-700 dark:text-zinc-300 mb-4">
@@ -230,7 +230,7 @@ export default function ChatGPTReviewPage() {
                 </p>
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-                  <div className="bg-zinc-100 dark:bg-zinc-800 p-4 rounded-xl border border-[#DFE3EE] dark:border-zinc-700">
+                  <div className="bg-zinc-100 dark:bg-zinc-800 p-4 rounded-xl border border-[#DCE8F1] dark:border-zinc-700">
                     <p className="text-xs text-zinc-500 font-bold uppercase mb-2">Input Prompt</p>
                     <p className="text-sm text-zinc-900 dark:text-zinc-200">&quot;Give me 5 Pinterest post ideas for a new productivity template.&quot;</p>
                   </div>
@@ -244,11 +244,11 @@ export default function ChatGPTReviewPage() {
                   </div>
                 </div>
 
-                <div className="bg-white dark:bg-[#151822] border border-[#DFE3EE] dark:border-zinc-800 p-5 rounded-2xl shadow-sm text-center">
+                <div className="bg-white dark:bg-[#15212C] border border-[#DCE8F1] dark:border-zinc-800 p-5 rounded-2xl shadow-sm text-center">
                   <p className="text-zinc-700 dark:text-zinc-300 mb-4">
                     Design The Thought AI Hub curates focused tools and workflows for creators who want structured prompts without trial and error.
                   </p>
-                  <Link href="/ai-hub/tools" className="inline-flex items-center text-[#2B4EFF] dark:text-[#5D7BFF] font-bold hover:underline">
+                  <Link href="/ai-hub/tools" className="inline-flex items-center text-[#527D9D] dark:text-[#7DAAC9] font-bold hover:underline">
                     Explore Curated AI Tools <ChevronRight className="w-4 h-4 ml-1" />
                   </Link>
                 </div>
@@ -261,13 +261,13 @@ export default function ChatGPTReviewPage() {
                   Depending on availability, ChatGPT can help with research through web search and Deep Research features.
                 </p>
                 <ul className="space-y-4">
-                  <li className="bg-[#F7F8FA] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#DFE3EE] dark:border-zinc-800">
+                  <li className="bg-[#F4F9FD] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#DCE8F1] dark:border-zinc-800">
                     <strong className="text-zinc-900 dark:text-white">Normal Chat:</strong> Good for quick questions, brainstorming, and general knowledge.
                   </li>
-                  <li className="bg-[#F7F8FA] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#DFE3EE] dark:border-zinc-800">
+                  <li className="bg-[#F4F9FD] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#DCE8F1] dark:border-zinc-800">
                     <strong className="text-zinc-900 dark:text-white">Web Search:</strong> Finds current, up-to-date information directly from the web.
                   </li>
-                  <li className="bg-[#ECEFF5] dark:bg-indigo-900/20 p-4 rounded-xl border border-[#DFE3EE] dark:border-indigo-800/50">
+                  <li className="bg-[#E5F1FA] dark:bg-indigo-900/20 p-4 rounded-xl border border-[#DCE8F1] dark:border-indigo-800/50">
                     <strong className="text-indigo-900 dark:text-indigo-200">Deep Research:</strong> Designed for multi-step research, producing a highly structured report with citations and deep source analysis.
                   </li>
                 </ul>
@@ -282,10 +282,10 @@ export default function ChatGPTReviewPage() {
                 <p className="text-zinc-700 dark:text-zinc-300 mb-4">
                   Users can upload supported files (PDFs, spreadsheets, documents) and use ChatGPT for summarization, extraction, question answering, spreadsheet analysis, data exploration, and creating charts/visualizations.
                 </p>
-                <div className="flex flex-col sm:flex-row gap-4 bg-[#F7F8FA] dark:bg-zinc-800/50 p-5 rounded-2xl border border-[#DFE3EE] dark:border-zinc-800">
+                <div className="flex flex-col sm:flex-row gap-4 bg-[#F4F9FD] dark:bg-zinc-800/50 p-5 rounded-2xl border border-[#DCE8F1] dark:border-zinc-800">
                   <div className="flex-1">
                     <strong className="block text-sm text-zinc-500 uppercase mb-1">Upload</strong>
-                    <span className="inline-flex items-center gap-1.5 bg-white dark:bg-[#151822] px-3 py-1.5 rounded text-sm font-medium border border-[#DFE3EE] dark:border-zinc-700">
+                    <span className="inline-flex items-center gap-1.5 bg-white dark:bg-[#15212C] px-3 py-1.5 rounded text-sm font-medium border border-[#DCE8F1] dark:border-zinc-700">
                       <FileText className="w-4 h-4 text-green-600" /> Q3_Sales.csv
                     </span>
                   </div>
@@ -381,26 +381,26 @@ export default function ChatGPTReviewPage() {
                   <table className="w-full text-left border-collapse text-sm">
                     <thead>
                       <tr className="bg-zinc-100 dark:bg-zinc-800">
-                        <th className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Dimension</th>
-                        <th className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">What to consider</th>
+                        <th className="p-3 border border-[#DCE8F1] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Dimension</th>
+                        <th className="p-3 border border-[#DCE8F1] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">What to consider</th>
                       </tr>
                     </thead>
                     <tbody>
                       <tr>
-                        <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-medium">General-purpose use</td>
-                        <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">ChatGPT is incredibly versatile across most daily tasks.</td>
+                        <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700 font-medium">General-purpose use</td>
+                        <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700">ChatGPT is incredibly versatile across most daily tasks.</td>
                       </tr>
                       <tr>
-                        <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-medium">Writing & Long-form</td>
-                        <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Some users prefer Claude&apos;s nuanced tone for creative writing.</td>
+                        <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700 font-medium">Writing & Long-form</td>
+                        <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700">Some users prefer Claude&apos;s nuanced tone for creative writing.</td>
                       </tr>
                       <tr>
-                        <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-medium">Research & Web Info</td>
-                        <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Perplexity excels at direct search, while ChatGPT offers deep research capabilities.</td>
+                        <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700 font-medium">Research & Web Info</td>
+                        <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700">Perplexity excels at direct search, while ChatGPT offers deep research capabilities.</td>
                       </tr>
                       <tr>
-                        <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700 font-medium">Ecosystem Integration</td>
-                        <td className="p-3 border border-[#DFE3EE] dark:border-zinc-700">Gemini integrates deeply with Google Workspace docs and emails.</td>
+                        <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700 font-medium">Ecosystem Integration</td>
+                        <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700">Gemini integrates deeply with Google Workspace docs and emails.</td>
                       </tr>
                     </tbody>
                   </table>
@@ -419,9 +419,9 @@ export default function ChatGPTReviewPage() {
                     { task: "Brainstorm a business idea", prompt: "Give me 5 niche ideas for an online bakery." },
                     { task: "Prepare interview questions", prompt: "I'm interviewing for a junior frontend role. Quiz me." },
                   ].map((uc, i) => (
-                    <div key={i} className="bg-white dark:bg-[#151822] p-4 rounded-xl border border-[#DFE3EE] dark:border-zinc-800 shadow-sm">
+                    <div key={i} className="bg-white dark:bg-[#15212C] p-4 rounded-xl border border-[#DCE8F1] dark:border-zinc-800 shadow-sm">
                       <h4 className="font-bold text-zinc-900 dark:text-white mb-2">{uc.task}</h4>
-                      <p className="text-sm font-mono text-[#2B4EFF] dark:text-[#5D7BFF] bg-[#ECEFF5] dark:bg-indigo-900/10 p-2 rounded mb-0">
+                      <p className="text-sm font-mono text-[#527D9D] dark:text-[#7DAAC9] bg-[#E5F1FA] dark:bg-indigo-900/10 p-2 rounded mb-0">
                         &quot;{uc.prompt}&quot;
                       </p>
                     </div>
@@ -473,12 +473,12 @@ export default function ChatGPTReviewPage() {
               </section>
 
               {/* 30. SOURCES */}
-              <section className="border-t border-[#DFE3EE] dark:border-zinc-800 pt-8 mt-12">
+              <section className="border-t border-[#DCE8F1] dark:border-zinc-800 pt-8 mt-12">
                 <h3 className="font-bold text-lg text-zinc-900 dark:text-white mb-4">Sources & Further Reading</h3>
                 <ul className="space-y-2 text-sm">
-                  <li><a href="https://openai.com/chatgpt/" target="_blank" rel="noopener noreferrer" className="text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline inline-flex items-center">OpenAI: ChatGPT Overview <ExternalLink className="w-3 h-3 ml-1" /></a></li>
-                  <li><a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes" target="_blank" rel="noopener noreferrer" className="text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline inline-flex items-center">OpenAI: Release Notes & Capabilities <ExternalLink className="w-3 h-3 ml-1" /></a></li>
-                  <li><a href="https://openai.com/index/introducing-canvas/" target="_blank" rel="noopener noreferrer" className="text-[#2B4EFF] dark:text-[#5D7BFF] hover:underline inline-flex items-center">OpenAI: Introducing Canvas <ExternalLink className="w-3 h-3 ml-1" /></a></li>
+                  <li><a href="https://openai.com/chatgpt/" target="_blank" rel="noopener noreferrer" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline inline-flex items-center">OpenAI: ChatGPT Overview <ExternalLink className="w-3 h-3 ml-1" /></a></li>
+                  <li><a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes" target="_blank" rel="noopener noreferrer" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline inline-flex items-center">OpenAI: Release Notes & Capabilities <ExternalLink className="w-3 h-3 ml-1" /></a></li>
+                  <li><a href="https://openai.com/index/introducing-canvas/" target="_blank" rel="noopener noreferrer" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline inline-flex items-center">OpenAI: Introducing Canvas <ExternalLink className="w-3 h-3 ml-1" /></a></li>
                 </ul>
               </section>
 
@@ -488,7 +488,7 @@ export default function ChatGPTReviewPage() {
             <div className="lg:col-span-1 space-y-8">
               
               {/* 2. QUICK VERDICT */}
-              <div className="bg-white dark:bg-[#151822] p-6 rounded-2xl border border-[#DFE3EE] dark:border-zinc-800 shadow-xl shadow-indigo-500/5">
+              <div className="bg-white dark:bg-[#15212C] p-6 rounded-2xl border border-[#DCE8F1] dark:border-zinc-800 shadow-xl shadow-indigo-500/5">
                 <h3 className="text-xl font-bold text-zinc-900 dark:text-white mb-4 flex items-center gap-2">
                   <Zap className="w-5 h-5 text-indigo-500" /> Quick Verdict
                 </h3>
@@ -536,7 +536,7 @@ export default function ChatGPTReviewPage() {
               </div>
 
               {/* 15. EDITORIAL TAKE */}
-              <div className="bg-[#ECEFF5] dark:bg-indigo-900/10 p-6 rounded-2xl border border-[#DFE3EE] dark:border-indigo-800/30">
+              <div className="bg-[#E5F1FA] dark:bg-indigo-900/10 p-6 rounded-2xl border border-[#DCE8F1] dark:border-indigo-800/30">
                 <h3 className="text-lg font-bold text-indigo-900 dark:text-indigo-200 mb-4">Design The Thought Take</h3>
                 <div className="space-y-4 text-sm text-indigo-800 dark:text-indigo-300">
                   <div>
@@ -561,7 +561,7 @@ export default function ChatGPTReviewPage() {
               </div>
 
               {/* PROS & CONS */}
-              <div className="bg-white dark:bg-[#151822] p-6 rounded-2xl border border-[#DFE3EE] dark:border-zinc-800">
+              <div className="bg-white dark:bg-[#15212C] p-6 rounded-2xl border border-[#DCE8F1] dark:border-zinc-800">
                 <div className="mb-6">
                   <h3 className="font-bold text-green-600 dark:text-green-400 mb-3 flex items-center gap-2">
                     <CheckCircle2 className="w-5 h-5" /> Pros
@@ -592,7 +592,7 @@ export default function ChatGPTReviewPage() {
               </div>
 
               {/* 20. PRICING */}
-              <div className="bg-white dark:bg-[#151822] p-6 rounded-2xl border border-[#DFE3EE] dark:border-zinc-800">
+              <div className="bg-white dark:bg-[#15212C] p-6 rounded-2xl border border-[#DCE8F1] dark:border-zinc-800">
                 <h3 className="font-bold text-zinc-900 dark:text-white mb-4">Pricing Overview</h3>
                 <ul className="space-y-3 mb-4">
                   <li className="flex items-center justify-between text-sm">
@@ -617,7 +617,7 @@ export default function ChatGPTReviewPage() {
               </div>
               
               {/* 23. CHATGPT FOR BEGINNERS */}
-              <div className="bg-[#ECEFF5]/65 dark:bg-[#151822] p-6 rounded-2xl border border-[#DFE3EE] dark:border-[#252A3B]">
+              <div className="bg-[#E5F1FA]/65 dark:bg-[#15212C] p-6 rounded-2xl border border-[#DCE8F1] dark:border-[#24384A]">
                 <h3 className="font-bold text-purple-900 dark:text-purple-200 mb-2 flex items-center gap-2">
                   <Lightbulb className="w-5 h-5 text-purple-500" /> Start Here (Beginners)
                 </h3>
@@ -663,27 +663,27 @@ export default function ChatGPTReviewPage() {
           </div>
 
           {/* 29. RELATED CONTENT */}
-          <div className="border-t border-[#DFE3EE] dark:border-white/10 pt-12 pb-16">
+          <div className="border-t border-[#DCE8F1] dark:border-white/10 pt-12 pb-16">
             <h2 className="text-2xl font-bold text-zinc-900 dark:text-white mb-6">Learn More</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-              <Link href="/ai-hub/basics/what-are-large-language-models" className="p-4 bg-white dark:bg-[#151822] border border-[#DFE3EE] dark:border-zinc-800 rounded-xl hover:border-indigo-500 transition-colors group">
-                <h4 className="font-bold text-zinc-900 dark:text-white group-hover:text-[#2B4EFF] dark:group-hover:text-indigo-400">What Are LLMs?</h4>
+              <Link href="/ai-hub/basics/what-are-large-language-models" className="p-4 bg-white dark:bg-[#15212C] border border-[#DCE8F1] dark:border-zinc-800 rounded-xl hover:border-indigo-500 transition-colors group">
+                <h4 className="font-bold text-zinc-900 dark:text-white group-hover:text-[#527D9D] dark:group-hover:text-indigo-400">What Are LLMs?</h4>
                 <p className="text-sm text-zinc-500 mt-1">Understand the technology behind ChatGPT.</p>
               </Link>
-              <Link href="/ai-hub/basics/what-is-prompt-engineering" className="p-4 bg-white dark:bg-[#151822] border border-[#DFE3EE] dark:border-zinc-800 rounded-xl hover:border-indigo-500 transition-colors group">
-                <h4 className="font-bold text-zinc-900 dark:text-white group-hover:text-[#2B4EFF] dark:group-hover:text-indigo-400">Prompt Engineering</h4>
+              <Link href="/ai-hub/basics/what-is-prompt-engineering" className="p-4 bg-white dark:bg-[#15212C] border border-[#DCE8F1] dark:border-zinc-800 rounded-xl hover:border-indigo-500 transition-colors group">
+                <h4 className="font-bold text-zinc-900 dark:text-white group-hover:text-[#527D9D] dark:group-hover:text-indigo-400">Prompt Engineering</h4>
                 <p className="text-sm text-zinc-500 mt-1">Learn how to communicate with AI effectively.</p>
               </Link>
-              <Link href="/ai-hub/basics/what-is-generative-ai" className="p-4 bg-white dark:bg-[#151822] border border-[#DFE3EE] dark:border-zinc-800 rounded-xl hover:border-indigo-500 transition-colors group">
-                <h4 className="font-bold text-zinc-900 dark:text-white group-hover:text-[#2B4EFF] dark:group-hover:text-indigo-400">Generative AI</h4>
+              <Link href="/ai-hub/basics/what-is-generative-ai" className="p-4 bg-white dark:bg-[#15212C] border border-[#DCE8F1] dark:border-zinc-800 rounded-xl hover:border-indigo-500 transition-colors group">
+                <h4 className="font-bold text-zinc-900 dark:text-white group-hover:text-[#527D9D] dark:group-hover:text-indigo-400">Generative AI</h4>
                 <p className="text-sm text-zinc-500 mt-1">Explore the broader landscape of AI generation.</p>
               </Link>
-              <Link href="/ai-hub/basics/what-are-ai-agents" className="p-4 bg-white dark:bg-[#151822] border border-[#DFE3EE] dark:border-zinc-800 rounded-xl hover:border-indigo-500 transition-colors group">
-                <h4 className="font-bold text-zinc-900 dark:text-white group-hover:text-[#2B4EFF] dark:group-hover:text-indigo-400">What Are AI Agents?</h4>
+              <Link href="/ai-hub/basics/what-are-ai-agents" className="p-4 bg-white dark:bg-[#15212C] border border-[#DCE8F1] dark:border-zinc-800 rounded-xl hover:border-indigo-500 transition-colors group">
+                <h4 className="font-bold text-zinc-900 dark:text-white group-hover:text-[#527D9D] dark:group-hover:text-indigo-400">What Are AI Agents?</h4>
                 <p className="text-sm text-zinc-500 mt-1">Learn how models use tools and autonomy.</p>
               </Link>
-              <Link href="/ai-hub/basics/what-is-rag" className="p-4 bg-white dark:bg-[#151822] border border-[#DFE3EE] dark:border-zinc-800 rounded-xl hover:border-indigo-500 transition-colors group">
-                <h4 className="font-bold text-zinc-900 dark:text-white group-hover:text-[#2B4EFF] dark:group-hover:text-indigo-400">What Is RAG?</h4>
+              <Link href="/ai-hub/basics/what-is-rag" className="p-4 bg-white dark:bg-[#15212C] border border-[#DCE8F1] dark:border-zinc-800 rounded-xl hover:border-indigo-500 transition-colors group">
+                <h4 className="font-bold text-zinc-900 dark:text-white group-hover:text-[#527D9D] dark:group-hover:text-indigo-400">What Is RAG?</h4>
                 <p className="text-sm text-zinc-500 mt-1">How AI retrieves external data.</p>
               </Link>
             </div>

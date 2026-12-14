@@ -166,51 +166,51 @@ export default async function AIToolPage({ params }: { params: Promise<{ slug: s
   }
 
   return (
-    <div className="min-h-screen w-full overflow-x-clip flex flex-col bg-[#EAECF5] dark:bg-[#090C12] text-[#172033] dark:text-[#F5F6FA] transition-colors">
+    <div className="min-h-screen w-full overflow-x-clip flex flex-col bg-[#F4F9FD] dark:bg-[#0F1821] text-[#283D50] dark:text-[#EAF2F8] transition-colors">
       <JsonLd data={[breadcrumbsSchema, articleSchema]} />
       <Navbar />
       <AIHubSubnav />
-      <main className="flex-1 w-full px-3 sm:px-6 lg:px-8 pt-4 pb-8 space-y-8">
+      <main className="flex-1 w-full">
         
-        {/* Rounded Blue-Grey Tool Header */}
-        <section className="w-full max-w-[1600px] mx-auto rounded-[28px] sm:rounded-[34px] border border-[#BDC7D8] dark:border-[#242C40] bg-[#D4DBE6] dark:bg-[#111622] px-6 sm:px-10 lg:px-12 py-10 sm:py-12 shadow-[0_18px_50px_-24px_rgba(22,30,52,0.14)]">
-          <div className="max-w-4xl mx-auto">
-            <Link href="/ai-hub/tools" className="inline-flex items-center gap-2 font-heading text-xs font-semibold text-[#4C566E] hover:text-[#2B4EFF] dark:text-[#9BA6BE] transition-colors mb-6">
+        {/* Tool Header Band */}
+        <section className="w-full bg-[#F4F9FD] dark:bg-[#0F1821] py-12 sm:py-14">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-10">
+            <Link href="/ai-hub/tools" className="inline-flex items-center gap-2 font-heading text-xs font-semibold text-[#687A89] hover:text-[#527D9D] dark:text-[#9BB0C2] transition-colors mb-6">
               <ChevronLeft className="w-4 h-4" /> Back to AI Tools
             </Link>
             
-            <nav className="flex flex-wrap items-center font-heading text-xs uppercase tracking-[0.08em] text-[#4C566E] dark:text-[#9BA6BE] font-medium mb-8">
-              <Link href="/" className="hover:text-[#2B4EFF] transition-colors">
+            <nav className="flex flex-wrap items-center font-heading text-xs uppercase tracking-[0.08em] text-[#687A89] dark:text-[#9BB0C2] font-medium mb-8">
+              <Link href="/" className="hover:text-[#527D9D] transition-colors">
                 Home
               </Link>
-              <ChevronRight className="w-3.5 h-3.5 mx-2 text-[#6B768E]" />
-              <Link href="/ai-hub" className="hover:text-[#2B4EFF] transition-colors">
+              <ChevronRight className="w-3.5 h-3.5 mx-2 text-[#A9CCE5]" />
+              <Link href="/ai-hub" className="hover:text-[#527D9D] transition-colors">
                 AI Hub
               </Link>
-              <ChevronRight className="w-3.5 h-3.5 mx-2 text-[#6B768E]" />
-              <Link href="/ai-hub/tools" className="hover:text-[#2B4EFF] transition-colors">
+              <ChevronRight className="w-3.5 h-3.5 mx-2 text-[#A9CCE5]" />
+              <Link href="/ai-hub/tools" className="hover:text-[#527D9D] transition-colors">
                 AI Tools
               </Link>
-              <ChevronRight className="w-3.5 h-3.5 mx-2 text-[#6B768E]" />
-              <span className="text-[#172033] dark:text-[#F5F6FA] truncate font-semibold">{tool.name}</span>
+              <ChevronRight className="w-3.5 h-3.5 mx-2 text-[#A9CCE5]" />
+              <span className="text-[#283D50] dark:text-[#EAF2F8] truncate font-semibold">{tool.name}</span>
             </nav>
 
             {/* Tool Header */}
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
               <div>
                 <div className="flex items-center gap-3 mb-5">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-heading text-xs uppercase tracking-[0.08em] font-semibold border border-white/80 dark:border-[#2E3952] text-[#2B4EFF] dark:text-[#5D7BFF] bg-white/60 dark:bg-[#1D2538]">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[4px] font-heading text-xs uppercase tracking-[0.08em] font-semibold border border-[#DCE8F1] dark:border-[#24384A] text-[#527D9D] dark:text-[#7DAAC9] bg-[#E5F1FA] dark:bg-[#172837]">
                     {tool.category}
                   </span>
-                  <span className="inline-flex items-center gap-1.5 text-xs font-heading font-medium text-[#4C566E] dark:text-[#9BA6BE] bg-white/60 dark:bg-[#171F30] border border-white/80 dark:border-[#2E3952] px-3 py-1 rounded-full">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-heading font-medium text-[#687A89] dark:text-[#9BB0C2] bg-[#FFFFFF] dark:bg-[#15212C] border border-[#DCE8F1] dark:border-[#24384A] px-2.5 py-0.5 rounded-[4px]">
                     <Tag className="w-3 h-3" /> {tool.pricing}
                   </span>
                 </div>
                 
-                <h1 className="font-heading text-4xl md:text-5xl font-bold tracking-tight text-[#172033] dark:text-[#F5F6FA] mb-4">
+                <h1 className="font-heading text-4xl md:text-5xl font-bold tracking-tight text-[#283D50] dark:text-[#EAF2F8] mb-4">
                   {tool.name}
                 </h1>
-                <p className="text-lg sm:text-xl text-[#3F4A61] dark:text-[#A9B3C9] leading-[1.68] max-w-2xl">
+                <p className="text-lg sm:text-xl text-[#687A89] dark:text-[#9BB0C2] leading-[1.68] max-w-2xl">
                   {tool.description}
                 </p>
               </div>
@@ -219,7 +219,7 @@ export default async function AIToolPage({ params }: { params: Promise<{ slug: s
                 href={tool.website} 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#FFFFFF] dark:bg-[#2B4EFF] text-[#172033] dark:text-white font-heading text-sm font-semibold hover:bg-[#172033] hover:text-white dark:hover:bg-[#5D7BFF] transition-colors shadow-xs"
+                className="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-[6px] bg-[#283D50] dark:bg-[#527D9D] text-white font-heading text-sm font-semibold hover:bg-[#527D9D] dark:hover:bg-[#7DAAC9] transition-colors"
               >
                 Visit Website <ExternalLink className="w-4 h-4" />
               </a>
@@ -228,33 +228,33 @@ export default async function AIToolPage({ params }: { params: Promise<{ slug: s
         </section>
 
         {/* Tool Content Details */}
-        <article className="w-full max-w-[1600px] mx-auto rounded-[28px] sm:rounded-[32px] border border-[#C6D0E0] dark:border-[#232A3C] bg-[#F5F7FB] dark:bg-[#131826] px-6 sm:px-10 py-10 sm:py-12 shadow-[0_12px_40px_-24px_rgba(22,30,52,0.12)]">
-          <div className="max-w-4xl mx-auto space-y-8">
+        <article className="w-full border-t border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C]">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-16 space-y-8">
               
               <section>
-                <h2 className="font-heading text-2xl font-bold text-[#161822] dark:text-[#F5F6FA] mb-4 flex items-center gap-2">
-                  <CheckCircle2 className="w-5 h-5 text-[#2B4EFF] dark:text-[#5D7BFF]" />
+                <h2 className="font-heading text-2xl font-bold text-[#283D50] dark:text-[#EAF2F8] mb-4 flex items-center gap-2">
+                  <CheckCircle2 className="w-5 h-5 text-[#527D9D] dark:text-[#7DAAC9]" />
                   Why it is useful
                 </h2>
-                <div className="p-6 rounded-2xl bg-[#FFFFFF] dark:bg-[#151822] border border-[#DFE3EE] dark:border-[#252A3B] text-base sm:text-lg text-[#161822]/90 dark:text-[#F5F6FA]/90 leading-[1.7]">
+                <div className="p-6 rounded-[8px] bg-[#F4F9FD] dark:bg-[#0F1821] border border-[#DCE8F1] dark:border-[#24384A] text-base sm:text-lg text-[#283D50]/90 dark:text-[#EAF2F8]/90 leading-[1.7]">
                   {tool.whyUseful}
                 </div>
               </section>
 
               <section>
-                <h2 className="font-heading text-2xl font-bold text-[#161822] dark:text-[#F5F6FA] mb-4">
+                <h2 className="font-heading text-2xl font-bold text-[#283D50] dark:text-[#EAF2F8] mb-4">
                   Best for
                 </h2>
-                <div className="p-6 rounded-2xl bg-[#ECEFF5]/70 dark:bg-[#151822] border border-[#DFE3EE] dark:border-[#252A3B] text-base sm:text-lg text-[#161822]/90 dark:text-[#F5F6FA]/90 leading-[1.7]">
+                <div className="p-6 rounded-[8px] bg-[#EAF3FA] dark:bg-[#13222F] border border-[#DCE8F1] dark:border-[#24384A] text-base sm:text-lg text-[#283D50]/90 dark:text-[#EAF2F8]/90 leading-[1.7]">
                   {tool.bestFor}
                 </div>
               </section>
 
               <section>
-                <h2 className="font-heading text-2xl font-bold text-[#161822] dark:text-[#F5F6FA] mb-4">
+                <h2 className="font-heading text-2xl font-bold text-[#283D50] dark:text-[#EAF2F8] mb-4">
                   Getting started
                 </h2>
-                <div className="p-6 rounded-2xl bg-[#FFFFFF] dark:bg-[#151822] border border-[#DFE3EE] dark:border-[#252A3B] text-base sm:text-lg text-[#5E6270] dark:text-[#9BA1B4] leading-[1.7]">
+                <div className="p-6 rounded-[8px] bg-[#F4F9FD] dark:bg-[#0F1821] border border-[#DCE8F1] dark:border-[#24384A] text-base sm:text-lg text-[#687A89] dark:text-[#9BB0C2] leading-[1.7]">
                   {tool.gettingStarted}
                 </div>
               </section>
@@ -263,17 +263,17 @@ export default async function AIToolPage({ params }: { params: Promise<{ slug: s
         </article>
 
         {/* CTA */}
-        <section className="w-full max-w-[1600px] mx-auto rounded-[28px] sm:rounded-[32px] border border-[#C6D0E0] dark:border-[#232A3C] bg-[#D9E0EB] dark:bg-[#101521] py-12 px-6 text-center shadow-[0_12px_40px_-24px_rgba(22,30,52,0.12)]">
+        <section className="w-full border-t border-[#DCE8F1] dark:border-[#24384A] bg-[#EAF3FA] dark:bg-[#13222F] py-14 px-6 text-center">
           <div className="max-w-4xl mx-auto">
-            <span className="font-heading text-xs uppercase tracking-[0.08em] text-[#2B4EFF] dark:text-[#5D7BFF] font-semibold block mb-2">
+            <span className="font-mono text-xs uppercase tracking-[0.08em] text-[#527D9D] dark:text-[#7DAAC9] font-semibold block mb-2">
               Workflow Mastery
             </span>
-            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#172033] dark:text-[#F5F6FA] mb-6">
+            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#283D50] dark:text-[#EAF2F8] mb-6">
               Want to Master AI Prompting?
             </h2>
             <Link
               href="/ai-hub/guides/prompt-engineering"
-              className="inline-flex px-6 py-3 rounded-full bg-[#172033] dark:bg-[#F5F6FA] text-white dark:text-[#172033] font-heading text-sm font-semibold hover:bg-[#2B4EFF] dark:hover:bg-[#2B4EFF] dark:hover:text-white transition-colors"
+              className="inline-flex px-6 py-3 rounded-[6px] bg-[#283D50] dark:bg-[#527D9D] text-white font-heading text-sm font-semibold hover:bg-[#527D9D] dark:hover:bg-[#7DAAC9] transition-colors"
             >
               Read Prompting Guide &rarr;
             </Link>

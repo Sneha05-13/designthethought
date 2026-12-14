@@ -184,16 +184,16 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
       role="dialog"
       aria-modal="true"
       aria-label="Search Design The Thought"
-      className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4 bg-[#12141C]/55"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4 bg-[#15212C]/55"
       onClick={handleClose}
     >
       <div
-        className="w-full max-w-2xl rounded-2xl bg-[#FFFFFF] dark:bg-[#151822] border border-[#DFE3EE] dark:border-[#252A3B] shadow-2xl overflow-hidden flex flex-col max-h-[80vh]"
+        className="w-full max-w-2xl rounded-[8px] bg-[#FFFFFF] dark:bg-[#15212C] border border-[#DCE8F1] dark:border-[#24384A] shadow-lg overflow-hidden flex flex-col max-h-[80vh]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center px-5 py-4 border-b border-[#DFE3EE] dark:border-[#252A3B]">
+        <div className="flex items-center px-5 py-4 border-b border-[#DCE8F1] dark:border-[#24384A]">
           <svg
-            className="w-4 h-4 text-[#2B4EFF] mr-3 shrink-0"
+            className="w-4 h-4 text-[#527D9D] dark:text-[#7DAAC9] mr-3 shrink-0"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -206,13 +206,13 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search AI Hub, Tech Articles, Study Guides, or My Journey..."
-            className="w-full bg-transparent text-sm text-[#161822] dark:text-[#F5F6FA] placeholder-[#7C8191] focus:outline-hidden font-sans"
+            className="w-full bg-transparent text-sm text-[#283D50] dark:text-[#EAF2F8] placeholder-[#687A89] focus:outline-hidden font-sans"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery("")}
-              className="text-xs font-heading font-semibold text-[#5E6270] hover:text-[#161822] dark:hover:text-[#F5F6FA] px-2 py-1 cursor-pointer"
+              className="text-xs font-heading font-semibold text-[#687A89] hover:text-[#283D50] dark:hover:text-[#EAF2F8] px-2 py-1 cursor-pointer"
             >
               Clear
             </button>
@@ -220,7 +220,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
           <button
             type="button"
             onClick={handleClose}
-            className="ml-2 text-[10px] font-mono px-2.5 py-1 rounded-full bg-[#ECEFF5] dark:bg-[#1D2130] text-[#5E6270] dark:text-[#A9AEBE] border border-[#DFE3EE] dark:border-[#252A3B] cursor-pointer"
+            className="ml-2 text-[10px] font-mono px-2.5 py-1 rounded-[4px] bg-[#E5F1FA] dark:bg-[#172837] text-[#687A89] dark:text-[#9BB0C2] border border-[#DCE8F1] dark:border-[#24384A] cursor-pointer"
           >
             ESC
           </button>
@@ -228,8 +228,8 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
 
         <div className="flex-1 overflow-y-auto p-4 space-y-1.5">
           {query.trim() === "" ? (
-            <div className="py-8 px-2 text-center text-[#5E6270] dark:text-[#A9AEBE]">
-              <p className="font-heading text-base font-bold text-[#161822] dark:text-[#F5F6FA] mb-1.5">
+            <div className="py-8 px-2 text-center text-[#687A89] dark:text-[#9BB0C2]">
+              <p className="font-heading text-base font-bold text-[#283D50] dark:text-[#EAF2F8] mb-1.5">
                 Search Design The Thought
               </p>
               <p className="text-xs mb-5">
@@ -241,7 +241,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                     key={term}
                     type="button"
                     onClick={() => setQuery(term)}
-                    className="px-3.5 py-1.5 rounded-full border border-[#DFE3EE] dark:border-[#252A3B] bg-[#F7F8FA] dark:bg-[#0E1016] font-heading text-xs font-semibold text-[#161822] dark:text-[#F5F6FA] hover:border-[#2B4EFF] hover:text-[#2B4EFF] transition-colors cursor-pointer"
+                    className="px-3.5 py-1.5 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] font-heading text-xs font-semibold text-[#283D50] dark:text-[#EAF2F8] hover:border-[#A9CCE5] hover:text-[#527D9D] transition-colors cursor-pointer"
                   >
                     {term}
                   </button>
@@ -250,7 +250,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
             </div>
           ) : results.length > 0 ? (
             <div className="space-y-1.5">
-              <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#5E6270] px-2 mb-2">
+              <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#687A89] px-2 mb-2">
                 {results.length} Matching {results.length === 1 ? "Result" : "Results"}
               </p>
               {results.map((item) => (
@@ -258,23 +258,23 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                   key={item.id}
                   href={item.url}
                   onClick={handleClose}
-                  className="block p-3 rounded-xl hover:bg-[#F7F8FA] dark:hover:bg-[#0E1016] border border-transparent hover:border-[#DFE3EE] dark:hover:border-[#252A3B] transition-colors group"
+                  className="block p-3 rounded-[6px] hover:bg-[#EAF3FA] dark:hover:bg-[#13222F] border border-transparent hover:border-[#DCE8F1] dark:hover:border-[#24384A] transition-colors group"
                 >
-                  <span className="inline-block font-mono text-[10px] uppercase tracking-[0.08em] px-2 py-0.5 rounded-full bg-[#ECEFF5] dark:bg-[#1D2130] text-[#2B4EFF] dark:text-[#5D7BFF] font-semibold mb-1">
+                  <span className="inline-block font-mono text-[10px] uppercase tracking-[0.08em] px-2 py-0.5 rounded-[4px] bg-[#E5F1FA] dark:bg-[#172837] text-[#527D9D] dark:text-[#7DAAC9] font-semibold mb-1">
                     {item.badge}
                   </span>
-                  <h4 className="font-heading text-base font-bold text-[#161822] dark:text-[#F5F6FA] group-hover:text-[#2B4EFF] transition-colors">
+                  <h4 className="font-heading text-base font-bold text-[#283D50] dark:text-[#EAF2F8] group-hover:text-[#527D9D] transition-colors">
                     {item.title}
                   </h4>
-                  <p className="text-xs text-[#5E6270] dark:text-[#A9AEBE] line-clamp-1 mt-0.5">
+                  <p className="text-xs text-[#687A89] dark:text-[#9BB0C2] line-clamp-1 mt-0.5">
                     {renderInlineFormatting(item.subtitle)}
                   </p>
                 </Link>
               ))}
             </div>
           ) : (
-            <div className="py-10 text-center text-[#5E6270]">
-              <p className="font-heading text-base font-bold text-[#161822] dark:text-[#F5F6FA] mb-1">
+            <div className="py-10 text-center text-[#687A89] dark:text-[#9BB0C2]">
+              <p className="font-heading text-base font-bold text-[#283D50] dark:text-[#EAF2F8] mb-1">
                 No results found for &ldquo;{query}&rdquo;
               </p>
               <p className="text-xs">Check spelling or try broader keywords.</p>
@@ -282,7 +282,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
           )}
         </div>
 
-        <div className="px-5 py-3 bg-[#F7F8FA] dark:bg-[#0E1016] border-t border-[#DFE3EE] dark:border-[#252A3B] flex items-center justify-between text-[11px] font-mono text-[#5E6270] dark:text-[#A9AEBE]">
+        <div className="px-5 py-3 bg-[#EAF3FA] dark:bg-[#13222F] border-t border-[#DCE8F1] dark:border-[#24384A] flex items-center justify-between text-[11px] font-mono text-[#687A89] dark:text-[#9BB0C2]">
           <span>AI Hub · Tech Articles · My Journey · Learn</span>
           <span>ESC to close</span>
         </div>
