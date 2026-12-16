@@ -91,16 +91,25 @@ export default async function AIToolPage({ params }: { params: Promise<{ slug: s
     siteConfig.url
   );
 
-  const articleSchema = buildArticleSchema({
-    title: override ? override.title : `${tool.name} Review & Guide`,
-    description: override ? override.description : tool.description,
-    url: canonicalUrl,
-    publishedAt: "2026-10-01",
-    authorName: siteConfig.name,
-    category: tool.category,
-    siteName: siteConfig.name,
-    siteUrl: siteConfig.url,
-  });
+  const articleSchema = {
+    ...buildArticleSchema({
+      title: override ? override.title : `${tool.name} Review & Guide`,
+      description: override ? override.description : tool.description,
+      url: canonicalUrl,
+      publishedAt: "2026-10-01",
+      authorName: siteConfig.name,
+      category: tool.category,
+      siteName: siteConfig.name,
+      siteUrl: siteConfig.url,
+    }),
+    about: {
+      "@type": "SoftwareApplication",
+      name: tool.name,
+      applicationCategory: tool.category,
+      operatingSystem: "Web",
+      url: tool.website,
+    },
+  };
 
   if (slug === 'chatgpt') {
     return (

@@ -191,7 +191,35 @@ export default async function MyJourneyDetailPage({
               </nav>
             )}
 
-            <div className="mt-10 pt-8 border-t border-[#DCE8F1] dark:border-[#24384A] flex flex-wrap items-center justify-between gap-4">
+            {/* Author & Publication Attribution */}
+            <div className="mt-10 p-5 rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#527D9D] dark:text-[#7DAAC9] font-semibold block mb-1">
+                  Field Journal Colophon
+                </span>
+                <p className="text-xs sm:text-sm text-[#687A89] dark:text-[#9BB0C2] leading-relaxed">
+                  Documented by{" "}
+                  <Link href="/about" className="font-semibold text-[#283D50] dark:text-[#EAF2F8] underline underline-offset-2">
+                    Design The Thought
+                  </Link>{" "}
+                  from hands-on building &amp; experiments. Follow weekly stories on{" "}
+                  <a
+                    href={siteConfig.mediumUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-[#527D9D] dark:text-[#7DAAC9] underline underline-offset-2"
+                  >
+                    Medium (@learnwithme24)
+                  </a>
+                  .
+                </p>
+              </div>
+              <span className="font-mono text-[11px] text-[#687A89] shrink-0">
+                Logged: {entry.date}
+              </span>
+            </div>
+
+            <div className="mt-8 pt-8 border-t border-[#DCE8F1] dark:border-[#24384A] flex flex-wrap items-center justify-between gap-4">
               <Link
                 href="/my-journey"
                 className="font-heading text-xs font-semibold text-[#283D50] dark:text-[#EAF2F8] hover:text-[#527D9D] dark:hover:text-[#7DAAC9]"

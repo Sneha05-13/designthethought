@@ -11,20 +11,7 @@ export default function ClaudeReviewPage() {
   return (
     <div className="min-h-screen w-full overflow-x-clip flex flex-col bg-[#F4F9FD] dark:bg-[#0F1821] text-[#283D50] dark:text-[#EAF2F8] transition-colors">
       <Navbar />
-      
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "SoftwareApplication",
-            name: "Claude",
-            applicationCategory: "AI Assistant / Productivity"
-          })
-        }}
-      />
-
-      <main className="flex-1 w-full bg-[#FFFFFF] dark:bg-[#15212C] border-t border-[#DCE8F1] dark:border-[#24384A]">
+<main className="flex-1 w-full bg-[#FFFFFF] dark:bg-[#15212C] border-t border-[#DCE8F1] dark:border-[#24384A]">
         <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
         {/* Navigation & Breadcrumb */}
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6">

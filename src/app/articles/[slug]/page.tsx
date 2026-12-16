@@ -76,7 +76,7 @@ export default async function ArticleDetailPage({
     .filter((a): a is typeof article => Boolean(a));
 
   const subcategory = getTechSubcategory(article);
-  const subcategoryHref = `/tech-articles?category=${subcategory.id}#articles`;
+  const subcategoryHref = `/category/${subcategory.id}`;
   const canonicalUrl = `${siteConfig.url}/articles/${article.slug}`;
   const shareUrl = canonicalUrl;
 
@@ -373,8 +373,36 @@ export default async function ArticleDetailPage({
             </section>
           )}
 
+          {/* Author Identity & Publication Colophon */}
+          <div className="mt-8 p-5 rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span className="font-mono text-[10px] uppercase tracking-[0.1em] font-semibold text-[#527D9D] dark:text-[#7DAAC9] block mb-1">
+                About the Publisher
+              </span>
+              <p className="text-xs sm:text-sm text-[#687A89] dark:text-[#9BB0C2] leading-relaxed">
+                Written by{" "}
+                <Link href="/about" className="font-semibold text-[#283D50] dark:text-[#EAF2F8] underline underline-offset-2">
+                  {article.author.name}
+                </Link>{" "}
+                ({article.author.role}). Explore our editorial standards or follow{" "}
+                <a
+                  href={siteConfig.mediumUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-[#527D9D] dark:text-[#7DAAC9] underline underline-offset-2"
+                >
+                  Medium (@learnwithme24)
+                </a>
+                .
+              </p>
+            </div>
+            <span className="font-mono text-[11px] text-[#687A89] shrink-0">
+              Published {article.publishedDate}
+            </span>
+          </div>
+
           {/* Editorial & Affiliate Disclosure Notice */}
-          <div className="mt-8 p-4 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#EAF3FA] dark:bg-[#13222F] text-xs text-[#687A89] dark:text-[#9BB0C2] leading-relaxed">
+          <div className="mt-5 p-4 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#EAF3FA] dark:bg-[#13222F] text-xs text-[#687A89] dark:text-[#9BB0C2] leading-relaxed">
             <strong className="font-heading text-[#283D50] dark:text-[#EAF2F8]">
               Colophon / Disclosure:
             </strong>{" "}

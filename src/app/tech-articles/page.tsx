@@ -94,9 +94,9 @@ export default async function TechArticlesPage() {
                   {TECH_ARTICLE_SUBCATEGORIES.map((cat, idx) => {
                     const count = getArticlesByTechSubcategory(cat.id).length;
                     return (
-                      <a
+                      <Link
                         key={cat.id}
-                        href={`?category=${cat.id}#articles`}
+                        href={`/category/${cat.id}`}
                         className="group py-3 first:pt-0 last:pb-0 flex items-baseline justify-between gap-3"
                       >
                         <div>
@@ -110,7 +110,7 @@ export default async function TechArticlesPage() {
                         <span className="font-heading text-xs font-bold text-[#527D9D] dark:text-[#7DAAC9]">
                           {count} &rarr;
                         </span>
-                      </a>
+                      </Link>
                     );
                   })}
                 </div>

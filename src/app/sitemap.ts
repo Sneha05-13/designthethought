@@ -7,12 +7,13 @@ import { aiBasics } from "@/data/aiBasics";
 import { guides } from "@/data/guides";
 import { aiExperiences } from "@/data/aiExperiences";
 import { allSubjects } from "@/data/learn";
+import { learnGuides } from "@/data/learnData";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.url;
-  const buildDate = new Date("2026-12-02");
+  const buildDate = new Date("2026-12-16");
 
-  const staticRoutes: MetadataRoute.Sitemap = [
+  const entries: MetadataRoute.Sitemap = [
     { url: baseUrl, lastModified: buildDate, changeFrequency: "daily", priority: 1.0 },
     { url: `${baseUrl}/ai-hub`, lastModified: buildDate, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/ai-hub/tools`, lastModified: buildDate, changeFrequency: "weekly", priority: 0.85 },
@@ -20,26 +21,38 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/ai-hub/guides`, lastModified: buildDate, changeFrequency: "weekly", priority: 0.85 },
     { url: `${baseUrl}/ai-hub/experiences`, lastModified: buildDate, changeFrequency: "weekly", priority: 0.8 },
     { url: `${baseUrl}/tech-articles`, lastModified: buildDate, changeFrequency: "daily", priority: 0.95 },
+    { url: `${baseUrl}/category/ai-tech`, lastModified: buildDate, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${baseUrl}/category/startups-biz`, lastModified: buildDate, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${baseUrl}/category/design-growth`, lastModified: buildDate, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/my-journey`, lastModified: buildDate, changeFrequency: "weekly", priority: 0.85 },
     { url: `${baseUrl}/learn`, lastModified: buildDate, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${baseUrl}/about`, lastModified: buildDate, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${baseUrl}/about`, lastModified: buildDate, changeFrequency: "monthly", priority: 0.65 },
     { url: `${baseUrl}/contact`, lastModified: buildDate, changeFrequency: "monthly", priority: 0.6 },
     { url: `${baseUrl}/privacy`, lastModified: buildDate, changeFrequency: "yearly", priority: 0.3 },
     { url: `${baseUrl}/terms`, lastModified: buildDate, changeFrequency: "yearly", priority: 0.3 },
     { url: `${baseUrl}/disclosure`, lastModified: buildDate, changeFrequency: "yearly", priority: 0.3 },
   ];
 
-  const learnSubjectRoutes: MetadataRoute.Sitemap = allSubjects.map((s) => ({
-    url: `${baseUrl}/learn/${s.slug}`,
-    lastModified: buildDate,
-    changeFrequency: "weekly",
-    priority: 0.85,
-  }));
+  // Editorial Articles (self-canonical; /my-journey/[slug] points canonically to /ai-hub/experiences/[slug])
+  editorialArticles.forEach((article) => {
+    entries.push({
+      url: `${baseUrl}/articles/${article.slug}`,
+      lastModified: new Date(toIsoDate(article.publishedDate, "2026-11-01")),
+      changeFrequency: "monthly",
+      priority: 0.85,
+    });
+  });
 
-  const learnChapterRoutes: MetadataRoute.Sitemap = [];
+  // Learn Subjects & Chapters
   allSubjects.forEach((s) => {
+    entries.push({
+      url: `${baseUrl}/learn/${s.slug}`,
+      lastModified: buildDate,
+      changeFrequency: "weekly",
+      priority: 0.85,
+    });
     s.chapters.forEach((c) => {
-      learnChapterRoutes.push({
+      entries.push({
         url: `${baseUrl}/learn/${s.slug}/${c.slug}`,
         lastModified: buildDate,
         changeFrequency: "weekly",
@@ -48,49 +61,60 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   });
 
-  const articleRoutes: MetadataRoute.Sitemap = editorialArticles.map((article) => ({
-    url: `${baseUrl}/articles/${article.slug}`,
-    lastModified: new Date(toIsoDate(article.publishedDate, "2026-11-01")),
-    changeFrequency: "monthly",
-    priority: 0.8,
-  }));
+  // Legacy Learn Guides (where distinct from chapter slugs)
+  learnGuides.forEach((g) => {
+    entries.push({
+      url: `${baseUrl}/learn/${g.categorySlug}/${g.slug}`,
+      lastModified: new Date(toIsoDate(g.publishedDate, "2026-10-01")),
+      changeFrequency: "monthly",
+      priority: 0.75,
+    });
+  });
 
-  const aiToolsRoutes: MetadataRoute.Sitemap = aiTools.map((tool) => ({
-    url: `${baseUrl}/ai-hub/tools/${tool.slug}`,
-    lastModified: buildDate,
-    changeFrequency: "monthly",
-    priority: 0.7,
-  }));
+  // AI Hub Detail Pages
+  aiTools.forEach((tool) => {
+    entries.push({
+      url: `${baseUrl}/ai-hub/tools/${tool.slug}`,
+      lastModified: buildDate,
+      changeFrequency: "monthly",
+      priority: 0.75,
+    });
+  });
 
-  const aiBasicsRoutes: MetadataRoute.Sitemap = aiBasics.map((basic) => ({
-    url: `${baseUrl}/ai-hub/basics/${basic.slug}`,
-    lastModified: buildDate,
-    changeFrequency: "monthly",
-    priority: 0.7,
-  }));
+  aiBasics.forEach((basic) => {
+    entries.push({
+      url: `${baseUrl}/ai-hub/basics/${basic.slug}`,
+      lastModified: buildDate,
+      changeFrequency: "monthly",
+      priority: 0.75,
+    });
+  });
 
-  const aiGuidesRoutes: MetadataRoute.Sitemap = guides.map((guide) => ({
-    url: `${baseUrl}/ai-hub/guides/${guide.slug}`,
-    lastModified: buildDate,
-    changeFrequency: "monthly",
-    priority: 0.7,
-  }));
+  guides.forEach((guide) => {
+    entries.push({
+      url: `${baseUrl}/ai-hub/guides/${guide.slug}`,
+      lastModified: buildDate,
+      changeFrequency: "monthly",
+      priority: 0.75,
+    });
+  });
 
-  const aiExperienceRoutes: MetadataRoute.Sitemap = aiExperiences.map((exp) => ({
-    url: `${baseUrl}/ai-hub/experiences/${exp.slug}`,
-    lastModified: new Date(toIsoDate(exp.date, "2026-12-02")),
-    changeFrequency: "monthly",
-    priority: 0.65,
-  }));
+  aiExperiences.forEach((exp) => {
+    entries.push({
+      url: `${baseUrl}/ai-hub/experiences/${exp.slug}`,
+      lastModified: new Date(toIsoDate(exp.date, "2026-12-02")),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    });
+  });
 
-  return [
-    ...staticRoutes,
-    ...learnSubjectRoutes,
-    ...learnChapterRoutes,
-    ...articleRoutes,
-    ...aiToolsRoutes,
-    ...aiBasicsRoutes,
-    ...aiGuidesRoutes,
-    ...aiExperienceRoutes,
-  ];
+  // Strict canonical deduplication (never emit duplicate URLs or external links)
+  const deduped = new Map<string, MetadataRoute.Sitemap[number]>();
+  entries.forEach((item) => {
+    if (item.url.startsWith(baseUrl) && !deduped.has(item.url)) {
+      deduped.set(item.url, item);
+    }
+  });
+
+  return Array.from(deduped.values());
 }

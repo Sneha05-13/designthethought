@@ -135,6 +135,23 @@ export default function TechTopicsCatalog({ articles }: TechTopicsCatalogProps) 
             );
           })}
         </div>
+
+        {/* Direct Indexable Topic Hub Links */}
+        <div className="mt-5 pt-4 border-t border-[#DCE8F1] dark:border-[#24384A] flex flex-wrap items-center gap-3 text-xs">
+          <span className="font-mono uppercase tracking-[0.08em] text-[#687A89] dark:text-[#9BB0C2] font-semibold">
+            Topic Hub Pages:
+          </span>
+          {TECH_ARTICLE_SUBCATEGORIES.map((cat) => (
+            <Link
+              key={cat.id}
+              href={`/category/${cat.id}`}
+              className="px-3 py-1.5 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] hover:border-[#A9CCE5] hover:text-[#527D9D] font-heading font-semibold text-[#283D50] dark:text-[#EAF2F8] inline-flex items-center gap-1 transition-colors"
+            >
+              <span>{cat.label}</span>
+              <ArrowUpRight className="w-3 h-3" />
+            </Link>
+          ))}
+        </div>
       </div>
 
       {/* 2. Prominent Featured Story Spread */}

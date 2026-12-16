@@ -1,13 +1,13 @@
 {
   "name": "Design The Thought",
   "short_name": "DesignTheThought",
-  "description": "Stay Curious. Discover More. Explore technology, artificial intelligence, science, our world, and real stories from building.",
+  "description": "Stay Curious. Discover More. Explore artificial intelligence, software engineering, startup strategy, design, and open study guides.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#F8F7F3",
-  "theme_color": "#C87550",
+  "background_color": "#F4F9FD",
+  "theme_color": "#527D9D",
   "icons": [
     {
       "src": "/icons/icon-192x192.png",

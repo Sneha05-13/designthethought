@@ -93,24 +93,34 @@ export default async function HomePage() {
     siteConfig.url
   );
 
-  const mediumListSchema =
-    mediumFeed.posts.length > 0
-      ? {
-          "@context": "https://schema.org",
-          "@type": "ItemList",
-          name: "Latest Medium Articles by Design The Thought",
-          itemListElement: mediumFeed.posts.slice(0, 6).map((post, idx) => ({
-            "@type": "ListItem",
-            position: idx + 1,
-            url: post.link,
-            name: post.title,
-          })),
-        }
-      : null;
+  const featuredCollectionSchema = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Design The Thought — Creative Technology & Digital Publication",
+    description:
+      "Explore technology, understand artificial intelligence, read open study guides, and follow real software engineering build notes.",
+    url: siteConfig.url,
+    inLanguage: "en",
+    isPartOf: {
+      "@id": `${siteConfig.url}/#website`,
+    },
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, url: siteConfig.getCanonicalUrl("/ai-hub"), name: "AI Hub" },
+        { "@type": "ListItem", position: 2, url: siteConfig.getCanonicalUrl("/tech-articles"), name: "Tech Articles" },
+        { "@type": "ListItem", position: 3, url: siteConfig.getCanonicalUrl("/category/ai-tech"), name: "AI & Tech" },
+        { "@type": "ListItem", position: 4, url: siteConfig.getCanonicalUrl("/category/startups-biz"), name: "Startups & Biz" },
+        { "@type": "ListItem", position: 5, url: siteConfig.getCanonicalUrl("/category/design-growth"), name: "Design & Growth" },
+        { "@type": "ListItem", position: 6, url: siteConfig.getCanonicalUrl("/my-journey"), name: "My Journey" },
+        { "@type": "ListItem", position: 7, url: siteConfig.getCanonicalUrl("/learn"), name: "Open Study Library" },
+      ],
+    },
+  };
 
   return (
     <div className="min-h-screen w-full overflow-x-clip flex flex-col bg-[#F4F9FD] dark:bg-[#0F1821] text-[#283D50] dark:text-[#EAF2F8] transition-colors">
-      <JsonLd data={mediumListSchema ? [breadcrumbsSchema, mediumListSchema] : breadcrumbsSchema} />
+      <JsonLd data={[breadcrumbsSchema, featuredCollectionSchema]} />
 
       <Navbar />
 
@@ -407,7 +417,7 @@ export default async function HomePage() {
                     {TECH_ARTICLE_SUBCATEGORIES.map((cat) => (
                       <Link
                         key={cat.id}
-                        href={`/tech-articles?category=${cat.id}#articles`}
+                        href={`/category/${cat.id}`}
                         className="group py-3 flex items-center justify-between text-sm"
                       >
                         <span className="font-heading font-bold text-[#283D50] dark:text-[#EAF2F8] group-hover:text-[#527D9D] transition-colors">

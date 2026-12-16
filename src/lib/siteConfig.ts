@@ -15,10 +15,11 @@ export const siteConfig = {
   gaMeasurementId: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "G-3C580VTTW3",
   contactEmail: "editor@designthethought.com",
   twitterHandle: "@designthethought",
+  mediumUrl: "https://medium.com/@learnwithme24",
   author: {
     name: "Design The Thought",
     role: "Editorial & Engineering Desk",
-    bio: "Clear writing on artificial intelligence, computer science, web architecture, and lessons learned from building software.",
+    bio: "Independent digital writer and self-taught developer documenting artificial intelligence, web development (HTML, CSS, JavaScript, React, Next.js), software building, and structured study notes.",
   },
   techSubcategories: [
     {
@@ -47,9 +48,7 @@ export const siteConfig = {
     { label: "My Journey", href: "/my-journey" },
   ],
   socialLinks: [
-    { label: "X / Twitter", href: "https://twitter.com" },
-    { label: "LinkedIn", href: "https://linkedin.com" },
-    { label: "GitHub", href: "https://github.com" },
+    { label: "Medium", href: "https://medium.com/@learnwithme24" },
   ],
   legalLinks: [
     { label: "About", href: "/about" },

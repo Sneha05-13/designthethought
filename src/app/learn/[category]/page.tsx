@@ -93,9 +93,28 @@ export default async function LearnSubjectMasterPage({
     siteConfig.url
   );
 
+  const learningResourceSchema = {
+    "@context": "https://schema.org",
+    "@type": "LearningResource",
+    name: subject.title,
+    description: subject.description,
+    url: siteConfig.getCanonicalUrl(`/learn/${subject.slug}`),
+    learningResourceType: "Study Guide",
+    educationalLevel: "Beginner to Intermediate",
+    inLanguage: "en",
+    publisher: {
+      "@id": `${siteConfig.url}/#organization`,
+    },
+    hasPart: subject.chapters.map((chapter) => ({
+      "@type": "LearningResource",
+      name: chapter.title,
+      url: siteConfig.getCanonicalUrl(`/learn/${subject.slug}/${chapter.slug}`),
+    })),
+  };
+
   return (
     <div className="min-h-screen w-full overflow-x-clip flex flex-col bg-[#F4F9FD] dark:bg-[#0F1821] text-[#283D50] dark:text-[#EAF2F8] transition-colors">
-      <JsonLd data={breadcrumbsSchema} />
+      <JsonLd data={[breadcrumbsSchema, learningResourceSchema]} />
       <Navbar />
 
       <main className="flex-1 w-full">

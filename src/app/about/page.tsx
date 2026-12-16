@@ -8,9 +8,9 @@ import { buildPageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/siteConfig";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "About",
+  title: "About Design The Thought — Author Identity & Editorial Standards",
   description:
-    "About Design The Thought — an independent creative technology publication covering artificial intelligence, software engineering, study guides, and real building notes.",
+    "About Design The Thought — an independent creative technology publication and Medium writer (@learnwithme24) covering artificial intelligence, web development, startup strategy, and real builder logs.",
   path: "/about",
 });
 
@@ -23,9 +23,22 @@ export default function AboutPage() {
     siteConfig.url
   );
 
+  const aboutSchema = {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    name: "About Design The Thought",
+    description:
+      "About Design The Thought — editorial philosophy, author learning background, Medium publication (@learnwithme24), and accuracy standards.",
+    url: siteConfig.getCanonicalUrl("/about"),
+    inLanguage: "en",
+    mainEntity: {
+      "@id": `${siteConfig.url}/#organization`,
+    },
+  };
+
   return (
     <div className="min-h-screen w-full overflow-x-clip flex flex-col bg-[#F4F9FD] dark:bg-[#0F1821] text-[#283D50] dark:text-[#EAF2F8] transition-colors">
-      <JsonLd data={breadcrumbsSchema} />
+      <JsonLd data={[breadcrumbsSchema, aboutSchema]} />
       <Navbar />
 
       <main className="flex-1 w-full">
@@ -113,6 +126,30 @@ export default function AboutPage() {
                 </p>
               </Link>
             ))}
+          </div>
+
+          <div className="p-6 sm:p-8 rounded-2xl bg-[#FFFFFF] dark:bg-[#15212C] border border-[#DCE8F1] dark:border-[#24384A] space-y-4">
+            <span className="font-heading text-[11px] uppercase tracking-[0.08em] text-[#527D9D] dark:text-[#7DAAC9] font-bold block">
+              Author Identity &amp; Background
+            </span>
+            <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#283D50] dark:text-[#EAF2F8]">
+              Who Writes Design The Thought
+            </h2>
+            <p className="text-sm sm:text-base text-[#283D50]/90 dark:text-[#EAF2F8]/90 leading-[1.72]">
+              Design The Thought is created and written by an independent builder and learner documenting real progress across artificial intelligence, front-end and full-stack web development (HTML, CSS, JavaScript, React.js, Next.js), C programming, mobile app exploration, Git workflows, and product design.
+            </p>
+            <p className="text-sm sm:text-base text-[#687A89] dark:text-[#9BB0C2] leading-[1.72]">
+              Alongside deep technical essays and structured open study chapters hosted on this domain, weekly beginner-friendly coding notes and personal reflections are published natively on Medium at{" "}
+              <a
+                href={siteConfig.mediumUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#527D9D] dark:text-[#7DAAC9] font-semibold underline underline-offset-2"
+              >
+                medium.com/@learnwithme24
+              </a>{" "}
+              and surfaced with live editorial attribution across the site.
+            </p>
           </div>
 
           <div className="p-6 sm:p-8 rounded-2xl bg-[#FFFFFF] dark:bg-[#15212C] border border-[#DCE8F1] dark:border-[#24384A] space-y-4">

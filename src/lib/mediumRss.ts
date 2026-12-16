@@ -76,15 +76,22 @@ const SECTION_RULES: Record<
       "javascript",
       "typescript",
       "react",
+      "reactjs",
+      "react.js",
       "nextjs",
+      "html",
+      "css",
       "apis",
       "api",
       "internet",
       "mobile-app-development",
+      "flutter",
       "github",
       "git",
       "github-actions",
       "c-programming",
+      "cybersecurity",
+      "cloud-computing",
       "artificial-intelligence",
       "machine-learning",
       "ai",
@@ -95,6 +102,11 @@ const SECTION_RULES: Record<
       "app development",
       "programming",
       "javascript",
+      "react.js",
+      "reactjs",
+      "next.js",
+      "html",
+      "css",
       "frontend",
       "front-end",
       "backend",
@@ -324,6 +336,8 @@ export function parseMediumRssXml(xml: string): MediumArticle[] {
 
   const itemMatches = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/gi)];
   const articles: MediumArticle[] = [];
+  const seenUrls = new Set<string>();
+  const seenIds = new Set<string>();
 
   for (const match of itemMatches) {
     const block = match[1];
@@ -334,6 +348,13 @@ export function parseMediumRssXml(xml: string): MediumArticle[] {
     if (!title || !link) continue;
 
     const guid = extractTagValue(block, "guid") || link;
+    const normalizedLinkKey = link.replace(/\/+$/, "").toLowerCase();
+    const normalizedIdKey = guid.trim().toLowerCase();
+    if (seenUrls.has(normalizedLinkKey) || seenIds.has(normalizedIdKey)) {
+      continue;
+    }
+    seenUrls.add(normalizedLinkKey);
+    seenIds.add(normalizedIdKey);
     const rawPubDate =
       extractTagValue(block, "pubDate") || extractTagValue(block, "atom:updated");
     const { isoDate, publishedDate, timestamp } = formatDateDisplay(rawPubDate);
@@ -451,4 +472,89 @@ export function filterMediumArticlesBySection(
 ): MediumArticle[] {
   if (section === "all") return posts;
   return posts.filter((post) => post.sections.includes(section));
+}
+
+const TECH_CATEGORY_RULES: Record<
+  "ai-tech" | "startups-biz" | "design-growth",
+  { tags: string[]; phrases: string[] }
+> = {
+  "ai-tech": {
+    tags: [
+      ...SECTION_RULES["ai-hub"].exactTags,
+      ...SECTION_RULES["tech-ai"].exactTags,
+    ],
+    phrases: [
+      ...SECTION_RULES["ai-hub"].keywordPhrases,
+      ...SECTION_RULES["tech-ai"].keywordPhrases,
+    ],
+  },
+  "startups-biz": {
+    tags: [
+      "startup",
+      "startups",
+      "entrepreneurship",
+      "saas",
+      "business",
+      "business-strategy",
+      "venture-capital",
+      "funding",
+      "product-market-fit",
+      "digital-products",
+      "marketing",
+      "growth",
+    ],
+    phrases: [
+      "startup",
+      "entrepreneur",
+      "saas",
+      "business model",
+      "venture capital",
+      "product-market fit",
+      "customer acquisition",
+    ],
+  },
+  "design-growth": {
+    tags: [
+      "design",
+      "ui",
+      "ux",
+      "ui-ux",
+      "web-design",
+      "graphic-design",
+      "branding",
+      "typography",
+      "canva",
+      "seo",
+      "digital-marketing",
+      "pinterest",
+      "content-creation",
+      "personal-branding",
+      "social-media",
+    ],
+    phrases: [
+      "ui/ux",
+      "web design",
+      "graphic design",
+      "typography",
+      "branding",
+      "canva",
+      "search engine optimization",
+      "pinterest",
+      "content creation",
+    ],
+  },
+};
+
+export function filterMediumArticlesByTechCategory(
+  posts: MediumArticle[],
+  categorySlug: "ai-tech" | "startups-biz" | "design-growth"
+): MediumArticle[] {
+  const rules = TECH_CATEGORY_RULES[categorySlug];
+  return posts.filter((post) => {
+    const normalizedTags = post.tags.map((t) => t.toLowerCase().trim());
+    const haystack = `${post.title} ${post.subtitle}`.toLowerCase();
+    const hasTag = normalizedTags.some((tag) => rules.tags.includes(tag));
+    const hasPhrase = rules.phrases.some((phrase) => haystack.includes(phrase));
+    return hasTag || hasPhrase;
+  });
 }

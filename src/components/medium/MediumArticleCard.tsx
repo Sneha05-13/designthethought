@@ -70,7 +70,7 @@ export default function MediumArticleCard({
         <div className="relative lg:col-span-6 w-full aspect-[16/10] lg:aspect-auto lg:min-h-[300px] bg-[#EAF3FA] dark:bg-[#13222F] overflow-hidden border-b lg:border-b-0 lg:border-r border-[#DCE8F1] dark:border-[#24384A]">
           <CoverImage
             src={imgSrc}
-            alt={article.title}
+            alt={`${article.title} — cover image`}
             sizes="(max-width: 1024px) 100vw, 50vw"
             onError={handleImageError}
           />
@@ -103,7 +103,7 @@ export default function MediumArticleCard({
               Medium · {article.author}
             </span>
             <span className="font-heading font-bold text-[#283D50] dark:text-[#EAF2F8] group-hover:text-[#527D9D] dark:group-hover:text-[#7DAAC9] inline-flex items-center gap-1 transition-colors">
-              <span>Read Article</span>
+              <span>Read on Medium</span>
               <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </span>
           </div>
@@ -125,7 +125,7 @@ export default function MediumArticleCard({
         <div className="relative w-full aspect-[16/9] bg-[#EAF3FA] dark:bg-[#13222F] overflow-hidden border-b border-[#DCE8F1] dark:border-[#24384A]">
           <CoverImage
             src={imgSrc}
-            alt={article.title}
+            alt={`${article.title} — cover image`}
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             onError={handleImageError}
           />
@@ -160,7 +160,7 @@ export default function MediumArticleCard({
           Medium · {article.author}
         </span>
         <span className="font-heading font-bold text-[#283D50] dark:text-[#EAF2F8] group-hover:text-[#527D9D] dark:group-hover:text-[#7DAAC9] inline-flex items-center gap-1 transition-colors">
-          <span>Read Article</span>
+          <span>Read on Medium</span>
           <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </span>
       </div>

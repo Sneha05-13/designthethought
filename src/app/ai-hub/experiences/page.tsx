@@ -69,6 +69,7 @@ export default function AIExperiencesPage() {
 
         <section className="w-full border-t border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-16">
+            <h2 className="sr-only">Hands-On AI Experiment Logs</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {aiExperiences.map((experience) => (
                 <AIExperienceCard key={experience.slug} {...experience} />
