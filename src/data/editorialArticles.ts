@@ -35,7 +35,9 @@ export interface ArticleFaq {
 export interface EditorialArticle {
   slug: string;
   title: string;
+  seoTitle?: string;
   subtitle: string;
+  metaDescription?: string;
   excerpt: string;
   category: "AI & Tech" | "Startups & Biz" | "Design & Growth";
   categorySlug: "ai-tech" | "startups-biz" | "design-growth";

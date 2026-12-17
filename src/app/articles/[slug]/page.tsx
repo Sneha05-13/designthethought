@@ -35,10 +35,10 @@ export async function generateMetadata({
   const article = getArticleBySlug(slug);
   if (!article) return {};
 
-  const description = article.subtitle || article.excerpt;
+  const description = article.metaDescription || article.subtitle || article.excerpt;
 
   return buildPageMetadata({
-    title: article.title,
+    title: article.seoTitle || article.title,
     description,
     path: `/articles/${article.slug}`,
     type: "article",
@@ -82,7 +82,7 @@ export default async function ArticleDetailPage({
 
   const articleSchema = buildArticleSchema({
     title: article.title,
-    description: article.subtitle || article.excerpt,
+    description: article.metaDescription || article.subtitle || article.excerpt,
     url: canonicalUrl,
     publishedAt: article.publishedDate,
     authorName: article.author.name,
