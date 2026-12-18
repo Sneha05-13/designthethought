@@ -16,6 +16,7 @@ import PerplexityReviewPage from "@/components/ai-hub/PerplexityReviewPage";
 import CanvaReviewPage from "@/components/ai-hub/CanvaReviewPage";
 import CursorReviewPage from "@/components/ai-hub/CursorReviewPage";
 import GammaReviewPage from "@/components/ai-hub/GammaReviewPage";
+import LeonardoReviewPage from "@/components/ai-hub/LeonardoReviewPage";
 
 export async function generateStaticParams() {
   return aiTools.map((tool) => ({
@@ -51,6 +52,10 @@ const TOOL_META_OVERRIDES: Record<string, { title: string; description: string }
   gamma: {
     title: "Gamma AI Review: Presentations, Websites, Documents & Features",
     description: "Explore Gamma AI for presentations, documents, websites, social content and visual storytelling. Learn its features, AI Agent, pricing, use cases, pros, cons and beginner tips.",
+  },
+  "leonardo-ai": {
+    title: "Leonardo AI Review & Guide: Features, Models, Canvas & Pricing",
+    description: "Explore Leonardo AI's Phoenix model, Elements style controls, Realtime Canvas, Motion video, API, strengths, limitations, and Free-to-Ultimate pricing tiers.",
   },
 };
 
@@ -170,6 +175,15 @@ export default async function AIToolPage({ params }: { params: Promise<{ slug: s
       <>
         <JsonLd data={[breadcrumbsSchema, articleSchema]} />
         <GammaReviewPage />
+      </>
+    );
+  }
+
+  if (slug === 'leonardo-ai') {
+    return (
+      <>
+        <JsonLd data={[breadcrumbsSchema, articleSchema]} />
+        <LeonardoReviewPage />
       </>
     );
   }

@@ -5,10 +5,9 @@ import { ArrowUpRight } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import NewsletterSignup from "@/components/editorial/NewsletterSignup";
-import MediumFeedSection from "@/components/medium/MediumFeedSection";
+import AsyncMediumFeed from "@/components/medium/AsyncMediumFeed";
 import JsonLd, { buildBreadcrumbSchema } from "@/components/seo/JsonLd";
 import { buildPageMetadata } from "@/lib/seo";
-import { fetchMediumArticles, filterMediumArticlesBySection } from "@/lib/mediumRss";
 import { journeyEntries } from "@/data/myJourneyData";
 import { siteConfig } from "@/lib/siteConfig";
 
@@ -21,10 +20,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 export const revalidate = 900;
 
-export default async function MyJourneyPage() {
-  const mediumFeed = await fetchMediumArticles();
-  const mediumJourneyPosts = filterMediumArticlesBySection(mediumFeed.posts, "my-journey");
-
+export default function MyJourneyPage() {
   const breadcrumbsSchema = buildBreadcrumbSchema(
     [
       { name: "Home", url: "/" },
@@ -96,9 +92,7 @@ export default async function MyJourneyPage() {
         </section>
 
         {/* 1B. Medium Personal Learning & Development Journey Posts */}
-        <MediumFeedSection
-          initialPosts={mediumJourneyPosts}
-          initialError={mediumFeed.error}
+        <AsyncMediumFeed
           section="my-journey"
           eyebrow="Medium · Personal Journey"
           heading="Learning & Development Journey on Medium"

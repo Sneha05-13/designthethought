@@ -11,12 +11,14 @@ export const MEDIUM_FEED_URL =
   process.env.MEDIUM_RSS_URL || "https://medium.com/feed/@learnwithme24";
 
 const CACHE_TTL_MS = 15 * 60 * 1000; // 15 minutes
-const FETCH_TIMEOUT_MS = 12000;
+const FETCH_TIMEOUT_MS = 4500;
 
 let memoryCache: {
   posts: MediumArticle[];
   fetchedAt: number;
 } | null = null;
+
+let inFlightFetch: Promise<MediumFeedResult> | null = null;
 
 /**
  * Maintainable section classification rules.
@@ -410,60 +412,83 @@ export async function fetchMediumArticles(options?: {
     };
   }
 
-  // Try twice cleanly (short retry recovers from transient Medium CDN edge hiccups)
-  let lastError: unknown = null;
-  for (let attempt = 0; attempt < 2; attempt++) {
-    try {
-      const response = await fetch(MEDIUM_FEED_URL, {
-        headers: {
-          "User-Agent": "Mozilla/5.0 (compatible; DesignTheThought/1.0)",
-          Accept: "application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.8",
-        },
-        next: { revalidate: 900 },
-        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
-      });
+  if (!forceRefresh && inFlightFetch) {
+    return inFlightFetch;
+  }
 
-      if (!response.ok) {
-        throw new Error(`Medium RSS returned HTTP ${response.status}`);
+  const runFetch = async (): Promise<MediumFeedResult> => {
+    const startedAt = Date.now();
+    // Try twice cleanly (short retry recovers from transient Medium CDN edge hiccups)
+    let lastError: unknown = null;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const response = await fetch(MEDIUM_FEED_URL, {
+          headers: {
+            "User-Agent": "Mozilla/5.0 (compatible; DesignTheThought/1.0)",
+            Accept: "application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.8",
+          },
+          next: { revalidate: 900 },
+          signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+        });
+
+        if (!response.ok) {
+          throw new Error(`Medium RSS returned HTTP ${response.status}`);
+        }
+
+        const xml = await response.text();
+        const posts = parseMediumRssXml(xml);
+        const fetchedAt = Date.now();
+
+        memoryCache = {
+          posts,
+          fetchedAt,
+        };
+
+        return {
+          posts,
+          fetchedAt: new Date(fetchedAt).toISOString(),
+          error: null,
+          stale: false,
+        };
+      } catch (err) {
+        lastError = err;
+        // Avoid doubling wait time if the upstream already timed out
+        if (err instanceof Error && err.name === "TimeoutError") {
+          break;
+        }
       }
-
-      const xml = await response.text();
-      const posts = parseMediumRssXml(xml);
-
-      memoryCache = {
-        posts,
-        fetchedAt: now,
-      };
-
-      return {
-        posts,
-        fetchedAt: new Date(now).toISOString(),
-        error: null,
-        stale: false,
-      };
-    } catch (err) {
-      lastError = err;
     }
-  }
 
-  const message = lastError instanceof Error ? lastError.message : "Failed to load Medium RSS feed.";
+    const message =
+      lastError instanceof Error ? lastError.message : "Failed to load Medium RSS feed.";
 
-  // Gracefully serve stale cached articles if a temporary fetch failure occurs
-  if (memoryCache && memoryCache.posts.length > 0) {
+    // Gracefully serve stale cached articles if a temporary fetch failure occurs
+    if (memoryCache && memoryCache.posts.length > 0) {
+      return {
+        posts: memoryCache.posts,
+        fetchedAt: new Date(memoryCache.fetchedAt).toISOString(),
+        error: message,
+        stale: true,
+      };
+    }
+
     return {
-      posts: memoryCache.posts,
-      fetchedAt: new Date(memoryCache.fetchedAt).toISOString(),
+      posts: [],
+      fetchedAt: new Date(startedAt).toISOString(),
       error: message,
-      stale: true,
+      stale: false,
     };
+  };
+
+  if (forceRefresh) {
+    return runFetch();
   }
 
-  return {
-    posts: [],
-    fetchedAt: new Date(now).toISOString(),
-    error: message,
-    stale: false,
-  };
+  inFlightFetch = runFetch().finally(() => {
+    inFlightFetch = null;
+  });
+
+  return inFlightFetch;
 }
 
 export function filterMediumArticlesBySection(

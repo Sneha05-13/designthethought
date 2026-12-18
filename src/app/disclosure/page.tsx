@@ -51,7 +51,7 @@ export default function DisclosurePage() {
               Affiliate &amp; Advertising Disclosure
             </h1>
             <p className="text-xs font-heading text-[#687A89] dark:text-[#9BB0C2]">
-              Published: November 2026 · Design The Thought Standards
+              Last Updated: December 2026 · Design The Thought Standards
             </p>
           </div>
         </header>
@@ -89,30 +89,30 @@ export default function DisclosurePage() {
 
             <div>
               <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#283D50] dark:text-[#EAF2F8] mb-3">
-                2. How We Evaluate Software
+                2. How Tools Are Evaluated
               </h2>
               <p className="text-base leading-[1.72] mb-3">
-                Our inclusion criteria are governed strictly by practical utility and hands-on
-                testing:
+                Inclusion in the AI Hub directory focuses on documented utility, clarity, and
+                transparent trade-offs:
               </p>
               <ul className="list-none pl-0 space-y-2.5 text-sm leading-relaxed">
                 <li className="flex items-start gap-2.5">
                   <span className="text-[#527D9D] font-bold mt-0.5">—</span>
-                  <span>Demonstrated daily reliability in actual development or design workflows.</span>
+                  <span>Clear practical utility for everyday writing, design, study, or software workflows.</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <span className="text-[#527D9D] font-bold mt-0.5">—</span>
                   <span>
-                    Transparent pricing models without deceptive subscription retention tricks.
+                    Transparent pricing structures and free-tier boundaries based on official documentation.
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <span className="text-[#527D9D] font-bold mt-0.5">—</span>
-                  <span>Genuine speed or creative quality enhancements over standard alternatives.</span>
+                  <span>Honest coverage of limitations alongside strengths compared with common alternatives.</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <span className="text-[#527D9D] font-bold mt-0.5">—</span>
-                  <span>Ethical data security practices and respect for user creative ownership.</span>
+                  <span>Clear privacy and data-handling policies respected across published summaries.</span>
                 </li>
               </ul>
               <p className="text-base leading-[1.72] mt-3">
@@ -126,9 +126,10 @@ export default function DisclosurePage() {
                 3. Advertising Placements
               </h2>
               <p className="text-base leading-[1.72]">
-                All advertising slots on Design The Thought are clearly demarcated with
-                &ldquo;Advertisement&rdquo; or &ldquo;Sponsored&rdquo; identifiers. We do not engage
-                in deceptive native advertising or unlabelled promotional placements.
+                Display advertising (such as Google AdSense) is not currently active on Design The
+                Thought. Any future advertising units or sponsored placements will be clearly
+                labeled with &ldquo;Advertisement&rdquo; or &ldquo;Sponsored&rdquo; identifiers and
+                kept separate from independent editorial judgment.
               </p>
             </div>
 

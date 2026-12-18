@@ -66,7 +66,7 @@ export interface LearnGuide {
   publishedDate: string;
   featured?: boolean;
   relatedArticleSlug?: string; // links to existing /articles/[slug] if applicable
-  externalOrProductUrl?: string; // links to /store or /ai-hub if applicable
+  externalOrProductUrl?: string; // links to /ai-hub or /tech-articles if applicable
   tags: string[];
   whatYouWillLearn: string[];
   prerequisites?: string[];

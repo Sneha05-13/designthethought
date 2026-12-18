@@ -51,7 +51,7 @@ export default function TermsOfUsePage() {
               Terms of Use
             </h1>
             <p className="text-xs font-heading text-[#687A89] dark:text-[#9BB0C2]">
-              Published: November 2026 · Design The Thought Colophon
+              Last Updated: December 2026 · Design The Thought Colophon
             </p>
           </div>
         </header>
@@ -80,8 +80,9 @@ export default function TermsOfUsePage() {
               </h2>
               <p className="text-base leading-[1.72] mb-3">
                 The technical and business content provided on this publication is for
-                informational, creative, and educational purposes. While we rigorously test prompts,
-                APIs, and workflows, software and technology evolve rapidly.
+                informational, creative, and educational purposes. While we review official
+                documentation and update guides regularly, software, APIs, and pricing evolve
+                rapidly.
               </p>
               <p className="text-base leading-[1.72]">
                 We make no express warranties regarding third-party software uptime or commercial

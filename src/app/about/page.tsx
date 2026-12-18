@@ -89,7 +89,7 @@ export default function AboutPage() {
                 label: "01 · AI Hub",
                 title: "Artificial Intelligence",
                 href: "/ai-hub",
-                desc: "Practical tool reviews, plain-English LLM basics, workflows, and real test logs.",
+                desc: "Practical tool overviews, plain-English LLM basics, workflow guides, and build notes.",
               },
               {
                 label: "02 · Tech Articles",
@@ -161,14 +161,15 @@ export default function AboutPage() {
             </h2>
             <ul className="space-y-2.5 text-sm sm:text-base text-[#283D50]/90 dark:text-[#EAF2F8]/90 leading-[1.7] list-disc pl-5">
               <li>
-                <strong>Clear, source-backed writing:</strong> Explanations reference official
-                engineering documentation, peer-reviewed specifications, and hands-on testing rather
-                than recycled summaries.
+                <strong>Documentation-grounded writing:</strong> Explanations draw on official
+                engineering documentation, public specifications, and clear practical examples
+                rather than recycled hype.
               </li>
               <li>
-                <strong>Real testing in AI Hub &amp; My Journey:</strong> Tool reviews and build
-                logs state practical strengths, real limitations, and honest trade-offs without
-                fabricated claims.
+                <strong>Transparent tool overviews &amp; build notes:</strong> AI Hub entries
+                highlight realistic strengths, trade-offs, and pricing boundaries, while My Journey
+                shares honest personal build notes without fabricated lab benchmarks or
+                credentials.
               </li>
               <li>
                 <strong>Ongoing accuracy &amp; independence:</strong> Guides are updated as software

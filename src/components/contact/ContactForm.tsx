@@ -12,6 +12,7 @@ export default function ContactForm({ contactEmail }: ContactFormProps) {
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
   const [copied, setCopied] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(contactEmail);
@@ -27,6 +28,7 @@ export default function ContactForm({ contactEmail }: ContactFormProps) {
       `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
     )}`;
     window.location.href = mailtoUrl;
+    setSubmitted(true);
   };
 
   return (
@@ -44,7 +46,12 @@ export default function ContactForm({ contactEmail }: ContactFormProps) {
             For rapid correspondence, send notes directly to our central desk:
           </p>
           <div className="flex items-center justify-between p-3 rounded-xl bg-[#E5F1FA] dark:bg-[#172837] border border-[#DCE8F1] dark:border-[#24384A] text-xs font-mono text-[#283D50] dark:text-[#EAF2F8]">
-            <span className="truncate mr-2">{contactEmail}</span>
+            <a
+              href={`mailto:${contactEmail}`}
+              className="truncate mr-2 hover:text-[#527D9D] dark:hover:text-[#7DAAC9] underline underline-offset-2"
+            >
+              {contactEmail}
+            </a>
             <button
               onClick={handleCopyEmail}
               type="button"
@@ -86,7 +93,8 @@ export default function ContactForm({ contactEmail }: ContactFormProps) {
 
         <div className="text-xs text-[#687A89] dark:text-[#9BB0C2] leading-relaxed p-2">
           <strong>Note on Independence:</strong> We do not accept paid link placements, undisclosed
-          sponsored posts, or automated PR blasts. All reporting reflects practitioner judgment.
+          sponsored posts, or automated PR blasts. All articles reflect independent editorial
+          judgment.
         </div>
       </div>
 
@@ -182,6 +190,12 @@ export default function ContactForm({ contactEmail }: ContactFormProps) {
             >
               Open Email Client &rarr;
             </button>
+            {submitted && (
+              <p className="text-xs text-[#527D9D] dark:text-[#7DAAC9] font-medium text-center">
+                Your email app was prompted with a draft to {contactEmail}. If no app opened, copy or
+                email {contactEmail} directly.
+              </p>
+            )}
             <p className="text-[11px] font-heading text-[#687A89] text-center">
               Direct connection to {contactEmail} with zero intermediate tracking.
             </p>

@@ -24,6 +24,12 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.designthethought.com" }],
+        destination: "https://designthethought.com/:path*",
+        permanent: true,
+      },
+      {
         source: "/ai-tech",
         destination: "/category/ai-tech",
         permanent: true,

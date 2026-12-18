@@ -6,11 +6,10 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import NewsletterSignup from "@/components/editorial/NewsletterSignup";
 import TechTopicsCatalog from "@/components/tech/TechTopicsCatalog";
-import MediumFeedSection from "@/components/medium/MediumFeedSection";
+import AsyncMediumFeed from "@/components/medium/AsyncMediumFeed";
 import JsonLd, { buildBreadcrumbSchema } from "@/components/seo/JsonLd";
 import TopicClusterLinks from "@/components/seo/TopicClusterLinks";
 import { buildPageMetadata } from "@/lib/seo";
-import { fetchMediumArticles, filterMediumArticlesBySection } from "@/lib/mediumRss";
 import {
   editorialArticles,
   TECH_ARTICLE_SUBCATEGORIES,
@@ -27,10 +26,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 export const revalidate = 900;
 
-export default async function TechArticlesPage() {
-  const mediumFeed = await fetchMediumArticles();
-  const mediumTechPosts = filterMediumArticlesBySection(mediumFeed.posts, "tech-ai");
-
+export default function TechArticlesPage() {
   const breadcrumbsSchema = buildBreadcrumbSchema(
     [
       { name: "Home", url: "/" },
@@ -119,23 +115,21 @@ export default async function TechArticlesPage() {
           </div>
         </section>
 
-        {/* Recent Tech & AI Articles from Medium */}
-        <MediumFeedSection
-          initialPosts={mediumTechPosts}
-          initialError={mediumFeed.error}
-          section="tech-ai"
-          eyebrow="Medium · Tech & AI"
-          heading="Latest Tech, Web & Programming Stories"
-          subheading="Newest engineering and emerging technology articles from Medium—covering web development, JavaScript, deployment, and AI."
-          band="white"
-        />
-
         {/* Three Categories & Complete Collection */}
         <section className="w-full border-t border-[#DCE8F1] dark:border-[#24384A] bg-[#EAF3FA] dark:bg-[#13222F]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-16">
             <TechTopicsCatalog articles={editorialArticles} />
           </div>
         </section>
+
+        {/* Recent Tech & AI Articles from Medium (Secondary to Original Editorial Collection) */}
+        <AsyncMediumFeed
+          section="tech-ai"
+          eyebrow="Also on Medium · Tech & AI"
+          heading="Latest Tech, Web & Programming Stories"
+          subheading="Additional engineering and emerging technology notes synced from Medium—covering web development, JavaScript, deployment, and AI."
+          band="white"
+        />
 
         <TopicClusterLinks
           currentPath="/tech-articles"

@@ -6,12 +6,11 @@ import Navbar from "@/components/layout/Navbar";
 import AIHubSubnav from "@/components/ai-hub/AIHubSubnav";
 import AIHubWorkbench from "@/components/ai-hub/AIHubWorkbench";
 import AIToolCard from "@/components/ai-hub/AIToolCard";
-import MediumFeedSection from "@/components/medium/MediumFeedSection";
+import AsyncMediumFeed from "@/components/medium/AsyncMediumFeed";
 import Footer from "@/components/layout/Footer";
 import JsonLd, { buildBreadcrumbSchema } from "@/components/seo/JsonLd";
 import TopicClusterLinks from "@/components/seo/TopicClusterLinks";
 import { buildPageMetadata } from "@/lib/seo";
-import { fetchMediumArticles, filterMediumArticlesBySection } from "@/lib/mediumRss";
 import { siteConfig } from "@/lib/siteConfig";
 import { aiTools } from "@/data/aiTools";
 import { aiBasics } from "@/data/aiBasics";
@@ -39,10 +38,7 @@ const AI_TOPICS = [
 
 export const revalidate = 900;
 
-export default async function AIHubPage() {
-  const mediumFeed = await fetchMediumArticles();
-  const mediumAIPosts = filterMediumArticlesBySection(mediumFeed.posts, "ai-hub");
-
+export default function AIHubPage() {
   const breadcrumbsSchema = buildBreadcrumbSchema(
     [
       { name: "Home", url: "/" },
@@ -180,9 +176,7 @@ export default async function AIHubPage() {
         </section>
 
         {/* 3B. MEDIUM AI HUB ARTICLES */}
-        <MediumFeedSection
-          initialPosts={mediumAIPosts}
-          initialError={mediumFeed.error}
+        <AsyncMediumFeed
           section="ai-hub"
           eyebrow="Medium · AI Hub"
           heading="Latest AI & Machine Learning Articles"

@@ -6,7 +6,7 @@ import { ArrowUpRight } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ArticleCard from "@/components/editorial/ArticleCard";
-import MediumFeedSection from "@/components/medium/MediumFeedSection";
+import AsyncMediumFeed from "@/components/medium/AsyncMediumFeed";
 import NewsletterSignup from "@/components/editorial/NewsletterSignup";
 import JsonLd, { buildBreadcrumbSchema } from "@/components/seo/JsonLd";
 import { buildPageMetadata } from "@/lib/seo";
@@ -17,10 +17,6 @@ import {
   getArticlesByTechSubcategory,
   type TechArticleSubcategoryId,
 } from "@/data/editorialArticles";
-import {
-  fetchMediumArticles,
-  filterMediumArticlesByTechCategory,
-} from "@/lib/mediumRss";
 
 export const revalidate = 900;
 
@@ -83,8 +79,6 @@ export default async function CategoryPage({
   }
 
   const articles = getArticlesByTechSubcategory(slug);
-  const mediumFeed = await fetchMediumArticles();
-  const mediumCategoryPosts = filterMediumArticlesByTechCategory(mediumFeed.posts, slug);
 
   const canonicalUrl = siteConfig.getCanonicalUrl(`/category/${slug}`);
   const breadcrumbsSchema = buildBreadcrumbSchema(
@@ -253,10 +247,9 @@ export default async function CategoryPage({
         </section>
 
         {/* Curated Medium Stories Matching This Topic Desk */}
-        <MediumFeedSection
-          initialPosts={mediumCategoryPosts}
-          initialError={mediumFeed.error}
+        <AsyncMediumFeed
           section="tech-ai"
+          techCategory={slug}
           eyebrow={`Medium · ${categoryMeta.label}`}
           heading={`Curated ${categoryMeta.label} Stories on Medium`}
           subheading={`Recent stories from @learnwithme24 aligned with ${categoryMeta.label}. Full articles open directly on Medium.`}

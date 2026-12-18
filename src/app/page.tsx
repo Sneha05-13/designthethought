@@ -5,10 +5,9 @@ import { ArrowUpRight } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import NewsletterSignup from "@/components/editorial/NewsletterSignup";
-import MediumFeedSection from "@/components/medium/MediumFeedSection";
+import AsyncMediumFeed from "@/components/medium/AsyncMediumFeed";
 import JsonLd, { buildBreadcrumbSchema } from "@/components/seo/JsonLd";
 import { buildPageMetadata } from "@/lib/seo";
-import { fetchMediumArticles } from "@/lib/mediumRss";
 import { siteConfig } from "@/lib/siteConfig";
 import { aiTools } from "@/data/aiTools";
 import { aiBasics } from "@/data/aiBasics";
@@ -32,9 +31,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 export const revalidate = 900;
 
-export default async function HomePage() {
-  const mediumFeed = await fetchMediumArticles();
-
+export default function HomePage() {
   const heroPrimaryArticle =
     editorialArticles.find((a) => a.slug === "future-of-ai-agents-productivity") ||
     editorialArticles[1] ||
@@ -220,19 +217,6 @@ export default async function HomePage() {
             </aside>
           </div>
         </section>
-
-        {/* 1B. LATEST FROM MEDIUM (All Categories, Newest First) */}
-        <MediumFeedSection
-          initialPosts={mediumFeed.posts}
-          initialError={mediumFeed.error}
-          section="all"
-          eyebrow="Latest on Medium · @learnwithme24"
-          heading="Newest Stories Published on Medium"
-          subheading="Fresh articles synced directly from our Medium publication across AI, web development, programming, and learning notes."
-          limit={5}
-          variant="featured-split"
-          band="white"
-        />
 
         {/* 2. FEATURED ARTICLES (Asymmetric Editorial Spread on Soft Light Blue Band) */}
         {leadFeatured && (
@@ -587,6 +571,17 @@ export default async function HomePage() {
             </div>
           </div>
         </section>
+
+        {/* 4B. MEDIUM SYNDICATION (Secondary to Original Editorial Dispatches) */}
+        <AsyncMediumFeed
+          section="all"
+          eyebrow="Also on Medium · @learnwithme24"
+          heading="Newest Stories Published on Medium"
+          subheading="Secondary dispatches synced from our Medium publication across AI, web development, programming, and learning notes."
+          limit={5}
+          variant="featured-split"
+          band="white"
+        />
 
         {/* 5. ABOUT DESIGN THE THOUGHT (Calm Powder Blue Band) */}
         <section className="w-full border-t border-[#DCE8F1] dark:border-[#24384A] bg-[#E5F1FA] dark:bg-[#172837]">
