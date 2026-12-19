@@ -153,6 +153,11 @@ export default function RootLayout({
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <meta name="apple-mobile-web-app-title" content={siteConfig.name} />
         <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2962652951994063"
+          crossOrigin="anonymous"
+        />
       </head>
       <body
         className={`${manrope.variable} ${inter.variable} ${geistMono.variable} w-full min-h-full overflow-x-clip flex flex-col bg-[#F4F9FD] dark:bg-[#0F1821] text-[#283D50] dark:text-[#EAF2F8] selection:bg-[#D3E8F7] selection:text-[#283D50] font-sans antialiased`}
