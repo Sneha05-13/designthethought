@@ -4,7 +4,6 @@ import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import SubjectCard from "@/components/learn/SubjectCard";
-import NewsletterSignup from "@/components/editorial/NewsletterSignup";
 import JsonLd, { buildBreadcrumbSchema } from "@/components/seo/JsonLd";
 import {
   getPrimarySubjects,
@@ -342,9 +341,6 @@ export default function LearnPage() {
             </div>
           </div>
         </section>
-
-        {/* Section 8: Newsletter Section */}
-        <NewsletterSignup />
 
       </main>
 

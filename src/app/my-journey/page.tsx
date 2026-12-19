@@ -4,7 +4,6 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import NewsletterSignup from "@/components/editorial/NewsletterSignup";
 import AsyncMediumFeed from "@/components/medium/AsyncMediumFeed";
 import JsonLd, { buildBreadcrumbSchema } from "@/components/seo/JsonLd";
 import { buildPageMetadata } from "@/lib/seo";
@@ -336,8 +335,6 @@ export default function MyJourneyPage() {
             </div>
           </div>
         </section>
-
-        <NewsletterSignup />
       </main>
 
       <Footer />

@@ -13,7 +13,7 @@ export const siteConfig = {
     "Explore technology, understand artificial intelligence and discover ideas that inspire you to think differently.",
   url: process.env.NEXT_PUBLIC_SITE_URL || defaultSiteUrl,
   gaMeasurementId: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "G-3C580VTTW3",
-  contactEmail: "editor@designthethought.com",
+  contactEmail: "outofcuriositymind@gmail.com",
   twitterHandle: "@designthethought",
   mediumUrl: "https://medium.com/@learnwithme24",
   author: {

@@ -6,7 +6,6 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ChapterReadingView from "@/components/learn/ChapterReadingView";
 import { RichContentBlocks, renderInlineFormatting } from "@/components/learn/RichText";
-import NewsletterSignup from "@/components/editorial/NewsletterSignup";
 import JsonLd, { buildArticleSchema, buildBreadcrumbSchema } from "@/components/seo/JsonLd";
 import {
   allSubjects,
@@ -388,9 +387,6 @@ export default async function LearnReadingPage({
 
           </div>
         </article>
-
-        {/* Newsletter Section */}
-        <NewsletterSignup />
 
       </main>
 

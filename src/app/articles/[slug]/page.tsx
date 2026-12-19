@@ -6,7 +6,6 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ArticleCard from "@/components/editorial/ArticleCard";
-import NewsletterSignup from "@/components/editorial/NewsletterSignup";
 import ReadingProgressBar from "@/components/editorial/ReadingProgressBar";
 import ShareArticleBar from "@/components/editorial/ShareArticleBar";
 import JsonLd, { buildArticleSchema, buildBreadcrumbSchema } from "@/components/seo/JsonLd";
@@ -498,8 +497,6 @@ export default async function ArticleDetailPage({
 
         {/* Topic Cluster Connections */}
         <TopicClusterLinks currentPath={`/articles/${article.slug}`} />
-
-        <NewsletterSignup />
       </main>
 
       <Footer />

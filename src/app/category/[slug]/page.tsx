@@ -7,7 +7,6 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ArticleCard from "@/components/editorial/ArticleCard";
 import AsyncMediumFeed from "@/components/medium/AsyncMediumFeed";
-import NewsletterSignup from "@/components/editorial/NewsletterSignup";
 import JsonLd, { buildBreadcrumbSchema } from "@/components/seo/JsonLd";
 import { buildPageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/siteConfig";
@@ -304,8 +303,6 @@ export default async function CategoryPage({
             </div>
           </div>
         </section>
-
-        <NewsletterSignup />
       </main>
 
       <Footer />

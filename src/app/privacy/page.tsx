@@ -113,10 +113,9 @@ export default function PrivacyPolicyPage() {
                       className="text-[#527D9D] dark:text-[#7DAAC9] font-medium underline underline-offset-2"
                     >
                       {siteConfig.contactEmail}
-                    </a>{" "}
-                    directly or prepare a message using our Contact or Dispatch forms, your name,
-                    email address, and message contents are transmitted through your own email
-                    application strictly so we can read and reply to your inquiry.
+                    </a>
+                    , your name, email address, and message contents are transmitted through your
+                    own email application strictly so we can read and reply to your inquiry.
                   </span>
                 </li>
               </ul>

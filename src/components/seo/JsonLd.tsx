@@ -37,7 +37,7 @@ export function buildWebSiteSchema(siteUrl: string, siteName: string, descriptio
         name: siteName,
         url: siteUrl,
         description,
-        email: "editor@designthethought.com",
+        email: "outofcuriositymind@gmail.com",
         sameAs: ["https://medium.com/@learnwithme24"],
         logo: {
           "@type": "ImageObject",

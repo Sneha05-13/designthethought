@@ -4,7 +4,6 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import NewsletterSignup from "@/components/editorial/NewsletterSignup";
 import JsonLd, { buildBreadcrumbSchema } from "@/components/seo/JsonLd";
 import { renderInlineFormatting } from "@/components/learn/RichText";
 import {
@@ -610,9 +609,6 @@ export default async function LearnSubjectMasterPage({
             </div>
           </div>
         </section>
-
-        {/* Section 10: Weekly Dispatch */}
-        <NewsletterSignup />
 
       </main>
 
