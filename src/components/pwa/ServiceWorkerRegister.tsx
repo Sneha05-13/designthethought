@@ -5,12 +5,14 @@ import { useEffect } from "react";
 export default function ServiceWorkerRegister() {
   useEffect(() => {
     if (typeof window !== "undefined" && "serviceWorker" in navigator) {
-      // Register service worker after load event
+      // Register service worker after load event and bypass HTTP cache for sw.js updates
       const registerSW = () => {
         navigator.serviceWorker
-          .register("/sw.js")
+          .register("/sw.js", { updateViaCache: "none" })
           .then((registration) => {
-            console.log("PWA Service Worker registered successfully with scope:", registration.scope);
+            registration.update().catch(() => {
+              /* ignore transient update check errors */
+            });
           })
           .catch((error) => {
             console.error("PWA Service Worker registration failed:", error);
