@@ -98,13 +98,15 @@ export default function ContactPage() {
               </h2>
               <p className="text-sm sm:text-base text-[#687A89] dark:text-[#9BB0C2] leading-[1.7] mb-6">
                 Reach out anytime for reader feedback, technical clarifications, collaboration
-                notes, or tool suggestions. Clicking the address below will open your default email
-                app ready to write.
+                notes, or tool suggestions. Clicking the address below will open Gmail in a new tab
+                ready to write.
               </p>
 
               <div className="flex flex-col sm:flex-row sm:items-center gap-3">
                 <a
-                  href={`mailto:${siteConfig.contactEmail}`}
+                  href={`https://mail.google.com/mail/?view=cm&fs=1&to=${siteConfig.contactEmail}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#283D50] dark:bg-[#527D9D] text-white font-heading text-sm font-semibold hover:bg-[#527D9D] dark:hover:bg-[#7DAAC9] transition-colors break-all"
                 >
                   <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
