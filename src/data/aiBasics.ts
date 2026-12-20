@@ -36,31 +36,31 @@ export const aiBasics: AIBasicTopic[] = [
     iconName: "pen"
   },
   {
-    title: "What Is AI Vision? A Beginner-Friendly Guide to Computer Vision",
-    description: "Learn what AI Vision and computer vision are, how AI understands images, real-world applications, limitations, and how beginners can start learning.",
+    title: "What Is AI Vision? How Computer Vision Works, Uses & Limits",
+    description: "Learn what AI Vision (computer vision) is, how neural networks turn pixels into meaning, real-world uses, privacy risks, limits, and how to get started.",
     slug: "what-is-ai-vision",
-    readTime: "8 min read",
+    readTime: "7 min read",
     iconName: "eye"
   },
   {
-    title: "What Is AI Automation? A Beginner-Friendly Guide",
-    description: "Learn what AI automation is, how it works, real-world examples, benefits, limitations, and how beginners can start using AI automation.",
+    title: "What Is AI Automation? Workflows, Examples & Risks Explained",
+    description: "Understand what AI automation is, how it differs from rule-based scripts and AI agents, everyday workflow examples, common risks, and safe design tips.",
     slug: "what-is-ai-automation",
-    readTime: "8 min read",
+    readTime: "7 min read",
     iconName: "zap"
   },
   {
-    title: "What Is RAG (Retrieval-Augmented Generation)? A Beginner-Friendly Guide",
-    description: "Learn what RAG is, how Retrieval-Augmented Generation works, embeddings, vector databases, retrieval, grounding, RAG vs fine-tuning, use cases, and how to build a simple RAG system.",
+    title: "What Is RAG (Retrieval-Augmented Generation)? How It Works",
+    description: "Learn what Retrieval-Augmented Generation (RAG) is, how chunking, embeddings, and vector search ground LLM answers in real data, and RAG vs. fine-tuning.",
     slug: "what-is-rag",
-    readTime: "15 min read",
+    readTime: "8 min read",
     iconName: "database"
   },
   {
-    title: "What Are AI Agents? A Beginner-Friendly Guide",
-    description: "Learn what AI agents are, how they work, agent loops, tools, memory, RAG, real-world examples, limitations, and how beginners can build an AI agent.",
+    title: "What Are AI Agents? Loops, Tools, Guardrails & Real Examples",
+    description: "Learn what AI agents are, how the agent loop and tool calling work, memory vs. context, guardrails, real use cases, and when simple workflows work better.",
     slug: "what-are-ai-agents",
-    readTime: "15 min read",
+    readTime: "8 min read",
     iconName: "bot"
   }
 ];

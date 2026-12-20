@@ -35,20 +35,20 @@ const BASICS_META_OVERRIDES: Record<string, { title: string; description: string
     description: "Learn what prompt engineering is, how to write better AI prompts, prompting techniques, examples, templates, common mistakes, and practical tips for beginners.",
   },
   "what-is-rag": {
-    title: "What Is RAG? Retrieval-Augmented Generation Explained",
-    description: "Learn what RAG is, how Retrieval-Augmented Generation works, embeddings, vector databases, retrieval, grounding, RAG vs fine-tuning, use cases, and how to build a simple RAG system.",
+    title: "What Is RAG? Retrieval-Augmented Generation Explained Simply",
+    description: "Learn what Retrieval-Augmented Generation (RAG) is, how chunking, embeddings, and vector search ground LLM answers in real data, and RAG vs. fine-tuning.",
   },
   "what-are-ai-agents": {
-    title: "What Are AI Agents? How They Work, Examples & Use Cases",
-    description: "Learn what AI agents are, how they work, agent loops, tools, memory, RAG, real-world examples, limitations, and how beginners can build an AI agent.",
+    title: "What Are AI Agents? How They Work, Tools, Safety & Examples",
+    description: "Learn what AI agents are, how the agent loop and tool calling work, memory vs. context, guardrails, real use cases, and when simple workflows work better.",
   },
   "what-is-ai-automation": {
-    title: "What Is AI Automation? A Beginner-Friendly Guide",
-    description: "Learn what AI automation is, how it works, real-world examples, benefits, limitations, and how beginners can start using AI automation.",
+    title: "What Is AI Automation? How Workflows Work, Uses & Limits",
+    description: "Understand what AI automation is, how it differs from rule-based scripts and AI agents, everyday workflow examples, common risks, and safe design tips.",
   },
   "what-is-ai-vision": {
-    title: "What Is AI Vision? A Beginner-Friendly Guide to Computer Vision",
-    description: "Learn what AI Vision and computer vision are, how AI understands images, real-world applications, limitations, and how beginners can start learning.",
+    title: "What Is AI Vision? How Computer Vision Works & Examples",
+    description: "Learn what AI Vision (computer vision) is, how neural networks turn pixels into meaning, real-world uses, privacy risks, limits, and how to get started.",
   },
 };
 
@@ -1950,1072 +1950,428 @@ const TopicContent = ({ slug }: { slug: string }) => {
     case "what-is-ai-vision":
       return (
         <div className={baseClasses}>
-          <h2>Introduction</h2>
-          <p>
-            Have you ever wondered how your phone recognizes your face to unlock the screen? Or how a social media app knows there is a dog in your photo? The technology behind this is called <strong>AI Vision</strong>.
-          </p>
-          <p>
-            AI Vision allows computers to process and understand visual information such as images and videos. Just as artificial intelligence can read and write text, it can also &quot;see&quot; and interpret the visual world around us. Let&apos;s explore how this fascinating technology works.
-          </p>
-
           <h2>What Is AI Vision?</h2>
           <p>
-            AI Vision, commonly discussed as <strong>computer vision</strong>, is a field of AI that enables systems to analyze and interpret visual information from images and videos.
+            Every time your smartphone unlocks after glancing at your face, a deposit app reads numbers off a paper check, or a video call blurs out your messy bookshelf while keeping your shoulders sharp, <strong>AI Vision</strong> is doing the work. In technical literature, the field is known as <strong>computer vision</strong>: software trained to interpret visual input—photos, screenshots, medical scans, and live video feeds—and turn pixels into structured information or decisions.
           </p>
           <p>
-            It is important to understand that computers do not literally &quot;see&quot; like humans do. Instead, they process digital visual information—which is fundamentally just numbers representing colors and light—and use AI models to identify patterns and produce useful outputs.
-          </p>
-
-          <h2>AI Vision in Simple Words</h2>
-          <p>
-            Think about how quickly you can recognize an animal. When a person sees a photo of a dog, they immediately understand: <em>&quot;This is a dog.&quot;</em>
-          </p>
-          <p>
-            An AI vision system receives that same image as a grid of digital data. It analyzes the visual patterns (like the shape of the ears, the texture of the fur, or the snout) and uses what it has learned from millions of other images to predict that the image contains a dog.
+            Computers do not perceive scenes with eyes or consciousness the way people do. To a machine, every photograph is simply a large spreadsheet of numbers describing light intensity and color across a grid of <strong>pixels</strong>. AI Vision bridges that gap by using trained neural networks to spot recurring patterns across millions of pixel grids—recognizing whether a curved edge belongs to a mug, a stop sign, or a crosswalk.
           </p>
 
-          <h2>How Does AI Vision Work?</h2>
+          <h2>How Computers Turn Pixels Into Meaning</h2>
           <p>
-            The process of AI Vision usually follows a structured workflow:
+            To understand computer vision, picture a standard color photo stored as a grid of red, green, and blue values from <code>0</code> to <code>255</code>. Traditional software rules struggle immediately with photos because moving a camera two inches to the left or dimming a lamp changes almost every single number in that grid, even though the object stays identical to human eyes.
+          </p>
+          <p>
+            Modern AI Vision solves that problem through layered pattern recognition—historically powered by <strong>Convolutional Neural Networks (CNNs)</strong> and increasingly by <strong>Vision Transformers (ViTs)</strong>:
           </p>
           <ol>
-            <li><strong>Image / Video:</strong> The system receives a visual input (like an uploaded photo or a camera feed).</li>
-            <li><strong>Visual Data Processing:</strong> The image is converted into raw data (pixels) that the computer can process.</li>
-            <li><strong>AI Model:</strong> The data is fed into a trained machine learning model, often a neural network.</li>
-            <li><strong>Pattern Recognition:</strong> The model looks for specific shapes, edges, and textures it recognizes.</li>
-            <li><strong>Prediction / Understanding:</strong> The AI calculates the probability of what the object might be.</li>
-            <li><strong>Useful Output:</strong> The system delivers a result, such as drawing a box around a car or labeling the image &quot;Dog.&quot;</li>
+            <li><strong>Edge and contrast detection:</strong> Early layers scan small patches of pixels to detect basic building blocks such as horizontal lines, sharp corners, and color gradients.</li>
+            <li><strong>Texture and part assembly:</strong> Middle layers combine simple edges into recognizable fragments—fur texture, spoked wheels, letters, or window frames.</li>
+            <li><strong>Scene-level prediction:</strong> Deeper layers compare those assembled clues against patterns learned during training to output probabilities—for example, predicting with high confidence that a region contains a bicycle rather than a motorcycle.</li>
           </ol>
 
-          <h2>What Can AI Vision Actually Do?</h2>
+          <h3 className="font-heading text-xl font-semibold text-[#283D50] dark:text-[#EAF2F8] mt-7 mb-3">
+            Image Processing vs. AI Vision vs. Generative AI
+          </h3>
           <p>
-            Computer vision powers many different types of tasks. Here are the major ones:
+            Three related terms often get blended together, even though they serve distinct purposes:
           </p>
           <ul>
-            <li>
-              <strong>Image Classification:</strong> Identifying what an image is about. <br/>
-              <em>Example:</em> Sorting photos into categories like &quot;Beach,&quot; &quot;Mountains,&quot; or &quot;City.&quot;
-            </li>
-            <li>
-              <strong>Object Detection:</strong> AI identifies objects inside an image and determines where they are located. <br/>
-              <em>Example:</em> A traffic camera detecting cars and pedestrians.
-            </li>
-            <li>
-              <strong>Image Segmentation:</strong> Outlining the exact shape and boundaries of an object. <br/>
-              <em>Example:</em> A video call app blurring your exact background while keeping you in focus.
-            </li>
-            <li>
-              <strong>Optical Character Recognition (OCR):</strong> Finding and reading text inside an image. <br/>
-              <em>Example:</em> Scanning a paper receipt and converting it into digital text.
-            </li>
-            <li>
-              <strong>Face Detection / Recognition:</strong> Locating human faces and optionally matching them to an identity. <br/>
-              <em>Example:</em> Tagging friends in a photo.
-            </li>
-            <li>
-              <strong>Object Tracking:</strong> Following an object as it moves across video frames. <br/>
-              <em>Example:</em> A sports broadcast tracking the movement of a soccer ball.
-            </li>
-            <li>
-              <strong>Image Understanding:</strong> Generating a descriptive summary of what is happening in a scene. <br/>
-              <em>Example:</em> An AI generating a caption for a visually impaired user.
-            </li>
+            <li><strong>Image processing</strong> alters pixel appearance directly—cropping, sharpening, rotating, or adjusting exposure—without knowing what the picture shows.</li>
+            <li><strong>AI Vision (computer vision)</strong> analyzes existing visual media to extract meaning, labels, coordinates, or transcribed text.</li>
+            <li><strong>Generative visual AI</strong> creates brand-new images or edits scenes from scratch using text prompts (explored further in our <Link href="/ai-hub/basics/what-is-generative-ai" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">Generative AI guide</Link> and tools like <Link href="/ai-hub/tools/leonardo-ai" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">Leonardo AI</Link>).</li>
           </ul>
-
-          <h2>AI Vision vs Image Processing</h2>
           <p>
-            While they sound similar, AI Vision and image processing have different goals.
-          </p>
-          <p>
-            <strong>Image processing</strong> generally focuses on manipulating or improving an image. Examples include resizing, cropping, sharpening, adjusting brightness, or reducing noise.
-          </p>
-          <p>
-            <strong>AI Vision</strong> goes further by attempting to interpret <em>what</em> the visual information actually represents. Image processing changes the pixels; AI Vision understands them.
+            Today, <strong>multimodal models</strong> increasingly connect all three. You can photograph a broken circuit board or a confusing spreadsheet screenshot, ask a multimodal assistant what needs fixing, and combine visual inspection with language reasoning in one step.
           </p>
 
-          <h2>AI Vision vs Generative AI</h2>
+          <h2>Core Capabilities of Modern Computer Vision</h2>
           <p>
-            It is also important to separate AI Vision from Generative AI, though they often work together today.
+            Rather than one monolithic skill, AI Vision breaks down into specialized tasks depending on what an application needs to know:
           </p>
+          <h3 className="font-heading text-xl font-semibold text-[#283D50] dark:text-[#EAF2F8] mt-7 mb-3">
+            Classification, Detection, and Segmentation
+          </h3>
           <p>
-            <strong>AI Vision</strong> focuses on understanding or analyzing existing visual information.
+            <strong>Image classification</strong> assigns an overall label to a picture (such as sorting camera roll photos into receipts, pets, or landscapes). <strong>Object detection</strong> goes further by drawing bounding boxes around multiple items and locating where each sits—essential when a dashboard camera tracks both a cyclist and an oncoming van. <strong>Image segmentation</strong> traces pixel-precise silhouettes around each subject, which is how meeting software swaps out your background without cutting off your ears.
           </p>
+          <h3 className="font-heading text-xl font-semibold text-[#283D50] dark:text-[#EAF2F8] mt-7 mb-3">
+            Optical Character Recognition (OCR) and Document Parsing
+          </h3>
           <p>
-            <strong>Generative AI</strong> focuses on creating entirely new content, such as generating a realistic image from a text prompt.
+            <strong>OCR</strong> locates printed or handwritten characters inside scanned files, packaging labels, and photographs, turning pixels into searchable, copyable text. Paired with layout analysis, modern vision models can extract itemized totals from skewed phone photos of paper invoices directly into bookkeeping tools.
           </p>
+          <h3 className="font-heading text-xl font-semibold text-[#283D50] dark:text-[#EAF2F8] mt-7 mb-3">
+            Face Detection vs. Face Recognition
+          </h3>
           <p>
-            Modern AI systems frequently combine these capabilities—for example, analyzing a photo of a living room (AI Vision) and generating a new image of how it would look with different furniture (Generative AI).
-          </p>
-
-          <h2>AI Vision and Multimodal AI</h2>
-          <p>
-            One of the most important modern concepts is <strong>Multimodal AI</strong>. This means an AI system can work with multiple types of information simultaneously, such as text, images, audio, and video.
-          </p>
-          <p>
-            For example, a user could upload a screenshot and ask an AI assistant: <em>&quot;What is wrong with this website?&quot;</em>
-          </p>
-          <p>
-            The multimodal system uses AI Vision to analyze the visual layout of the image and uses its language capabilities to explain the problem in plain text. Computer vision is a foundational piece of these powerful modern systems.
+            <strong>Face detection</strong> merely confirms that a human face appears inside a frame so a camera knows where to focus and meter brightness. <strong>Face recognition</strong> converts facial geometry into a mathematical signature to verify identity—like unlocking a personal phone or matching a passport photo at an airport gate.
           </p>
 
-          <h2>Real-World Applications of AI Vision</h2>
+          <h2>Real-World Applications Across Industries and Daily Life</h2>
           <p>
-            AI Vision is transforming nearly every major industry:
+            Because cameras are inexpensive and visual inspection touches almost every physical workflow, AI Vision already operates quietly across dozens of everyday domains:
           </p>
           <ul>
-            <li><strong>Healthcare:</strong> AI analyzing medical scans (like X-rays or MRIs) to help doctors detect early signs of diseases.</li>
-            <li><strong>Retail:</strong> Automated checkout systems that visually identify the items in a shopping cart without scanning barcodes.</li>
-            <li><strong>Manufacturing:</strong> Cameras on assembly lines automatically identifying microscopic defects in products.</li>
-            <li><strong>Security:</strong> Systems monitoring restricted areas to detect unauthorized access or suspicious behavior.</li>
-            <li><strong>Transportation:</strong> Self-driving cars using cameras to read traffic signs, detect lanes, and avoid obstacles in real-time.</li>
-            <li><strong>Agriculture:</strong> Drones flying over fields to identify diseased crops or monitor plant health.</li>
-            <li><strong>Accessibility:</strong> Apps that describe the physical environment to users with visual impairments.</li>
-            <li><strong>Education:</strong> Tools that can grade multiple-choice test sheets simply by scanning them.</li>
-            <li><strong>Content Creation:</strong> Automatically identifying highlights in a sports video to create a short recap.</li>
+            <li><strong>Healthcare screening support:</strong> Radiology software flags suspicious nodules in chest X-rays, retinal lesions in eye scans, or fractures in emergency imaging so clinicians can prioritize urgent cases. Final diagnostic decisions still belong to trained physicians.</li>
+            <li><strong>Manufacturing quality control:</strong> High-speed cameras above assembly lines inspect solder joints, fabric weaves, and glass bottles at rates human eyes cannot sustain over an eight-hour shift.</li>
+            <li><strong>Transportation and driver assistance:</strong> Lane-keeping cameras, automatic emergency braking, and autonomous navigation combine visual lane detection with depth sensors to monitor traffic signs, pedestrians, and road markings in real time.</li>
+            <li><strong>Accessibility tools:</strong> Mobile apps read printed menus aloud, identify currency bills, and narrate surroundings for people with low vision or blindness.</li>
+            <li><strong>Agriculture and environmental monitoring:</strong> Drone and satellite imagery spots crop water stress, pest outbreaks, and deforestation patterns across large acreage faster than ground surveys allow.</li>
+            <li><strong>Everyday study and digital creation:</strong> Students photograph whiteboard diagrams or handwritten notes to turn messy ink into digital summaries, while creators inspect screenshots, generate alt-text descriptions, and organize large reference folders (see our <Link href="/ai-hub/guides/ai-for-students" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">AI guide for students</Link>).</li>
           </ul>
 
-          <h2>AI Vision for Content Creators</h2>
+          <h2>Benefits, Technical Limits, and Common Misconceptions</h2>
           <p>
-            Content creators can use AI Vision to dramatically speed up their workflow. AI can help creators understand images, identify the subject of a photo, extract text from screenshots, or automatically generate descriptive captions for accessibility.
-          </p>
-          <p>
-            For instance, if you have a folder of reference images, AI can help organize that visual content or suggest new ideas based on what it sees. Features like <Link href="/ai-hub/tools" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">Contentian&apos;s curated tools</Link> are closely related to these kinds of AI capabilities, making it easier to turn visual inspiration into structured content.
-          </p>
-
-          <h2>AI Vision for Students and Beginners</h2>
-          <p>
-            You don&apos;t need to be an expert to benefit from computer vision. Students and beginners can use these tools for everyday tasks:
+            AI Vision saves remarkable time when scanning repetitive visual streams, improving workplace safety, and expanding digital accessibility. Still, treating computer vision as infallible human eyesight leads to costly mistakes.
           </p>
           <ul>
-            <li><strong>Understanding diagrams:</strong> Taking a photo of a complex chart and asking the AI to explain it.</li>
-            <li><strong>Reading screenshots:</strong> Extracting long blocks of text from uncopyable documents.</li>
-            <li><strong>Learning through images:</strong> Snapping a picture of an unknown plant or historical landmark to instantly learn about it.</li>
-          </ul>
-          <p>
-            <em>Note: While AI is incredibly helpful, AI-generated explanations should still be checked for accuracy, especially for academic work.</em>
-          </p>
-
-          <h2>Benefits of AI Vision</h2>
-          <p>
-            The rapid adoption of AI Vision comes down to several key benefits:
-          </p>
-          <ul>
-            <li><strong>Faster visual analysis:</strong> Computers can scan thousands of images in seconds.</li>
-            <li><strong>Automation of repetitive visual tasks:</strong> Freeing humans from tedious work like checking passports or scanning barcodes.</li>
-            <li><strong>Processing large amounts of data:</strong> Handling continuous video streams from hundreds of cameras simultaneously.</li>
-            <li><strong>Improved accessibility:</strong> Breaking down barriers for people with disabilities.</li>
-            <li><strong>Better digital workflows:</strong> Making apps smarter and more context-aware.</li>
+            <li><strong>Sensitivity to lighting, blur, and occlusion:</strong> Heavy rain, harsh glare, motion blur, or an object half-hidden behind a parked truck can drop model accuracy sharply.</li>
+            <li><strong>Context blindness:</strong> A vision detector can label a person holding a kitchen knife or running down a sidewalk, yet it cannot reliably understand social context—whether someone is cooking dinner, jogging for fitness, or fleeing danger.</li>
+            <li><strong>Training-data bias and rare edge cases:</strong> Models perform poorly on objects, skin tones, lighting conditions, or regional street signs that were underrepresented in their training datasets.</li>
+            <li><strong>Adversarial surprises and synthetic media:</strong> Subtle visual noise invisible to people—or fabricated synthetic imagery—can fool classifiers, which is why verification matters increasingly alongside the rise of <Link href="/articles/what-are-deepfakes" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">AI deepfakes</Link>.</li>
           </ul>
 
-          <h2>Limitations of AI Vision</h2>
+          <h3 className="font-heading text-xl font-semibold text-[#283D50] dark:text-[#EAF2F8] mt-7 mb-3">
+            Privacy and Biometric Consent Challenges
+          </h3>
           <p>
-            Despite its power, AI Vision is not perfect. It faces significant challenges:
-          </p>
-          <ul>
-            <li><strong>Poor image quality:</strong> Blurry, dark, or low-resolution images can confuse the AI.</li>
-            <li><strong>Unusual angles and occlusion:</strong> If an object is partially hidden or viewed from a strange angle, the AI might fail to recognize it.</li>
-            <li><strong>Bias in training data:</strong> If an AI is only trained on certain types of images, it will struggle to recognize things outside of that limited scope.</li>
-            <li><strong>Misclassification:</strong> The AI can occasionally make confident but completely incorrect guesses.</li>
-            <li><strong>Difficulty understanding context:</strong> An AI might successfully identify a person running, but it doesn&apos;t know if they are running for exercise or running away from danger.</li>
-          </ul>
-          <p>
-            Because of these limitations, human review is still necessary in critical applications like healthcare or autonomous driving.
+            Unlike text typed intentionally into a search bar, cameras capture bystanders passively. Always-on facial recognition, retail tracking, and medical image uploads raise serious questions around consent, data retention, and unauthorized profiling. Responsible teams minimize face storage, keep biometric processing on the user&apos;s own device whenever feasible, and apply strict access rules like those covered in our guide on <Link href="/articles/how-does-ai-use-your-personal-data" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">how AI handles personal data</Link>.
           </p>
 
-          <h2>Privacy and Ethical Considerations</h2>
+          <h2>Where AI Vision Is Headed—and How Beginners Can Start</h2>
           <p>
-            When computers can &quot;see,&quot; privacy becomes a major concern. Facial recognition technology has sparked debates about surveillance, consent, and the tracking of individuals without their knowledge.
+            Several practical shifts are shaping the next wave of computer vision. Smaller, quantized models increasingly run directly on phones, earbuds, and industrial cameras (<strong>edge vision</strong>) without streaming private video to remote servers. Meanwhile, multimodal video models are moving beyond single snapshots to reason across continuous timelines—understanding multi-step physical tasks in robotics, sports coaching, and warehouse safety.
           </p>
           <p>
-            Processing sensitive visual data—such as personal photos or medical images—requires strict data security measures to prevent misuse. As this technology becomes more common, balancing innovation with personal privacy remains a critical challenge.
-          </p>
-
-          <h2>Do You Need Coding to Learn AI Vision?</h2>
-          <p>
-            Not anymore! There are two main paths you can take:
-          </p>
-          <p>
-            <strong>The No-Code Path:</strong> You can use existing AI tools and assistants that accept image uploads. By simply providing an image and asking questions, you can start leveraging AI Vision immediately without writing a single line of code.
-          </p>
-          <p>
-            <strong>The Developer Path:</strong> If you want to build your own systems, you will need to learn programming (usually Python), the basics of Machine Learning, and Deep Learning concepts. You can then use powerful Computer Vision libraries or AI APIs to build custom applications.
-          </p>
-
-          <h2>How to Start Learning AI Vision</h2>
-          <p>
-            If you want to dive deeper, follow this practical roadmap:
+            You do not need advanced mathematics to begin exploring AI Vision:
           </p>
           <ol>
-            <li><strong>Step 1: Understand AI basics:</strong> Read introductory materials (like our <Link href="/ai-hub/basics/what-is-artificial-intelligence" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">What Is AI?</Link> guide).</li>
-            <li><strong>Step 2: Learn how digital images work:</strong> Understand that images are grids of pixels with color values.</li>
-            <li><strong>Step 3: Understand basic machine learning:</strong> Learn how models are trained using data.</li>
-            <li><strong>Step 4: Explore existing AI vision tools:</strong> Play with consumer AI chatbots that support image uploads.</li>
-            <li><strong>Step 5: Build a small project:</strong> Use a simple API to classify images or read text from a photo.</li>
-            <li><strong>Step 6: Gradually learn advanced concepts:</strong> Move on to topics like neural networks when you feel comfortable.</li>
+            <li><strong>Start with everyday multimodal tools:</strong> Upload a chart, handwritten page, or UI screenshot to a vision-capable assistant and test where it reads accurately versus where it misreads small numbers.</li>
+            <li><strong>Learn image fundamentals:</strong> Understand pixels, resolution, aspect ratios, and color channels alongside core concepts from <Link href="/ai-hub/basics/what-is-artificial-intelligence" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">What Is Artificial Intelligence?</Link></li>
+            <li><strong>Try small builder projects:</strong> Once comfortable with basic Python, experiment with open tools like OpenCV or hosted vision APIs to build a receipt OCR extractor or object detector—and dive deeper in our <Link href="/learn/deep-learning" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">Deep Learning curriculum</Link>.</li>
           </ol>
-
-          <h2>Simple Beginner Project Ideas</h2>
-          <p>
-            Ready to build? Try these beginner-friendly projects:
-          </p>
-          <ul>
-            <li><strong>Image classifier:</strong> A simple app that tells you if an uploaded photo is a cat or a dog.</li>
-            <li><strong>OCR note reader:</strong> A tool that takes photos of your handwritten notes and turns them into text files.</li>
-            <li><strong>Object detection demo:</strong> A script that draws boxes around faces in a family portrait.</li>
-            <li><strong>Image caption generator:</strong> A web app that automatically writes descriptive text for any image.</li>
-          </ul>
-
-          <h2>AI Vision vs Computer Vision</h2>
-          <p>
-            You will often hear these terms used interchangeably.
-          </p>
-          <p>
-            <strong>&quot;Computer vision&quot;</strong> is the established, technical academic field that has existed for decades. It encompasses all methods of extracting information from images, even traditional non-AI methods.
-          </p>
-          <p>
-            <strong>&quot;AI Vision&quot;</strong> is a more modern, product-friendly term used to describe computer vision tasks that are specifically powered by modern artificial intelligence and machine learning.
-          </p>
 
           <h2>Frequently Asked Questions</h2>
           <div className="space-y-6 my-8">
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">What is AI Vision in simple terms?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">It is the technology that allows computers to look at digital images or videos and understand what is in them.</p>
+              <h3 className="font-heading font-bold text-lg text-[#283D50] dark:text-[#EAF2F8]">What is AI Vision in simple words?</h3>
+              <p className="mt-2">AI Vision (computer vision) is technology that lets computers analyze images and video—made of pixel numbers—to recognize objects, read text, and interpret visual scenes.</p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">Is AI Vision the same as computer vision?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">Yes, they generally refer to the same thing, though &quot;computer vision&quot; is the more traditional technical term.</p>
+              <h3 className="font-heading font-bold text-lg text-[#283D50] dark:text-[#EAF2F8]">Is AI Vision the same as computer vision?</h3>
+              <p className="mt-2">In everyday use, yes. Computer vision is the broader academic and engineering field (including older mathematical filters), while AI Vision specifically highlights modern machine-learning and multimodal models.</p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">How does AI understand images?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">It breaks the image down into pixels (numbers) and uses trained models to recognize visual patterns like shapes and textures.</p>
+              <h3 className="font-heading font-bold text-lg text-[#283D50] dark:text-[#EAF2F8]">Can AI Vision analyze video as well as photos?</h3>
+              <p className="mt-2">Yes. Digital video is a sequence of still frames played rapidly, so vision models can track moving objects, read gestures, or summarize actions across frames—though processing continuous video requires far more compute than checking single images.</p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">Can AI Vision understand videos?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">Yes! A video is simply a fast sequence of images (frames). AI can analyze these frames to track objects or understand actions over time.</p>
+              <h3 className="font-heading font-bold text-lg text-[#283D50] dark:text-[#EAF2F8]">Does AI Vision actually &quot;see&quot; like humans do?</h3>
+              <p className="mt-2">No. It matches statistical patterns across pixel grids without real-world common sense or conscious awareness, which explains why strange camera angles or visual illusions can confuse a model that passed benchmark tests.</p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">Is AI Vision part of generative AI?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">No. AI Vision analyzes existing images, while generative AI creates brand new images. However, many modern tools combine both.</p>
-            </div>
-            <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">Do I need coding to use AI Vision?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">Not at all. You can use many consumer AI apps that have vision capabilities built right in. Coding is only needed if you want to build custom tools.</p>
-            </div>
-            <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">What are common AI Vision applications?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">Facial recognition, self-driving cars, medical image analysis, and automated text extraction (OCR).</p>
-            </div>
-            <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">Can AI Vision make mistakes?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">Yes. It can easily be confused by bad lighting, unusual angles, or complex context that a human would immediately understand.</p>
+              <h3 className="font-heading font-bold text-lg text-[#283D50] dark:text-[#EAF2F8]">Do I need to know how to code to use AI Vision?</h3>
+              <p className="mt-2">No. Anyone can use built-in vision features in document scanners, translation apps, or multimodal chatbots without coding. Programming becomes helpful only when integrating vision models into custom software or hardware products.</p>
             </div>
           </div>
-
-          <h2>Final Thoughts</h2>
-          <p>
-            AI Vision is fundamentally about helping computers work with visual information. By allowing machines to &quot;see,&quot; we can automate tedious tasks and unlock entirely new possibilities.
-          </p>
-          <p>
-            You don&apos;t need to become an AI researcher to start understanding it. Start by experimenting with simple image-based AI tools, test their capabilities (and limits!), and gradually explore the incredible technology behind them.
-          </p>
         </div>
       );
 
     case "what-is-ai-automation":
       return (
         <div className={baseClasses}>
-          <h2>Introduction</h2>
-          <p>
-            You might have heard people talking about how AI is changing everything. But how does it actually save time? The answer is <strong>AI automation</strong>. It is becoming incredibly useful for professionals, creators, and students who want to get more done with less effort. Let’s break it down in simple language.
-          </p>
-
           <h2>What Is AI Automation?</h2>
           <p>
-            AI automation is the process of using artificial intelligence to handle repetitive tasks and make decisions without requiring constant human intervention.
+            Traditional office software has been able to move structured data around automatically for decades—copying a row from one spreadsheet to another or sending a fixed email receipt after checkout. Those scripts broke the moment someone sent a messy PDF invoice or wrote a support question in plain English. <strong>AI automation</strong> closes that gap by placing language, vision, or classification models inside automated workflows so software can interpret unstructured information before deciding what action to take next.
           </p>
           <p>
-            To understand it, we need to separate the two concepts:
-          </p>
-          <ul>
-            <li><strong>AI (Artificial Intelligence):</strong> The "brain" that can understand text, see images, or generate ideas.</li>
-            <li><strong>Automation:</strong> The "hands" that move data from one place to another or perform actions automatically.</li>
-          </ul>
-          <p>
-            When you combine them, you get a system that can not only move information around but also understand it and act on it.
+            Think of it as connecting two distinct pieces: <strong>automation</strong> acts as the reliable plumbing moving data between apps (like email, calendars, CRMs, or spreadsheets), while <strong>AI</strong> acts as the interpreter reading text, extracting key fields, summarizing threads, or drafting responses along the way.
           </p>
 
-          <h2>AI Automation in Simple Words</h2>
+          <h2>AI Automation vs. Traditional Scripts vs. AI Agents</h2>
           <p>
-            Imagine you own a small shop and receive hundreds of customer emails every day.
-          </p>
-          <p>
-            Normally, you would read each email, figure out what the customer wants, and reply. With AI automation, the AI acts as a virtual assistant. It reads the incoming email, understands if it's a complaint or a question, drafts a polite response, and sends it—all in a few seconds.
+            People frequently lump every automated tool together under &quot;AI agents,&quot; yet picking the right approach depends on how predictable your task is. A simple rule-based script stays cheapest and fastest when inputs never vary, AI automation handles messy inputs inside fixed guardrails, and full <Link href="/ai-hub/basics/what-are-ai-agents" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">AI agents</Link> plan open-ended multi-step work on their own.
           </p>
 
-          <h2>AI Automation vs Traditional Automation</h2>
-          <p>
-            Automation isn&apos;t new, but AI makes it much smarter. Here is the difference:
-          </p>
-          <ul>
-            <li><strong>Traditional automation:</strong> "If this happens → do this." It follows strict rules. (e.g., If I get an email with the word "Invoice," move it to a specific folder).</li>
-            <li><strong>AI automation:</strong> "Understand this information → generate a response or decide based on context." (e.g., Read the invoice, extract the total amount, categorize the expense, and send a summary to my accountant).</li>
-          </ul>
-
-          <h2>How Does AI Automation Work?</h2>
-          <p>
-            AI workflows generally follow a simple process:
-          </p>
-          <ol>
-            <li><strong>Input:</strong> Data enters the system (an email, a form submission, a document, a voice note).</li>
-            <li><strong>AI Processing:</strong> The AI "reads" or "listens" to the input to understand the context and intent.</li>
-            <li><strong>AI Generation / Decision:</strong> The AI generates a summary, drafts a reply, or decides what the next step should be.</li>
-            <li><strong>Automation / Action:</strong> The system automatically executes the final step, like updating a database, sending an email, or posting to social media.</li>
-          </ol>
-
-          <h2>Real-World Examples of AI Automation</h2>
-          <p>
-            People are using AI automation to improve their workflows across many industries:
-          </p>
-          <ul>
-            <li><strong>Email automation:</strong> Automatically categorizing incoming emails and drafting replies based on previous conversations.</li>
-            <li><strong>Customer support:</strong> Chatbots that can resolve common issues, process refunds, and answer FAQs using natural language.</li>
-            <li><strong>Social media content:</strong> Taking a long YouTube video, finding the best moments, and generating short clips and captions automatically.</li>
-            <li><strong>Document processing:</strong> Extracting data from hundreds of PDFs and putting it neatly into a spreadsheet.</li>
-            <li><strong>Research and summarization:</strong> Scanning daily news articles and sending a bullet-point summary to your inbox every morning.</li>
-            <li><strong>Productivity workflows:</strong> Connecting your calendar and to-do list to automatically schedule deep-work blocks when tasks pile up.</li>
-          </ul>
-
-          <h2>AI Automation for Students</h2>
-          <p>
-            Students can leverage AI automation to learn faster and manage their time better. Practical use cases include:
-          </p>
-          <ul>
-            <li><strong>Learning:</strong> Automatically generating flashcards from lecture notes.</li>
-            <li><strong>Research:</strong> Using AI to scan academic papers and pull out the main arguments.</li>
-            <li><strong>Summarization:</strong> Getting quick summaries of long textbooks or recorded lectures.</li>
-            <li><strong>Coding assistance:</strong> Identifying errors in code or explaining complex programming concepts.</li>
-            <li><strong>Study planning:</strong> Creating dynamic study schedules based on upcoming exam dates.</li>
-            <li><strong>Productivity:</strong> Organizing assignments and setting automatic reminders.</li>
-          </ul>
-          <p>
-            <em>Note: AI should be a learning assistant, not a replacement for studying. Important information should always be verified.</em>
-          </p>
-
-          <h2>AI Automation for Creators</h2>
-          <p>
-            Content creation involves many repetitive tasks. Creators can use AI for:
-          </p>
-          <ul>
-            <li><strong>Content ideas:</strong> Generating lists of trending topics for a specific niche.</li>
-            <li><strong>Captions:</strong> Writing engaging social media captions with appropriate emojis.</li>
-            <li><strong>Titles:</strong> Brainstorming catchy YouTube titles.</li>
-            <li><strong>Descriptions:</strong> Generating SEO-friendly descriptions for videos or podcasts.</li>
-            <li><strong>Hashtags:</strong> Finding the most relevant hashtags to improve reach.</li>
-            <li><strong>Repurposing content:</strong> Turning a blog post into a Twitter thread or an email newsletter.</li>
-            <li><strong>Content planning:</strong> Organizing a content calendar for the month.</li>
-          </ul>
-          <p>
-            For example, <Link href="/ai-hub/tools" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">Contentian&apos;s curated tools</Link> allows creators to quickly generate structured, high-quality content without staring at a blank page. It acts as an AI-powered assistant to streamline the writing process.
-          </p>
-
-          <h2>Benefits of AI Automation</h2>
-          <p>
-            Why is everyone talking about AI automation? Because the benefits are massive:
-          </p>
-          <ul>
-            <li><strong>Saves time:</strong> Tasks that used to take hours can now be done in minutes or seconds.</li>
-            <li><strong>Reduces repetitive work:</strong> Say goodbye to boring, manual data entry.</li>
-            <li><strong>Improves productivity:</strong> You can do more without burning out.</li>
-            <li><strong>Helps scale workflows:</strong> A small business can handle a high volume of requests like a large enterprise.</li>
-            <li><strong>Allows people to focus on creative/strategic work:</strong> When the busywork is handled, human energy can go toward high-level thinking, creativity, and relationship building.</li>
-          </ul>
-
-          <h2>Limitations and Risks</h2>
-          <p>
-            AI automation is powerful, but it is not perfect. It&apos;s important to be aware of the limitations:
-          </p>
-          <ul>
-            <li><strong>Incorrect information:</strong> AI can sometimes hallucinate or confidently give wrong answers.</li>
-            <li><strong>Misunderstanding context:</strong> AI lacks human common sense and might misinterpret nuance, sarcasm, or cultural context.</li>
-            <li><strong>Repetitive outputs:</strong> If overused, AI-generated content can sound generic and robotic.</li>
-            <li><strong>Poor decisions:</strong> Without proper rules, an AI might make an action you didn't want, like sending an inappropriate email.</li>
-            <li><strong>Bias:</strong> AI models can reflect the biases present in their training data.</li>
-            <li><strong>Need for human review:</strong> It is crucial to have a human-in-the-loop to verify the final output before publishing or sending.</li>
-          </ul>
-
-          <h2>AI Automation vs AI Agents</h2>
-          <p>
-            You might hear the terms "AI automation" and "<Link href="/ai-hub/basics/what-are-ai-agents" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">AI agents</Link>" used together. While they are related, they are not the same.
-          </p>
-          <p>
-            AI automation usually refers to a fixed workflow. It takes an input, processes it, and gives an output. It follows the steps you designed for it.
-          </p>
-          <p>
-            An AI agent is more autonomous. You give it a high-level goal (like "plan my vacation"), and the agent figures out the steps on its own. It might search the web, book flights, and schedule hotels without a predefined, rigid workflow.
-          </p>
-
-          <h2>How Beginners Can Start Learning AI Automation</h2>
-          <p>
-            Getting started is easier than you think. Here is a practical step-by-step roadmap:
-          </p>
-          <ol>
-            <li><strong>Step 1 — Understand AI basics:</strong> Familiarize yourself with how AI models like ChatGPT work. Explore the <Link href="/ai-hub" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">AI Hub</Link> for foundational knowledge.</li>
-            <li><strong>Step 2 — Explore AI tools:</strong> Try out user-friendly automation platforms like Zapier or Make.</li>
-            <li><strong>Step 3 — Identify repetitive tasks:</strong> Look at your day. What do you do over and over again? (e.g., saving attachments from emails).</li>
-            <li><strong>Step 4 — Build a simple workflow:</strong> Connect two apps. For example, connect your email to a spreadsheet and tell the AI to extract data.</li>
-            <li><strong>Step 5 — Test and improve:</strong> Run your workflow. See where the AI makes mistakes, tweak your prompts, and refine the process.</li>
-          </ol>
-
-          <h2>Simple Beginner Workflow</h2>
-          <p>
-            If you want to start building, here is the most fundamental, reliable workflow pattern:
-          </p>
-          <div className="bg-[#E5F1FA] dark:bg-indigo-900/10 p-6 rounded-2xl border border-[#DCE8F1] dark:border-indigo-500/20 my-8 text-center text-lg font-medium text-indigo-900 dark:text-indigo-200">
-            Idea <br/>↓<br/> AI Generation <br/>↓<br/> Draft <br/>↓<br/> Human Review <br/>↓<br/> Final Output
+          <div className="overflow-x-auto my-6">
+            <table className="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr className="bg-[#EAF3FA] dark:bg-[#13222F]">
+                  <th className="p-3 border border-[#DCE8F1] dark:border-[#24384A] font-heading font-bold text-[#283D50] dark:text-[#EAF2F8]">Approach</th>
+                  <th className="p-3 border border-[#DCE8F1] dark:border-[#24384A] font-heading font-bold text-[#283D50] dark:text-[#EAF2F8]">How It Works</th>
+                  <th className="p-3 border border-[#DCE8F1] dark:border-[#24384A] font-heading font-bold text-[#283D50] dark:text-[#EAF2F8]">Best Fit</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A] font-semibold">Traditional Automation</td>
+                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A]">Strict if-this-then-that triggers following fixed rules</td>
+                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A]">Form submissions, billing alerts, scheduled backups</td>
+                </tr>
+                <tr>
+                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A] font-semibold">AI Automation Workflow</td>
+                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A]">Predefined pipeline using AI steps for reading, tagging, or drafting</td>
+                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A]">Email triage, invoice parsing, meeting summaries, content formatting</td>
+                </tr>
+                <tr>
+                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A] font-semibold">AI Agent</td>
+                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A]">Goal-driven loop dynamically choosing tools based on intermediate results</td>
+                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A]">Open-ended research, code debugging, multi-app problem solving</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
           <p>
-            Always keep the "Human Review" step. Do not skip straight from AI Generation to Final Output.
+            Whenever a sequence of steps stays consistent from run to run, deterministic automation paired with one or two targeted AI steps is far cheaper, faster, and easier to debug than giving an autonomous agent free rein—a tradeoff we examine closely in <Link href="/articles/should-you-build-an-ai-agent-or-workflow" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">AI agent vs. traditional workflow design</Link>.
           </p>
 
-          <h2>Common Questions About AI Automation</h2>
+          <h2>How a Practical AI Automation Workflow Runs</h2>
+          <p>
+            Consider a freelance designer or small online shop receiving dozens of inquiry emails every week. Instead of manually reading every thread, copying phone numbers into a spreadsheet, and typing similar replies, an AI workflow connects those steps automatically:
+          </p>
+          <ol>
+            <li><strong>Trigger event:</strong> A new message arrives in the shared inbox or contact form.</li>
+            <li><strong>AI extraction and classification:</strong> A prompt instructs an LLM to extract the sender&apos;s name, budget range, project timeline, and urgency level as structured JSON fields rather than messy prose.</li>
+            <li><strong>Conditional routing:</strong> Standard automation code checks those extracted fields—if the request is urgent or includes a missing attachment, it flags a priority task.</li>
+            <li><strong>Draft preparation and review:</strong> The workflow saves the structured details in a project tracker and places a polite, tailored draft reply inside the inbox so a human clicks send after a quick glance.</li>
+          </ol>
+
+          <h3 className="font-heading text-xl font-semibold text-[#283D50] dark:text-[#EAF2F8] mt-7 mb-3">
+            Why Structured Outputs Make Workflows Dependable
+          </h3>
+          <p>
+            Early AI automations often failed because models returned conversational sentences when downstream apps expected clean spreadsheet columns. Today, modern APIs let builders enforce strict schemas (such as JSON types and allowed category labels), drastically reducing broken steps between the AI model and databases or webhooks.
+          </p>
+
+          <h2>Everyday Uses Across Teams, Creators, and Students</h2>
+          <p>
+            AI automation delivers the strongest return on repetitive tasks that involve reading, sorting, or formatting text without high stakes:
+          </p>
+          <ul>
+            <li><strong>Customer support triage:</strong> Classifying incoming tickets by topic (billing, bug report, shipping status), fetching matching help-center links, and routing complex issues to the right specialist.</li>
+            <li><strong>Document and receipt intake:</strong> Combining OCR with language models to pull vendor names, dates, and totals from scanned vendor invoices into accounting spreadsheets.</li>
+            <li><strong>Meeting notes and follow-ups:</strong> Turning call transcripts into clear action-item lists assigned to owners in project tools instead of buried audio files.</li>
+            <li><strong>Content repurposing pipelines:</strong> Converting long interviews, podcasts, or tutorials into clean newsletter drafts, chapter timestamps, and accessible summaries while preserving the creator&apos;s own voice and editing judgment.</li>
+            <li><strong>Personal study organization:</strong> Students can turn messy lecture notes into active-recall quiz questions or weekly study schedules—while remembering to verify important facts directly against textbooks (see <Link href="/ai-hub/guides/ai-workflows" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">Build Your First AI Workflow</Link>).</li>
+          </ul>
+
+          <h2>Benefits, Limitations, and Common Misconceptions</h2>
+          <p>
+            Done thoughtfully, AI automation eliminates tedious copy-paste work, responds to routine requests outside office hours, and lets small teams handle growing workloads without proportional headcount growth. Yet several misconceptions create real headaches when teams automate blindly:
+          </p>
+          <ul>
+            <li><strong>Myth — &quot;Set it and forget it&quot;:</strong> Models occasionally misclassify sarcasm, invent numbers, or misunderstand unusual formatting. Workflows without periodic sampling or exception alerts quietly corrupt spreadsheets over weeks.</li>
+            <li><strong>Security and prompt injection risks:</strong> If a workflow feeds untrusted external emails or web forms straight into an AI step with permission to send emails or edit billing records, clever hidden text inside a customer message could manipulate the model&apos;s next action.</li>
+            <li><strong>Silent cost creep:</strong> Triggering large models on every minor notification—or looping accidentally when two apps bounce updates back and forth—can run up unexpected API and SaaS bills.</li>
+            <li><strong>Loss of human nuance:</strong> Automatically sending unreviewed AI replies to upset customers or sensitive partners often damages trust far more than a slightly slower personal note.</li>
+          </ul>
+
+          <h3 className="font-heading text-xl font-semibold text-[#283D50] dark:text-[#EAF2F8] mt-7 mb-3">
+            Keep a Human-in-the-Loop for High-Impact Steps
+          </h3>
+          <p>
+            A reliable rule of thumb separates <em>internal preparation</em> from <em>external action</em>. Letting an automated workflow summarize, tag, file, and draft messages carries minimal downside; letting it issue refunds, delete records, or send unreviewed external emails should require explicit human confirmation unless thoroughly validated.
+          </p>
+          <p>
+            Equally important is observability. Store simple run logs recording what entered the AI step, which category or JSON payload came back, and which action fired downstream. When an automation misfires on a strange invoice layout, those logs let you fix a prompt constraint or add a validation rule in five minutes instead of guessing blindly.
+          </p>
+
+          <h2>Where AI Automation Is Heading—and How to Start</h2>
+          <p>
+            Automation tools are steadily shifting from brittle copy-paste scripts toward cleaner event-driven pipelines: native webhooks, standardized tool permissions, cheaper fast models for routine classification, and stronger audit logs showing exactly why a workflow routed a record a given way.
+          </p>
+          <p>
+            If you want to build your first practical automation without overengineering it:
+          </p>
+          <ol>
+            <li><strong>Pick one boring bottleneck:</strong> Choose a weekly chore you already understand well—like sorting incoming inquiries or summarizing weekly notes—rather than automating an entire department on day one.</li>
+            <li><strong>Separate rules from AI:</strong> Use ordinary code or visual triggers (in tools like Zapier, Make, n8n, or simple scripts) for anything fixed, and call an AI model strictly for the fuzzy interpretation step (see <Link href="/articles/building-your-first-ai-workflow" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">How to Build Your First AI Workflow</Link>).</li>
+            <li><strong>Test edge cases before going live:</strong> Feed weird, incomplete, and blank inputs through your flow, add fallback handling, and keep human approval in place wherever mistakes would be visible or expensive.</li>
+          </ol>
+
+          <h2>Frequently Asked Questions</h2>
           <div className="space-y-6 my-8">
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">Is AI automation difficult to learn?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">Not at all! Many modern tools are built with a simple visual interface. You can drag and drop elements without being a computer expert.</p>
+              <h3 className="font-heading font-bold text-lg text-[#283D50] dark:text-[#EAF2F8]">What is AI automation in simple words?</h3>
+              <p className="mt-2">AI automation combines automated app workflows with artificial intelligence so computers can understand messy text, emails, or documents and carry out routine follow-up tasks automatically.</p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">Do I need coding knowledge?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">No. Most popular AI automation platforms are "no-code," meaning you use plain English and visual builders to create workflows.</p>
+              <h3 className="font-heading font-bold text-lg text-[#283D50] dark:text-[#EAF2F8]">Do I need to know how to code to use AI automation?</h3>
+              <p className="mt-2">No. Visual no-code workflow tools let beginners connect email, spreadsheets, calendars, and AI steps using drag-and-drop triggers and plain-English prompts. Coding helps later when customizing complex logic or reducing API costs.</p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">Can students use AI automation?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">Absolutely. It&apos;s a great way to manage study schedules, summarize reading materials, and organize research.</p>
+              <h3 className="font-heading font-bold text-lg text-[#283D50] dark:text-[#EAF2F8]">How is AI automation different from an AI agent?</h3>
+              <p className="mt-2">AI automation runs along a fixed path you design ahead of time (step A, then step B, then step C). An AI agent decides its own next tool or step dynamically inside a loop to pursue a broader goal.</p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">Is AI automation free?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">Many tools have free tiers to help you learn the basics. As your workflows become more complex or handle more data, you might need to upgrade to paid plans.</p>
+              <h3 className="font-heading font-bold text-lg text-[#283D50] dark:text-[#EAF2F8]">What tasks should I avoid automating fully with AI?</h3>
+              <p className="mt-2">Avoid fully unsupervised AI actions involving financial transfers, legal commitments, medical decisions, account deletions, or sensitive customer disputes—keep a human review step before final execution.</p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">Is AI automation the same as AI agents?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">No. AI automation usually follows a set path you define, while an AI agent can figure out its own path to reach a goal.</p>
-            </div>
-            <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">Can AI automation replace humans?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">AI automation replaces repetitive tasks, not people. It frees up humans to do the creative, strategic, and relational work that AI cannot do.</p>
-            </div>
-            <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">How can I start learning AI automation?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">Start by identifying one annoying, repetitive task you do every week. Find an AI tool to help with it. Once you succeed, you'll naturally want to automate more.</p>
+              <h3 className="font-heading font-bold text-lg text-[#283D50] dark:text-[#EAF2F8]">Will AI automation replace human jobs completely?</h3>
+              <p className="mt-2">In practice, automation mostly removes repetitive sub-tasks—sorting inbox queues, extracting form fields, and drafting boilerplate notes—shifting human work toward oversight, judgment, exception handling, and direct customer relationships.</p>
             </div>
           </div>
-
-          <h2>Final Thoughts</h2>
-          <p>
-            AI automation is not about letting AI do everything and stepping away.
-          </p>
-          <p>
-            It is about combining AI's capabilities with human judgment to reduce repetitive work and create better workflows. By learning how AI automation works, you can save hours of time every week, increase your productivity, and focus your energy on what truly matters.
-          </p>
         </div>
       );
 
     case "what-is-rag":
       return (
         <div className={baseClasses}>
-          <h2>Introduction</h2>
+          <h2>What Is RAG (Retrieval-Augmented Generation)?</h2>
           <p>
-            Imagine a company has 5,000 internal documents, including HR policies, product manuals, and internal memos.
+            Imagine asking a company chatbot: <em>&quot;How many days of parental leave do salaried staff receive?&quot;</em> A standard <Link href="/ai-hub/basics/what-are-large-language-models" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">Large Language Model (LLM)</Link> knows plenty about general employment law, yet it has never seen your employer&apos;s private handbook—and if the policy changed last month, its older training data is out of date.
           </p>
           <p>
-            An employee asks an AI: <br />
-            <em>&quot;What is our company&apos;s remote-work policy?&quot;</em>
+            <strong>Retrieval-Augmented Generation (RAG)</strong> solves that gap at question time. Instead of expecting the model to memorize private or fast-changing records, a RAG application searches an approved knowledge source first, pulls back the relevant paragraphs, and passes them into the prompt as reference material before the LLM writes a reply. You get the fluency of modern language generation paired with verifiable, updatable facts.
           </p>
-          <p>
-            A normal Large Language Model (LLM) may not know the answer because it was not trained on the company&apos;s private documents. It might guess, hallucinate, or simply say it doesn&apos;t know.
-          </p>
-          <p>
-            A <strong>RAG</strong> system, on the other hand, can:
-          </p>
-          <ol>
-            <li><strong>Search</strong> the company&apos;s approved internal documents.</li>
-            <li><strong>Find</strong> the relevant remote-work policy.</li>
-            <li><strong>Give</strong> that precise information to the LLM.</li>
-            <li><strong>Generate</strong> an answer based entirely on the retrieved context.</li>
-          </ol>
-          <p>
-            RAG allows AI to ground its responses in relevant information rather than relying purely on its internal, pre-trained memory.
-          </p>
-
-          <h2>What Does RAG Stand For?</h2>
-          <p>
-            RAG stands for <strong>Retrieval-Augmented Generation</strong>. Let&apos;s break that down simply:
-          </p>
-          <ul>
-            <li><strong>Retrieval:</strong> Find relevant information.</li>
-            <li><strong>Augmented:</strong> Add that retrieved information to the model&apos;s context.</li>
-            <li><strong>Generation:</strong> Generate a response using both the user&apos;s question and the retrieved information.</li>
-          </ul>
 
           <div className="bg-[#E5F1FA] dark:bg-indigo-900/10 p-6 rounded-2xl border border-[#DCE8F1] dark:border-indigo-500/20 my-6 text-center">
-            <h3 className="font-bold text-lg mb-4 text-indigo-900 dark:text-indigo-200">The Simple Flow</h3>
-            <p className="text-sm font-mono text-indigo-800 dark:text-indigo-300 mb-0 leading-loose">
-              User Question<br/>
-              &darr;<br/>
-              Retrieve Relevant Information<br/>
-              &darr;<br/>
-              Add Context<br/>
-              &darr;<br/>
-              LLM<br/>
-              &darr;<br/>
-              Generated Answer
+            <h3 className="font-heading font-bold text-lg mb-3 text-[#283D50] dark:text-indigo-200">Core RAG Pattern</h3>
+            <p className="text-sm font-mono text-[#527D9D] dark:text-indigo-300 mb-0 leading-loose">
+              User Question &rarr; Search Approved Knowledge Store &rarr; Attach Top Matches as Context &rarr; LLM Writes Grounded Answer
             </p>
           </div>
 
-          <h2>What Is RAG In Simple Words?</h2>
+          <h2>How a RAG Pipeline Works Step by Step</h2>
           <p>
-            RAG is an AI architecture (or pattern) that retrieves relevant information from an external knowledge source and provides that information to a language model as context <em>before</em> the model generates a response.
-          </p>
-          <p>
-            The external information can come from almost anywhere:
-          </p>
-          <ul className="grid grid-cols-2 md:grid-cols-3 gap-2">
-            <li>PDF documents</li>
-            <li>Websites</li>
-            <li>Databases</li>
-            <li>Company files</li>
-            <li>Knowledge bases</li>
-            <li>Product documentation</li>
-            <li>Internal support tickets</li>
-          </ul>
-          <p>
-            Because of this flexibility, the exact implementation of RAG can vary wildly from one application to another.
+            Behind the scenes, most RAG systems split the work into two separate stages: preparing searchable documents ahead of time (<strong>indexing</strong>) and fetching relevant snippets whenever a person asks a question (<strong>retrieval and generation</strong>).
           </p>
 
-          <h2>Why Do We Need RAG?</h2>
-          <p>
-            Standalone LLMs are powerful, but they have distinct limitations:
-          </p>
-          <ul>
-            <li><strong>Private Data:</strong> A company&apos;s private data was likely not included in the public training data.</li>
-            <li><strong>Stale Knowledge:</strong> Information (like news or stock prices) may have changed since the model was last trained.</li>
-            <li><strong>Hallucinations:</strong> The model can invent plausible-sounding but factually incorrect answers.</li>
-            <li><strong>Missing Specifics:</strong> A model may lack highly domain-specific or niche information.</li>
-          </ul>
-          <p>
-            Modern AI systems use tools (like web search or external data access) to address these problems. RAG is one of the most effective approaches for giving an AI access to a controlled knowledge source, allowing users to get answers grounded in facts they trust.
-          </p>
-
-          <h2>RAG vs A Normal LLM</h2>
-          <p>
-            Here is a clear look at how a RAG pipeline differs from a standard AI chat.
-          </p>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-8">
-            <div className="bg-red-50 dark:bg-red-900/10 p-6 rounded-2xl border border-red-100 dark:border-red-500/20 text-center">
-              <h3 className="text-red-800 dark:text-red-400 font-bold text-lg mb-3">Without RAG</h3>
-              <p className="text-red-900 dark:text-red-200 text-sm font-mono mb-0 leading-loose">
-                User Question<br/>&darr;<br/>LLM<br/>&darr;<br/>Answer
-              </p>
-            </div>
-            <div className="bg-green-50 dark:bg-green-900/10 p-6 rounded-2xl border border-green-100 dark:border-green-500/20 text-center">
-              <h3 className="text-green-800 dark:text-green-400 font-bold text-lg mb-3">With RAG</h3>
-              <p className="text-green-900 dark:text-green-200 text-sm font-mono mb-0 leading-loose">
-                User Question<br/>&darr;<br/>Retriever<br/>&darr;<br/>Relevant Information<br/>&darr;<br/>LLM + Context<br/>&darr;<br/>Answer
-              </p>
-            </div>
-          </div>
-
-          <div className="overflow-x-auto my-6">
-            <table className="w-full text-left border-collapse text-sm">
-              <thead>
-                <tr className="bg-zinc-100 dark:bg-zinc-800">
-                  <th className="p-3 border border-[#DCE8F1] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Feature</th>
-                  <th className="p-3 border border-[#DCE8F1] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Standard LLM</th>
-                  <th className="p-3 border border-[#DCE8F1] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">LLM with RAG</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700 font-medium">Knowledge source</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700">Internal training data</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700">Internal data + Retrieved external data</td>
-                </tr>
-                <tr>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700 font-medium">Private data</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700">Cannot access private data</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700">Can securely access authorized private data</td>
-                </tr>
-                <tr>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700 font-medium">Fresh information</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700">Frozen at the time of training</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700">Can access real-time or frequently updated info</td>
-                </tr>
-                <tr>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700 font-medium">Citations</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700">Difficult to cite exact sources reliably</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700">Can cite the specific retrieved documents</td>
-                </tr>
-                <tr>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700 font-medium">Control over source data</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700">None (controlled by the AI creator)</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700">High (you control the database/knowledge store)</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <h2>How Does RAG Work?</h2>
-          <p>
-            Building a RAG pipeline requires two distinct phases: <strong>Data Preparation</strong> (getting the documents ready) and <strong>Retrieval/Generation</strong> (answering the user&apos;s question).
-          </p>
-
-          <div className="bg-[#F4F9FD] dark:bg-zinc-800/50 p-6 rounded-2xl border border-[#DCE8F1] dark:border-white/10 my-6 text-center text-sm font-mono text-zinc-700 dark:text-zinc-300 leading-loose">
-            Documents &rarr; Chunking &rarr; Embeddings / Indexing &rarr; <strong>Knowledge Store</strong><br/>
-            &darr;<br/>
-            User Query &rarr; Retrieval &rarr; Relevant Chunks &rarr; Prompt + Context &rarr; LLM &rarr; Generated Response
-          </div>
-
-          <p>Let&apos;s break down every step.</p>
-
-          <h2>Step 1 — Collecting the Data</h2>
-          <p>
-            Every RAG system starts with a knowledge source. This could be a folder full of PDFs, a company&apos;s entire Confluence wiki, product manuals, or a customer support database.
-          </p>
-          <p>
-            <strong>The Golden Rule of RAG:</strong> The quality of the source data directly dictates the quality of the answers. If your source documents are outdated, contradictory, or poorly formatted, the AI will struggle to generate good responses.
-          </p>
-
-          <h2>Step 2 — Chunking Documents</h2>
-          <p>
-            You cannot usually send a 500-page book to an LLM all at once (and even if you could, it is slow and expensive). Instead, long documents are divided into smaller pieces called <strong>chunks</strong>.
-          </p>
-          <p>
-            For example: A 10-page PDF is split into paragraphs or small sections.
-          </p>
-          <p>
-            Chunking is a delicate balance:
-          </p>
-          <ul>
-            <li><strong>Too large:</strong> You retrieve unnecessary information that confuses the model.</li>
-            <li><strong>Too small:</strong> You lose important context (like the title of the section).</li>
-          </ul>
-
-          <h2>Step 3 — Embeddings</h2>
-          <p>
-            To search through thousands of chunks quickly, systems often convert text into an <strong>embedding</strong>.
-          </p>
-          <p>
-            An embedding is a numerical representation of content that captures semantic relationships. It turns text into a list of numbers representing meaning.
-          </p>
-          <p>
-            For example, consider these two sentences:
-          </p>
-          <ul className="mb-4">
-            <li><em>&quot;How do I reset my password?&quot;</em></li>
-            <li><em>&quot;I forgot my account login details.&quot;</em></li>
-          </ul>
-          <p>
-            They use entirely different words, but they share the same underlying meaning. A semantic retrieval system powered by embeddings recognizes this similarity automatically.
-          </p>
-          <p>
-            <em>Note: While embeddings capture semantic relationships mathematically, this does not mean the computer &quot;understands&quot; meaning exactly like a human does.</em>
-          </p>
-
-          <h2>Step 4 — Vector Database / Vector Store</h2>
-          <p>
-            Once the embeddings are generated, they are indexed and stored so they can be retrieved efficiently. This is often done in a <strong>Vector Database</strong>.
-          </p>
-          <p>
-            However, not every RAG system uses vectors. Implementations can use:
-          </p>
-          <ul>
-            <li><strong>Vector search:</strong> Searching by semantic meaning.</li>
-            <li><strong>Keyword search:</strong> Searching for exact word matches.</li>
-            <li><strong>Hybrid search:</strong> Combining both for the best results.</li>
-          </ul>
-
-          <h2>Step 5 — User Asks a Question</h2>
-          <p>
-            The setup is complete. Now the user enters the application and asks a question:
-          </p>
-          <p className="italic font-medium text-lg">&quot;What is our refund policy?&quot;</p>
-          <p>
-            This question becomes the <strong>query</strong> that the system uses to search the knowledge store.
-          </p>
-
-          <h2>Step 6 — Retrieval</h2>
-          <p>
-            The retriever searches the database and finds the chunks of text most relevant to the user&apos;s query, ranking them from best to worst.
-          </p>
-          <p>
-            Retrieval quality is arguably the most important part of a RAG system. If the retriever fetches the wrong documents, even the most powerful LLM in the world will generate a poor, unhelpful answer.
-          </p>
-
-          <h2>Step 7 — Augmenting the Prompt</h2>
-          <p>
-            The retrieved information is injected into the prompt as <strong>context</strong>.
-          </p>
-          <div className="bg-[#F4F9FD] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#DCE8F1] dark:border-white/10 my-4 text-sm font-mono text-zinc-800 dark:text-zinc-200">
-            <span className="text-zinc-500">System Instruction:</span> Answer the user&apos;s question using ONLY the provided context.<br/><br/>
-            <span className="text-zinc-500">Retrieved Context:</span> &quot;Customers can request a refund within 30 days of purchase provided the item is unopened...&quot;<br/><br/>
-            <span className="text-zinc-500">User Question:</span> What is the refund period?
-          </div>
-          <p>
-            This is where RAG connects directly to <Link href="/ai-hub/basics/what-is-prompt-engineering" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">Prompt Engineering</Link>. The structure of this augmented prompt determines how well the LLM utilizes the retrieved information.
-          </p>
-
-          <h2>Step 8 — Generation</h2>
-          <p>
-            Finally, the LLM receives the augmented prompt and generates the response.
-          </p>
-          <p className="italic font-medium">&quot;According to the provided policy, customers can request a refund within 30 days of purchase as long as the item is unopened.&quot;</p>
-          <p>
-            <em>Important: The LLM does not automatically know the retrieved source is factually true. It is simply following instructions to summarize the text you provided.</em>
-          </p>
-
-          <h2>RAG Architecture Diagram</h2>
-          <p>
-            Here is a high-level look at the full architecture:
-          </p>
-
-          <div className="flex justify-center my-8">
-            <div className="bg-[#F4F9FD] dark:bg-zinc-800/80 p-8 rounded-2xl border border-[#DCE8F1] dark:border-zinc-700 shadow-sm max-w-2xl w-full text-center">
-              <div className="text-sm font-bold text-zinc-500 mb-2">USER</div>
-              <div className="text-xl mb-4">&darr;</div>
-              <div className="bg-indigo-100 dark:bg-indigo-900/50 p-3 rounded-lg border border-[#DCE8F1] dark:border-indigo-700 inline-block px-8 text-indigo-900 dark:text-indigo-100">User Query</div>
-              <div className="text-xl my-4">&darr;</div>
-              <div className="bg-blue-100 dark:bg-blue-900/50 p-3 rounded-lg border border-blue-200 dark:border-blue-700 inline-block px-8 text-blue-900 dark:text-blue-100">Retriever</div>
-              <div className="text-xl my-4">&darr; &uarr;</div>
-              <div className="bg-zinc-200 dark:bg-zinc-700 p-4 rounded-xl border border-zinc-300 dark:border-zinc-600 inline-block px-12 mb-4">
-                <strong>Knowledge Store</strong><br/>
-                <span className="text-xs font-normal">(Embeddings / Chunks)</span>
-              </div>
-              <div className="text-xl mb-4">&darr;</div>
-              <div className="bg-green-100 dark:bg-green-900/50 p-3 rounded-lg border border-green-200 dark:border-green-700 inline-block px-8 text-green-900 dark:text-green-100">Prompt + Relevant Context</div>
-              <div className="text-xl my-4">&darr;</div>
-              <div className="bg-purple-100 dark:bg-purple-900/50 p-3 rounded-lg border border-purple-200 dark:border-purple-700 inline-block px-12 font-bold text-lg text-purple-900 dark:text-purple-100">LLM</div>
-              <div className="text-xl my-4">&darr;</div>
-              <div className="font-bold text-lg text-zinc-800 dark:text-zinc-200">Final Answer</div>
-            </div>
-          </div>
-
-          <h2>What Is Grounding?</h2>
-          <p>
-            You will frequently hear the term <strong>grounding</strong> in RAG discussions. Grounding means providing the model with relevant external information that should guide its response.
-          </p>
-          <p>
-            Instead of asking the model an abstract question and hoping it guesses correctly, the system grounds the model in the actual company policy. This drastically reduces unsupported, made-up answers.
-          </p>
-
-          <h2>RAG and Hallucinations</h2>
-          <p>
-            Does RAG eliminate hallucinations? <strong>No.</strong>
-          </p>
-          <p>
-            RAG provides better grounding, which leads to potentially fewer unsupported answers. However, hallucinations can still happen due to:
-          </p>
-          <ul>
-            <li>Wrong documents being retrieved.</li>
-            <li>Missing information in the source documents.</li>
-            <li>Outdated documents.</li>
-            <li>Poor chunking breaking context in half.</li>
-            <li>Ambiguous user queries.</li>
-            <li>The LLM simply ignoring the context and relying on its internal biases.</li>
-          </ul>
-
-          <h2>RAG and Citations</h2>
-          <p>
-            One of the greatest benefits of a RAG application is that it can be designed to show exactly where the retrieved information came from.
-          </p>
-          <div className="bg-[#F4F9FD] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#DCE8F1] dark:border-white/10 my-4 text-sm">
-            <p className="mb-2"><strong>Answer:</strong> Refunds are available within 30 days.</p>
-            <p className="mb-0 text-zinc-500"><strong>Source:</strong> <em>Refund_Policy_2023.pdf (Section 4)</em></p>
-          </div>
-          <p>
-            Citations improve user trust, provide transparency, and make the system infinitely easier for developers to debug. Note, however, that RAG systems do not provide citations automatically—the developer must architect the application to return and display them.
-          </p>
-
-          <h2>RAG Use Cases</h2>
-          <p>
-            Where is RAG being used in the real world?
-          </p>
-          <ol className="space-y-2">
-            <li><strong>Company Knowledge Assistants:</strong> Employees asking HR policy questions over a massive internal wiki.</li>
-            <li><strong>Customer Support:</strong> Chatbots connected to help center articles resolving user issues automatically.</li>
-            <li><strong>Documentation Assistants:</strong> Developers asking coding questions to an AI that retrieves the latest API docs.</li>
-            <li><strong>Legal Document Search:</strong> Paralegals finding specific clauses in thousands of past contracts.</li>
-            <li><strong>Educational Assistants:</strong> Students querying their course syllabus and specific lecture transcripts.</li>
-            <li><strong>Healthcare Systems:</strong> Retrieving specific institutional protocols (always requiring appropriate safeguards and human oversight).</li>
-          </ol>
-
-          <h2>RAG for Developers</h2>
-          <p>
-            Developers love RAG because it allows them to build highly specific, domain-expert AI applications without training massive neural networks from scratch.
-          </p>
-          <p>
-            A classic beginner project is <strong>&quot;Chat with a PDF.&quot;</strong> The developer builds a pipeline to extract the PDF text, chunk it, create embeddings, index it, and build a simple chat interface that retrieves chunks to answer the user&apos;s questions about the document.
-          </p>
-
-          <h2>RAG vs Fine-Tuning</h2>
-          <p>
-            A common misconception is choosing between RAG or Fine-Tuning. They solve different problems and are not mutually exclusive.
-          </p>
-
-          <div className="overflow-x-auto my-6">
-            <table className="w-full text-left border-collapse text-sm">
-              <thead>
-                <tr className="bg-zinc-100 dark:bg-zinc-800">
-                  <th className="p-3 border border-[#DCE8F1] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Feature</th>
-                  <th className="p-3 border border-[#DCE8F1] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">RAG</th>
-                  <th className="p-3 border border-[#DCE8F1] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Fine-Tuning</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700 font-medium">Purpose</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700">Add factual external knowledge at query time</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700">Change model behavior, tone, or format</td>
-                </tr>
-                <tr>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700 font-medium">Training required</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700">None (uses a pre-trained base model)</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700">Requires additional training rounds</td>
-                </tr>
-                <tr>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700 font-medium">Updating information</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700">Easy (just update the database)</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700">Hard (must retrain the model)</td>
-                </tr>
-                <tr>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700 font-medium">Cost / Complexity</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700">Relatively low (database/API costs)</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700">High (compute and data curation costs)</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p>
-            In many advanced enterprise systems, developers use both: they fine-tune a model to speak in a specific corporate tone, and use RAG to fetch the actual facts.
-          </p>
-
-          <h2>RAG vs Long Context</h2>
-          <p>
-            Recent LLMs support massive <Link href="/ai-hub/basics/what-are-large-language-models" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">context windows</Link>, capable of reading entire books at once. Why use RAG if you can just paste the whole document into the prompt?
-          </p>
-          <p>
-            While pasting everything (Long Context) is great for analyzing a single large document, RAG is necessary when dealing with thousands of documents. You cannot paste 5,000 PDFs into a single prompt. RAG retrieves <em>only the most relevant</em> pieces to send to the model, ensuring efficiency and cost control.
-          </p>
-
-          <h2>RAG vs Search</h2>
-          <p>
-            Search (like Google or internal enterprise search) finds relevant documents. RAG goes one step further: it retrieves relevant documents <em>and then</em> uses an LLM to read those documents and generate a conversational answer.
-          </p>
-          <div className="bg-[#F4F9FD] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#DCE8F1] dark:border-white/10 my-4 text-sm font-mono text-zinc-700 dark:text-zinc-300">
-            <span className="font-bold">Search:</span> Query &rarr; List of Results<br/><br/>
-            <span className="font-bold">RAG:</span> Query &rarr; Retrieval &rarr; Context &rarr; LLM &rarr; Generated Answer
-          </div>
-
-          <h2>Types of RAG Approaches</h2>
-          <ul>
-            <li><strong>Basic / Naive RAG:</strong> A straightforward retrieve-then-generate pipeline. Great for simple projects.</li>
-            <li><strong>Advanced RAG:</strong> Includes query rewriting, re-ranking results, hybrid search, and metadata filtering to improve retrieval accuracy.</li>
-            <li><strong>Agentic RAG:</strong> Retrieval is exposed as a &quot;tool&quot; that an AI agent decides to use if it realizes it needs more information to complete a task. (Note: this is an advanced pattern, not the only &quot;correct&quot; way to build RAG).</li>
-          </ul>
-
-          <h2>Common RAG Problems</h2>
-          <div className="overflow-x-auto my-6">
-            <table className="w-full text-left border-collapse text-sm">
-              <thead>
-                <tr className="bg-zinc-100 dark:bg-zinc-800">
-                  <th className="p-3 border border-[#DCE8F1] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Problem</th>
-                  <th className="p-3 border border-[#DCE8F1] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Common Cause</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700 font-medium">Wrong information retrieved</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700">Poor retrieval/search setup or bad embeddings.</td>
-                </tr>
-                <tr>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700 font-medium">Answer lacks context</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700">Chunks are too small or retrieval limit is too low.</td>
-                </tr>
-                <tr>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700 font-medium">Too much irrelevant info</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700">Chunks are too large or retrieval settings are overly broad.</td>
-                </tr>
-                <tr>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700 font-medium">Hallucinated answer</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700">Missing context, poor prompt instructions, or model ignores context.</td>
-                </tr>
-                <tr>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700 font-medium">Outdated answer</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700">Knowledge source/database has not been updated.</td>
-                </tr>
-                <tr>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700 font-medium">Slow response time</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700">Massive retrieval pipeline or a slow LLM generation speed.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <h2>How To Build A Simple RAG Project</h2>
-          <p>
-            Want to build your own? Here is the basic developer roadmap:
-          </p>
+          <h3 className="font-heading text-xl font-semibold text-[#283D50] dark:text-[#EAF2F8] mt-7 mb-3">
+            Phase 1: Ingestion, Chunking, and Embeddings
+          </h3>
           <ol>
-            <li><strong>Choose documents:</strong> Pick a small PDF or text file.</li>
-            <li><strong>Extract text:</strong> Use a library to get clean text from the file.</li>
-            <li><strong>Chunk text:</strong> Split the text into smaller blocks (e.g., 500 characters).</li>
-            <li><strong>Embeddings:</strong> Pass chunks through an embedding model.</li>
-            <li><strong>Store:</strong> Save the embeddings in a basic vector store.</li>
-            <li><strong>Query:</strong> Take a user question and embed it.</li>
-            <li><strong>Retrieve:</strong> Search the vector store for the closest chunks.</li>
-            <li><strong>Prompt:</strong> Pass the chunks and the question to an LLM via API.</li>
-            <li><strong>Generate:</strong> Output the response to the user.</li>
+            <li><strong>Document extraction:</strong> Raw PDFs, markdown notes, support articles, or database rows are cleaned into plain text while preserving titles, dates, and section headings.</li>
+            <li><strong>Chunking:</strong> Sending an entire 200-page manual with every question would waste tokens and bury the relevant answer in noise. Instead, documents are sliced into focused passages—often a few paragraphs long with slight overlap between neighbors so sentences are not cut mid-thought.</li>
+            <li><strong>Embeddings and indexing:</strong> Each chunk is passed through an <strong>embedding model</strong>, converting text into a list of numbers (a vector) that captures semantic relationships. For instance, &quot;forgot my login password&quot; and &quot;reset account credentials&quot; land near each other mathematically even without sharing exact words. Those vectors and metadata tags go into a <strong>vector database</strong> or hybrid search index.</li>
           </ol>
+
+          <h3 className="font-heading text-xl font-semibold text-[#283D50] dark:text-[#EAF2F8] mt-7 mb-3">
+            Phase 2: Retrieval, Prompt Grounding, and Generation
+          </h3>
+          <ol>
+            <li><strong>Search (Retrieval):</strong> When a user asks a question, the system converts the query into an embedding and runs similarity or hybrid search across indexed chunks, often applying a second <strong>reranker</strong> pass to keep only the sharpest matches.</li>
+            <li><strong>Prompt augmentation:</strong> Retrieved excerpts are placed directly inside the system prompt alongside clear rules—such as answering strictly from the provided excerpts and stating when an answer is missing (connecting directly to good <Link href="/ai-hub/basics/what-is-prompt-engineering" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">prompt engineering</Link>).</li>
+            <li><strong>Response and citations:</strong> The LLM synthesizes a plain-English answer grounded in those passages, and well-built interfaces display clickable links back to the source files so users can verify wording directly.</li>
+          </ol>
+
+          <div className="bg-[#F4F9FD] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#DCE8F1] dark:border-white/10 my-5 text-sm font-mono text-[#283D50] dark:text-zinc-200 leading-relaxed">
+            <span className="text-[#687A89] dark:text-zinc-400">System:</span> Answer using ONLY the retrieved policy excerpt below.<br/>
+            <span className="text-[#687A89] dark:text-zinc-400">Retrieved Excerpt (Handbook Section 4.2):</span> &quot;Full-time employees receive 16 weeks of paid parental leave within 12 months of birth or adoption.&quot;<br/>
+            <span className="text-[#687A89] dark:text-zinc-400">Question:</span> How much paid parental leave do full-time staff receive?<br/>
+            <span className="text-[#687A89] dark:text-zinc-400">Grounded Answer:</span> Full-time employees receive 16 weeks of paid parental leave within 12 months of birth or adoption (Handbook Section 4.2).
+          </div>
+
           <p>
-            Frameworks (like LangChain or LlamaIndex) and managed services simplify this, but understanding the underlying flow is critical for debugging.
+            Evaluating a RAG app requires testing two separate layers rather than just eyeballing final prose: <strong>retrieval quality</strong> (did search bring back the right paragraph in the top 3–5 results?) and <strong>faithfulness</strong> (did the model stick strictly to those retrieved sentences without inventing extra policy exceptions?).
           </p>
 
-          <h2>Beginner RAG Project Ideas</h2>
-          <ul className="space-y-2">
-            <li><strong>Chat with a PDF:</strong> The classic beginner project to understand chunking and retrieval.</li>
-            <li><strong>Personal Notes Assistant:</strong> RAG over your Obsidian or Notion notes.</li>
-            <li><strong>Course Syllabus Assistant:</strong> A chatbot that answers questions based strictly on university course materials.</li>
-            <li><strong>Product Documentation Chatbot:</strong> Connect a technical manual to an LLM to help users debug faster.</li>
-          </ul>
+          <div className="overflow-x-auto my-6">
+            <table className="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr className="bg-[#EAF3FA] dark:bg-[#13222F]">
+                  <th className="p-3 border border-[#DCE8F1] dark:border-[#24384A] font-heading font-bold text-[#283D50] dark:text-[#EAF2F8]">Capability</th>
+                  <th className="p-3 border border-[#DCE8F1] dark:border-[#24384A] font-heading font-bold text-[#283D50] dark:text-[#EAF2F8]">Standalone LLM</th>
+                  <th className="p-3 border border-[#DCE8F1] dark:border-[#24384A] font-heading font-bold text-[#283D50] dark:text-[#EAF2F8]">LLM With RAG</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A] font-semibold">Private company files</td>
+                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A]">Cannot access internal files safely</td>
+                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A]">Searches authorized internal documents at query time</td>
+                </tr>
+                <tr>
+                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A] font-semibold">Updating facts</td>
+                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A]">Requires expensive retraining or fine-tuning</td>
+                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A]">Immediate once new files are re-indexed</td>
+                </tr>
+                <tr>
+                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A] font-semibold">Source verification</td>
+                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A]">Blends patterns without reliable citations</td>
+                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A]">Can attach exact document names and page sections</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
 
-          <h2>RAG Security and Privacy</h2>
+          <h2>RAG vs. Fine-Tuning vs. Long Context Windows</h2>
           <p>
-            Security is critical when implementing RAG in a business:
+            Builders frequently wonder whether they need RAG when modern LLMs support huge context windows or can be fine-tuned on custom examples. In practice, these three tools solve different jobs:
           </p>
           <ul>
-            <li><strong>Access Control:</strong> If an employee asks a question, the retriever should only fetch documents that employee has permission to read.</li>
-            <li><strong>Sensitive Data:</strong> Logs and stored embeddings may contain highly sensitive information that must be secured.</li>
-            <li><strong>Prompt Injection:</strong> A malicious user might upload a document with hidden instructions telling the LLM to ignore its system prompt and execute bad behavior. Retrieved text must not be automatically trusted as an instruction.</li>
+            <li><strong>Long context windows:</strong> If you only want an AI to analyze a single 40-page contract or compare two short PDFs, pasting them straight into the prompt is simpler than setting up a vector index. Once your library grows to hundreds or thousands of documents, pasting everything becomes slow, costly, and noisy—so selective retrieval wins.</li>
+            <li><strong>Fine-tuning:</strong> Training a model further adjusts <em>how</em> it speaks, formats JSON, or follows narrow domain phrasing, yet fine-tuning is a weak, expensive way to teach constantly changing facts.</li>
+            <li><strong>RAG:</strong> Supplies up-to-date external facts dynamically at query time. Many production systems pair both—using fine-tuning for consistent tone while relying on RAG for current facts.</li>
           </ul>
 
-          <h2>How To Evaluate a RAG System</h2>
+          <h3 className="font-heading text-xl font-semibold text-[#283D50] dark:text-[#EAF2F8] mt-7 mb-3">
+            Basic Vector Search vs. Hybrid Retrieval and Agentic RAG
+          </h3>
           <p>
-            Simply plugging in a vector database doesn&apos;t automatically create a great RAG system. You must evaluate multiple stages:
+            Pure vector search excels on conceptual questions, yet it can stumble on exact invoice numbers, SKU codes, or acronyms. Production pipelines increasingly use <strong>hybrid search</strong>—combining classic keyword matching (BM25) with semantic vector search—alongside <strong>agentic RAG</strong>, where an <Link href="/ai-hub/basics/what-are-ai-agents" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">AI agent</Link> rewrites poor queries and searches multiple times if the first batch of excerpts lacks an answer.
           </p>
-          <ol>
-            <li><strong>Retrieval Quality:</strong> Did the system find the right information?</li>
-            <li><strong>Answer Quality:</strong> Did the LLM use the retrieved information correctly and fluently?</li>
-            <li><strong>Grounding:</strong> Is the generated answer truly supported by the retrieved context?</li>
-            <li><strong>Source Quality:</strong> Did the information come from the most up-to-date and appropriate document?</li>
-          </ol>
 
-          <h2>Common RAG Myths</h2>
-          <div className="space-y-4 my-6">
-            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DCE8F1] dark:border-white/10">
-              <p className="font-bold text-red-500 mb-1">Myth: RAG eliminates hallucinations.</p>
-              <p className="text-zinc-700 dark:text-zinc-300 mb-0"><strong>Reality:</strong> RAG reduces unsupported answers by grounding the model, but it cannot guarantee every answer is 100% correct.</p>
-            </div>
-            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DCE8F1] dark:border-white/10">
-              <p className="font-bold text-red-500 mb-1">Myth: RAG means training the LLM on your documents.</p>
-              <p className="text-zinc-700 dark:text-zinc-300 mb-0"><strong>Reality:</strong> RAG retrieves external info at query time; it does <em>not</em> require retraining the base model.</p>
-            </div>
-            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DCE8F1] dark:border-white/10">
-              <p className="font-bold text-red-500 mb-1">Myth: Every RAG system uses a vector database.</p>
-              <p className="text-zinc-700 dark:text-zinc-300 mb-0"><strong>Reality:</strong> RAG can use vector embeddings, simple keyword search, or hybrid retrieval methods.</p>
-            </div>
-            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DCE8F1] dark:border-white/10">
-              <p className="font-bold text-red-500 mb-1">Myth: RAG automatically provides citations.</p>
-              <p className="text-zinc-700 dark:text-zinc-300 mb-0"><strong>Reality:</strong> Citations depend entirely on how the developer builds the application to track and display sources.</p>
-            </div>
-            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DCE8F1] dark:border-white/10">
-              <p className="font-bold text-red-500 mb-1">Myth: More retrieved documents always mean better answers.</p>
-              <p className="text-zinc-700 dark:text-zinc-300 mb-0"><strong>Reality:</strong> Irrelevant or excessive context can confuse the model and make the generated answer worse.</p>
-            </div>
-          </div>
+          <h2>Real-World Applications of RAG</h2>
+          <ul>
+            <li><strong>Internal knowledge assistants:</strong> Employees find onboarding rules, engineering runbooks, and benefits documents across scattered folders without digging manually.</li>
+            <li><strong>Customer support helpdesks:</strong> Drafts answers strictly from published product manuals and troubleshooting guides, linking buyers to matching help articles.</li>
+            <li><strong>Software documentation copilots:</strong> Retrieves the exact API version docs a developer needs instead of relying on outdated code examples memorized years earlier.</li>
+            <li><strong>Research and education libraries:</strong> Helps students query approved syllabi, textbooks, and lecture notes while checking quoted passages directly (similar to research workflows in tools like <Link href="/ai-hub/tools/perplexity" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">Perplexity</Link>).</li>
+          </ul>
+
+          <h2>Benefits, Challenges, and Common RAG Myths</h2>
+          <p>
+            RAG dramatically expands what off-the-shelf models can handle reliably without training models from scratch, yet poorly tuned pipelines break in subtle ways:
+          </p>
+          <ul>
+            <li><strong>Myth — &quot;RAG stops hallucinations completely&quot;:</strong> Retrieval lowers guesswork, yet hallucinations still occur if the retriever fetches outdated documents, splits a caveat off from its paragraph, or the model overrides the context with strong training assumptions (read more on <Link href="/articles/why-do-ai-models-hallucinate" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">why AI models hallucinate</Link>).</li>
+            <li><strong>Garbage in, garbage out:</strong> Outdated wikis containing conflicting policies guarantee conflicting answers, no matter how capable the language model is.</li>
+            <li><strong>Access-control leaks:</strong> A company chatbot must verify user permissions <em>before</em> returning search chunks, otherwise an intern might accidentally receive salary spreadsheets pulled from an executive folder.</li>
+            <li><strong>Indirect prompt injection:</strong> Malicious text hidden inside an uploaded external file can attempt to hijack the model&apos;s behavior unless retrieved text is strictly isolated as untrusted data.</li>
+          </ul>
+
+          <h2>What Is Next for Retrieval-Augmented Systems</h2>
+          <p>
+            Modern RAG is expanding beyond plain text snippets. <strong>Multimodal retrieval</strong> indexes charts, tables, and slide diagrams inside PDFs visually rather than stripping them into broken text. <strong>Graph-assisted RAG</strong> maps explicit entity relationships across documents so models can answer global questions across dozens of interconnected files, while automated evaluation tools continuously score retrieval precision and answer faithfulness before updates ship to users.
+          </p>
 
           <h2>Frequently Asked Questions</h2>
           <div className="space-y-6 my-8">
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">What is RAG in simple words?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">RAG is a technique that searches an external database for information and gives it to an AI so it can answer your question accurately.</p>
+              <h3 className="font-heading font-bold text-lg text-[#283D50] dark:text-[#EAF2F8]">What does RAG stand for in AI?</h3>
+              <p className="mt-2">RAG stands for Retrieval-Augmented Generation—an architecture where an AI system retrieves relevant external documents before generating its response.</p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">What does RAG stand for?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">Retrieval-Augmented Generation.</p>
+              <h3 className="font-heading font-bold text-lg text-[#283D50] dark:text-[#EAF2F8]">Does RAG eliminate AI hallucinations?</h3>
+              <p className="mt-2">No. Grounding answers in retrieved text reduces unsupported claims significantly, yet mistakes still happen when search retrieves irrelevant passages or the model misreads context.</p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">How does RAG work?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">It retrieves relevant text, adds it to your prompt as context, and then an LLM generates a response based on that context.</p>
+              <h3 className="font-heading font-bold text-lg text-[#283D50] dark:text-[#EAF2F8]">Do all RAG systems require a vector database?</h3>
+              <p className="mt-2">No. While vector databases are popular for meaning-based semantic search, many effective RAG systems use keyword search, SQL queries, or a hybrid combination of keywords and vectors.</p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">Why is RAG used with LLMs?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">Because LLMs don&apos;t know private data, company secrets, or recent news. RAG supplies them with that information dynamically.</p>
+              <h3 className="font-heading font-bold text-lg text-[#283D50] dark:text-[#EAF2F8]">What is the difference between RAG and fine-tuning?</h3>
+              <p className="mt-2">RAG supplies current external facts to a model during a conversation without changing its weights, whereas fine-tuning runs additional training rounds to reshape a model&apos;s style, behavior, or specialized formatting.</p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">Does RAG prevent hallucinations?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">It heavily reduces them by grounding the AI in facts, but it does not completely prevent them.</p>
+              <h3 className="font-heading font-bold text-lg text-[#283D50] dark:text-[#EAF2F8]">What are chunks and embeddings?</h3>
+              <p className="mt-2">Chunks are focused smaller sections split out from long documents, and embeddings are numeric vectors representing each chunk&apos;s semantic meaning so software can locate related passages fast.</p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">Does RAG require a vector database?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">No, RAG can use standard keyword search, though vector databases are very popular for semantic retrieval.</p>
-            </div>
-            <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">Is RAG the same as fine-tuning?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">No. Fine-tuning alters the model&apos;s behavior through training. RAG provides external knowledge at chat time.</p>
-            </div>
-            <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">What is an embedding in RAG?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">A numerical representation of text used to find similarities in meaning during the retrieval phase.</p>
-            </div>
-            <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">Can RAG use PDFs and websites?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">Yes, as long as the text is extracted, chunked, and stored properly in the knowledge base.</p>
-            </div>
-            <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">Can beginners build a RAG application?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">Yes, there are many tutorials using frameworks like LangChain that make &quot;Chat with a PDF&quot; accessible to beginner developers.</p>
+              <h3 className="font-heading font-bold text-lg text-[#283D50] dark:text-[#EAF2F8]">Can beginners build a simple RAG project?</h3>
+              <p className="mt-2">Yes. A straightforward document Q&amp;A tool—extracting text from notes, splitting paragraphs, and sending the top matching sections alongside a prompt—is one of the clearest beginner developer projects for understanding applied LLMs.</p>
             </div>
           </div>
 
           <div className="bg-[#F4F9FD] dark:bg-zinc-800/50 p-6 rounded-2xl border border-[#DCE8F1] dark:border-white/10 my-8">
-            <h3 className="font-bold text-lg mb-3">Sources &amp; Further Reading</h3>
+            <h3 className="font-heading font-bold text-lg mb-3">Sources &amp; Further Reading</h3>
             <ul className="text-sm space-y-2 mb-0">
-              <li><a href="https://aws.amazon.com/what-is/retrieval-augmented-generation/" target="_blank" rel="noopener noreferrer" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">AWS: What Is RAG?</a></li>
-              <li><a href="https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview" target="_blank" rel="noopener noreferrer" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">Microsoft Learn: Retrieval-Augmented Generation</a></li>
-            </ul>
-          </div>
-
-          <h2>Final Thoughts</h2>
-          <p>
-            RAG does not magically make an AI model know everything. Instead, it gives an AI application a structured way to retrieve relevant external information and provide that information to the model before generating a response.
-          </p>
-          <p>
-            The key idea for developers is simple: <strong>Retrieve &rarr; Ground &rarr; Generate &rarr; Verify</strong>.
-          </p>
-
-          <div className="mt-12 pt-8 border-t border-[#DCE8F1] dark:border-white/10">
-            <h3 className="text-xl font-bold text-zinc-900 dark:text-white mb-4">Continue Learning</h3>
-            <ul className="space-y-2 !list-none !pl-0">
-              <li>
-                <Link href="/ai-hub/basics/what-is-artificial-intelligence" className="inline-flex items-center text-[#527D9D] dark:text-[#7DAAC9] hover:underline font-medium">
-                  <ChevronRight className="w-4 h-4 mr-1" /> What Is Artificial Intelligence?
-                </Link>
-              </li>
-              <li>
-                <Link href="/ai-hub/basics/what-is-generative-ai" className="inline-flex items-center text-[#527D9D] dark:text-[#7DAAC9] hover:underline font-medium">
-                  <ChevronRight className="w-4 h-4 mr-1" /> What Is Generative AI?
-                </Link>
-              </li>
-              <li>
-                <Link href="/ai-hub/basics/what-are-large-language-models" className="inline-flex items-center text-[#527D9D] dark:text-[#7DAAC9] hover:underline font-medium">
-                  <ChevronRight className="w-4 h-4 mr-1" /> What Are Large Language Models?
-                </Link>
-              </li>
-              <li>
-                <Link href="/ai-hub/basics/what-is-prompt-engineering" className="inline-flex items-center text-[#527D9D] dark:text-[#7DAAC9] hover:underline font-medium">
-                  <ChevronRight className="w-4 h-4 mr-1" /> What Is Prompt Engineering?
-                </Link>
-              </li>
+              <li><a href="https://aws.amazon.com/what-is/retrieval-augmented-generation/" target="_blank" rel="noopener noreferrer" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">AWS: What Is Retrieval-Augmented Generation?</a></li>
+              <li><a href="https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview" target="_blank" rel="noopener noreferrer" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">Microsoft Learn: RAG Architecture Overview</a></li>
             </ul>
           </div>
         </div>
@@ -3024,620 +2380,151 @@ const TopicContent = ({ slug }: { slug: string }) => {
     case "what-are-ai-agents":
       return (
         <div className={baseClasses}>
-          <h2>Introduction</h2>
+          <h2>What Is an AI Agent?</h2>
           <p>
-            Imagine telling an AI:<br/>
-            <em>&quot;Research three competitors, compare their pricing, summarize their features, and prepare a report.&quot;</em>
+            Ask a standard chatbot how to fix a failing unit test, and it replies with advice inside a chat bubble. Give that same goal to a coding-capable <strong>AI agent</strong>, and it can read the project files, run the test command, inspect the error trace, edit the buggy function, re-run the suite to verify the pass, and report back what changed.
           </p>
           <p>
-            A normal chatbot may generate a response attempting to do this purely from memory, or it might just give you advice on how to research them yourself.
-          </p>
-          <p>
-            An <strong>AI Agent</strong> can potentially:
-          </p>
-          <ol>
-            <li>Break the goal into actionable steps.</li>
-            <li>Search the internet for the competitors&apos; current information.</li>
-            <li>Read the relevant websites.</li>
-            <li>Compare the pricing and features.</li>
-            <li>Use a writing tool to draft the report.</li>
-            <li>Present the final result to you.</li>
-          </ol>
-          <p>
-            The important difference is not simply that an agent is a &quot;better AI.&quot; The difference is that an agentic system combines a language model with instructions, tools, context (state), and an execution loop to pursue a goal dynamically.
-          </p>
-          <p>
-            <em>Important: While agents have more autonomy than standard chatbots, this does not mean every AI agent is fully autonomous. Many require human approval before taking actions.</em>
+            An AI agent is not simply a smarter model with a catchier label. It is a complete software system that wraps an AI reasoning model—usually a <Link href="/ai-hub/basics/what-are-large-language-models" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">Large Language Model (LLM)</Link>—inside an execution loop with instructions, working state, and external tools so the software can take actions, check results, and iterate toward a goal. Autonomy still spans a wide spectrum: some agents pause for permission before every edit, while others operate inside tightly scoped sandboxes.
           </p>
 
-          <h2>What Is An AI Agent?</h2>
+          <h2>AI Agent vs. Chatbot vs. Workflow Automation</h2>
           <p>
-            In simple terms, an AI agent is a software system that uses an AI model to pursue a goal by interpreting inputs, deciding what steps or tools are needed, taking actions, observing the results, and continuing until the task is completed or stopped.
+            Separating chatbots, fixed workflows, and true agents prevents overbuilding:
           </p>
-          <p>
-            The level of autonomy varies greatly depending on the design:
-          </p>
-          <ul>
-            <li>Some ask for human approval before every action.</li>
-            <li>Some perform only highly specific, restricted tasks.</li>
-            <li>Some work entirely inside a defined business workflow.</li>
-            <li>Some are designed to independently choose from dozens of available tools to solve open-ended problems.</li>
-          </ul>
-
-          <h2>AI Agent In Simple Words</h2>
-          <p>
-            Think of the difference like this:
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
-            <div className="bg-[#F4F9FD] dark:bg-zinc-800/50 p-6 rounded-2xl border border-[#DCE8F1] dark:border-white/10">
-              <h3 className="font-bold text-lg mb-2">Chatbot</h3>
-              <p className="mb-2"><strong>You ask:</strong> &quot;What&apos;s the weather?&quot;</p>
-              <p className="mb-0 text-zinc-600 dark:text-zinc-400">It answers immediately based on its data or a quick search.</p>
-            </div>
-            <div className="bg-[#F4F9FD] dark:bg-zinc-800/50 p-6 rounded-2xl border border-[#DCE8F1] dark:border-white/10">
-              <h3 className="font-bold text-lg mb-2">Agent</h3>
-              <p className="mb-2"><strong>You ask:</strong> &quot;Plan my weekend trip to Goa.&quot;</p>
-              <p className="mb-0 text-zinc-600 dark:text-zinc-400">It gathers info, compares hotel options, checks constraints, builds an itinerary, and asks you for confirmation before booking.</p>
-            </div>
-          </div>
-          <p>
-            The core value of an agent comes from moving away from just &quot;answering questions&quot; toward &quot;goal-directed task execution.&quot;
-          </p>
-
-          <h2>AI Agent vs Chatbot</h2>
           <div className="overflow-x-auto my-6">
             <table className="w-full text-left border-collapse text-sm">
               <thead>
-                <tr className="bg-zinc-100 dark:bg-zinc-800">
-                  <th className="p-3 border border-[#DCE8F1] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white w-1/2">Standard Chatbot</th>
-                  <th className="p-3 border border-[#DCE8F1] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white w-1/2">AI Agent</th>
+                <tr className="bg-[#EAF3FA] dark:bg-[#13222F]">
+                  <th className="p-3 border border-[#DCE8F1] dark:border-[#24384A] font-heading font-bold text-[#283D50] dark:text-[#EAF2F8]">System Type</th>
+                  <th className="p-3 border border-[#DCE8F1] dark:border-[#24384A] font-heading font-bold text-[#283D50] dark:text-[#EAF2F8]">Control Flow</th>
+                  <th className="p-3 border border-[#DCE8F1] dark:border-[#24384A] font-heading font-bold text-[#283D50] dark:text-[#EAF2F8]">Typical Capability</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700">Primarily responds to messages</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700">Goal-oriented</td>
+                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A] font-semibold">Standard Chatbot</td>
+                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A]">Single request &rarr; single response</td>
+                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A]">Drafting text, explaining ideas, answering direct questions</td>
                 </tr>
                 <tr>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700">Usually reactive to user prompts</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700">Can plan multiple steps ahead</td>
+                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A] font-semibold">AI Automation Workflow</td>
+                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A]">Developer defines fixed Step 1 &rarr; Step 2 &rarr; Step 3 path</td>
+                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A]">Repeatable inbox triage, receipt parsing, CRM syncing</td>
                 </tr>
                 <tr>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700">May not take external actions</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700">Can use external tools (APIs, browsers)</td>
-                </tr>
-                <tr>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700">Often completes one interaction at a time</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700">Can inspect results and continue working</td>
+                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A] font-semibold">AI Agent</td>
+                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A]">Model chooses next step dynamically based on observations</td>
+                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A]">Debugging code, researching across sites, multi-step problem solving</td>
                 </tr>
               </tbody>
             </table>
           </div>
           <p>
-            <em>Note: Do not assume every chatbot is non-agentic. Many modern AI products combine a conversational chatbot interface with powerful backend agentic capabilities.</em>
+            Fixed <Link href="/ai-hub/basics/what-is-ai-automation" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">AI automation workflows</Link> remain cheaper and more predictable whenever the required sequence is known upfront. Agents earn their keep when the path cannot be hardcoded ahead of time because each next move depends on what a previous search, command, or API returned.
           </p>
 
-          <h2>AI Agent vs AI Assistant</h2>
+          <h2>How the Agent Loop Works Under the Hood</h2>
           <p>
-            The terminology varies between companies and products, but generally:
+            Most agent frameworks run a cycle often described as <strong>Observe &rarr; Plan &rarr; Act &rarr; Evaluate</strong>:
+          </p>
+          <div className="bg-zinc-900 text-green-400 p-5 rounded-xl font-mono text-sm leading-loose my-6 overflow-x-auto whitespace-nowrap">
+            Goal + Instructions &rarr; Model Plans Step &rarr; Calls Tool &rarr; Observes Tool Output &rarr; Repeats Until Done or Stopped
+          </div>
+          <p>
+            Consider a simple research task: <em>&quot;Find two ergonomic office chairs under $400 with lumbar support and summarize their warranty terms.&quot;</em> On turn one, the agent queries a product search tool. Looking at the results, it notices one popular chair actually lists at $479, discards that option on turn two, fetches the warranty pages for the two remaining candidates on turn three, and finishes only once both warranty terms are verified. Each decision adapts dynamically to what the previous step uncovered.
+          </p>
+
+          <h3 className="font-heading text-xl font-semibold text-[#283D50] dark:text-[#EAF2F8] mt-7 mb-3">
+            1. Instructions and Planning
+          </h3>
+          <p>
+            A system prompt sets the agent&apos;s role, safety limits, and stopping conditions—drawing heavily on disciplined <Link href="/ai-hub/basics/what-is-prompt-engineering" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">prompt engineering</Link>. Faced with a broad request like <em>&quot;Compare three project tools under $20 per seat,&quot;</em> the model decomposes the goal into smaller lookup and synthesis sub-tasks.
+          </p>
+
+          <h3 className="font-heading text-xl font-semibold text-[#283D50] dark:text-[#EAF2F8] mt-7 mb-3">
+            2. Function / Tool Calling
+          </h3>
+          <p>
+            On its own, an LLM can only output text tokens. <strong>Tool calling</strong> bridges language into real actions: the developer gives the model a menu of typed functions (search docs, query a database, run code, check calendar slots). When the model decides it needs outside information, it outputs a structured call instead of guessing, the host runtime executes that tool, and the output flows back into the conversation so the agent reacts to real facts. Notice <Link href="/ai-hub/basics/what-is-rag" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">RAG document lookup</Link> often acts as one tool inside an agent&apos;s toolkit.
+          </p>
+
+          <h3 className="font-heading text-xl font-semibold text-[#283D50] dark:text-[#EAF2F8] mt-7 mb-3">
+            3. Context State vs. Long-Term Memory
+          </h3>
+          <p>
+            Inside a single task, the agent tracks what it has already tried in its active <strong>context window (state)</strong> so it avoids calling the same broken tool repeatedly. Some agents add external <strong>memory</strong> saved in a database across sessions—remembering formatting preferences or recurring project rules—though many production agents deliberately run statelessly for predictability and privacy.
+          </p>
+
+          <h2>Single Agents vs. Multi-Agent Systems</h2>
+          <p>
+            In a <strong>single-agent</strong> setup, one model owns planning and every tool call. In a <strong>multi-agent system</strong>, specialized agents split roles—for example, a research agent gathers sources while a coding agent edits files and a review agent verifies tests. Multi-agent designs help isolate large context windows on complex jobs, yet they also multiply token bills, latency, and coordination errors, so starting with one well-scoped agent is almost always smarter (see our breakdown on <Link href="/articles/should-you-build-an-ai-agent-or-workflow" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">when to build an agent vs. a workflow</Link>).
+          </p>
+
+          <h2>Real-World Applications Today</h2>
+          <ul>
+            <li><strong>Software engineering:</strong> Coding assistants like <Link href="/ai-hub/tools/cursor" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">Cursor</Link> inspect multi-file repositories, trace build errors, propose edits, and verify passing tests in tight feedback loops.</li>
+            <li><strong>Deep web and document research:</strong> Research agents run layered searches across dozens of sources, cross-check figures, and compile cited briefing memos.</li>
+            <li><strong>Customer support and IT operations:</strong> Support systems look up live order tracking, check return eligibility against policy documents, and prepare refund drafts for quick human sign-off.</li>
+            <li><strong>Workplace productivity:</strong> Teams use scoped agents to summarize cross-channel project updates and prepare structured briefs (explored further in <Link href="/articles/future-of-ai-agents-productivity" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">AI agents in everyday productivity</Link>).</li>
+          </ul>
+
+          <h2>Risks, Guardrails, and Misconceptions</h2>
+          <p>
+            Every extra degree of autonomy amplifies both capability and failure impact. Common challenges include:
           </p>
           <ul>
-            <li><strong>AI Assistant:</strong> Helps a user accomplish tasks, often with the user heavily guiding the interaction step-by-step (e.g., &quot;Help me rewrite this email&quot;).</li>
-            <li><strong>AI Agent:</strong> Has greater autonomy in deciding how to pursue a defined goal and which available tools or actions to use without needing constant human prompting.</li>
+            <li><strong>Compounding errors and retry loops:</strong> One flawed early assumption can steer ten subsequent tool calls off track—burning tokens and time while stuck on a failing command unless a strict step limit stops the loop.</li>
+            <li><strong>Security and untrusted data:</strong> When an agent browses live websites or reads external emails, hidden instructions planted inside untrusted pages (<strong>prompt injection</strong>) can trick the model into leaking private context or misusing tools.</li>
+            <li><strong>Excessive permissions:</strong> Giving a prototype agent write access to production databases or live customer email lists invites irreversible mistakes.</li>
+            <li><strong>Myth — &quot;Agents think and plan reliably without supervision&quot;:</strong> Agents remain statistical models running inside code loops. Production teams rely on <strong>guardrails</strong>—least-privilege read-only permissions, sandboxed environments, API spending caps, and <strong>Human-in-the-Loop (HITL)</strong> confirmation prompts before destructive, financial, or external-facing actions.</li>
           </ul>
 
-          <h2>AI Agent vs Traditional Automation</h2>
+          <h2>Where AI Agents Are Heading Next</h2>
           <p>
-            This is one of the most important concepts to understand.
-          </p>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
-            <div className="bg-[#E5F1FA] dark:bg-indigo-900/10 p-6 rounded-2xl border border-[#DCE8F1] dark:border-indigo-500/20 text-center">
-              <h3 className="font-bold text-lg mb-4 text-indigo-900 dark:text-indigo-200">Traditional Automation</h3>
-              <p className="text-sm font-mono text-indigo-800 dark:text-indigo-300 mb-0 leading-loose">
-                Trigger<br/>&darr;<br/>Step 1<br/>&darr;<br/>Step 2<br/>&darr;<br/>Step 3<br/>&darr;<br/>Finish
-              </p>
-            </div>
-            <div className="bg-purple-50 dark:bg-purple-900/10 p-6 rounded-2xl border border-purple-100 dark:border-purple-500/20 text-center">
-              <h3 className="font-bold text-lg mb-4 text-purple-900 dark:text-purple-200">AI Agent</h3>
-              <p className="text-sm font-mono text-purple-800 dark:text-purple-300 mb-0 leading-loose">
-                Goal<br/>&darr;<br/>Understand situation<br/>&darr;<br/>Choose next step<br/>&darr;<br/>Use tool<br/>&darr;<br/>Observe result<br/>&darr;<br/>Decide next step (Repeat)
-              </p>
-            </div>
-          </div>
-          <p>
-            Traditional automation is deterministic. It follows exact predefined paths. If step 2 fails, the automation usually breaks.
+            Agent development is maturing rapidly around reliability rather than hype. Emerging patterns include standardized tool-connection protocols so models connect safely to calendars, repos, and databases without custom glue code, isolated cloud sandboxes for testing generated software safely, and clearer evaluation benchmarks measuring task completion rates and failure recovery—not just smooth text.
           </p>
           <p>
-            Agents can dynamically choose actions based on context and intermediate results. If a tool fails, the agent might decide to try a different tool or search for a workaround.
+            For anyone curious to learn by building, start small: pick one concrete goal, give the agent only two read-only tools (such as web search and local text notes), enforce a maximum loop limit of five steps, and inspect every tool call log to see where reasoning holds up versus where instructions need tighter boundaries.
           </p>
-          <p>
-            <em>Important: Traditional automation is not &quot;inferior.&quot; You should use deterministic automation when a workflow is 100% predictable, and use agents when a task requires flexibility and reasoning.</em>
-          </p>
-
-          <h2>Core Components of an AI Agent</h2>
-          <p>An agentic system is typically made up of several key pieces:</p>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 my-6 text-sm">
-            <div className="p-4 bg-[#F4F9FD] dark:bg-zinc-800 rounded-xl border border-[#DCE8F1] dark:border-zinc-700">
-              <div className="font-bold mb-1">1. Model</div>
-              <div className="text-zinc-600 dark:text-zinc-400">The LLM that provides reasoning and language capabilities.</div>
-            </div>
-            <div className="p-4 bg-[#F4F9FD] dark:bg-zinc-800 rounded-xl border border-[#DCE8F1] dark:border-zinc-700">
-              <div className="font-bold mb-1">2. Goal / Instructions</div>
-              <div className="text-zinc-600 dark:text-zinc-400">The system prompt defining what the agent should accomplish.</div>
-            </div>
-            <div className="p-4 bg-[#F4F9FD] dark:bg-zinc-800 rounded-xl border border-[#DCE8F1] dark:border-zinc-700">
-              <div className="font-bold mb-1">3. Tools</div>
-              <div className="text-zinc-600 dark:text-zinc-400">Functions that allow the agent to interact with external systems.</div>
-            </div>
-            <div className="p-4 bg-[#F4F9FD] dark:bg-zinc-800 rounded-xl border border-[#DCE8F1] dark:border-zinc-700">
-              <div className="font-bold mb-1">4. Context / State</div>
-              <div className="text-zinc-600 dark:text-zinc-400">Information kept during the current task (what it has done so far).</div>
-            </div>
-            <div className="p-4 bg-[#F4F9FD] dark:bg-zinc-800 rounded-xl border border-[#DCE8F1] dark:border-zinc-700">
-              <div className="font-bold mb-1">5. Memory</div>
-              <div className="text-zinc-600 dark:text-zinc-400">Where applicable, allows relevant info to persist across sessions.</div>
-            </div>
-            <div className="p-4 bg-[#F4F9FD] dark:bg-zinc-800 rounded-xl border border-[#DCE8F1] dark:border-zinc-700">
-              <div className="font-bold mb-1">6. Orchestration</div>
-              <div className="text-zinc-600 dark:text-zinc-400">The loop that controls planning, tool selection, and execution.</div>
-            </div>
-            <div className="p-4 bg-[#F4F9FD] dark:bg-zinc-800 rounded-xl border border-[#DCE8F1] dark:border-zinc-700">
-              <div className="font-bold mb-1">7. Guardrails</div>
-              <div className="text-zinc-600 dark:text-zinc-400">Rules that restrict unsafe, expensive, or unwanted actions.</div>
-            </div>
-            <div className="p-4 bg-[#F4F9FD] dark:bg-zinc-800 rounded-xl border border-[#DCE8F1] dark:border-zinc-700">
-              <div className="font-bold mb-1">8. Evaluation</div>
-              <div className="text-zinc-600 dark:text-zinc-400">Monitoring to measure whether the agent performs the task correctly.</div>
-            </div>
-          </div>
-
-          <h2>How Do AI Agents Work?</h2>
-          <p>
-            Most agents operate using a fundamental execution cycle known as the <strong>Agent Loop</strong>.
-          </p>
-          <div className="bg-zinc-900 text-green-400 p-6 rounded-xl font-mono text-sm leading-loose my-6 overflow-x-auto whitespace-nowrap">
-            User Goal &rarr; Understand Goal &rarr; Plan &rarr; Choose Tool / Action &rarr; Execute &rarr; Observe Result &rarr; Evaluate &rarr; (Continue or Stop) &rarr; Final Result
-          </div>
-          <p>
-            While the exact loop differs heavily between implementations (e.g., ReAct, Plan-and-Solve), the core idea remains: the agent acts, observes what happened, and then decides what to do next based on that new reality.
-          </p>
-
-          <h2>What Is The Agent Loop?</h2>
-          <p>
-            Let&apos;s look at the loop in action.
-          </p>
-          <p><strong>Goal:</strong> <em>&quot;Find the best laptop under my budget.&quot;</em></p>
-          <p>The agent might loop through these steps:</p>
-          <ol>
-            <li><strong>Understand:</strong> Realize the budget is $1,000.</li>
-            <li><strong>Action:</strong> Search the web for &quot;best laptops under $1000 2024&quot;.</li>
-            <li><strong>Observe:</strong> Read the search results and find three popular models.</li>
-            <li><strong>Action:</strong> Compare specifications on those three models.</li>
-            <li><strong>Evaluate:</strong> Notice one model is actually $1,200 (over budget).</li>
-            <li><strong>Action:</strong> Filter out the unsuitable option and create a shortlist of two.</li>
-            <li><strong>Stop:</strong> Present the final result to the user.</li>
-          </ol>
-          <p>Because it operates in a loop, the agent uses intermediate results to determine its next move.</p>
-
-          <h2>Tools: What Makes Agents Powerful?</h2>
-          <p>
-            An LLM by itself mainly generates and processes text. It cannot book a flight, send an email, or execute Python code purely using its neural network weights.
-          </p>
-          <p>
-            <strong>Tools</strong> give an agent the ability to interact with external systems. Examples include:
-          </p>
-          <ul className="grid grid-cols-2 gap-2">
-            <li>Web search engines</li>
-            <li>Calculators</li>
-            <li>Databases (SQL)</li>
-            <li>Code execution environments</li>
-            <li>File systems</li>
-            <li>Email / Calendar APIs</li>
-            <li>Business systems (Salesforce, Jira)</li>
-            <li>Web browsers</li>
-          </ul>
-          <div className="text-center font-bold text-xl my-6 text-[#527D9D] dark:text-[#7DAAC9]">
-            LLM + Tools = Ability to reason + act
-          </div>
-          <p>
-            <em>Important: An agent can only use the capabilities and permissions explicitly provided to it by the developer. It cannot magically access your bank account unless you give it a banking tool and your credentials.</em>
-          </p>
-
-          <h2>Function Calling / Tool Calling</h2>
-          <p>
-            How does the model actually use a tool? Through a mechanism called <strong>Function Calling</strong> (or Tool Calling).
-          </p>
-          <p>
-            For example, if a user asks: <em>&quot;What&apos;s 25% of $40,000?&quot;</em>
-          </p>
-          <p>
-            The model might recognize this requires math and output a decision: <em>&quot;I should use a calculator tool.&quot;</em> It pauses its text generation, the system runs the calculator function <code>calc(40000 * 0.25)</code>, and the result (10,000) is fed back to the model. The model then says: <em>&quot;25% of $40,000 is $10,000.&quot;</em>
-          </p>
-          <p>
-            Tool calling is simply the bridge connecting the AI&apos;s reasoning to external code.
-          </p>
-
-          <h2>Memory vs Context in AI Agents</h2>
-          <p>
-            It is important to understand the difference between these two terms:
-          </p>
-          <ul>
-            <li><strong>Context (State):</strong> Information available during the <em>current</em> interaction or task. (e.g., Remembering what you said 5 minutes ago in the same chat).</li>
-            <li><strong>Memory:</strong> Information intentionally stored in a database for <em>future</em> use across completely different sessions. (e.g., A saved user preference that you like vegan food, which the agent recalls three weeks later).</li>
-          </ul>
-          <p>
-            Not every agent has long-term memory. Many are designed to be stateless, spinning up to solve a task and forgetting everything once it is done.
-          </p>
-
-          <h2>Planning</h2>
-          <p>
-            Agents can break a massive goal down into smaller tasks before acting.
-          </p>
-          <p>
-            If the goal is <em>&quot;Create a competitor analysis,&quot;</em> the agent&apos;s initial plan might look like this:
-          </p>
-          <ol>
-            <li>Identify the top 3 competitors.</li>
-            <li>Gather information on competitor A.</li>
-            <li>Gather information on competitor B.</li>
-            <li>Gather information on competitor C.</li>
-            <li>Compare pricing and features.</li>
-            <li>Summarize findings.</li>
-            <li>Create the final report.</li>
-          </ol>
-          <p>
-            Depending on the architecture, this planning can be explicitly written out by the model, or implicitly handled by the orchestration system.
-          </p>
-
-          <h2>Reasoning</h2>
-          <p>
-            An agent may use model-generated reasoning to decide which action to take next. It looks at the input, decides on a logical step, calls a tool, observes the result, and makes the next decision.
-          </p>
-          <p>
-            Do not assume that all agents use the exact same reasoning method, or that they &quot;reason&quot; exactly like a human brain. We focus on observable behavior: does the input lead to an appropriate tool call and a successful result?
-          </p>
-
-          <h2>AI Agents + RAG</h2>
-          <p>
-            How does RAG fit into this? <Link href="/ai-hub/basics/what-is-rag" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">Retrieval-Augmented Generation (RAG)</Link> is simply one component (a tool) inside an agentic system.
-          </p>
-          <p>
-            If an agent receives the goal: <em>&quot;Find our company&apos;s refund policy and explain it to the customer,&quot;</em> the agent will decide to use its Retrieval tool, fetch the relevant PDF, pass that context to the model, and generate the answer. RAG provides the information; the agent decides when and how to use it.
-          </p>
-
-          <h2>AI Agents + LLMs</h2>
-          <p>
-            To clarify the relationship: The <Link href="/ai-hub/basics/what-are-large-language-models" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">Large Language Model (LLM)</Link> is the &quot;brain&quot; (the language and reasoning component). The AI Agent is the larger system built <em>around</em> the model.
-          </p>
-          <p>
-            <strong>Agent System = LLM + Tools + Instructions + State + Orchestration + Guardrails</strong>
-          </p>
-
-          <h2>AI Agents + Prompt Engineering</h2>
-          <p>
-            The instructions you give an agent define its goal, role, available tools, constraints, and safety requirements. This relies heavily on <Link href="/ai-hub/basics/what-is-prompt-engineering" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">Prompt Engineering</Link>. However, writing a good prompt is only one piece of building a reliable agent system.
-          </p>
-
-          <h2>Types of AI Agents</h2>
-          <p>
-            Agent patterns broadly fall into several categories:
-          </p>
-          <ul>
-            <li><strong>Reactive Agents:</strong> Simply respond to current input with immediate tool use.</li>
-            <li><strong>Task Agents:</strong> Perform a defined task inside a specific workflow.</li>
-            <li><strong>Autonomous Agents:</strong> Independently perform multiple steps with minimal user intervention.</li>
-            <li><strong>Research Agents:</strong> Gather, filter, and synthesize massive amounts of web or document information.</li>
-            <li><strong>Coding Agents:</strong> Can read, modify, and test software code.</li>
-            <li><strong>Customer Support Agents:</strong> Handle support requests by taking actions (like processing refunds) in approved systems.</li>
-            <li><strong>Multi-Agent Systems:</strong> Multiple specialized agents collaborating on a massive goal.</li>
-          </ul>
-          <p>
-            <em>Note: These categories frequently overlap and are not a strict industry-standard taxonomy.</em>
-          </p>
-
-          <h2>Single Agent vs Multi-Agent Systems</h2>
-          <p>
-            In a single-agent system, one agent coordinates the entire task. In a <strong>Multi-Agent System (MAS)</strong>, multiple specialized agents divide the responsibilities.
-          </p>
-          <p>
-            For example, creating a marketing campaign might involve:
-            <br/><strong>Research Agent &rarr; Analysis Agent &rarr; Writing Agent &rarr; Review Agent</strong>
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
-            <div className="bg-green-50 dark:bg-green-900/10 p-4 rounded-xl border border-green-100 dark:border-green-500/20">
-              <h3 className="font-bold text-green-800 dark:text-green-400 mb-2">Benefits</h3>
-              <ul className="text-sm mb-0">
-                <li>High specialization for complex tasks</li>
-                <li>Clear separation of responsibilities</li>
-              </ul>
-            </div>
-            <div className="bg-red-50 dark:bg-red-900/10 p-4 rounded-xl border border-red-100 dark:border-red-500/20">
-              <h3 className="font-bold text-red-800 dark:text-red-400 mb-2">Challenges</h3>
-              <ul className="text-sm mb-0">
-                <li>Vastly higher complexity</li>
-                <li>More coordination and latency</li>
-                <li>Higher API costs</li>
-                <li>More opportunities for errors</li>
-              </ul>
-            </div>
-          </div>
-          <p>
-            <em>Important: Multi-agent systems are not automatically &quot;better.&quot; They add significant complexity and should only be used when specialization provides real, measurable value.</em>
-          </p>
-
-          <h2>Real-World Use Cases</h2>
-          <p>
-            What do agents actually do today?
-          </p>
-          <ul>
-            <li><strong>Software Development:</strong> Reading GitHub issues, finding the bug in the codebase, writing the fix, and submitting a pull request.</li>
-            <li><strong>Research:</strong> Scanning hundreds of financial reports to extract specific data points for an analyst.</li>
-            <li><strong>Customer Support:</strong> Connecting to Shopify and Zendesk to automatically process return requests without human intervention.</li>
-            <li><strong>Business Operations:</strong> Monitoring inventory databases and drafting reorder emails to suppliers when stock is low.</li>
-            <li><strong>IT Support:</strong> Automatically diagnosing server alerts and applying known patches.</li>
-          </ul>
-
-          <h2>AI Agents for Developers</h2>
-          <p>
-            Coding agents are incredibly popular. A developer can say, <em>&quot;Fix the failing login test.&quot;</em>
-          </p>
-          <p>
-            The agent may inspect the project, find the relevant auth files, understand why the test is failing, modify the code, run the test suite, inspect the new failures, try another fix, and finally report success. This perfectly embodies Contentian&apos;s philosophy of learning by building—tools and permissions dictate entirely what the agent is capable of doing.
-          </p>
-
-          <h2>AI Agents for Content Creators</h2>
-          <p>
-            For creators, agents can research topics, generate outlines, repurpose long-form videos into tweets, analyze draft performance, and prepare social media variations.
-          </p>
-          <p>
-            <em>(Note: Contentian currently focuses on helping creators generate high-quality content such as titles, descriptions, and hashtags. While advanced agentic workflows could automate posting and scheduling, we focus on empowering the creator&apos;s workflow first.)</em>
-          </p>
-
-          <h2>AI Agents for Businesses</h2>
-          <p>
-            Businesses use agents for lead qualification, document processing, and internal knowledge search. However, deploying agents in production requires strict permissions, extensive monitoring, testing, and human oversight.
-          </p>
-
-          <h2>Benefits of AI Agents</h2>
-          <p>
-            When implemented correctly, agents offer:
-          </p>
-          <ul>
-            <li>Multi-step, goal-directed task execution.</li>
-            <li>Direct integration with existing systems via tools.</li>
-            <li>Reduction of highly repetitive, multi-application work.</li>
-            <li>Flexible handling of unexpected edge cases that break traditional automation.</li>
-          </ul>
-
-          <h2>Limitations of AI Agents</h2>
-          <p>
-            Agents are powerful, but they have major limitations. More autonomy means more risk.
-          </p>
-          <ul className="text-red-900 dark:text-red-300">
-            <li><strong>Incorrect decisions:</strong> They can misinterpret data and take the wrong action.</li>
-            <li><strong>Hallucinations:</strong> The model can invent tool outputs.</li>
-            <li><strong>Loops:</strong> The agent might get stuck trying the same failing action infinitely.</li>
-            <li><strong>Tool misuse:</strong> Executing code or APIs incorrectly.</li>
-            <li><strong>Cost &amp; Latency:</strong> Running a model 15 times in a loop is expensive and slow.</li>
-            <li><strong>Security risks:</strong> Giving an AI access to production databases or email accounts requires extreme caution.</li>
-          </ul>
-
-          <h2>Why Guardrails Matter</h2>
-          <p>
-            Guardrails are the safety nets that prevent agents from causing harm. Examples include:
-          </p>
-          <ul>
-            <li>Permission limits (read-only access).</li>
-            <li>Spending limits on APIs.</li>
-            <li>Confirmation dialogs before destructive actions (like deleting a file).</li>
-            <li>Extensive logging and monitoring.</li>
-          </ul>
-          <p>
-            An agent might be perfectly capable of drafting an angry response to a customer, but the guardrails ensure that sending the email requires a human click.
-          </p>
-
-          <h2>Human-in-the-Loop</h2>
-          <p>
-            This brings us to <strong>Human-in-the-Loop (HITL)</strong>.
-          </p>
-          <div className="bg-[#F4F9FD] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#DCE8F1] dark:border-white/10 my-4 text-sm font-mono text-zinc-700 dark:text-zinc-300 text-center">
-            Agent Plans &rarr; Prepares action &rarr; Human reviews &rarr; Approve / Reject &rarr; Agent continues
-          </div>
-          <p>
-            Human oversight is absolutely critical for financial actions, sensitive data access, legal decisions, healthcare advice, external communications, and destructive technical actions.
-          </p>
-
-          <h2>AI Agents vs Workflows</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
-            <div className="p-4 bg-white dark:bg-zinc-800 rounded-xl border border-[#DCE8F1] dark:border-zinc-700">
-              <h3 className="font-bold mb-2">Workflow</h3>
-              <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-2">A predefined sequence of events.</p>
-              <div className="text-xs font-mono text-zinc-500 bg-zinc-100 dark:bg-[#15212C] p-2 rounded">Upload &rarr; Process &rarr; Save</div>
-            </div>
-            <div className="p-4 bg-white dark:bg-zinc-800 rounded-xl border border-[#DCE8F1] dark:border-zinc-700">
-              <h3 className="font-bold mb-2">Agent</h3>
-              <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-2">Dynamically chooses the next action.</p>
-              <div className="text-xs font-mono text-zinc-500 bg-zinc-100 dark:bg-[#15212C] p-2 rounded">Understand &rarr; Decide to Search &rarr; Inspect Result &rarr; Continue</div>
-            </div>
-          </div>
-          <p>Many real-world production systems actually combine both: a strict workflow that calls upon an agent for a specific flexible decision.</p>
-
-          <h2>How To Build A Simple AI Agent</h2>
-          <p>
-            If you want to build your first agent, follow this beginner roadmap:
-          </p>
-          <ol>
-            <li><strong>Define one clear goal:</strong> Keep it small (e.g., &quot;Check the weather and save it to a file&quot;).</li>
-            <li><strong>Choose a model:</strong> Pick a capable LLM (like GPT-4o or Claude 3.5 Sonnet).</li>
-            <li><strong>Define instructions:</strong> Write a clear system prompt.</li>
-            <li><strong>Choose tools:</strong> Give it exactly 1 or 2 tools (e.g., a weather API and a file writer).</li>
-            <li><strong>Define permissions:</strong> Ensure it can only write to a specific folder.</li>
-            <li><strong>Implement the loop:</strong> Use a framework like LangGraph or write a simple while-loop.</li>
-            <li><strong>Add guardrails:</strong> Ensure it stops after 5 loops if it fails.</li>
-            <li><strong>Test:</strong> Run it with realistic tasks.</li>
-            <li><strong>Monitor:</strong> Look at the logs to see how it reasoned.</li>
-          </ol>
-
-          <h2>Beginner AI Agent Project Ideas</h2>
-          <ul className="space-y-2">
-            <li><strong>Research Assistant:</strong> Give it a web-search tool to summarize top news articles.</li>
-            <li><strong>PDF QA Agent:</strong> Add a RAG tool to let it answer questions from a textbook.</li>
-            <li><strong>Personal Task Planner:</strong> Give it a tool to add items to your Notion or Todoist.</li>
-            <li><strong>Customer FAQ Agent:</strong> Let it search your FAQ database and draft email replies.</li>
-          </ul>
-
-          <h2>When Should You Use An AI Agent?</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
-            <div className="bg-green-50 dark:bg-green-900/10 p-6 rounded-2xl border border-green-100 dark:border-green-500/20">
-              <h3 className="font-bold text-green-800 dark:text-green-400 mb-3 text-lg">Use an agent when:</h3>
-              <ul className="text-sm mb-0">
-                <li>The task has multiple interdependent steps.</li>
-                <li>The next step depends heavily on previous results.</li>
-                <li>External tools (APIs, search) are required.</li>
-                <li>Flexible decision-making is needed.</li>
-                <li>The workflow isn&apos;t completely predictable.</li>
-              </ul>
-            </div>
-            <div className="bg-red-50 dark:bg-red-900/10 p-6 rounded-2xl border border-red-100 dark:border-red-500/20">
-              <h3 className="font-bold text-red-800 dark:text-red-400 mb-3 text-lg">Do NOT use an agent when:</h3>
-              <ul className="text-sm mb-0">
-                <li>Simple deterministic automation (like Zapier) is enough.</li>
-                <li>A single LLM prompt solves the entire problem.</li>
-                <li>The task is high-risk without proper controls.</li>
-                <li>The added complexity and cost provides little actual value.</li>
-              </ul>
-            </div>
-          </div>
-          <p className="text-center font-bold text-zinc-900 dark:text-white">Key takeaway: Don&apos;t use an agent just because you can.</p>
-
-          <h2>Common AI Agent Mistakes</h2>
-          <ol>
-            <li>Giving the agent too many tools (it gets confused).</li>
-            <li>Giving excessive permissions (security risk).</li>
-            <li>Defining vague, open-ended goals.</li>
-            <li>Skipping evaluation and monitoring.</li>
-            <li>Removing human approval for risky actions.</li>
-            <li>Ignoring tool failures in the code.</li>
-            <li>Assuming the agent is always factually correct.</li>
-            <li>Building complex multi-agent systems unnecessarily.</li>
-            <li>Not monitoring API costs (infinite loops get expensive fast).</li>
-            <li>Not handling failure states gracefully.</li>
-          </ol>
-
-          <h2>Common Myths</h2>
-          <div className="space-y-4 my-6">
-            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DCE8F1] dark:border-white/10">
-              <p className="font-bold text-red-500 mb-1">Myth: AI agents are completely autonomous.</p>
-              <p className="text-zinc-700 dark:text-zinc-300 mb-0"><strong>Reality:</strong> Their autonomy heavily depends on system design, permissions, and guardrails.</p>
-            </div>
-            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DCE8F1] dark:border-white/10">
-              <p className="font-bold text-red-500 mb-1">Myth: Every chatbot is an AI agent.</p>
-              <p className="text-zinc-700 dark:text-zinc-300 mb-0"><strong>Reality:</strong> Some chatbots are simple reactive systems; others include backend agentic capabilities.</p>
-            </div>
-            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DCE8F1] dark:border-white/10">
-              <p className="font-bold text-red-500 mb-1">Myth: AI agents always make better decisions than humans.</p>
-              <p className="text-zinc-700 dark:text-zinc-300 mb-0"><strong>Reality:</strong> Agents frequently make logic mistakes and require appropriate oversight.</p>
-            </div>
-            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DCE8F1] dark:border-white/10">
-              <p className="font-bold text-red-500 mb-1">Myth: Multi-agent systems are always better.</p>
-              <p className="text-zinc-700 dark:text-zinc-300 mb-0"><strong>Reality:</strong> They add massive complexity and should only be used when specialization provides real value.</p>
-            </div>
-          </div>
 
           <h2>Frequently Asked Questions</h2>
           <div className="space-y-6 my-8">
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">What is an AI agent in simple words?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">An AI that can use tools and make plans to accomplish a specific goal, rather than just answering questions.</p>
+              <h3 className="font-heading font-bold text-lg text-[#283D50] dark:text-[#EAF2F8]">What is an AI agent in simple words?</h3>
+              <p className="mt-2">An AI agent is a software system where an AI model can break down a goal, use external tools like search or code runners, check the outcome, and take follow-up steps until the job finishes.</p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">How does an AI agent work?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">It operates in a loop: it analyzes the goal, chooses a tool, takes an action, observes the result, and decides what to do next.</p>
+              <h3 className="font-heading font-bold text-lg text-[#283D50] dark:text-[#EAF2F8]">How is an AI agent different from a chatbot?</h3>
+              <p className="mt-2">A standard chatbot answers individual prompts inside a conversation, whereas an agent executes multi-step loops—calling external APIs, reading files, inspecting errors, and iterating before returning a final result.</p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">What is the difference between an AI agent and a chatbot?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">Chatbots mostly react to messages with text. Agents can proactively execute multi-step plans using external tools.</p>
+              <h3 className="font-heading font-bold text-lg text-[#283D50] dark:text-[#EAF2F8]">What is the difference between AI agents and automation?</h3>
+              <p className="mt-2">Traditional automation follows rigid predefined rules every run. AI agents choose steps dynamically based on changing context and tool results, though fixed workflows remain faster and safer for predictable chores.</p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">What is the difference between AI agents and automation?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">Traditional automation follows strict predefined rules. Agents can dynamically adapt if a step fails or context changes.</p>
+              <h3 className="font-heading font-bold text-lg text-[#283D50] dark:text-[#EAF2F8]">How does RAG fit inside an AI agent?</h3>
+              <p className="mt-2">RAG often serves as one tool the agent decides to call whenever it needs to search private documents or current knowledge stores before completing its task.</p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">Do AI agents use LLMs?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">Yes, the Large Language Model acts as the reasoning engine to process text and decide which tools to call.</p>
+              <h3 className="font-heading font-bold text-lg text-[#283D50] dark:text-[#EAF2F8]">Are autonomous AI agents safe to leave unsupervised?</h3>
+              <p className="mt-2">Not for high-stakes actions. Safe deployments combine read-only defaults, strict loop/budget limits, sandboxed execution, and human approval checkpoints before sending emails, spending money, or modifying critical records.</p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">What is an agent loop?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">The cycle of observing the environment, thinking about the next step, acting, and evaluating the outcome.</p>
-            </div>
-            <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">What is agentic AI?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">A broad term referring to AI systems that display goal-oriented, autonomous, tool-using behaviors.</p>
-            </div>
-            <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">What is RAG&apos;s role in AI agents?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">RAG (Retrieval-Augmented Generation) acts as a tool the agent can use to search for private or external documents.</p>
-            </div>
-            <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">Are AI agents safe?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">They are safe if properly constrained with guardrails, limited tool permissions, and Human-in-the-Loop oversight for risky actions.</p>
-            </div>
-            <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">Can beginners build AI agents?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">Yes! Start very small with one goal, one tool (like web search), and a basic loop to understand the fundamentals.</p>
+              <h3 className="font-heading font-bold text-lg text-[#283D50] dark:text-[#EAF2F8]">When should I skip building an AI agent?</h3>
+              <p className="mt-2">Skip an agent whenever a single well-crafted prompt or a deterministic workflow solves the job reliably—agents add latency, token cost, and unpredictability you only want when flexible problem-solving is truly needed.</p>
             </div>
           </div>
 
           <div className="bg-[#F4F9FD] dark:bg-zinc-800/50 p-6 rounded-2xl border border-[#DCE8F1] dark:border-white/10 my-8">
-            <h3 className="font-bold text-lg mb-3">Sources &amp; Further Reading</h3>
+            <h3 className="font-heading font-bold text-lg mb-3">Sources &amp; Further Reading</h3>
             <ul className="text-sm space-y-2 mb-0">
-              <li><a href="https://cloud.google.com/use-cases/ai-agents" target="_blank" rel="noopener noreferrer" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">Google Cloud: AI Agents</a></li>
-              <li><a href="https://aws.amazon.com/what-is/ai-agents/" target="_blank" rel="noopener noreferrer" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">AWS: What Are AI Agents?</a></li>
-              <li><a href="https://learn.microsoft.com/en-us/semantic-kernel/agents/" target="_blank" rel="noopener noreferrer" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">Microsoft AI Agent Documentation</a></li>
-            </ul>
-          </div>
-
-          <h2>Final Thoughts</h2>
-          <p>
-            An AI agent is not simply a chatbot with a fancy name. It is a system designed to pursue a goal by combining AI models with instructions, tools, context/state, decision-making, and actions.
-          </p>
-          <p>
-            The best way to truly understand agents is to build a small one yourself.
-          </p>
-          <div className="bg-[#E5F1FA] dark:bg-indigo-900/10 p-4 rounded-xl border border-[#DCE8F1] dark:border-indigo-500/20 my-4 text-center text-indigo-900 dark:text-indigo-200 font-bold">
-            Start with: One goal + A few tools + Clear permissions + Human oversight
-          </div>
-
-          <div className="mt-12 pt-8 border-t border-[#DCE8F1] dark:border-white/10">
-            <h3 className="text-xl font-bold text-zinc-900 dark:text-white mb-4">Continue Learning</h3>
-            <ul className="space-y-2 !list-none !pl-0">
-              <li>
-                <Link href="/ai-hub/basics/what-is-artificial-intelligence" className="inline-flex items-center text-[#527D9D] dark:text-[#7DAAC9] hover:underline font-medium">
-                  <ChevronRight className="w-4 h-4 mr-1" /> What Is Artificial Intelligence?
-                </Link>
-              </li>
-              <li>
-                <Link href="/ai-hub/basics/what-is-generative-ai" className="inline-flex items-center text-[#527D9D] dark:text-[#7DAAC9] hover:underline font-medium">
-                  <ChevronRight className="w-4 h-4 mr-1" /> What Is Generative AI?
-                </Link>
-              </li>
-              <li>
-                <Link href="/ai-hub/basics/what-is-prompt-engineering" className="inline-flex items-center text-[#527D9D] dark:text-[#7DAAC9] hover:underline font-medium">
-                  <ChevronRight className="w-4 h-4 mr-1" /> What Is Prompt Engineering?
-                </Link>
-              </li>
-              <li>
-                <Link href="/ai-hub/basics/what-is-rag" className="inline-flex items-center text-[#527D9D] dark:text-[#7DAAC9] hover:underline font-medium">
-                  <ChevronRight className="w-4 h-4 mr-1" /> What Is RAG?
-                </Link>
-              </li>
+              <li><a href="https://cloud.google.com/use-cases/ai-agents" target="_blank" rel="noopener noreferrer" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">Google Cloud: What Are AI Agents?</a></li>
+              <li><a href="https://aws.amazon.com/what-is/ai-agents/" target="_blank" rel="noopener noreferrer" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">AWS: AI Agents Explained</a></li>
             </ul>
           </div>
         </div>
       );
-
     default:
       return null;
   }
