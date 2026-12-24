@@ -62,10 +62,13 @@ export default function ToolShell({ tool, children }: ToolShellProps) {
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
               <div className="max-w-3xl">
                 <div className="flex flex-wrap items-center gap-2.5 mb-3">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[4px] font-mono text-[11px] uppercase tracking-[0.08em] font-semibold border border-[#DCE8F1] dark:border-[#24384A] bg-[#E5F1FA] dark:bg-[#172837] text-[#527D9D] dark:text-[#7DAAC9]">
+                  <Link
+                    href={categoryObj ? categoryObj.href : "/developer-tools"}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[4px] font-mono text-[11px] uppercase tracking-[0.08em] font-semibold border border-[#DCE8F1] dark:border-[#24384A] bg-[#E5F1FA] dark:bg-[#172837] text-[#527D9D] dark:text-[#7DAAC9] hover:border-[#A9CCE5] transition-colors"
+                  >
                     <ToolIcon name={tool.iconName} className="w-3.5 h-3.5" />
                     <span>{tool.category}</span>
-                  </span>
+                  </Link>
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[4px] font-mono text-[11px] font-medium border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] text-[#687A89] dark:text-[#9BB0C2]">
                     <ShieldCheck
                       className="w-3.5 h-3.5 text-[#527D9D] dark:text-[#7DAAC9]"
@@ -84,10 +87,14 @@ export default function ToolShell({ tool, children }: ToolShellProps) {
               </div>
 
               <Link
-                href="/developer-tools"
+                href={categoryObj && categoryObj.id !== "json-data" ? categoryObj.href : "/developer-tools"}
                 className="self-start lg:self-auto inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] text-xs font-heading font-semibold text-[#283D50] dark:text-[#EAF2F8] hover:border-[#A9CCE5] hover:text-[#527D9D] transition-colors shrink-0"
               >
-                <span>All Developer Tools</span>
+                <span>
+                  {categoryObj && categoryObj.id !== "json-data"
+                    ? `All ${categoryObj.name} Tools`
+                    : "All Developer Tools"}
+                </span>
               </Link>
             </div>
           </div>
@@ -100,11 +107,11 @@ export default function ToolShell({ tool, children }: ToolShellProps) {
           </div>
         </section>
 
-        {/* Explanations & FAQs */}
+        {/* Explanations, Use Cases, Examples & FAQs */}
         <section className="w-full bg-[#F4F9FD] dark:bg-[#0F1821] py-12 sm:py-14">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
-              {/* How It Works */}
+              {/* How It Works, Use Cases & Worked Example */}
               <div className="lg:col-span-7 space-y-5">
                 <div className="p-6 sm:p-7 rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C]">
                   <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#283D50] dark:text-[#EAF2F8] mb-4">
@@ -118,7 +125,7 @@ export default function ToolShell({ tool, children }: ToolShellProps) {
                   </div>
 
                   <h3 className="font-heading text-sm uppercase tracking-[0.08em] font-bold text-[#527D9D] dark:text-[#7DAAC9] mt-6 mb-3">
-                    Quick Steps
+                    How to Use {tool.name}
                   </h3>
                   <ol className="space-y-2.5 text-sm sm:text-[15px] text-[#283D50]/90 dark:text-[#EAF2F8]/90 list-decimal pl-5">
                     {tool.howItWorks.steps.map((step, idx) => (
@@ -127,6 +134,47 @@ export default function ToolShell({ tool, children }: ToolShellProps) {
                       </li>
                     ))}
                   </ol>
+
+                  {tool.useCases && tool.useCases.length > 0 && (
+                    <>
+                      <h3 className="font-heading text-sm uppercase tracking-[0.08em] font-bold text-[#527D9D] dark:text-[#7DAAC9] mt-7 mb-3">
+                        Practical Use Cases
+                      </h3>
+                      <ul className="space-y-2 text-sm sm:text-[15px] text-[#283D50]/90 dark:text-[#EAF2F8]/90 list-disc pl-5">
+                        {tool.useCases.map((uc, idx) => (
+                          <li key={idx} className="leading-relaxed">
+                            {uc}
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
+
+                  {tool.workedExample && (
+                    <div className="mt-6 p-4 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] space-y-2.5">
+                      <h3 className="font-heading text-xs uppercase tracking-[0.08em] font-bold text-[#527D9D] dark:text-[#7DAAC9]">
+                        {tool.workedExample.label}
+                      </h3>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono">
+                        <div>
+                          <span className="block text-[10px] uppercase text-[#687A89] dark:text-[#9BB0C2] mb-1">
+                            Input
+                          </span>
+                          <pre className="!p-2.5 !text-[11px] !leading-relaxed whitespace-pre-wrap break-all">
+                            {tool.workedExample.input}
+                          </pre>
+                        </div>
+                        <div>
+                          <span className="block text-[10px] uppercase text-[#687A89] dark:text-[#9BB0C2] mb-1">
+                            Output
+                          </span>
+                          <pre className="!p-2.5 !text-[11px] !leading-relaxed whitespace-pre-wrap break-all">
+                            {tool.workedExample.output}
+                          </pre>
+                        </div>
+                      </div>
+                    </div>
+                  )}
 
                   {tool.extraNote && (
                     <div className="mt-6 p-4 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#EAF3FA] dark:bg-[#13222F]">
@@ -178,14 +226,14 @@ export default function ToolShell({ tool, children }: ToolShellProps) {
                     Developer Toolkit
                   </span>
                   <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#283D50] dark:text-[#EAF2F8]">
-                    Related Tools
+                    Related Developer Tools
                   </h2>
                 </div>
                 <Link
                   href="/developer-tools"
                   className="text-xs font-heading font-semibold uppercase tracking-[0.08em] text-[#527D9D] dark:text-[#7DAAC9] hover:text-[#283D50] dark:hover:text-[#EAF2F8] transition-colors inline-flex items-center gap-1"
                 >
-                  <span>View All Tools</span>
+                  <span>Browse All Developer Tools</span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </Link>
               </div>
@@ -209,7 +257,7 @@ export default function ToolShell({ tool, children }: ToolShellProps) {
                       </p>
                     </div>
                     <span className="mt-4 inline-flex items-center gap-1 text-xs font-heading font-semibold text-[#527D9D] dark:text-[#7DAAC9]">
-                      <span>Open tool</span>
+                      <span>Open {item.name}</span>
                       <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </span>
                   </Link>

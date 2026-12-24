@@ -215,7 +215,7 @@ export default function DeveloperToolkitExplorer() {
                 </div>
 
                 <div className="mt-5 pt-4 border-t border-[#DCE8F1] dark:border-[#24384A] flex items-center justify-between text-xs font-heading font-semibold text-[#527D9D] dark:text-[#7DAAC9]">
-                  <span>Launch tool</span>
+                  <span>Open {tool.name}</span>
                   <ArrowRight
                     className="w-4 h-4 transition-transform group-hover:translate-x-0.5"
                     aria-hidden="true"

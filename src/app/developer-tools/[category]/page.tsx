@@ -74,11 +74,20 @@ export default async function DeveloperToolCategoryPage({
   const collectionSchema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: cat.name,
+    name: `${cat.name} Tools`,
     description: cat.metaDescription,
     url: siteConfig.getCanonicalUrl(cat.href),
     publisher: {
       "@id": `${siteConfig.url}/#organization`,
+    },
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: tools.map((t, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: t.name,
+        url: siteConfig.getCanonicalUrl(getToolHref(t)),
+      })),
     },
   };
 
@@ -170,7 +179,7 @@ export default async function DeveloperToolCategoryPage({
                   </div>
 
                   <div className="mt-5 pt-4 border-t border-[#DCE8F1] dark:border-[#24384A] flex items-center justify-between text-xs font-heading font-semibold text-[#527D9D] dark:text-[#7DAAC9]">
-                    <span>Open tool</span>
+                    <span>Open {tool.name}</span>
                     <ArrowRight
                       className="w-4 h-4 transition-transform group-hover:translate-x-0.5"
                       aria-hidden="true"
@@ -181,6 +190,58 @@ export default async function DeveloperToolCategoryPage({
             </div>
           </div>
         </section>
+
+        {/* Category Overview & FAQs */}
+        {(cat.workflowSummary || (cat.faqs && cat.faqs.length > 0)) && (
+          <section className="w-full border-t border-[#DCE8F1] dark:border-[#24384A] bg-[#EAF3FA]/60 dark:bg-[#13222F]/70 py-12">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+              {cat.workflowSummary && (
+                <div className="lg:col-span-6 p-6 rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C]">
+                  <h2 className="font-heading text-xl font-bold text-[#283D50] dark:text-[#EAF2F8] mb-3">
+                    About These {cat.name} Tools
+                  </h2>
+                  <p className="text-sm sm:text-base text-[#283D50]/90 dark:text-[#EAF2F8]/90 leading-relaxed mb-4">
+                    {cat.workflowSummary}
+                  </p>
+                  <div className="flex flex-wrap gap-3 text-xs font-heading font-semibold">
+                    <Link
+                      href="/developer-tools"
+                      className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline"
+                    >
+                      Explore Full Developer Toolkit
+                    </Link>
+                    <Link
+                      href={cat.id === "frontend-css" ? "/category/design-growth" : "/ai-hub"}
+                      className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline"
+                    >
+                      {cat.id === "frontend-css" ? "Read Design & UI Guides" : "Read Technology Guides"}
+                    </Link>
+                  </div>
+                </div>
+              )}
+
+              {cat.faqs && cat.faqs.length > 0 && (
+                <div className="lg:col-span-6 p-6 rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C]">
+                  <h2 className="font-heading text-xl font-bold text-[#283D50] dark:text-[#EAF2F8] mb-4">
+                    {cat.name} FAQs
+                  </h2>
+                  <div className="space-y-4">
+                    {cat.faqs.map((faq, idx) => (
+                      <div key={idx} className="pb-3 border-b border-[#DCE8F1] dark:border-[#24384A] last:border-0 last:pb-0">
+                        <h3 className="font-heading text-sm font-bold text-[#283D50] dark:text-[#EAF2F8] mb-1">
+                          {faq.question}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-[#687A89] dark:text-[#9BB0C2] leading-relaxed">
+                          {faq.answer}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </section>
+        )}
 
         {/* Explore Other Categories */}
         <section className="w-full border-t border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] py-12">

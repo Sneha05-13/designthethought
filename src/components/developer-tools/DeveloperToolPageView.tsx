@@ -1,44 +1,9 @@
 import React from "react";
 import type { Metadata } from "next";
+import dynamic from "next/dynamic";
 import { notFound } from "next/navigation";
 import JsonLd, { buildBreadcrumbSchema } from "@/components/seo/JsonLd";
 import ToolShell from "@/components/developer-tools/ToolShell";
-import JsonTransformClient from "@/components/developer-tools/JsonTransformClient";
-import JsonViewerClient from "@/components/developer-tools/JsonViewerClient";
-import CsvConverterClient from "@/components/developer-tools/CsvConverterClient";
-import MockJsonGeneratorClient from "@/components/developer-tools/MockJsonGeneratorClient";
-import {
-  BoxShadowClient,
-  ColorContrastClient,
-  ColorPaletteClient,
-  CssGradientClient,
-  FlexboxPlaygroundClient,
-  BorderRadiusClient,
-} from "@/components/developer-tools/FrontendCssToolsClient";
-import {
-  SampleSqlDataClient,
-  SchemaVisualizerClient,
-  SqlFormatterClient,
-  SqlInsertGeneratorClient,
-  SqlToJsonClient,
-  SqlValidatorClient,
-} from "@/components/developer-tools/DatabaseSqlToolsClient";
-import {
-  CronGeneratorClient,
-  GitCommandExplorerClient,
-  GitignoreGeneratorClient,
-  HashGeneratorClient,
-  RegexTesterClient,
-  UnixTimestampClient,
-} from "@/components/developer-tools/GitDevopsToolsClient";
-import {
-  CssBoilerplateClient,
-  EnvFormatterClient,
-  HtmlBoilerplateClient,
-  JsBoilerplateClient,
-  RandomDataGeneratorClient,
-  UuidGeneratorClient,
-} from "@/components/developer-tools/GeneratorsToolsClient";
 import {
   DeveloperToolDefinition,
   DeveloperToolSlug,
@@ -47,6 +12,87 @@ import {
 } from "@/data/developerTools";
 import { buildPageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/siteConfig";
+
+const JsonTransformClient = dynamic(() => import("@/components/developer-tools/JsonTransformClient"));
+const JsonViewerClient = dynamic(() => import("@/components/developer-tools/JsonViewerClient"));
+const CsvConverterClient = dynamic(() => import("@/components/developer-tools/CsvConverterClient"));
+const MockJsonGeneratorClient = dynamic(() => import("@/components/developer-tools/MockJsonGeneratorClient"));
+
+const CssGradientClient = dynamic(() =>
+  import("@/components/developer-tools/FrontendCssToolsClient").then((m) => m.CssGradientClient)
+);
+const ColorPaletteClient = dynamic(() =>
+  import("@/components/developer-tools/FrontendCssToolsClient").then((m) => m.ColorPaletteClient)
+);
+const ColorContrastClient = dynamic(() =>
+  import("@/components/developer-tools/FrontendCssToolsClient").then((m) => m.ColorContrastClient)
+);
+const BoxShadowClient = dynamic(() =>
+  import("@/components/developer-tools/FrontendCssToolsClient").then((m) => m.BoxShadowClient)
+);
+const FlexboxPlaygroundClient = dynamic(() =>
+  import("@/components/developer-tools/FrontendCssToolsClient").then((m) => m.FlexboxPlaygroundClient)
+);
+const BorderRadiusClient = dynamic(() =>
+  import("@/components/developer-tools/FrontendCssToolsClient").then((m) => m.BorderRadiusClient)
+);
+
+const SqlFormatterClient = dynamic(() =>
+  import("@/components/developer-tools/DatabaseSqlToolsClient").then((m) => m.SqlFormatterClient)
+);
+const SqlValidatorClient = dynamic(() =>
+  import("@/components/developer-tools/DatabaseSqlToolsClient").then((m) => m.SqlValidatorClient)
+);
+const SqlToJsonClient = dynamic(() =>
+  import("@/components/developer-tools/DatabaseSqlToolsClient").then((m) => m.SqlToJsonClient)
+);
+const SqlInsertGeneratorClient = dynamic(() =>
+  import("@/components/developer-tools/DatabaseSqlToolsClient").then((m) => m.SqlInsertGeneratorClient)
+);
+const SchemaVisualizerClient = dynamic(() =>
+  import("@/components/developer-tools/DatabaseSqlToolsClient").then((m) => m.SchemaVisualizerClient)
+);
+const SampleSqlDataClient = dynamic(() =>
+  import("@/components/developer-tools/DatabaseSqlToolsClient").then((m) => m.SampleSqlDataClient)
+);
+
+const GitignoreGeneratorClient = dynamic(() =>
+  import("@/components/developer-tools/GitDevopsToolsClient").then((m) => m.GitignoreGeneratorClient)
+);
+const GitCommandExplorerClient = dynamic(() =>
+  import("@/components/developer-tools/GitDevopsToolsClient").then((m) => m.GitCommandExplorerClient)
+);
+const CronGeneratorClient = dynamic(() =>
+  import("@/components/developer-tools/GitDevopsToolsClient").then((m) => m.CronGeneratorClient)
+);
+const UnixTimestampClient = dynamic(() =>
+  import("@/components/developer-tools/GitDevopsToolsClient").then((m) => m.UnixTimestampClient)
+);
+const RegexTesterClient = dynamic(() =>
+  import("@/components/developer-tools/GitDevopsToolsClient").then((m) => m.RegexTesterClient)
+);
+const HashGeneratorClient = dynamic(() =>
+  import("@/components/developer-tools/GitDevopsToolsClient").then((m) => m.HashGeneratorClient)
+);
+
+const UuidGeneratorClient = dynamic(() =>
+  import("@/components/developer-tools/GeneratorsToolsClient").then((m) => m.UuidGeneratorClient)
+);
+const EnvFormatterClient = dynamic(() =>
+  import("@/components/developer-tools/GeneratorsToolsClient").then((m) => m.EnvFormatterClient)
+);
+const RandomDataGeneratorClient = dynamic(() =>
+  import("@/components/developer-tools/GeneratorsToolsClient").then((m) => m.RandomDataGeneratorClient)
+);
+const HtmlBoilerplateClient = dynamic(() =>
+  import("@/components/developer-tools/GeneratorsToolsClient").then((m) => m.HtmlBoilerplateClient)
+);
+const CssBoilerplateClient = dynamic(() =>
+  import("@/components/developer-tools/GeneratorsToolsClient").then((m) => m.CssBoilerplateClient)
+);
+const JsBoilerplateClient = dynamic(() =>
+  import("@/components/developer-tools/GeneratorsToolsClient").then((m) => m.JsBoilerplateClient)
+);
 
 export function buildDeveloperToolMetadata(slug: DeveloperToolSlug): Metadata {
   const tool = getDeveloperToolBySlug(slug);
@@ -216,20 +262,18 @@ export default function DeveloperToolPageView({
 
   const breadcrumbsSchema = buildBreadcrumbSchema(breadcrumbItems, siteConfig.url);
 
-  const webAppSchema = {
+  const softwareAppSchema = {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
+    "@type": "SoftwareApplication",
     name: tool.name,
     description: tool.metaDescription,
     url: canonicalUrl,
     applicationCategory: "DeveloperApplication",
     operatingSystem: "Any",
     browserRequirements: "Requires JavaScript",
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "USD",
-    },
+    ...(tool.useCases && tool.useCases.length > 0
+      ? { featureList: tool.useCases }
+      : {}),
     publisher: {
       "@id": `${siteConfig.url}/#organization`,
     },
@@ -237,7 +281,7 @@ export default function DeveloperToolPageView({
 
   return (
     <>
-      <JsonLd data={[breadcrumbsSchema, webAppSchema]} />
+      <JsonLd data={[breadcrumbsSchema, softwareAppSchema]} />
       <ToolShell tool={tool}>{renderToolWorkspace(tool)}</ToolShell>
     </>
   );

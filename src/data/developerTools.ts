@@ -49,6 +49,8 @@ export interface DeveloperToolCategory {
   href: string;
   status: "active";
   badge: string;
+  workflowSummary?: string;
+  faqs?: DeveloperToolFaq[];
 }
 
 export interface DeveloperToolFaq {
@@ -75,6 +77,12 @@ export interface DeveloperToolDefinition {
     paragraphs: string[];
     steps: string[];
   };
+  useCases?: string[];
+  workedExample?: {
+    label: string;
+    input: string;
+    output: string;
+  };
   extraNote?: {
     title: string;
     body: string;
@@ -91,9 +99,9 @@ export const developerToolCategories: DeveloperToolCategory[] = [
       "Format, validate, minify, inspect nested trees, generate mock payloads, and convert cleanly between JSON and CSV.",
     intro:
       "Client-side JSON and tabular data utilities designed for strict syntax checking, tree exploration, RFC 4180 CSV conversions, and realistic test payload generation.",
-    seoTitle: "JSON & Data Developer Tools — Format, Validate & Convert",
+    seoTitle: "JSON & Data Tools — Format & Convert",
     metaDescription:
-      "Free browser-based JSON & Data tools: JSON Formatter, Validator, Minifier, Viewer, JSON to CSV, CSV to JSON, and Mock JSON Generator.",
+      "Format, validate, minify, view nested JSON trees, generate mock JSON payloads, and convert JSON and CSV locally in your browser.",
     href: "/developer-tools",
     status: "active",
     badge: "7 Tools Live",
@@ -105,12 +113,31 @@ export const developerToolCategories: DeveloperToolCategory[] = [
       "Build linear/radial/conic gradients, accessible WCAG color palettes, layered box shadows, Flexbox layouts, and border radii.",
     intro:
       "Visual CSS and accessibility helpers built for UI developers who want clean CSS declarations, WCAG contrast verification, and interactive layout testing locally.",
-    seoTitle: "Frontend & CSS Tools — Gradients, Colors, Contrast & Layout",
+    seoTitle: "Frontend & CSS Tools Online",
     metaDescription:
-      "Free browser-based Frontend & CSS tools: Gradient Generator, Color Palette Generator, WCAG Contrast Checker, Box Shadow, Flexbox Playground, and Border Radius.",
+      "Generate CSS gradients, accessible WCAG color palettes, contrast checks, box shadows, Flexbox layouts, and border radius values in your browser.",
     href: "/developer-tools/frontend-css",
     status: "active",
     badge: "6 Tools Live",
+    workflowSummary:
+      "Frontend UI engineers and designers frequently jump between choosing accessible color pairs, testing elevation shadows, and tuning responsive Flexbox tracks. Keeping gradient, palette, WCAG contrast, shadow, Flexbox, and border-radius tools together eliminates trial-and-error CSS reloading and ensures generated properties copy directly into stylesheets or Tailwind configs.",
+    faqs: [
+      {
+        question: "Do these CSS generators add vendor prefixes or bloat?",
+        answer:
+          "No. They emit clean modern standard CSS properties (plus sensible solid background fallbacks for gradients) ready for production stylesheets.",
+      },
+      {
+        question: "Can I check accessibility contrast on generated palettes?",
+        answer:
+          "Yes. Copy any HEX code from the Color Palette Generator straight into the WCAG Color Contrast Checker to verify AA and AAA readability.",
+      },
+      {
+        question: "Do any color or layout configurations get uploaded?",
+        answer:
+          "Never. All color math, contrast ratios, and CSS previews compute immediately in local browser state.",
+      },
+    ],
   },
   {
     id: "database-sql",
@@ -119,12 +146,31 @@ export const developerToolCategories: DeveloperToolCategory[] = [
       "Format SQL queries, run local syntax checks, convert between SQL INSERTs and JSON, model ER schemas, and generate SQL seed scripts.",
     intro:
       "Local SQL formatting, lexical validation, schema modeling, and seed-data utilities built strictly in your browser with zero database credentials or connections.",
-    seoTitle: "Database & SQL Tools — Formatter, Validator, Schema & Seed Data",
+    seoTitle: "Database & SQL Tools Online",
     metaDescription:
-      "Free client-side Database & SQL tools: SQL Formatter, SQL Query Validator, SQL to JSON, SQL INSERT Generator, Schema Visualizer, and Sample SQL Data Generator.",
+      "Format SQL queries, check syntax errors locally, convert SQL INSERTs to JSON, visualize schemas, and generate SQL seed data in your browser.",
     href: "/developer-tools/database-sql",
     status: "active",
     badge: "6 Tools Live",
+    workflowSummary:
+      "Working safely with database queries requires clean formatting before code review, reliable quote escaping in INSERT scripts, and quick seed fixtures during local migrations. Running all SQL parsing, validation, and DDL modeling strictly inside the browser protects internal table schemas and prevents accidental production database exposure.",
+    faqs: [
+      {
+        question: "Does any SQL tool connect to a live database server?",
+        answer:
+          "No. Formatting, syntax checking, SQL-to-JSON extraction, schema diagrams, and seed generation run offline in browser memory with zero credentials.",
+      },
+      {
+        question: "Which SQL dialects do the formatting and INSERT tools fit?",
+        answer:
+          "They target ANSI-standard SQL patterns compatible across PostgreSQL, MySQL, MariaDB, and SQLite (such as doubled single quotes '' for escaped apostrophes).",
+      },
+      {
+        question: "Can I export generated SQL schemas and seed statements?",
+        answer:
+          "Yes. Every SQL output panel includes instant Copy and downloadable .sql file export.",
+      },
+    ],
   },
   {
     id: "git-devops",
@@ -133,12 +179,31 @@ export const developerToolCategories: DeveloperToolCategory[] = [
       "Assemble combined .gitignore files, search Git commands, explain 5-field cron schedules, convert Unix epochs, test regexes, and hash text.",
     intro:
       "Everyday version-control, scheduling, regular expression, timestamp, and Web Crypto digest utilities running reliably inside your browser.",
-    seoTitle: "Git & DevOps Tools — .gitignore, Git Explorer, Cron, Regex & Hash",
+    seoTitle: "Git & DevOps Tools Online",
     metaDescription:
-      "Free Git & DevOps browser tools: .gitignore Generator, Git Command Explorer, Cron Expression Generator, Unix Timestamp Converter, Regex Tester, and Hash Generator.",
+      "Generate .gitignore files, browse Git commands, build 5-field cron schedules, convert Unix timestamps, test JS regexes, and hash text locally.",
     href: "/developer-tools/git-devops",
     status: "active",
     badge: "6 Tools Live",
+    workflowSummary:
+      "Daily deployment, CI pipelines, and Git maintenance involve recurring utility chores: verifying cron schedules before shipping scheduled jobs, checking epoch expirations on tokens, debugging JavaScript regex capture groups, and generating clean .gitignore rules for new repositories.",
+    faqs: [
+      {
+        question: "Does the Regex Tester run real JavaScript RegExp rules?",
+        answer:
+          "Yes. Patterns run directly inside your browser's JavaScript RegExp engine with selectable g, i, m, s, and u flags.",
+      },
+      {
+        question: "How are cryptographic hashes computed without a backend?",
+        answer:
+          "The Hash Generator uses the browser-native Web Crypto API (crypto.subtle.digest) for SHA-1, SHA-256, and SHA-512.",
+      },
+      {
+        question: "What timezone do generated cron expressions assume?",
+        answer:
+          "Standard 5-field cron syntax does not carry timezone metadata inside the string; most cloud runners execute in UTC while host servers use local machine time.",
+      },
+    ],
   },
   {
     id: "generators",
@@ -147,12 +212,31 @@ export const developerToolCategories: DeveloperToolCategory[] = [
       "Generate cryptographic UUIDs, format .env files safely, export random JSON/CSV fixtures, and download clean HTML, CSS, and JS boilerplates.",
     intro:
       "Fast starter generators for cryptographic UUID v4 IDs, clean .env templates, tabular random datasets, and semantic HTML5, CSS, and JavaScript boilerplates.",
-    seoTitle: "Developer Generators — UUID, .env, Random Data & Boilerplates",
+    seoTitle: "Developer Generators Online",
     metaDescription:
-      "Free browser-based Developer Generators: UUID Generator, Environment Variable Formatter, Random Data Generator, and HTML, CSS & JavaScript Boilerplates.",
+      "Generate cryptographic UUID v4 batches, format .env variables safely, export random JSON/CSV data, and download HTML, CSS, and JS boilerplates.",
     href: "/developer-tools/generators",
     status: "active",
     badge: "6 Tools Live",
+    workflowSummary:
+      "Starting a fresh prototype or test fixture should take seconds, not repetitive boilerplate setup. These local generators produce cryptographically random UUID v4 strings, safely quoted .env templates, tabular JSON/CSV fixtures, and lightweight standards-compliant HTML5, CSS, and JavaScript starter files.",
+    faqs: [
+      {
+        question: "Are generated UUIDs truly random?",
+        answer:
+          "Yes. The UUID v4 Generator uses crypto.randomUUID() backed by the browser's cryptographically secure random number generator.",
+      },
+      {
+        question: "Is it safe to format .env files in the browser?",
+        answer:
+          "Formatting runs purely in client memory without network transmission or storage, though best security practice is to format template (.env.example) keys here and insert production secrets directly in your terminal.",
+      },
+      {
+        question: "Can I download generated boilerplates directly?",
+        answer:
+          "Yes. HTML, CSS, JavaScript, .env, JSON, and CSV outputs all include one-click copy and browser file download buttons.",
+      },
+    ],
   },
 ];
 
@@ -165,9 +249,9 @@ export const developerTools: DeveloperToolDefinition[] = [
     h1: "JSON Formatter",
     subtitle:
       "Paste raw or compact JSON to format it with consistent indentation directly in your browser.",
-    seoTitle: "JSON Formatter & Beautifier — Free Browser Tool",
+    seoTitle: "JSON Formatter Online — Beautify JSON",
     metaDescription:
-      "Format and beautify JSON online with 2-space, 4-space, or tab indentation. Runs 100% locally in your browser with instant syntax error detection.",
+      "Format and beautify raw JSON online with 2-space, 4-space, or tab indentation. Runs locally in your browser with instant syntax error checks.",
     category: "JSON & Data",
     categoryId: "json-data",
     iconName: "braces",
@@ -186,6 +270,16 @@ export const developerTools: DeveloperToolDefinition[] = [
         "Choose 2 spaces, 4 spaces, or tabs for your indentation style.",
         "Click Format JSON to validate syntax and generate clean, copy-ready output.",
       ],
+    },
+    useCases: [
+      "Expand single-line REST API or GraphQL webhook logs before debugging response fields.",
+      "Standardize package.json, tsconfig.json, or app config indentation across a team pull request.",
+      "Verify structured outputs returned by LLM JSON mode before wiring up frontend parsers.",
+    ],
+    workedExample: {
+      label: "Minified API object to 2-space formatted JSON",
+      input: '{"service":"toolkit","ok":true,"items":[1,2]}',
+      output: '{\n  "service": "toolkit",\n  "ok": true,\n  "items": [\n    1,\n    2\n  ]\n}',
     },
     faqs: [
       {
@@ -214,9 +308,9 @@ export const developerTools: DeveloperToolDefinition[] = [
     h1: "JSON Validator",
     subtitle:
       "Verify JSON syntax and pinpoint broken quotes, trailing commas, or bracket mismatches locally.",
-    seoTitle: "JSON Validator — Check Syntax & Line Errors Online",
+    seoTitle: "JSON Validator — Check Syntax & Errors",
     metaDescription:
-      "Validate JSON syntax locally in your browser. Inspect exact line and column error positions, root type, depth, and key counts without uploading data.",
+      "Validate JSON syntax locally against RFC 8259. Pinpoint exact line and column errors, inspect nesting depth, and count keys with zero uploads.",
     category: "JSON & Data",
     categoryId: "json-data",
     iconName: "check",
@@ -235,6 +329,16 @@ export const developerTools: DeveloperToolDefinition[] = [
         "Click Validate JSON to test syntax strictly without modifying values.",
         "Review the status banner for exact error coordinates or structural summary details.",
       ],
+    },
+    useCases: [
+      "Locate stray trailing commas or unescaped quotes in CI/CD or localization JSON files.",
+      "Inspect payload shape, nesting depth, and total node count before saving webhook fixtures.",
+      "Verify hand-edited configuration payloads without risking runtime JSON.parse crashes.",
+    ],
+    workedExample: {
+      label: "Catching a trailing comma syntax error before parsing",
+      input: '{\n  "debug": true,\n  "port": 3000,\n}',
+      output: "Invalid JSON — trailing comma after 3000 before closing '}' at line 4.",
     },
     faqs: [
       {
@@ -263,9 +367,9 @@ export const developerTools: DeveloperToolDefinition[] = [
     h1: "JSON Minifier",
     subtitle:
       "Compress valid JSON into a compact single-line string while preserving every underlying value.",
-    seoTitle: "JSON Minifier — Compress JSON Locally in Browser",
+    seoTitle: "JSON Minifier — Compress JSON Locally",
     metaDescription:
-      "Minify JSON locally by removing unnecessary whitespace and line breaks while preserving exact keys and values. Fast, private, zero server uploads.",
+      "Minify JSON online by removing whitespace and line breaks while preserving exact keys and strings. Instant byte-savings check in your browser.",
     category: "JSON & Data",
     categoryId: "json-data",
     iconName: "minimize",
@@ -284,6 +388,16 @@ export const developerTools: DeveloperToolDefinition[] = [
         "Click Minify JSON to parse and re-serialize without whitespace.",
         "Check the byte savings summary and copy the compact single-line result.",
       ],
+    },
+    useCases: [
+      "Pack multi-line JSON credentials or service configs into a single-line environment variable.",
+      "Shrink JSON-LD structured data blocks or static API fixtures before embedding them inline.",
+      "Reduce request body weight when manually testing curl commands or HTTP clients.",
+    ],
+    workedExample: {
+      label: "Pretty-printed config compressed to a single line",
+      input: '{\n  "env": "prod",\n  "flags": [true, false]\n}',
+      output: '{"env":"prod","flags":[true,false]}',
     },
     faqs: [
       {
@@ -312,9 +426,9 @@ export const developerTools: DeveloperToolDefinition[] = [
     h1: "JSON Viewer",
     subtitle:
       "Inspect deeply nested JSON structures in an expandable tree with color-coded types and path copying.",
-    seoTitle: "JSON Viewer & Tree Explorer — Inspect Nested JSON",
+    seoTitle: "JSON Viewer — Interactive Tree Reader",
     metaDescription:
-      "View nested JSON as an interactive collapsible tree with clear data types, key filtering, expand/collapse controls, and local browser privacy.",
+      "Inspect nested JSON payloads as an interactive collapsible tree. Filter keys, verify value types, and copy JSON paths locally in your browser.",
     category: "JSON & Data",
     categoryId: "json-data",
     iconName: "tree",
@@ -333,6 +447,16 @@ export const developerTools: DeveloperToolDefinition[] = [
         "Click any object or array row to expand or collapse nested branches.",
         "Use the filter box to highlight matching keys or copy individual values and paths.",
       ],
+    },
+    useCases: [
+      "Explore deeply nested GraphQL, Stripe, or Analytics payloads without scrolling hundreds of lines.",
+      "Distinguish stringified numbers (\"42\") from numeric primitives (42) and explicit nulls visually.",
+      "Copy exact dot/bracket JSON paths while writing frontend selectors or data extractors.",
+    ],
+    workedExample: {
+      label: "Deep JSON object folded into inspectable typed nodes",
+      input: '{"user":{"id":42,"roles":["editor","admin"],"active":true}}',
+      output: "user (object {3}) -> id: 42 (number), roles: [2] (array), active: true (boolean)",
     },
     faqs: [
       {
@@ -361,9 +485,9 @@ export const developerTools: DeveloperToolDefinition[] = [
     h1: "JSON to CSV Converter",
     subtitle:
       "Turn JSON object arrays into spreadsheet-ready CSV with safe quoting and local file download.",
-    seoTitle: "JSON to CSV Converter — Export Arrays to CSV Online",
+    seoTitle: "JSON to CSV Converter — Export Arrays",
     metaDescription:
-      "Convert JSON arrays or objects to CSV locally in your browser. Handles nested objects, proper quote and newline escaping, copy, and .csv download.",
+      "Convert JSON object arrays to spreadsheet-ready CSV locally. Handles nested dot-notation objects, RFC 4180 quote escaping, copy, and .csv export.",
     category: "JSON & Data",
     categoryId: "json-data",
     iconName: "table",
@@ -386,6 +510,16 @@ export const developerTools: DeveloperToolDefinition[] = [
     extraNote: {
       title: "How Nested Data Is Represented",
       body: "In Dot-Notation Flatten mode (default), nested objects like {\"config\": {\"indent\": 2}} become column header config.indent, while nested arrays such as [\"json\", \"format\"] serialize cleanly as compact JSON strings ([\"json\",\"format\"]) inside the cell. Switch to JSON Stringify mode if you want entire nested objects kept as a single JSON column.",
+    },
+    useCases: [
+      "Export API response arrays into CSV reports ready for Excel, Google Sheets, or LibreOffice.",
+      "Flatten nested user or order metadata cleanly into uniform spreadsheet columns.",
+      "Produce tab-separated (TSV) or semicolon-delimited exports for regional spreadsheet locales.",
+    ],
+    workedExample: {
+      label: "Nested object array converted with dot-notation headers",
+      input: '[{"id":1,"meta":{"plan":"pro"}},{"id":2,"name":"Ada"}]',
+      output: 'id,meta.plan,name\n1,pro,\n2,,Ada',
     },
     faqs: [
       {
@@ -414,9 +548,9 @@ export const developerTools: DeveloperToolDefinition[] = [
     h1: "CSV to JSON Converter",
     subtitle:
       "Parse CSV headers, quoted commas, and multiline cells into clean JSON arrays locally.",
-    seoTitle: "CSV to JSON Converter — Parse Quoted CSV Locally",
+    seoTitle: "CSV to JSON Converter — RFC 4180 Parser",
     metaDescription:
-      "Convert CSV to formatted JSON locally in your browser. Accurately parses quoted commas, escaped quotes, multiline cells, and downloads clean .json files.",
+      "Parse CSV headers, quoted commas, escaped quotes, and multiline cells into clean JSON arrays locally. Auto-detects delimiters with .json export.",
     category: "JSON & Data",
     categoryId: "json-data",
     iconName: "fileJson",
@@ -439,6 +573,16 @@ export const developerTools: DeveloperToolDefinition[] = [
     extraNote: {
       title: "Empty Cells & Optional Type Inference",
       body: "By default, every CSV cell converts cleanly to a string and empty cells become \"\". If you enable Auto-detect numbers, booleans & null, values like true, false, null, and standard numbers (excluding leading-zero codes like 0042) convert to native JSON types while empty cells stay \"\".",
+    },
+    useCases: [
+      "Convert spreadsheet exports containing commas or line breaks inside addresses into clean API fixtures.",
+      "Transform customer lists or product catalogs from Google Sheets into static JSON imports.",
+      "Preserve leading-zero identifiers like ZIP codes (0042) as strings instead of corrupting them.",
+    ],
+    workedExample: {
+      label: "Quoted commas and empty cells parsed into structured JSON",
+      input: 'id,city,zip\n1,"Austin, TX",78701\n2,,0042',
+      output: '[\n  { "id": "1", "city": "Austin, TX", "zip": "78701" },\n  { "id": "2", "city": "", "zip": "0042" }\n]',
     },
     faqs: [
       {
@@ -467,9 +611,9 @@ export const developerTools: DeveloperToolDefinition[] = [
     h1: "Mock JSON Generator",
     subtitle:
       "Generate sample API data and realistic JSON test fixtures from custom schemas or presets directly in your browser.",
-    seoTitle: "Mock JSON Generator — Generate Fake JSON Test Data Free",
+    seoTitle: "Mock JSON Generator — Fake JSON Data",
     metaDescription:
-      "Free browser-based Mock JSON Generator to create fake JSON data, sample API responses, and custom test fixtures with presets, copy, and .json download.",
+      "Generate realistic fake JSON test data from presets or custom schemas in your browser. Create varied sample API payloads with copy and .json export.",
     category: "JSON & Data",
     categoryId: "json-data",
     iconName: "database",
@@ -499,6 +643,16 @@ export const developerTools: DeveloperToolDefinition[] = [
     extraNote: {
       title: "Practical Use Cases for Sample JSON Data",
       body: "Teams commonly use generated JSON payloads to prototype React tables and mobile feeds before APIs exist, test empty vs. multi-page list states, seed local QA scripts, convert arrays into spreadsheets with JSON to CSV, or inspect nested fixtures inside JSON Viewer and JSON Formatter.",
+    },
+    useCases: [
+      "Build realistic UI table and pagination mocks before backend endpoints are deployed.",
+      "Generate nested test fixtures wrapped in custom response keys such as { data: [...] }.",
+      "Seed automated QA integration tests with varied emails, UUIDs, dates, and boolean flags.",
+    ],
+    workedExample: {
+      label: "Custom 3-field user schema generating sample records",
+      input: '{\n  "id": "uuid",\n  "name": "fullName",\n  "active": "boolean"\n}',
+      output: '[\n  {\n    "id": "9f2a4c18-...",\n    "name": "Elena Foster",\n    "active": true\n  }\n]',
     },
     faqs: [
       {

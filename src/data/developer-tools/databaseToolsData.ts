@@ -9,9 +9,9 @@ export const databaseSqlTools: DeveloperToolDefinition[] = [
     h1: "SQL Formatter",
     subtitle:
       "Turn dense single-line SQL queries into structured, readable clauses locally in your browser.",
-    seoTitle: "SQL Formatter — Format & Beautify SQL Queries Online",
+    seoTitle: "SQL Formatter Online — Clean SQL Queries",
     metaDescription:
-      "Format SQL queries locally with clean indentation, keyword casing, readable or compact modes, and safe handling of strings and comments.",
+      "Format raw SQL queries cleanly in your browser with aligned SELECT, JOIN, and WHERE clauses, keyword casing, readable or compact modes, and copy.",
     category: "Database & SQL",
     categoryId: "database-sql",
     iconName: "fileCode2",
@@ -31,6 +31,16 @@ export const databaseSqlTools: DeveloperToolDefinition[] = [
         "Click Format SQL and copy the clean result.",
       ],
     },
+    useCases: [
+      "Unpack single-line ORM logs or slow-query traces into scannable SQL clauses during debugging.",
+      "Normalize uppercase SQL keywords across hand-written database migration files.",
+      "Switch multi-line SQL back into Compact mode when embedding queries inside single-line docs.",
+    ],
+    workedExample: {
+      label: "Compressed single-line query formatted into readable SQL clauses",
+      input: "select id, email from users where active = true order by id desc;",
+      output: "SELECT id, email\nFROM users\nWHERE active = true\nORDER BY id DESC;",
+    },
     faqs: [
       {
         question: "Does the formatter alter values inside single-quoted SQL strings?",
@@ -41,6 +51,11 @@ export const databaseSqlTools: DeveloperToolDefinition[] = [
         question: "Does formatting execute my SQL against a database?",
         answer:
           "Never. Formatting happens purely via lexical tokenization inside your browser with zero database connections.",
+      },
+      {
+        question: "Which SQL statements are supported cleanly?",
+        answer:
+          "Standard SELECT, JOIN, WHERE, GROUP BY, ORDER BY, INSERT, UPDATE, DELETE, and CREATE statements format cleanly across PostgreSQL, MySQL, and SQLite syntax.",
       },
     ],
     relatedSlugs: [
@@ -57,9 +72,9 @@ export const databaseSqlTools: DeveloperToolDefinition[] = [
     h1: "SQL Query Validator",
     subtitle:
       "Run fast client-side SQL syntax checks to spot unbalanced parentheses, broken quotes, and missing clauses.",
-    seoTitle: "SQL Query Validator — Client-Side SQL Syntax Checker",
+    seoTitle: "SQL Query Validator — SQL Syntax Checker",
     metaDescription:
-      "Check SQL queries for common syntax errors locally in your browser: unclosed quotes, unmatched parentheses, missing clauses, and unsafe UPDATE/DELETE warnings.",
+      "Run fast client-side SQL syntax checks in your browser. Catch unclosed quotes, mismatched parentheses, missing clauses, and risky un-filtered edits.",
     category: "Database & SQL",
     categoryId: "database-sql",
     iconName: "shieldCheck",
@@ -79,6 +94,16 @@ export const databaseSqlTools: DeveloperToolDefinition[] = [
         "Inspect reported syntax errors and safety warnings before running on your database.",
       ],
     },
+    useCases: [
+      "Catch unclosed quotes, trailing commas, or unmatched parentheses before pasting queries into psql or MySQL.",
+      "Double-check manual UPDATE or DELETE scripts for accidental missing WHERE clauses.",
+      "Sanity-check AI-generated SQL queries for basic structural soundness offline.",
+    ],
+    workedExample: {
+      label: "Spotting a missing WHERE clause warning on an UPDATE query",
+      input: "UPDATE users SET is_active = FALSE;",
+      output: "Syntax valid with warning: UPDATE statement has no WHERE clause and would modify every row.",
+    },
     faqs: [
       {
         question: "Does passing this validator guarantee my query runs on PostgreSQL or MySQL?",
@@ -89,6 +114,11 @@ export const databaseSqlTools: DeveloperToolDefinition[] = [
         question: "Why does it warn on UPDATE or DELETE without WHERE?",
         answer:
           "Forgetting a WHERE filter on UPDATE or DELETE modifies or removes every row in a table—surfacing a warning helps prevent costly manual mistakes.",
+      },
+      {
+        question: "Does it inspect multi-statement SQL scripts separated by semicolons?",
+        answer:
+          "Yes. Token balances and quote termination are scanned across your full snippet, while structural checks look at top-level statements.",
       },
     ],
     relatedSlugs: [
@@ -105,9 +135,9 @@ export const databaseSqlTools: DeveloperToolDefinition[] = [
     h1: "SQL to JSON Converter",
     subtitle:
       "Extract columns and values from SQL INSERT statements or structured table rows into valid JSON.",
-    seoTitle: "SQL to JSON Converter — Parse SQL INSERTs & Tables",
+    seoTitle: "SQL to JSON Converter — Parse SQL Rows",
     metaDescription:
-      "Convert SQL INSERT statements and pipe-delimited query tables into formatted JSON locally. Handles strings, numbers, booleans, and NULL cleanly.",
+      "Convert SQL INSERT statements and pipe-delimited query output into typed JSON arrays locally. Maps NULL, booleans, numbers, and escaped quotes.",
     category: "Database & SQL",
     categoryId: "database-sql",
     iconName: "fileJson",
@@ -128,6 +158,16 @@ export const databaseSqlTools: DeveloperToolDefinition[] = [
         "Review clear row/column errors if mismatched, then copy or download the JSON file.",
       ],
     },
+    useCases: [
+      "Convert SQL migration seed INSERT files into JSON mocks for frontend unit tests.",
+      "Turn terminal psql or sqlite3 pipe-delimited table output into structured JSON arrays.",
+      "Preserve native types (numbers, booleans, null) instead of turning everything into plain strings.",
+    ],
+    workedExample: {
+      label: "SQL INSERT row converted into typed JSON record",
+      input: "INSERT INTO tags (id, label, active) VALUES (7, 'SQL', TRUE);",
+      output: '[\n  {\n    "id": 7,\n    "label": "SQL",\n    "active": true\n  }\n]',
+    },
     faqs: [
       {
         question: "Why must INSERT statements include explicit column names?",
@@ -138,6 +178,11 @@ export const databaseSqlTools: DeveloperToolDefinition[] = [
         question: "How are escaped single quotes and NULL values handled?",
         answer:
           "SQL doubled single quotes ('') become standard quotes inside JSON strings, and SQL NULL keywords become JSON null values.",
+      },
+      {
+        question: "What terminal table formats work with this converter?",
+        answer:
+          "Markdown or ASCII pipe-delimited tables from psql, sqlite3, or MySQL with a header row and optional separator row (|---|---|) parse cleanly into objects.",
       },
     ],
     relatedSlugs: [
@@ -154,9 +199,9 @@ export const databaseSqlTools: DeveloperToolDefinition[] = [
     h1: "SQL INSERT Statement Generator",
     subtitle:
       "Define your table name and columns, supply sample JSON records, and export safe multi-row SQL INSERTs.",
-    seoTitle: "SQL INSERT Generator — JSON Records to SQL INSERTs",
+    seoTitle: "SQL INSERT Generator — JSON to SQL Rows",
     metaDescription:
-      "Generate escaped SQL INSERT INTO statements from JSON records locally in your browser. Supports multiple rows, NULL handling, copy, and .sql download.",
+      "Generate safely escaped SQL INSERT INTO statements from JSON records in your browser. Supports custom column order, NULL values, and .sql download.",
     category: "Database & SQL",
     categoryId: "database-sql",
     iconName: "spreadsheet",
@@ -176,6 +221,16 @@ export const databaseSqlTools: DeveloperToolDefinition[] = [
         "Click Generate SQL INSERTs to copy or download a .sql script.",
       ],
     },
+    useCases: [
+      "Convert JSON API snapshots into SQL INSERT scripts to populate local staging tables.",
+      "Escape apostrophes, numbers, booleans, and null fields safely before seeding PostgreSQL or SQLite.",
+      "Filter a wide JSON object down to an exact subset of target table columns.",
+    ],
+    workedExample: {
+      label: "JSON records transformed into single-quote escaped SQL INSERT",
+      input: '[{"id":1,"name":"Liam O\'Connor","active":true}]',
+      output: "INSERT INTO users (id, name, active) VALUES\n  (1, 'Liam O''Connor', TRUE);",
+    },
     faqs: [
       {
         question: "How are apostrophes and quotes inside text values escaped?",
@@ -186,6 +241,11 @@ export const databaseSqlTools: DeveloperToolDefinition[] = [
         question: "Should I leave the Columns field blank or fill it in?",
         answer:
           "Leave it blank to automatically infer columns across your records, or type exact column names to control order and exclude unwanted JSON keys.",
+      },
+      {
+        question: "Can I generate separate INSERT statements instead of one batch?",
+        answer:
+          "Yes. Toggle between multi-row batch VALUES and individual per-row INSERT statements before copying or downloading .sql.",
       },
     ],
     relatedSlugs: [
@@ -202,9 +262,9 @@ export const databaseSqlTools: DeveloperToolDefinition[] = [
     h1: "Database Schema Visualizer",
     subtitle:
       "Define relational tables, primary keys, and foreign keys to view entity cards, relation links, and CREATE TABLE DDL.",
-    seoTitle: "Database Schema Visualizer — Interactive ER Diagram & DDL",
+    seoTitle: "Database Schema Visualizer — SQL ERD",
     metaDescription:
-      "Design relational database tables, columns, primary keys, and foreign key links visually in your browser. Inspect relationship maps and copy CREATE TABLE SQL.",
+      "Design relational tables, column types, primary keys, and foreign-key relationships visually in your browser. Export clean CREATE TABLE SQL DDL.",
     category: "Database & SQL",
     categoryId: "database-sql",
     iconName: "network",
@@ -223,6 +283,16 @@ export const databaseSqlTools: DeveloperToolDefinition[] = [
         "Copy or download the generated SQL DDL script.",
       ],
     },
+    useCases: [
+      "Sketch normalized one-to-many and many-to-many tables visually before writing ORM schemas.",
+      "Document primary key and foreign key links clearly during backend architecture reviews.",
+      "Generate a clean starter CREATE TABLE SQL file directly from visual table definitions.",
+    ],
+    workedExample: {
+      label: "Orders table referencing Users primary key via Foreign Key",
+      input: "orders.user_id (INT, FK -> users.id)",
+      output: "CREATE TABLE orders (\n  id INT PRIMARY KEY,\n  user_id INT REFERENCES users(id)\n);",
+    },
     faqs: [
       {
         question: "What does marking a column PK or FK do in the diagram?",
@@ -233,6 +303,11 @@ export const databaseSqlTools: DeveloperToolDefinition[] = [
         question: "Does this visualizer connect to my production database?",
         answer:
           "No. Schema modeling runs strictly in your browser tab without database credentials or network calls.",
+      },
+      {
+        question: "Can I model composite tables or custom SQL data types?",
+        answer:
+          "Yes. You can add any number of columns, enter custom SQL types such as TIMESTAMPTZ, UUID, or JSONB, and export the complete DDL.",
       },
     ],
     relatedSlugs: [
@@ -249,9 +324,9 @@ export const databaseSqlTools: DeveloperToolDefinition[] = [
     h1: "Sample SQL Data Generator",
     subtitle:
       "Create realistic SQL INSERT seed scripts from ready-made table templates or custom field mappings locally.",
-    seoTitle: "Sample SQL Data Generator — Create Fake SQL Seed Data",
+    seoTitle: "Sample SQL Data Generator — Seed Rows",
     metaDescription:
-      "Generate varied fake SQL INSERT statements for users, products, employees, and orders locally in your browser. Customize columns, record count, and download .sql.",
+      "Generate varied SQL INSERT seed scripts for users, products, employees, or orders locally. Customize columns, row count, and download clean .sql.",
     category: "Database & SQL",
     categoryId: "database-sql",
     iconName: "database",
@@ -270,6 +345,16 @@ export const databaseSqlTools: DeveloperToolDefinition[] = [
         "Click Generate Sample SQL, then copy or download the .sql file.",
       ],
     },
+    useCases: [
+      "Populate local Postgres, MySQL, or SQLite development databases with 50–200 varied rows.",
+      "Benchmark ORDER BY, LIKE search, and LIMIT/OFFSET pagination queries without real customer data.",
+      "Create safe SQL demo fixtures free of real emails or phone numbers for screencasts and tutorials.",
+    ],
+    workedExample: {
+      label: "Users template generating 2 safe sample INSERT rows",
+      input: "Template: Users | Table: users | Rows: 2",
+      output: "INSERT INTO users (id, full_name, email, is_active) VALUES\n  ('a12f...', 'Noah Brooks', 'noah.brooks@example.com', TRUE),\n  ('b83c...', 'Maya Patel', 'maya.patel@example.com', FALSE);",
+    },
     faqs: [
       {
         question: "Are generated SQL strings safely escaped if names include apostrophes?",
@@ -280,6 +365,11 @@ export const databaseSqlTools: DeveloperToolDefinition[] = [
         question: "How is this different from the Mock JSON Generator?",
         answer:
           "Both reuse the same varied client-side field engine—Mock JSON Generator exports JSON payloads for APIs, while Sample SQL Data Generator formats SQL INSERT statements for databases.",
+      },
+      {
+        question: "Are any real email addresses or phone numbers generated?",
+        answer:
+          "No. Emails use non-personal example domains and synthetic name pairs so seeded databases stay safe for local testing.",
       },
     ],
     relatedSlugs: [

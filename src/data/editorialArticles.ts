@@ -372,7 +372,7 @@ export const editorialArticles: EditorialArticle[] = [
         id: "consistency-compounding-trust",
         heading: "Connecting Visual Restraint With Accessibility and Speed",
         body: [
-          "Well-tuned design systems help readability and performance as much as visual polish. Limiting font families to two bundled weights cuts page flicker; enforcing strong text-to-background contrast helps tired readers across bright daylight and dark-mode screens; and skipping heavy novelty shadows keeps layouts timeless years after passing design trends fade.",
+          "Well-tuned design systems help readability and performance as much as visual polish. Limiting font families to two bundled weights cuts page flicker; enforcing [strong text-to-background contrast](/developer-tools/frontend-css/color-contrast-checker) helps tired readers across bright daylight and dark-mode screens; planning [balanced UI color palettes](/developer-tools/frontend-css/color-palette-generator) prevents style drift; and skipping heavy novelty [CSS box shadows](/developer-tools/frontend-css/css-box-shadow-generator) keeps layouts timeless years after passing design trends fade.",
           "Whenever you distribute essays across [Pinterest visual grids](/articles/pinterest-visual-systems) or prepare slide summaries inside [Canva workflows](/articles/canva-magic-studio-review), reusing those exact same four tokens makes readers recognize your publication immediately before checking the domain name."
         ],
         table: {

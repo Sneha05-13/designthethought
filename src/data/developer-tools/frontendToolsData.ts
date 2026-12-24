@@ -9,9 +9,9 @@ export const frontendCssTools: DeveloperToolDefinition[] = [
     h1: "CSS Gradient Generator",
     subtitle:
       "Adjust linear angles, radial shapes, and multi-stop colors visually, then copy clean cross-browser CSS.",
-    seoTitle: "CSS Gradient Generator — Linear, Radial & Conic CSS",
+    seoTitle: "CSS Gradient Generator — Linear & Radial",
     metaDescription:
-      "Create linear, radial, and conic CSS gradients interactively in your browser. Customize angles, add color stops, preview live, and copy ready-to-use CSS.",
+      "Build linear, radial, and conic CSS gradients interactively in your browser. Customize angles, color stops, live preview, and copy clean CSS rules.",
     category: "Frontend & CSS",
     categoryId: "frontend-css",
     iconName: "layers",
@@ -29,6 +29,16 @@ export const frontendCssTools: DeveloperToolDefinition[] = [
         "Pick colors and drag stop percentages, or add extra color stops.",
         "Inspect the live swatch preview and click Copy CSS.",
       ],
+    },
+    useCases: [
+      "Create subtle light-blue surface fades for hero containers or callout cards without image assets.",
+      "Prototype radial spotlight backdrops or conic ring accents cleanly in pure CSS.",
+      "Export standards-compliant CSS declarations paired with a solid fallback background color.",
+    ],
+    workedExample: {
+      label: "135-degree soft sky-to-ice linear gradient output",
+      input: "Type: Linear | Angle: 135deg | #eff6ff (0%) -> #dbeafe (100%)",
+      output: "background: #eff6ff;\nbackground-image: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);",
     },
     faqs: [
       {
@@ -61,9 +71,9 @@ export const frontendCssTools: DeveloperToolDefinition[] = [
     h1: "Color Palette Generator",
     subtitle:
       "Explore analogous, monochromatic, complementary, triadic, or random palettes while locking colors you want to keep.",
-    seoTitle: "Color Palette Generator — HEX, RGB & HSL Swatches",
+    seoTitle: "Color Palette Generator — HEX, RGB & HSL",
     metaDescription:
-      "Generate harmonious UI color palettes locally. Lock individual swatches, regenerate remaining colors, inspect HEX/RGB/HSL codes, and copy CSS variables.",
+      "Generate harmonious 5-color UI palettes in your browser. Lock favorite swatches, cycle harmonies, and copy HEX, RGB, HSL, or CSS custom properties.",
     category: "Frontend & CSS",
     categoryId: "frontend-css",
     iconName: "palette",
@@ -82,6 +92,16 @@ export const frontendCssTools: DeveloperToolDefinition[] = [
         "Click Generate Palette, copy individual HEX/RGB/HSL values, or copy all swatches together.",
       ],
     },
+    useCases: [
+      "Explore coordinated primary, accent, and soft surface shades around an existing brand color.",
+      "Generate HSL-balanced complementary or analogous swatches while locking approved brand HEX values.",
+      "Copy HEX, RGB, and HSL tokens directly into Tailwind themes or :root CSS variables.",
+    ],
+    workedExample: {
+      label: "Locked slate primary paired with analogous sky swatches",
+      input: "Harmony: Analogous | Lock #1e40af",
+      output: "#1e40af (rgb 30,64,175) · #2563eb · #3b82f6 · #93c5fd · #eff6ff",
+    },
     faqs: [
       {
         question: "What is the difference between HEX, RGB, and HSL?",
@@ -92,6 +112,11 @@ export const frontendCssTools: DeveloperToolDefinition[] = [
         question: "Should I still check text readability on generated colors?",
         answer:
           "Yes. Always pair any text color against its intended background inside the Color Contrast Checker to verify WCAG AA/AAA compliance.",
+      },
+      {
+        question: "Which harmony mode works best for minimalist editorial interfaces?",
+        answer:
+          "Monochromatic or analogous palettes usually work best for reading-focused apps because they establish clear visual hierarchy without competing bright accents.",
       },
     ],
     relatedSlugs: [
@@ -108,9 +133,9 @@ export const frontendCssTools: DeveloperToolDefinition[] = [
     h1: "WCAG Color Contrast Checker",
     subtitle:
       "Test foreground text against background colors for AA and AAA readability with accessible alternatives.",
-    seoTitle: "Color Contrast Checker — WCAG AA & AAA Ratio Tool",
+    seoTitle: "WCAG Color Contrast Checker — AA & AAA",
     metaDescription:
-      "Check WCAG 2.1 contrast ratios between text and background colors locally. View AA and AAA normal/large text results, live preview, and accessible alternatives.",
+      "Calculate WCAG 2.1 contrast ratios between text and background colors locally. Verify AA and AAA passes with live previews and accessible fixes.",
     category: "Frontend & CSS",
     categoryId: "frontend-css",
     iconName: "contrast",
@@ -129,6 +154,16 @@ export const frontendCssTools: DeveloperToolDefinition[] = [
         "If contrast falls short, apply the suggested accessible text shade with one click.",
       ],
     },
+    useCases: [
+      "Audit muted gray metadata text and badge labels against tinted card backgrounds before launch.",
+      "Verify button label legibility across primary blue and light-surface hover states.",
+      "Find the nearest AA-compliant shade (4.5:1+) without abandoning your brand hue.",
+    ],
+    workedExample: {
+      label: "Primary slate-blue ink tested against soft blue surface",
+      input: "Foreground: #1e3a8a | Background: #eff6ff",
+      output: "Contrast Ratio: 9.76:1 — AA Normal: Pass, AAA Normal: Pass, AA Large: Pass",
+    },
     faqs: [
       {
         question: "What counts as large text in WCAG guidelines?",
@@ -139,6 +174,11 @@ export const frontendCssTools: DeveloperToolDefinition[] = [
         question: "How does the accessible alternative suggestion work?",
         answer:
           "When your text color fails the 4.5:1 threshold, the tool adjusts lightness along your chosen hue until it reaches at least 4.5:1 against the active background.",
+      },
+      {
+        question: "Does WCAG contrast also apply to icons and form borders?",
+        answer:
+          "WCAG 2.1 Non-text Contrast (Success Criterion 1.4.11) requires at least 3.0:1 contrast for active UI components, focus rings, and meaningful icons.",
       },
     ],
     relatedSlugs: [
@@ -155,9 +195,9 @@ export const frontendCssTools: DeveloperToolDefinition[] = [
     h1: "CSS Box Shadow Generator",
     subtitle:
       "Fine-tune horizontal, vertical, blur, spread, inset, and multi-layer shadows with live card preview.",
-    seoTitle: "CSS Box Shadow Generator — Multi-Layer Shadow Tool",
+    seoTitle: "CSS Box Shadow Generator — Layered CSS",
     metaDescription:
-      "Create single or layered CSS box-shadow effects visually. Adjust X/Y offsets, blur, spread, color opacity, and inset mode, then copy clean CSS.",
+      "Design single or multi-layer CSS box-shadow effects visually. Fine-tune X/Y offsets, blur, spread, opacity, and inset shadows, then copy clean CSS.",
     category: "Frontend & CSS",
     categoryId: "frontend-css",
     iconName: "square",
@@ -176,6 +216,16 @@ export const frontendCssTools: DeveloperToolDefinition[] = [
         "Preview on the live surface card and click Copy CSS.",
       ],
     },
+    useCases: [
+      "Craft subtle layered card elevation that separates UI surfaces cleanly without heavy dark borders.",
+      "Tune soft inner (inset) shadows for recessed search bars, toggles, or code editors.",
+      "Replace opaque black drop shadows with tinted RGBA shadows suited for light blue backgrounds.",
+    ],
+    workedExample: {
+      label: "Two-layer soft editorial card shadow declaration",
+      input: "Layer 1: 0 1px 2px rgba(15,23,42,0.05) + Layer 2: 0 8px 24px rgba(37,99,235,0.08)",
+      output: "box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 8px 24px rgba(37, 99, 235, 0.08);",
+    },
     faqs: [
       {
         question: "What is the difference between blur radius and spread radius?",
@@ -186,6 +236,11 @@ export const frontendCssTools: DeveloperToolDefinition[] = [
         question: "Can I stack multiple shadows in standard CSS?",
         answer:
           "Yes. CSS box-shadow supports comma-separated layers rendered front-to-back, which lets you combine tight key shadows with broad soft shadows.",
+      },
+      {
+        question: "Do complex box-shadow stacks affect scrolling performance?",
+        answer:
+          "Moderately blurred shadows on static cards perform fine, though animating large box-shadow properties directly can trigger repaints compared to composited opacity changes.",
       },
     ],
     relatedSlugs: [
@@ -202,9 +257,9 @@ export const frontendCssTools: DeveloperToolDefinition[] = [
     h1: "CSS Flexbox Playground",
     subtitle:
       "Arrange flex items interactively, add or remove boxes, inspect alignment axes, and copy container CSS.",
-    seoTitle: "CSS Flexbox Playground — Visual Layout Tester",
+    seoTitle: "CSS Flexbox Playground — Visual Tester",
     metaDescription:
-      "Test CSS Flexbox layouts interactively. Control flex-direction, justify-content, align-items, flex-wrap, align-content, and gap with copyable CSS output.",
+      "Test CSS Flexbox properties interactively in your browser. Adjust flex-direction, justify-content, align-items, wrap, and gap with copyable CSS.",
     category: "Frontend & CSS",
     categoryId: "frontend-css",
     iconName: "layoutGrid",
@@ -223,6 +278,16 @@ export const frontendCssTools: DeveloperToolDefinition[] = [
         "Copy the generated .flex-container CSS snippet into your stylesheet.",
       ],
     },
+    useCases: [
+      "Prototype responsive header bars, evenly spaced pill groups, and centered empty states visually.",
+      "Compare justify-content: space-between against space-evenly and gap spacing before writing CSS.",
+      "Verify multi-line wrap behavior and align-content distribution as item counts grow.",
+    ],
+    workedExample: {
+      label: "Wrapped toolbar row with 12px gap",
+      input: "direction: row | wrap: wrap | justify: space-between | align: center | gap: 12px",
+      output: ".flex-container {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: space-between;\n  align-items: center;\n  gap: 12px;\n}",
+    },
     faqs: [
       {
         question: "When does align-content take effect?",
@@ -233,6 +298,11 @@ export const frontendCssTools: DeveloperToolDefinition[] = [
         question: "Should I use gap instead of margins between flex items?",
         answer:
           "In modern browsers, gap is cleaner because it spaces items only between neighbors without leaving trailing margin on outer edges.",
+      },
+      {
+        question: "When is CSS Grid better than Flexbox?",
+        answer:
+          "Use Flexbox for one-dimensional rows or wrapping pills, and reach for CSS Grid when items must align strictly across both rows and columns simultaneously.",
       },
     ],
     relatedSlugs: [
@@ -249,9 +319,9 @@ export const frontendCssTools: DeveloperToolDefinition[] = [
     h1: "CSS Border Radius Generator",
     subtitle:
       "Control top-left, top-right, bottom-right, and bottom-left corners with shape presets and live preview.",
-    seoTitle: "CSS Border Radius Generator — Corner Radius Tool",
+    seoTitle: "CSS Border Radius Generator — Live CSS",
     metaDescription:
-      "Generate CSS border-radius rules with linked or independent corner controls in px or %, shape presets, live preview, and one-click CSS copy.",
+      "Customize all four CSS border-radius corners in px or % with linked toggles, UI shape presets, live preview, and one-click stylesheet code copy.",
     category: "Frontend & CSS",
     categoryId: "frontend-css",
     iconName: "square",
@@ -270,6 +340,16 @@ export const frontendCssTools: DeveloperToolDefinition[] = [
         "Inspect the shape preview and click Copy CSS.",
       ],
     },
+    useCases: [
+      "Fine-tune asymmetric chat bubbles, pull-out drawers, or attached input-and-button pairs.",
+      "Establish consistent nested corner radii between outer cards and inner buttons.",
+      "Compare percentage vs. pixel corner curves on rectangular containers before shipping.",
+    ],
+    workedExample: {
+      label: "Speech-bubble corner configuration in clockwise CSS shorthand",
+      input: "TL: 20px | TR: 20px | BR: 20px | BL: 4px",
+      output: "border-radius: 20px 20px 20px 4px;",
+    },
     faqs: [
       {
         question: "What order do four-value border-radius rules follow?",
@@ -280,6 +360,11 @@ export const frontendCssTools: DeveloperToolDefinition[] = [
         question: "How do I create a pill button reliably in CSS?",
         answer:
           "Set a large pixel radius such as 9999px (rather than 50%) on rectangular buttons so short and wide buttons keep evenly rounded ends instead of turning elliptical.",
+      },
+      {
+        question: "What formula keeps nested rounded cards visually concentric?",
+        answer:
+          "Set the inner element's border-radius equal to the outer card's radius minus the padding between them (for example 16px outer minus 6px padding equals 10px inner).",
       },
     ],
     relatedSlugs: [

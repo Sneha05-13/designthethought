@@ -10,9 +10,9 @@ import { buildPageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/siteConfig";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Developer Toolkit — 31 Free Browser-Based Developer Tools",
+  title: "Developer Toolkit — 31 Free Browser Tools",
   description:
-    "Simple, fast, and free developer utilities running locally in your browser across JSON & Data, Frontend & CSS, Database & SQL, Git & DevOps, and Developer Generators.",
+    "Run 31 free browser-based developer tools locally across JSON & Data, Frontend & CSS, Database & SQL, Git & DevOps, and Developer Generators.",
   path: "/developer-tools",
   type: "website",
 });

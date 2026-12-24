@@ -9,9 +9,9 @@ export const gitDevopsTools: DeveloperToolDefinition[] = [
     h1: ".gitignore Generator",
     subtitle:
       "Select frameworks, languages, editors, and operating systems to assemble and download a clean .gitignore file.",
-    seoTitle: ".gitignore Generator — Next.js, Node, Python & More",
+    seoTitle: ".gitignore Generator — Next.js & Python",
     metaDescription:
-      "Generate combined .gitignore files locally for React, Next.js, Node.js, Flutter, Python, Java, C++, VS Code, macOS, Windows, and Linux with download.",
+      "Generate clean, combined .gitignore files locally for React, Next.js, Node.js, Flutter, Python, Java, C++, VS Code, and OS files with download.",
     category: "Git & DevOps",
     categoryId: "git-devops",
     iconName: "gitBranch",
@@ -30,6 +30,16 @@ export const gitDevopsTools: DeveloperToolDefinition[] = [
         "Click Copy Output or Download .gitignore.",
       ],
     },
+    useCases: [
+      "Bootstrap clean multi-stack repositories combining Next.js, Python scripts, VS Code, and macOS.",
+      "Prevent accidental commits of .next, dist, node_modules, venv, or local .env files.",
+      "Standardize ignore rules across contributors working on Windows, macOS, and Linux.",
+    ],
+    workedExample: {
+      label: "Combined Next.js + VS Code + macOS deduplicated output",
+      input: "Stacks: Next.js, VS Code, macOS",
+      output: "# Next.js\n.next/\nout/\n# VS Code\n.vscode/*\n!.vscode/extensions.json\n# macOS\n.DS_Store",
+    },
     faqs: [
       {
         question: "What if a file was already committed before I added it to .gitignore?",
@@ -40,6 +50,11 @@ export const gitDevopsTools: DeveloperToolDefinition[] = [
         question: "Should .vscode/ extensions or OS files like .DS_Store be ignored?",
         answer:
           "Ignoring OS files (.DS_Store, Thumbs.db) keeps noisy metadata out of team pull requests, while editor ignores can keep .vscode/extensions.json tracked if your team shares recommended extensions.",
+      },
+      {
+        question: "Should package-lock.json or pnpm-lock.yaml go inside .gitignore?",
+        answer:
+          "No. For applications like Next.js or Node services, commit your lockfile so every teammate and CI build installs identical dependency versions.",
       },
     ],
     relatedSlugs: [
@@ -56,9 +71,9 @@ export const gitDevopsTools: DeveloperToolDefinition[] = [
     h1: "Git Command Explorer",
     subtitle:
       "Search categorized Git commands with clear syntax, explanations, and practical examples ready to copy.",
-    seoTitle: "Git Command Explorer — Syntax, Examples & Cheat Sheet",
+    seoTitle: "Git Command Explorer — Syntax & Examples",
     metaDescription:
-      "Search and browse Git commands by workflow: initialization, cloning, branching, commits, merging, remotes, undoing changes, and troubleshooting.",
+      "Search and browse essential Git commands by workflow: branching, commits, merging, remotes, undoing changes, and troubleshooting with copy.",
     category: "Git & DevOps",
     categoryId: "git-devops",
     iconName: "terminal",
@@ -77,6 +92,16 @@ export const gitDevopsTools: DeveloperToolDefinition[] = [
         "Click Copy on any command card to copy the syntax or worked example.",
       ],
     },
+    useCases: [
+      "Look up non-destructive undo commands such as git restore or git revert before modifying history.",
+      "Find exact syntax for shallow clones, stashing untracked files, or pruning stale remotes.",
+      "Copy tested Git recovery commands cleanly during merge conflicts or detached HEAD fixes.",
+    ],
+    workedExample: {
+      label: "Safely unstaging a file without discarding local working changes",
+      input: "Goal: Unstage src/app/page.tsx after running git add",
+      output: "git restore --staged src/app/page.tsx",
+    },
     faqs: [
       {
         question: "When should I use git revert instead of git reset?",
@@ -87,6 +112,11 @@ export const gitDevopsTools: DeveloperToolDefinition[] = [
         question: "What does git reflog help fix?",
         answer:
           "git reflog tracks recent HEAD positions locally, making it the fastest way to recover commits after an unintended reset or deleted branch.",
+      },
+      {
+        question: "How does git switch differ from git checkout?",
+        answer:
+          "Modern Git separates responsibilities: git switch creates and changes branches, while git restore discards or unstages file edits cleanly.",
       },
     ],
     relatedSlugs: [
@@ -103,9 +133,9 @@ export const gitDevopsTools: DeveloperToolDefinition[] = [
     h1: "Cron Expression Generator",
     subtitle:
       "Configure minute, hour, day, month, and weekday fields with readable explanations and cron caveats.",
-    seoTitle: "Cron Expression Generator — Readable 5-Field Schedules",
+    seoTitle: "Cron Expression Generator — 5-Field Cron",
     metaDescription:
-      "Build and validate 5-field Unix cron expressions visually. Includes common presets, plain-English schedule summaries, copy, and timezone caveats.",
+      "Build and validate 5-field POSIX cron schedules visually. Includes common presets, plain-English explanations, copy, and UTC timezone caveats.",
     category: "Git & DevOps",
     categoryId: "git-devops",
     iconName: "calendarClock",
@@ -124,6 +154,16 @@ export const gitDevopsTools: DeveloperToolDefinition[] = [
         "Copy the 5-field expression into crontab, GitHub Actions, or your job scheduler.",
       ],
     },
+    useCases: [
+      "Verify weekday-only backup schedules before updating Vercel Cron, GitHub Actions, or Linux crontab.",
+      "Translate existing cryptic 5-field strings like */15 9-17 * * 1-5 into readable English.",
+      "Double-check step ranges and weekday indexing (0/7 = Sunday) before shipping scheduled jobs.",
+    ],
+    workedExample: {
+      label: "Every 15 minutes during weekday business hours (UTC)",
+      input: "Minute: */15 | Hour: 9-17 | Day: * | Month: * | Weekday: 1-5",
+      output: "*/15 9-17 * * 1-5 — Every 15 minutes, between 09:00 and 17:59 UTC, Monday through Friday",
+    },
     faqs: [
       {
         question: "Are cron schedules UTC or local time?",
@@ -134,6 +174,11 @@ export const gitDevopsTools: DeveloperToolDefinition[] = [
         question: "What happens if both Day of Month and Weekday are specified?",
         answer:
           "In standard POSIX cron, specifying non-wildcard values for both Day of Month and Weekday runs the job when EITHER condition matches (logical OR), not only when both match.",
+      },
+      {
+        question: "Why does standard cron have 5 fields instead of 6?",
+        answer:
+          "POSIX crontab and most cloud workflow schedulers use minute granularity (5 fields). Six- or seven-field cron strings add seconds or years for specific platforms like Quartz.",
       },
     ],
     relatedSlugs: [
@@ -150,9 +195,9 @@ export const gitDevopsTools: DeveloperToolDefinition[] = [
     h1: "Unix Timestamp Converter",
     subtitle:
       "Translate Unix epoch timestamps (seconds or milliseconds) cleanly between UTC, local time, and ISO dates.",
-    seoTitle: "Unix Timestamp Converter — Epoch Seconds & Milliseconds",
+    seoTitle: "Unix Timestamp Converter — Epoch & Date",
     metaDescription:
-      "Convert Unix timestamps to readable UTC and local dates or turn ISO/picker dates back into Unix seconds and milliseconds locally in your browser.",
+      "Convert Unix epoch seconds or milliseconds into readable UTC and local dates, or convert ISO dates back into Unix timestamps in your browser.",
     category: "Git & DevOps",
     categoryId: "git-devops",
     iconName: "clock",
@@ -171,6 +216,16 @@ export const gitDevopsTools: DeveloperToolDefinition[] = [
         "Use the bottom/side converter to turn any date string or picker selection back into Unix timestamps.",
       ],
     },
+    useCases: [
+      "Decode JWT exp/iat fields, webhook timestamps, or database created_at integers into readable UTC.",
+      "Convert specific calendar dates back into Unix seconds for SQL range queries or API filters.",
+      "Spot seconds-vs-milliseconds mismatches quickly when API timestamps render in 1970.",
+    ],
+    workedExample: {
+      label: "10-digit Unix seconds converted to ISO 8601 UTC",
+      input: "1766572800 (seconds)",
+      output: "2025-12-24T10:40:00.000Z (UTC) · 1766572800000 (ms)",
+    },
     faqs: [
       {
         question: "How can I tell if a timestamp is in seconds or milliseconds?",
@@ -181,6 +236,11 @@ export const gitDevopsTools: DeveloperToolDefinition[] = [
         question: "Why does local time differ from UTC time?",
         answer:
           "Unix timestamps themselves are timezone-neutral (always counted from UTC). Local displays shift the rendered hour using your browser's active system timezone.",
+      },
+      {
+        question: "What happens before January 1, 1970?",
+        answer:
+          "Dates earlier than the Unix epoch are represented as negative integers counting backwards in seconds or milliseconds from 1970-01-01T00:00:00Z.",
       },
     ],
     relatedSlugs: [
@@ -197,9 +257,9 @@ export const gitDevopsTools: DeveloperToolDefinition[] = [
     h1: "JavaScript Regex Tester",
     subtitle:
       "Match patterns against sample text live, inspect capture groups, toggle flags, and debug regex syntax errors.",
-    seoTitle: "Regex Tester — JavaScript Regular Expressions & Flags",
+    seoTitle: "Regex Tester — JavaScript Pattern Tool",
     metaDescription:
-      "Test JavaScript regular expressions locally with g/i/m/s/u flags, inline match highlights, capture group inspection, presets, and clear error explanations.",
+      "Test JavaScript regular expressions locally with g/i/m/s/u flags, highlighted matches, capture group inspection, presets, and clear error tips.",
     category: "Git & DevOps",
     categoryId: "git-devops",
     iconName: "regex",
@@ -219,6 +279,16 @@ export const gitDevopsTools: DeveloperToolDefinition[] = [
         "Review numbered capture groups and copy the regex literal when verified.",
       ],
     },
+    useCases: [
+      "Debug email, slug, semantic version, or ISO date extraction patterns against sample logs.",
+      "Verify numbered capture groups before calling String.prototype.matchAll in JavaScript.",
+      "Test case-insensitive (i) and multiline (m) anchors visually on realistic multi-line input.",
+    ],
+    workedExample: {
+      label: "Extracting order ID prefixes with a capture group",
+      input: "Pattern: #ORD-(\\d+) | Flags: g | Text: Order #ORD-1042 shipped",
+      output: "1 match at index 6: '#ORD-1042' (Group 1: '1042')",
+    },
     faqs: [
       {
         question: "Do I include surrounding slashes like /pattern/g in the pattern input?",
@@ -229,6 +299,11 @@ export const gitDevopsTools: DeveloperToolDefinition[] = [
         question: "Why does JavaScript regex behave slightly differently from Python or PCRE?",
         answer:
           "Each engine supports slightly different lookbehind, named group, and flag rules; this tester executes your pattern using the browser's exact V8/ECMAScript RegExp engine.",
+      },
+      {
+        question: "How does the g (global) flag change matching behavior?",
+        answer:
+          "Without the g flag, JavaScript returns only the first match. Enabling g finds every match across the text and unlocks numbered capture inspection for all matches.",
       },
     ],
     relatedSlugs: [
@@ -245,9 +320,9 @@ export const gitDevopsTools: DeveloperToolDefinition[] = [
     h1: "Cryptographic Hash Generator",
     subtitle:
       "Generate SHA-1, SHA-256, and SHA-512 hexadecimal digests locally using browser-native Web Crypto.",
-    seoTitle: "SHA-256 & SHA-512 Hash Generator — Local Web Crypto",
+    seoTitle: "SHA-256 & SHA-512 Hash Generator Online",
     metaDescription:
-      "Generate SHA-1, SHA-256, and SHA-512 digests locally in your browser using the Web Crypto API. One-way cryptographic hashing without server uploads.",
+      "Compute one-way SHA-1, SHA-256, and SHA-512 digests locally using your browser's Web Crypto API. Checksums without transmitting sensitive text.",
     category: "Git & DevOps",
     categoryId: "git-devops",
     iconName: "hash",
@@ -266,6 +341,16 @@ export const gitDevopsTools: DeveloperToolDefinition[] = [
         "Copy the required hexadecimal digest.",
       ],
     },
+    useCases: [
+      "Verify webhook payload digests or cache-busting content fingerprints cleanly in the browser.",
+      "Compare UTF-8 string checksums across SHA-1, SHA-256, and SHA-512 without sending text online.",
+      "Demonstrate the avalanche effect where changing one character transforms the entire hex digest.",
+    ],
+    workedExample: {
+      label: "Computing a deterministic SHA-256 digest of plain UTF-8 text",
+      input: "hello",
+      output: "SHA-256: 2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824",
+    },
     faqs: [
       {
         question: "Why is MD5 not included?",
@@ -276,6 +361,11 @@ export const gitDevopsTools: DeveloperToolDefinition[] = [
         question: "Should I use SHA-256 directly to store user passwords?",
         answer:
           "No. Fast raw hashes like SHA-256 are vulnerable to GPU brute-forcing. Real password storage requires slow, per-user salted algorithms such as Argon2id, bcrypt, or PBKDF2/scrypt.",
+      },
+      {
+        question: "Can a SHA-256 hash be reversed back into the original text?",
+        answer:
+          "No. Cryptographic hashes are one-way digests—the same input always produces the exact same digest, but you cannot decode the digest back into arbitrary input.",
       },
     ],
     relatedSlugs: [

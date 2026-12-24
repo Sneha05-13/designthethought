@@ -9,9 +9,9 @@ export const developerGeneratorsTools: DeveloperToolDefinition[] = [
     h1: "UUID v4 Generator",
     subtitle:
       "Create cryptographically random UUID v4 strings in bulk with uppercase, hyphenless, and one-click copy options.",
-    seoTitle: "UUID Generator (v4) — Bulk Cryptographic UUIDs",
+    seoTitle: "UUID Generator (v4) — Bulk Random UUIDs",
     metaDescription:
-      "Generate single or batch RFC 4122 UUID v4 identifiers locally using crypto.randomUUID(). Toggle uppercase or hyphens and copy individual or all UUIDs.",
+      "Generate single or batch RFC 4122 UUID v4 IDs locally with crypto.randomUUID(). Toggle uppercase or hyphens and copy individual or all UUIDs.",
     category: "Developer Generators",
     categoryId: "generators",
     iconName: "keyRound",
@@ -30,6 +30,16 @@ export const developerGeneratorsTools: DeveloperToolDefinition[] = [
         "Copy individual lines or click Copy All.",
       ],
     },
+    useCases: [
+      "Create unique correlation IDs, test database primary keys, or fixture record IDs locally.",
+      "Generate uppercase or hyphenless compact 32-character hex strings for legacy integrations.",
+      "Batch-create 10–100 collision-free IDs in one click for API load or seed scripts.",
+    ],
+    workedExample: {
+      label: "Generating formatted UUID v4 strings with optional uppercase",
+      input: "Version: v4 | Count: 1 | Hyphens: On",
+      output: "f47ac10b-58cc-4372-a567-0e02b2c3d479",
+    },
     faqs: [
       {
         question: "What is the chance of two generated UUID v4 IDs colliding?",
@@ -40,6 +50,11 @@ export const developerGeneratorsTools: DeveloperToolDefinition[] = [
         question: "Does this store or log generated UUIDs anywhere?",
         answer:
           "No. IDs are produced directly in your browser tab via window.crypto and disappear as soon as you clear or leave the page.",
+      },
+      {
+        question: "When should I remove hyphens from a UUID?",
+        answer:
+          "Some compact log formats or URL query tokens expect 32-character hex strings without dashes; turning Hyphens off strips them while keeping the exact 128-bit value.",
       },
     ],
     relatedSlugs: [
@@ -56,9 +71,9 @@ export const developerGeneratorsTools: DeveloperToolDefinition[] = [
     h1: "Environment Variable Formatter",
     subtitle:
       "Clean up .env files, quote spaces and '#' safely, optionally sort keys, and download formatted output.",
-    seoTitle: "Environment Variable Formatter — Clean & Quote .env Files",
+    seoTitle: "Environment Variable Formatter — .env",
     metaDescription:
-      "Format and normalize .env environment variables locally in your browser. Safely quotes spaces and special characters with copy and .env download.",
+      "Normalize and clean .env environment variable files locally. Safely quotes spaces and # comments, sorts keys alphabetically, and downloads .env.",
     category: "Developer Generators",
     categoryId: "generators",
     iconName: "sliders",
@@ -78,6 +93,16 @@ export const developerGeneratorsTools: DeveloperToolDefinition[] = [
         "Copy the clean .env block or download it as a .env.example / .env file.",
       ],
     },
+    useCases: [
+      "Clean up and alphabetize .env.example templates before committing new config flags.",
+      "Wrap values containing spaces or '#' symbols safely so dotenv parsers read the full string.",
+      "Convert pasted shell export statements into standardized KEY=VALUE pairs.",
+    ],
+    workedExample: {
+      label: "Safely quoting values with spaces and hash characters",
+      input: "SITE_NAME=Design The Thought\nNOTE=Build #1",
+      output: 'SITE_NAME="Design The Thought"\nNOTE="Build #1"',
+    },
     faqs: [
       {
         question: "Why does a value containing '#' need quotes in .env files?",
@@ -88,6 +113,11 @@ export const developerGeneratorsTools: DeveloperToolDefinition[] = [
         question: "Should I paste real production secrets here?",
         answer:
           "Even though this tool runs purely in browser memory and saves nothing to servers or localStorage, best practice is always to format template (.env.example) keys here and fill real secrets directly in your local terminal or vault.",
+      },
+      {
+        question: "Does importing preserve uppercase environment key conventions?",
+        answer:
+          "Yes. Keys normalize cleanly while letting you sort lines alphabetically for easier diffing in code reviews.",
       },
     ],
     relatedSlugs: [
@@ -104,9 +134,9 @@ export const developerGeneratorsTools: DeveloperToolDefinition[] = [
     h1: "Random Test Data Generator",
     subtitle:
       "Build custom tabular or JSON test fixtures visually with field checkboxes, custom names, and JSON/CSV export.",
-    seoTitle: "Random Data Generator — Export Test JSON & CSV",
+    seoTitle: "Random Data Generator — Sample JSON/CSV",
     metaDescription:
-      "Generate varied sample test records for names, emails, phone numbers, numbers, dates, addresses, and booleans locally. Export both JSON and CSV files.",
+      "Generate varied test names, emails, phones, numbers, dates, addresses, and booleans locally in your browser. Export fixtures as JSON or CSV.",
     category: "Developer Generators",
     categoryId: "generators",
     iconName: "sparkles",
@@ -125,6 +155,16 @@ export const developerGeneratorsTools: DeveloperToolDefinition[] = [
         "Switch between JSON and CSV previews to copy or download either format.",
       ],
     },
+    useCases: [
+      "Generate spreadsheet-ready CSV QA test imports without writing custom scripts or schemas.",
+      "Quickly rename flat fixture columns (such as full_name or signup_date) to match database fields.",
+      "Create consistent JSON and CSV pairs from one generated dataset for import/export testing.",
+    ],
+    workedExample: {
+      label: "Selecting 3 fields exported simultaneously as JSON or CSV",
+      input: "Fields: name, email, active | Records: 1",
+      output: '[{"name":"Jordan Hayes","email":"jordan.hayes@example.com","active":true}]',
+    },
     faqs: [
       {
         question: "Can I export the exact same generated dataset as both JSON and CSV?",
@@ -135,6 +175,11 @@ export const developerGeneratorsTools: DeveloperToolDefinition[] = [
         question: "When should I use Mock JSON Generator instead?",
         answer:
           "Use Mock JSON Generator when you want deeply nested JSON objects, sub-arrays, or typed API response wrappers; use Random Data Generator for quick flat test tables and CSV spreadsheets.",
+      },
+      {
+        question: "Do generated phone numbers or emails belong to real users?",
+        answer:
+          "No. Phone numbers use synthetic 555 test prefixes and emails use reserved demo domains such as example.com.",
       },
     ],
     relatedSlugs: [
@@ -151,9 +196,9 @@ export const developerGeneratorsTools: DeveloperToolDefinition[] = [
     h1: "HTML5 Boilerplate Generator",
     subtitle:
       "Configure page title, language, meta description, viewport, stylesheet/script links, and download index.html.",
-    seoTitle: "HTML Boilerplate Generator — Clean Semantic HTML5",
+    seoTitle: "HTML Boilerplate Generator — HTML5 Code",
     metaDescription:
-      "Generate a clean, semantic HTML5 starter template locally with configurable language, viewport, meta description, stylesheet/script tags, copy, and download.",
+      "Generate a clean, semantic HTML5 starter file locally with configurable language, viewport, meta description, deferred script, and CSS links.",
     category: "Developer Generators",
     categoryId: "generators",
     iconName: "code2",
@@ -172,6 +217,16 @@ export const developerGeneratorsTools: DeveloperToolDefinition[] = [
         "Copy the markup or click Download index.html.",
       ],
     },
+    useCases: [
+      "Spin up a standards-mode HTML5 document for CodePen prototypes, static pages, or workshops.",
+      "Ensure UTF-8 encoding, mobile viewport settings, and accessible landmark elements are present.",
+      "Download a clean index.html paired with external styles.css and deferred main.js references.",
+    ],
+    workedExample: {
+      label: "Minimal accessible HTML5 head block",
+      input: "Lang: en | Title: Starter App | Viewport: On | Defer JS: On",
+      output: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8" />\n  <meta name="viewport" content="width=device-width, initial-scale=1.0" />\n  <title>Starter App</title>\n</head>',
+    },
     faqs: [
       {
         question: "Why does the generated script tag include defer?",
@@ -182,6 +237,11 @@ export const developerGeneratorsTools: DeveloperToolDefinition[] = [
         question: "Can I omit unused stylesheet or script links?",
         answer:
           "Yes. Uncheck either option to produce a single standalone HTML file.",
+      },
+      {
+        question: "Why should the html element always specify a lang attribute?",
+        answer:
+          "Declaring lang=\"en\" (or your page language) helps screen readers pick accurate pronunciation profiles and helps search engines classify page language.",
       },
     ],
     relatedSlugs: [
@@ -198,9 +258,9 @@ export const developerGeneratorsTools: DeveloperToolDefinition[] = [
     h1: "CSS Boilerplate Generator",
     subtitle:
       "Select modern CSS reset, :root variables, base typography, container helpers, and reduced-motion rules.",
-    seoTitle: "CSS Boilerplate Generator — Modern Starter Stylesheet",
+    seoTitle: "CSS Boilerplate Generator — Starter CSS",
     metaDescription:
-      "Build a lightweight, modular CSS starter template locally with box-sizing reset, CSS variables, typography, container width, and reduced-motion rules.",
+      "Create a modular starter stylesheet locally with box-sizing reset, :root CSS variables, typography, containers, and reduced-motion accessibility.",
     category: "Developer Generators",
     categoryId: "generators",
     iconName: "fileCode",
@@ -219,6 +279,16 @@ export const developerGeneratorsTools: DeveloperToolDefinition[] = [
         "Copy the snippet or download styles.css.",
       ],
     },
+    useCases: [
+      "Start vanilla HTML projects with a lean, zero-dependency stylesheet instead of legacy resets.",
+      "Include accessible reduced-motion defaults and responsive image max-width rules automatically.",
+      "Bootstrap consistent :root design tokens and centered container widths in seconds.",
+    ],
+    workedExample: {
+      label: "Modern border-box reset and responsive media rule",
+      input: "Selected: Box-Sizing Reset + Responsive Media",
+      output: "*, *::before, *::after {\n  box-sizing: border-box;\n}\nimg, picture, svg {\n  display: block;\n  max-width: 100%;\n}",
+    },
     faqs: [
       {
         question: "Why include @media (prefers-reduced-motion: reduce)?",
@@ -229,6 +299,11 @@ export const developerGeneratorsTools: DeveloperToolDefinition[] = [
         question: "What does box-sizing: border-box fix?",
         answer:
           "It includes padding and borders inside an element's declared width and height so responsive columns do not unexpectedly overflow containers.",
+      },
+      {
+        question: "Does this boilerplate rely on any CSS preprocessor like Sass?",
+        answer:
+          "No. Everything uses native CSS custom properties (:root variables) and standard CSS rules that run directly in every modern browser.",
       },
     ],
     relatedSlugs: [
@@ -245,9 +320,9 @@ export const developerGeneratorsTools: DeveloperToolDefinition[] = [
     h1: "JavaScript Boilerplate Generator",
     subtitle:
       "Customize strict mode or ES modules, DOM-ready listeners, utility helpers, and download starter main.js.",
-    seoTitle: "JavaScript Boilerplate Generator — Starter JS Template",
+    seoTitle: "JavaScript Boilerplate Generator — JS",
     metaDescription:
-      "Generate clean starter JavaScript templates locally with optional strict mode, DOMContentLoaded handler, debounce helpers, event listeners, copy, and download.",
+      "Generate clean starter JavaScript templates locally with optional strict mode or ES modules, DOMContentLoaded handlers, helpers, and main.js save.",
     category: "Developer Generators",
     categoryId: "generators",
     iconName: "fileCode2",
@@ -266,6 +341,16 @@ export const developerGeneratorsTools: DeveloperToolDefinition[] = [
         "Copy the code or click Download main.js.",
       ],
     },
+    useCases: [
+      "Scaffold lightweight interactive scripts for landing pages without spinning up a bundler.",
+      "Include clean debounce helpers and DOMContentLoaded guards when wiring form or filter inputs.",
+      "Toggle cleanly between classic script tags and ES module (<script type=\"module\">) starters.",
+    ],
+    workedExample: {
+      label: "DOM-ready initialization block with strict mode",
+      input: "Options: Strict Mode + DOMContentLoaded",
+      output: "'use strict';\n\ndocument.addEventListener('DOMContentLoaded', () => {\n  // Initialize UI handlers safely\n});",
+    },
     faqs: [
       {
         question: "Why does Strict Mode disappear when ES Module Exports is enabled?",
@@ -276,6 +361,11 @@ export const developerGeneratorsTools: DeveloperToolDefinition[] = [
         question: "Do I still need DOMContentLoaded if my script tag has defer?",
         answer:
           "Deferred scripts execute after HTML parsing finishes, though keeping DOMContentLoaded makes starter templates safe regardless of how someone embeds them.",
+      },
+      {
+        question: "Are the generated helpers framework-free?",
+        answer:
+          "Yes. All generated templates use standard browser DOM APIs and vanilla JavaScript with zero external libraries required.",
       },
     ],
     relatedSlugs: [
