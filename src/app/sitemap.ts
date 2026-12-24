@@ -8,7 +8,11 @@ import { guides } from "@/data/guides";
 import { aiExperiences } from "@/data/aiExperiences";
 import { allSubjects } from "@/data/learn";
 import { learnGuides } from "@/data/learnData";
-import { developerTools } from "@/data/developerTools";
+import {
+  developerToolCategories,
+  developerTools,
+  getToolHref,
+} from "@/data/developerTools";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.url;
@@ -110,10 +114,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   });
 
-  // Developer Toolkit Pages
+  // Developer Toolkit Category & Tool Pages
+  developerToolCategories
+    .filter((cat) => cat.id !== "json-data")
+    .forEach((cat) => {
+      entries.push({
+        url: `${baseUrl}${cat.href}`,
+        lastModified: buildDate,
+        changeFrequency: "weekly",
+        priority: 0.85,
+      });
+    });
+
   developerTools.forEach((tool) => {
     entries.push({
-      url: `${baseUrl}/developer-tools/${tool.slug}`,
+      url: `${baseUrl}${getToolHref(tool)}`,
       lastModified: buildDate,
       changeFrequency: "monthly",
       priority: 0.85,

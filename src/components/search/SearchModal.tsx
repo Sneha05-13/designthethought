@@ -8,7 +8,7 @@ import { aiTools } from "@/data/aiTools";
 import { aiBasics } from "@/data/aiBasics";
 import { guides } from "@/data/guides";
 import { journeyEntries } from "@/data/myJourneyData";
-import { developerTools } from "@/data/developerTools";
+import { developerTools, getToolHref } from "@/data/developerTools";
 import { renderInlineFormatting } from "@/components/learn/RichText";
 
 interface SearchModalProps {
@@ -163,7 +163,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
           title: tool.name,
           subtitle: tool.shortDescription,
           badge: `Developer Toolkit · ${tool.category}`,
-          url: `/developer-tools/${tool.slug}`,
+          url: getToolHref(tool),
         });
       }
     });

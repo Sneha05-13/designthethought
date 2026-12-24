@@ -1,17 +1,53 @@
-export type DeveloperToolIconName =
-  | "braces"
-  | "check"
-  | "minimize"
-  | "tree"
-  | "table"
-  | "fileJson"
-  | "database";
+import type { DeveloperToolIconName } from "@/components/developer-tools/ToolIcon";
+import { frontendCssTools } from "./developer-tools/frontendToolsData";
+import { databaseSqlTools } from "./developer-tools/databaseToolsData";
+import { gitDevopsTools } from "./developer-tools/gitDevopsToolsData";
+import { developerGeneratorsTools } from "./developer-tools/generatorsToolsData";
+
+export type { DeveloperToolIconName };
+
+export type DeveloperToolSlug =
+  | "json-formatter"
+  | "json-validator"
+  | "json-minifier"
+  | "json-viewer"
+  | "json-to-csv"
+  | "csv-to-json"
+  | "mock-json-generator"
+  | "css-gradient-generator"
+  | "color-palette-generator"
+  | "color-contrast-checker"
+  | "css-box-shadow-generator"
+  | "css-flexbox-playground"
+  | "css-border-radius-generator"
+  | "sql-formatter"
+  | "sql-query-validator"
+  | "sql-to-json-converter"
+  | "sql-insert-generator"
+  | "database-schema-visualizer"
+  | "sample-sql-data-generator"
+  | "gitignore-generator"
+  | "git-command-explorer"
+  | "cron-expression-generator"
+  | "unix-timestamp-converter"
+  | "regex-tester"
+  | "hash-generator"
+  | "uuid-generator"
+  | "env-formatter"
+  | "random-data-generator"
+  | "html-boilerplate-generator"
+  | "css-boilerplate-generator"
+  | "javascript-boilerplate-generator";
 
 export interface DeveloperToolCategory {
-  id: string;
+  id: "json-data" | "frontend-css" | "database-sql" | "git-devops" | "generators";
   name: string;
   description: string;
-  status: "active" | "planned";
+  intro: string;
+  seoTitle: string;
+  metaDescription: string;
+  href: string;
+  status: "active";
   badge: string;
 }
 
@@ -21,14 +57,7 @@ export interface DeveloperToolFaq {
 }
 
 export interface DeveloperToolDefinition {
-  slug:
-    | "json-formatter"
-    | "json-validator"
-    | "json-minifier"
-    | "json-viewer"
-    | "json-to-csv"
-    | "csv-to-json"
-    | "mock-json-generator";
+  slug: DeveloperToolSlug;
   name: string;
   shortDescription: string;
   h1: string;
@@ -36,7 +65,7 @@ export interface DeveloperToolDefinition {
   seoTitle: string;
   metaDescription: string;
   category: string;
-  categoryId: string;
+  categoryId: DeveloperToolCategory["id"];
   iconName: DeveloperToolIconName;
   keywords: string[];
   exampleInput: string;
@@ -51,7 +80,7 @@ export interface DeveloperToolDefinition {
     body: string;
   };
   faqs: DeveloperToolFaq[];
-  relatedSlugs: Array<DeveloperToolDefinition["slug"]>;
+  relatedSlugs: DeveloperToolSlug[];
 }
 
 export const developerToolCategories: DeveloperToolCategory[] = [
@@ -59,41 +88,71 @@ export const developerToolCategories: DeveloperToolCategory[] = [
     id: "json-data",
     name: "JSON & Data",
     description:
-      "Format, validate, minify, inspect nested trees, and convert cleanly between JSON and CSV directly in your browser.",
+      "Format, validate, minify, inspect nested trees, generate mock payloads, and convert cleanly between JSON and CSV.",
+    intro:
+      "Client-side JSON and tabular data utilities designed for strict syntax checking, tree exploration, RFC 4180 CSV conversions, and realistic test payload generation.",
+    seoTitle: "JSON & Data Developer Tools — Format, Validate & Convert",
+    metaDescription:
+      "Free browser-based JSON & Data tools: JSON Formatter, Validator, Minifier, Viewer, JSON to CSV, CSV to JSON, and Mock JSON Generator.",
+    href: "/developer-tools",
     status: "active",
     badge: "7 Tools Live",
   },
   {
-    id: "text-utilities",
-    name: "Text Utilities",
+    id: "frontend-css",
+    name: "Frontend & CSS",
     description:
-      "Diff checkers, case converters, line sorters, and regex testers for fast everyday text cleanup.",
-    status: "planned",
-    badge: "Future Phase",
+      "Build linear/radial/conic gradients, accessible WCAG color palettes, layered box shadows, Flexbox layouts, and border radii.",
+    intro:
+      "Visual CSS and accessibility helpers built for UI developers who want clean CSS declarations, WCAG contrast verification, and interactive layout testing locally.",
+    seoTitle: "Frontend & CSS Tools — Gradients, Colors, Contrast & Layout",
+    metaDescription:
+      "Free browser-based Frontend & CSS tools: Gradient Generator, Color Palette Generator, WCAG Contrast Checker, Box Shadow, Flexbox Playground, and Border Radius.",
+    href: "/developer-tools/frontend-css",
+    status: "active",
+    badge: "6 Tools Live",
   },
   {
-    id: "encoders-decoders",
-    name: "Encoders & Decoders",
+    id: "database-sql",
+    name: "Database & SQL",
     description:
-      "Base64, URL encoding, JWT payload inspection, and HTML entity helpers running offline.",
-    status: "planned",
-    badge: "Future Phase",
+      "Format SQL queries, run local syntax checks, convert between SQL INSERTs and JSON, model ER schemas, and generate SQL seed scripts.",
+    intro:
+      "Local SQL formatting, lexical validation, schema modeling, and seed-data utilities built strictly in your browser with zero database credentials or connections.",
+    seoTitle: "Database & SQL Tools — Formatter, Validator, Schema & Seed Data",
+    metaDescription:
+      "Free client-side Database & SQL tools: SQL Formatter, SQL Query Validator, SQL to JSON, SQL INSERT Generator, Schema Visualizer, and Sample SQL Data Generator.",
+    href: "/developer-tools/database-sql",
+    status: "active",
+    badge: "6 Tools Live",
   },
   {
-    id: "html-css",
-    name: "HTML & CSS",
+    id: "git-devops",
+    name: "Git & DevOps",
     description:
-      "Markup formatters, color contrast checkers, and spacing or clamp calculators.",
-    status: "planned",
-    badge: "Future Phase",
+      "Assemble combined .gitignore files, search Git commands, explain 5-field cron schedules, convert Unix epochs, test regexes, and hash text.",
+    intro:
+      "Everyday version-control, scheduling, regular expression, timestamp, and Web Crypto digest utilities running reliably inside your browser.",
+    seoTitle: "Git & DevOps Tools — .gitignore, Git Explorer, Cron, Regex & Hash",
+    metaDescription:
+      "Free Git & DevOps browser tools: .gitignore Generator, Git Command Explorer, Cron Expression Generator, Unix Timestamp Converter, Regex Tester, and Hash Generator.",
+    href: "/developer-tools/git-devops",
+    status: "active",
+    badge: "6 Tools Live",
   },
   {
-    id: "developer-generators",
+    id: "generators",
     name: "Developer Generators",
     description:
-      "UUID generators, cron expression builders, and metadata snippet helpers.",
-    status: "planned",
-    badge: "Future Phase",
+      "Generate cryptographic UUIDs, format .env files safely, export random JSON/CSV fixtures, and download clean HTML, CSS, and JS boilerplates.",
+    intro:
+      "Fast starter generators for cryptographic UUID v4 IDs, clean .env templates, tabular random datasets, and semantic HTML5, CSS, and JavaScript boilerplates.",
+    seoTitle: "Developer Generators — UUID, .env, Random Data & Boilerplates",
+    metaDescription:
+      "Free browser-based Developer Generators: UUID Generator, Environment Variable Formatter, Random Data Generator, and HTML, CSS & JavaScript Boilerplates.",
+    href: "/developer-tools/generators",
+    status: "active",
+    badge: "6 Tools Live",
   },
 ];
 
@@ -470,7 +529,30 @@ export const developerTools: DeveloperToolDefinition[] = [
     ],
     relatedSlugs: ["json-formatter", "json-validator", "json-viewer", "json-to-csv"],
   },
+  ...frontendCssTools,
+  ...databaseSqlTools,
+  ...gitDevopsTools,
+  ...developerGeneratorsTools,
 ];
+
+export function getToolHref(tool: DeveloperToolDefinition): string {
+  if (tool.categoryId === "json-data") {
+    return `/developer-tools/${tool.slug}`;
+  }
+  return `/developer-tools/${tool.categoryId}/${tool.slug}`;
+}
+
+export function getDeveloperCategoryById(
+  id: string
+): DeveloperToolCategory | undefined {
+  return developerToolCategories.find((cat) => cat.id === id);
+}
+
+export function getToolsByCategoryId(
+  categoryId: string
+): DeveloperToolDefinition[] {
+  return developerTools.filter((tool) => tool.categoryId === categoryId);
+}
 
 export function getDeveloperToolBySlug(
   slug: string

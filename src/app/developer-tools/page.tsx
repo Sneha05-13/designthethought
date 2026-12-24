@@ -10,9 +10,9 @@ import { buildPageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/siteConfig";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Developer Toolkit — Free Browser-Based JSON & CSV Utilities",
+  title: "Developer Toolkit — 31 Free Browser-Based Developer Tools",
   description:
-    "Simple, fast, and free developer utilities running locally in your browser: JSON Formatter, Validator, Minifier, Tree Viewer, JSON to CSV, and CSV to JSON.",
+    "Simple, fast, and free developer utilities running locally in your browser across JSON & Data, Frontend & CSS, Database & SQL, Git & DevOps, and Developer Generators.",
   path: "/developer-tools",
   type: "website",
 });
@@ -29,9 +29,9 @@ const toolkitFaqs = [
       "No account or sign-in is required. You can open any tool, paste data, run transformations, and copy or download output immediately.",
   },
   {
-    question: "Which categories are available right now vs. planned next?",
+    question: "Which tool categories are included in Developer Toolkit?",
     answer:
-      "Phase 1 includes the JSON & Data suite (JSON Formatter, JSON Validator, JSON Minifier, JSON Viewer, JSON to CSV, CSV to JSON, and Mock JSON Generator). Text Utilities, Encoders & Decoders, HTML & CSS, and Developer Generators are planned for upcoming phases.",
+      "The toolkit includes five active categories totaling 31 browser-based tools: JSON & Data (7 tools), Frontend & CSS (6 tools), Database & SQL (6 tools), Git & DevOps (6 tools), and Developer Generators (6 tools).",
   },
   {
     question: "Can I use sensitive API responses or internal config files safely?",
@@ -74,7 +74,7 @@ export default function DeveloperToolkitPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl mb-8">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[4px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#E5F1FA] dark:bg-[#172837] text-[#527D9D] dark:text-[#7DAAC9] text-[11px] font-mono uppercase tracking-[0.1em] font-semibold mb-4">
-                <span>Design The Thought · Phase 1</span>
+                <span>Design The Thought · Developer Utilities</span>
               </div>
 
               <h1 className="font-heading text-3xl sm:text-5xl font-extrabold tracking-tight text-[#283D50] dark:text-[#EAF2F8] leading-[1.12] mb-4">

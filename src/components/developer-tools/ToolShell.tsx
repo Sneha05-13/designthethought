@@ -6,7 +6,9 @@ import Footer from "@/components/layout/Footer";
 import ToolIcon from "./ToolIcon";
 import {
   DeveloperToolDefinition,
+  getDeveloperCategoryById,
   getRelatedDeveloperTools,
+  getToolHref,
 } from "@/data/developerTools";
 
 interface ToolShellProps {
@@ -16,6 +18,7 @@ interface ToolShellProps {
 
 export default function ToolShell({ tool, children }: ToolShellProps) {
   const relatedTools = getRelatedDeveloperTools(tool);
+  const categoryObj = getDeveloperCategoryById(tool.categoryId);
 
   return (
     <div className="min-h-screen w-full overflow-x-clip flex flex-col bg-[#F4F9FD] dark:bg-[#0F1821] text-[#283D50] dark:text-[#EAF2F8] transition-colors">
@@ -39,6 +42,17 @@ export default function ToolShell({ tool, children }: ToolShellProps) {
               >
                 Developer Toolkit
               </Link>
+              {categoryObj && categoryObj.id !== "json-data" && (
+                <>
+                  <ChevronRight className="w-3.5 h-3.5 text-[#A9CCE5]" aria-hidden="true" />
+                  <Link
+                    href={categoryObj.href}
+                    className="hover:text-[#527D9D] transition-colors"
+                  >
+                    {categoryObj.name}
+                  </Link>
+                </>
+              )}
               <ChevronRight className="w-3.5 h-3.5 text-[#A9CCE5]" aria-hidden="true" />
               <span className="text-[#283D50] dark:text-[#EAF2F8] font-bold">
                 {tool.name}
@@ -164,7 +178,7 @@ export default function ToolShell({ tool, children }: ToolShellProps) {
                     Developer Toolkit
                   </span>
                   <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#283D50] dark:text-[#EAF2F8]">
-                    Related JSON &amp; Data Tools
+                    Related Tools
                   </h2>
                 </div>
                 <Link
@@ -180,7 +194,7 @@ export default function ToolShell({ tool, children }: ToolShellProps) {
                 {relatedTools.map((item) => (
                   <Link
                     key={item.slug}
-                    href={`/developer-tools/${item.slug}`}
+                    href={getToolHref(item)}
                     className="group p-5 rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] editorial-card flex flex-col justify-between"
                   >
                     <div>
