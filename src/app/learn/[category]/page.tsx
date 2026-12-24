@@ -126,7 +126,12 @@ export default async function LearnSubjectMasterPage({
             <nav className="flex items-center gap-2 text-xs font-heading uppercase tracking-[0.08em] text-[#687A89] dark:text-[#9BB0C2] mb-6" aria-label="Breadcrumb">
               <Link href="/" className="hover:text-[#283D50] dark:hover:text-[#EAF2F8] transition-colors">Home</Link>
               <span className="text-[#DCE8F1] dark:text-[#24384A]">/</span>
-              <Link href="/tech-articles" className="hover:text-[#283D50] dark:hover:text-[#EAF2F8] transition-colors">Tech Articles</Link>
+              <Link
+                href={subject.slug === "digital-skills" ? "/category/design-growth" : "/ai-hub"}
+                className="hover:text-[#283D50] dark:hover:text-[#EAF2F8] transition-colors"
+              >
+                {subject.slug === "digital-skills" ? "Create" : "Technology"}
+              </Link>
               <span className="text-[#DCE8F1] dark:text-[#24384A]">/</span>
               <span className="text-[#283D50] dark:text-[#EAF2F8] font-medium">{subject.shortTitle}</span>
             </nav>

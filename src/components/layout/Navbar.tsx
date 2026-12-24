@@ -25,17 +25,18 @@ export default function Navbar() {
       case "Technology":
         return (
           (pathname.startsWith("/ai-hub") &&
-            !pathname.startsWith("/ai-hub/guides") &&
-            !pathname.startsWith("/ai-hub/experiences")) ||
-          pathname.startsWith("/category/ai-tech")
-        );
-      case "Learn":
-        return (
-          pathname.startsWith("/learn") ||
-          pathname.startsWith("/ai-hub/guides")
+            !pathname.startsWith("/ai-hub/experiences") &&
+            pathname !== "/ai-hub/guides/ai-content-creation") ||
+          pathname.startsWith("/category/ai-tech") ||
+          (pathname.startsWith("/learn") &&
+            !pathname.startsWith("/learn/digital-skills"))
         );
       case "Create":
-        return pathname.startsWith("/category/design-growth");
+        return (
+          pathname.startsWith("/category/design-growth") ||
+          pathname.startsWith("/learn/digital-skills") ||
+          pathname === "/ai-hub/guides/ai-content-creation"
+        );
       case "Tools":
         return pathname.startsWith("/developer-tools");
       case "My Journey":
@@ -81,10 +82,10 @@ export default function Navbar() {
               </span>
             </Link>
 
-            {/* Flat Primary Navigation */}
+            {/* Flat Primary Navigation: Home | Discover | Technology | Create | Tools | My Journey */}
             <nav
               aria-label="Primary navigation"
-              className="hidden lg:flex items-center gap-4 xl:gap-7 text-[14px] xl:text-[15px] font-heading font-semibold text-[#687A89] dark:text-[#9BB0C2]"
+              className="hidden lg:flex items-center gap-5 xl:gap-8 text-[14.5px] xl:text-[15px] font-heading font-semibold text-[#687A89] dark:text-[#9BB0C2]"
             >
               {siteConfig.navLinks.map((link) => {
                 const active = isActive(link.label, link.href);
