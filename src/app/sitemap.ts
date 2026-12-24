@@ -8,6 +8,7 @@ import { guides } from "@/data/guides";
 import { aiExperiences } from "@/data/aiExperiences";
 import { allSubjects } from "@/data/learn";
 import { learnGuides } from "@/data/learnData";
+import { developerTools } from "@/data/developerTools";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.url;
@@ -26,6 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/category/design-growth`, lastModified: buildDate, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/my-journey`, lastModified: buildDate, changeFrequency: "weekly", priority: 0.85 },
     { url: `${baseUrl}/learn`, lastModified: buildDate, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${baseUrl}/developer-tools`, lastModified: buildDate, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/about`, lastModified: buildDate, changeFrequency: "monthly", priority: 0.65 },
     { url: `${baseUrl}/contact`, lastModified: buildDate, changeFrequency: "monthly", priority: 0.6 },
     { url: `${baseUrl}/privacy`, lastModified: buildDate, changeFrequency: "yearly", priority: 0.3 },
@@ -105,6 +107,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(toIsoDate(exp.date, "2026-12-02")),
       changeFrequency: "monthly",
       priority: 0.7,
+    });
+  });
+
+  // Developer Toolkit Pages
+  developerTools.forEach((tool) => {
+    entries.push({
+      url: `${baseUrl}/developer-tools/${tool.slug}`,
+      lastModified: buildDate,
+      changeFrequency: "monthly",
+      priority: 0.85,
     });
   });
 

@@ -55,10 +55,10 @@ export default function Navbar() {
               </span>
             </Link>
 
-            {/* Primary Navigation: Home | AI Hub | Tech Articles | My Journey */}
+            {/* Primary Navigation */}
             <nav
               aria-label="Primary navigation"
-              className="hidden lg:flex items-center gap-8 text-[15px] font-heading font-semibold text-[#687A89] dark:text-[#9BB0C2]"
+              className="hidden lg:flex items-center gap-6 xl:gap-8 text-[15px] font-heading font-semibold text-[#687A89] dark:text-[#9BB0C2]"
             >
               {siteConfig.navLinks.map((link) => {
                 const active = isActive(link.href);

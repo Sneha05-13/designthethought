@@ -8,6 +8,7 @@ import { aiTools } from "@/data/aiTools";
 import { aiBasics } from "@/data/aiBasics";
 import { guides } from "@/data/guides";
 import { journeyEntries } from "@/data/myJourneyData";
+import { developerTools } from "@/data/developerTools";
 import { renderInlineFormatting } from "@/components/learn/RichText";
 
 interface SearchModalProps {
@@ -150,7 +151,24 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
       }
     });
 
-    // 4. Published Editorial Articles (Tech Articles unified archive)
+    // 4. Developer Toolkit
+    developerTools.forEach((tool) => {
+      if (
+        tool.name.toLowerCase().includes(trimmed) ||
+        tool.shortDescription.toLowerCase().includes(trimmed) ||
+        tool.keywords.some((kw) => kw.includes(trimmed))
+      ) {
+        items.push({
+          id: `dev-tool-${tool.slug}`,
+          title: tool.name,
+          subtitle: tool.shortDescription,
+          badge: `Developer Toolkit · ${tool.category}`,
+          url: `/developer-tools/${tool.slug}`,
+        });
+      }
+    });
+
+    // 5. Published Editorial Articles (Tech Articles unified archive)
     editorialArticles.forEach((art) => {
       const sub = getTechSubcategory(art);
       if (

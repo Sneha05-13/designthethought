@@ -45,6 +45,7 @@ export const siteConfig = {
     { label: "Home", href: "/" },
     { label: "AI Hub", href: "/ai-hub" },
     { label: "Tech Articles", href: "/tech-articles" },
+    { label: "Developer Toolkit", href: "/developer-tools" },
     { label: "My Journey", href: "/my-journey" },
   ],
   socialLinks: [
