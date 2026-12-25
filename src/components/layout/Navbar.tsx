@@ -22,7 +22,7 @@ export default function Navbar() {
           pathname.startsWith("/category/startups-biz") ||
           pathname.startsWith("/articles")
         );
-      case "Technology":
+      case "AI Hub":
         return (
           (pathname.startsWith("/ai-hub") &&
             !pathname.startsWith("/ai-hub/experiences") &&
@@ -82,7 +82,7 @@ export default function Navbar() {
               </span>
             </Link>
 
-            {/* Flat Primary Navigation: Home | Discover | Technology | Create | Tools | My Journey */}
+            {/* Flat Primary Navigation: Home | Discover | AI Hub | Create | Tools | My Journey */}
             <nav
               aria-label="Primary navigation"
               className="hidden lg:flex items-center gap-5 xl:gap-8 text-[14.5px] xl:text-[15px] font-heading font-semibold text-[#687A89] dark:text-[#9BB0C2]"

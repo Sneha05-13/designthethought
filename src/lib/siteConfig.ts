@@ -44,7 +44,7 @@ export const siteConfig = {
   navLinks: [
     { label: "Home", href: "/" },
     { label: "Discover", href: "/tech-articles" },
-    { label: "Technology", href: "/ai-hub" },
+    { label: "AI Hub", href: "/ai-hub" },
     { label: "Create", href: "/category/design-growth" },
     { label: "Tools", href: "/developer-tools" },
     { label: "My Journey", href: "/my-journey" },
