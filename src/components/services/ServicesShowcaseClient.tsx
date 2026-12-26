@@ -54,7 +54,12 @@ export default function ServicesShowcaseClient({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-7">
-            {serviceCategories.map((service) => (
+            {serviceCategories.map((service) => {
+              const serviceHref =
+                service.href ||
+                (service.slug ? `/services/${service.slug}` : "/services");
+
+              return (
               <article
                 key={service.id}
                 className="rounded-[10px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] editorial-card p-6 sm:p-7 flex flex-col justify-between"
@@ -68,7 +73,7 @@ export default function ServicesShowcaseClient({
                     </span>
                     <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#283D50] dark:text-[#EAF2F8] mt-3 mb-2.5">
                       <Link
-                        href={service.href}
+                        href={serviceHref}
                         className="hover:text-[#527D9D] dark:hover:text-[#7DAAC9] transition-colors"
                       >
                         {service.title}
@@ -99,7 +104,7 @@ export default function ServicesShowcaseClient({
 
                 <div className="mt-6 pt-5 border-t border-[#DCE8F1] dark:border-[#24384A] flex flex-wrap items-center justify-between gap-3">
                   <Link
-                    href={service.href}
+                    href={serviceHref}
                     className="inline-flex items-center gap-1.5 text-xs font-heading font-bold uppercase tracking-[0.08em] text-[#527D9D] dark:text-[#7DAAC9] hover:text-[#283D50] dark:hover:text-[#EAF2F8] transition-colors"
                   >
                     <span>Explore {service.title}</span>
@@ -116,7 +121,8 @@ export default function ServicesShowcaseClient({
                   </button>
                 </div>
               </article>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
