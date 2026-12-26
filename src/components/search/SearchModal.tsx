@@ -9,6 +9,7 @@ import { aiBasics } from "@/data/aiBasics";
 import { guides } from "@/data/guides";
 import { journeyEntries } from "@/data/myJourneyData";
 import { developerTools, getToolHref } from "@/data/developerTools";
+import { serviceCategories } from "@/data/servicesData";
 import { renderInlineFormatting } from "@/components/learn/RichText";
 
 interface SearchModalProps {
@@ -168,7 +169,26 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
       }
     });
 
-    // 5. Published Editorial Articles (Tech Articles unified archive)
+    // 5. Digital Design & Web Development Services
+    serviceCategories.forEach((srv) => {
+      if (
+        srv.title.toLowerCase().includes(trimmed) ||
+        srv.description.toLowerCase().includes(trimmed) ||
+        srv.included.some((inc) => inc.toLowerCase().includes(trimmed)) ||
+        srv.secondaryKeywords.some((kw) => kw.toLowerCase().includes(trimmed)) ||
+        trimmed === "services"
+      ) {
+        items.push({
+          id: `service-${srv.slug}`,
+          title: srv.title,
+          subtitle: srv.description,
+          badge: "Service",
+          url: srv.href,
+        });
+      }
+    });
+
+    // 6. Published Editorial Articles (Tech Articles unified archive)
     editorialArticles.forEach((art) => {
       const sub = getTechSubcategory(art);
       if (

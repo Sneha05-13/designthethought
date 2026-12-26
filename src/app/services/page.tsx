@@ -16,9 +16,9 @@ import { SketchToDesignHeroVisual } from "@/components/services/ServiceVisuals";
 import ServicesShowcaseClient from "@/components/services/ServicesShowcaseClient";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Digital Design & Web Development Services",
+  title: "Web Development & Digital Design Services",
   description:
-    "Explore website design and development, landing page design, Canva templates, and responsive UI concepts by Design The Thought.",
+    "Remote website design, custom Next.js development, landing pages, Canva templates, and responsive UI concepts crafted by Design The Thought.",
   path: "/services",
   type: "website",
 });
@@ -47,10 +47,13 @@ export default function ServicesPage() {
       itemListElement: serviceCategories.map((cat, idx) => ({
         "@type": "ListItem",
         position: idx + 1,
+        url: siteConfig.getCanonicalUrl(cat.href),
         item: {
           "@type": "Service",
           name: cat.title,
           description: cat.description,
+          url: siteConfig.getCanonicalUrl(cat.href),
+          areaServed: "Remote / Worldwide",
           provider: {
             "@id": `${siteConfig.url}/#organization`,
           },

@@ -145,7 +145,7 @@ export const editorialArticles: EditorialArticle[] = [
         heading: "How to Keep Brand Assets From Looking Generic",
         body: [
           "The real risk of popular template ecosystems is visual sameness: when thousands of blogs start from identical featured templates and default gradients, readers skim past before reading the headline. Five habits keep visual assets cohesive and unmistakably yours:",
-          "Lock a strict two-font Brand Kit before opening any template—one clear heading face and one neutral body font—instead of swapping decorative scripts weekly. Restrict colors to calm paper backgrounds, deep charcoal ink, and a single restrained accent color. Strip unnecessary decorative stickers out of starter templates so whitespace guides the eye cleanly, and build three reusable master layouts for your own site covered further in our [personal design system guide](/articles/personal-branding-ui-design-systems)."
+          "Lock a strict two-font Brand Kit before opening any template—one clear heading face and one neutral body font—instead of swapping decorative scripts weekly. Restrict colors to calm paper backgrounds, deep charcoal ink, and a single restrained accent color. Strip unnecessary decorative stickers out of starter templates so whitespace guides the eye cleanly, and build three reusable master layouts for your own site covered further in our [personal design system guide](/articles/personal-branding-ui-design-systems) (or explore our [custom Canva template design](/services/canva-templates) and [website UI design services](/services/ui-design) if you prefer dedicated tailored layouts)."
         ]
       }
     ],

@@ -13,6 +13,7 @@ import {
   developerTools,
   getToolHref,
 } from "@/data/developerTools";
+import { serviceCategories } from "@/data/servicesData";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.url;
@@ -33,6 +34,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/learn`, lastModified: buildDate, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/developer-tools`, lastModified: buildDate, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/services`, lastModified: buildDate, changeFrequency: "weekly", priority: 0.9 },
+    ...serviceCategories.map((service) => ({
+      url: `${baseUrl}${service.href}`,
+      lastModified: buildDate,
+      changeFrequency: "weekly" as const,
+      priority: 0.85,
+    })),
     { url: `${baseUrl}/about`, lastModified: buildDate, changeFrequency: "monthly", priority: 0.65 },
     { url: `${baseUrl}/contact`, lastModified: buildDate, changeFrequency: "monthly", priority: 0.6 },
     { url: `${baseUrl}/privacy`, lastModified: buildDate, changeFrequency: "yearly", priority: 0.3 },
