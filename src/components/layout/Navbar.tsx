@@ -39,6 +39,8 @@ export default function Navbar() {
         );
       case "Tools":
         return pathname.startsWith("/developer-tools");
+      case "Services":
+        return pathname.startsWith("/services");
       case "My Journey":
         return (
           pathname.startsWith("/my-journey") ||
@@ -82,10 +84,10 @@ export default function Navbar() {
               </span>
             </Link>
 
-            {/* Flat Primary Navigation: Home | Discover | AI Hub | Create | Tools | My Journey */}
+            {/* Flat Primary Navigation: Home | Discover | AI Hub | Create | Tools | Services | My Journey */}
             <nav
               aria-label="Primary navigation"
-              className="hidden lg:flex items-center gap-5 xl:gap-8 text-[14.5px] xl:text-[15px] font-heading font-semibold text-[#687A89] dark:text-[#9BB0C2]"
+              className="hidden lg:flex items-center gap-4 xl:gap-7 text-[14px] xl:text-[15px] font-heading font-semibold text-[#687A89] dark:text-[#9BB0C2]"
             >
               {siteConfig.navLinks.map((link) => {
                 const active = isActive(link.label, link.href);

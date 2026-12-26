@@ -47,6 +47,7 @@ export const siteConfig = {
     { label: "AI Hub", href: "/ai-hub" },
     { label: "Create", href: "/category/design-growth" },
     { label: "Tools", href: "/developer-tools" },
+    { label: "Services", href: "/services" },
     { label: "My Journey", href: "/my-journey" },
   ],
   socialLinks: [
