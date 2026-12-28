@@ -73,6 +73,13 @@ export const operatingSystemsSubject: LearnSubject = {
             "The **OS Kernel** protects hardware by keeping regular apps confined inside **User Mode**.",
             "Apps access files, sockets, and memory strictly through controlled **System Calls**."
           ]
+        },
+        {
+          heading: "2. Why System Call Switches Cost Microseconds",
+          id: "syscall-cost",
+          content: [
+            "Crossing between User Mode and Kernel Mode requires saving CPU registers, flushing restricted permission checks, and switching privilege rings—making tiny frequent reads (`read(1_byte)` inside a million-iteration loop) far slower than buffered block I/O (`read(4096_bytes)` once). That is why high-throughput web servers and databases buffer disk/network writes intentionally in chunks."
+          ]
         }
       ]
     },

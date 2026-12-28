@@ -186,6 +186,31 @@ export default function ToolShell({ tool, children }: ToolShellProps) {
                       </p>
                     </div>
                   )}
+
+                  {(tool.audience || tool.limitations) && (
+                    <div className="mt-6 pt-5 border-t border-[#DCE8F1] dark:border-[#24384A] grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      {tool.audience && (
+                        <div className="p-4 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821]">
+                          <h3 className="font-heading text-xs uppercase tracking-[0.08em] font-bold text-[#527D9D] dark:text-[#7DAAC9] mb-1.5">
+                            Who Can Use This
+                          </h3>
+                          <p className="text-xs sm:text-sm text-[#687A89] dark:text-[#9BB0C2] leading-relaxed">
+                            {tool.audience}
+                          </p>
+                        </div>
+                      )}
+                      {tool.limitations && (
+                        <div className="p-4 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821]">
+                          <h3 className="font-heading text-xs uppercase tracking-[0.08em] font-bold text-[#527D9D] dark:text-[#7DAAC9] mb-1.5">
+                            Important Limitations
+                          </h3>
+                          <p className="text-xs sm:text-sm text-[#687A89] dark:text-[#9BB0C2] leading-relaxed">
+                            {tool.limitations}
+                          </p>
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </div>
               </div>
 

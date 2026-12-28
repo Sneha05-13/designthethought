@@ -174,7 +174,7 @@ export const serviceCategories: ServiceCategoryItem[] = [
         title: "Design The Thought Platform",
         summary:
           "Full-stack Next.js App Router editorial publication combining multi-category archives, dark mode, search, and custom design tokens.",
-        href: "/ai-hub/experiences/building-contentian",
+        href: "/my-journey/building-contentian",
         linkLabel: "Read Project Build Notes",
       },
       {
@@ -195,7 +195,7 @@ export const serviceCategories: ServiceCategoryItem[] = [
       {
         title: "Building Design The Thought With AI & Next.js",
         summary: "Behind-the-scenes build log on organizing routes, layouts, and static SEO hygiene.",
-        href: "/ai-hub/experiences/building-contentian",
+        href: "/my-journey/building-contentian",
       },
     ],
     faqs: [
@@ -753,7 +753,7 @@ export const selectedWorkItems: SelectedWorkItem[] = [
     description:
       "A personal web design and Next.js engineering project built end-to-end with a custom light-blue editorial system, dark mode support, responsive navigation, and an integrated browser toolkit.",
     highlights: ["Next.js App Router", "Custom Editorial UI", "31 Client-Side Tools", "Responsive System"],
-    href: "/ai-hub/experiences/building-contentian",
+    href: "/my-journey/building-contentian",
     linkLabel: "Read Project Build Notes",
   },
   {

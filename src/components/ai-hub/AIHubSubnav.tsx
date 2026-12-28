@@ -9,7 +9,7 @@ const subnavItems = [
   { label: "AI Tools", href: "/ai-hub/tools", exact: false },
   { label: "AI Explained", href: "/ai-hub/basics", exact: false },
   { label: "Applications & Guides", href: "/ai-hub/guides", exact: false },
-  { label: "Experiments", href: "/ai-hub/experiences", exact: false },
+  { label: "Build Logs", href: "/my-journey", exact: false },
 ];
 
 export default function AIHubSubnav() {

@@ -13,7 +13,6 @@ import {
   getChapterBySlug
 } from "@/data/learn";
 import {
-  learnGuides,
   getGuideBySlug,
   getCategoryBySlug,
   getGuidesByCategory
@@ -23,7 +22,7 @@ import { siteConfig } from "@/lib/siteConfig";
 export async function generateStaticParams() {
   const params: { category: string; slug: string }[] = [];
 
-  // 1. All chapters across all subjects
+  // All canonical subject chapters
   allSubjects.forEach((subject) => {
     subject.chapters.forEach((chapter) => {
       params.push({
@@ -31,17 +30,6 @@ export async function generateStaticParams() {
         slug: chapter.slug,
       });
     });
-  });
-
-  // 2. All learn guides (for backward compatibility)
-  learnGuides.forEach((guide) => {
-    // Avoid duplicates if a guide slug matches a chapter
-    if (!params.some((p) => p.category === guide.categorySlug && p.slug === guide.slug)) {
-      params.push({
-        category: guide.categorySlug,
-        slug: guide.slug,
-      });
-    }
   });
 
   return params;
@@ -276,114 +264,114 @@ export default async function LearnReadingPage({
         <article className="w-full border-t border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
           <div className="max-w-4xl mx-auto">
 
-          {/* What You Will Learn Box */}
-          <div className="mb-12 border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] p-6 sm:p-8">
-            <span className="text-2xs font-mono uppercase tracking-widest font-bold text-blue-600 dark:text-blue-400 block mb-3">
-              Key Learning Objectives
-            </span>
-            <ul className="space-y-2.5 text-sm sm:text-base text-[#283D50] dark:text-[#EAF2F8]">
-              {guide.whatYouWillLearn.map((item, i) => (
-                <li key={i} className="flex items-start gap-3">
-                  <span className="text-blue-600 dark:text-blue-400 font-mono text-xs mt-1">✓</span>
-                  <span>{renderInlineFormatting(item)}</span>
-                </li>
-              ))}
-            </ul>
+            {/* What You Will Learn Box */}
+            <div className="mb-12 border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] p-6 sm:p-8">
+              <span className="text-2xs font-mono uppercase tracking-widest font-bold text-blue-600 dark:text-blue-400 block mb-3">
+                Key Learning Objectives
+              </span>
+              <ul className="space-y-2.5 text-sm sm:text-base text-[#283D50] dark:text-[#EAF2F8]">
+                {guide.whatYouWillLearn.map((item, i) => (
+                  <li key={i} className="flex items-start gap-3">
+                    <span className="text-blue-600 dark:text-blue-400 font-mono text-xs mt-1">✓</span>
+                    <span>{renderInlineFormatting(item)}</span>
+                  </li>
+                ))}
+              </ul>
 
-            {guide.prerequisites && (
-              <div className="mt-6 pt-4 border-t border-neutral-100 dark:border-[#24384A]/80 text-xs font-mono text-[#687A89]">
-                <strong>Prerequisites:</strong> {guide.prerequisites.join(" • ")}
+              {guide.prerequisites && (
+                <div className="mt-6 pt-4 border-t border-neutral-100 dark:border-[#24384A]/80 text-xs font-mono text-[#687A89]">
+                  <strong>Prerequisites:</strong> {guide.prerequisites.join(" • ")}
+                </div>
+              )}
+            </div>
+
+            {/* Guide Sections */}
+            <div className="space-y-12">
+              {guide.sections.map((section, idx) => (
+                <section key={section.id || idx} className="space-y-5">
+                  <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#283D50] dark:text-white tracking-tight pb-3 border-b border-[#DCE8F1] dark:border-[#24384A]">
+                    {section.heading}
+                  </h2>
+
+                  <RichContentBlocks blocks={section.content} />
+
+                  {/* Code Snippet */}
+                  {section.codeSnippet && (
+                    <div className="my-6 border border-[#DCE8F1] dark:border-[#24384A] overflow-hidden bg-neutral-900 text-neutral-100">
+                      <div className="flex items-center justify-between px-4 py-2 border-b border-[#24384A] bg-[#283D50] text-2xs font-mono text-neutral-400">
+                        <span>{section.codeSnippet.language.toUpperCase()}</span>
+                        {section.codeSnippet.caption && (
+                          <span>{section.codeSnippet.caption}</span>
+                        )}
+                      </div>
+                      <pre className="p-4 sm:p-5 overflow-x-auto text-xs sm:text-sm font-mono leading-relaxed">
+                        <code>{section.codeSnippet.code}</code>
+                      </pre>
+                    </div>
+                  )}
+
+                  {/* Tips Callout */}
+                  {section.tips && (
+                    <div className="p-5 border-l-2 border-blue-600 dark:border-blue-400 bg-blue-50/50 dark:bg-blue-950/20 my-6">
+                      <span className="text-2xs font-mono uppercase tracking-widest font-bold text-blue-600 dark:text-blue-400 block mb-2">
+                        Practical Best Practices
+                      </span>
+                      <ul className="space-y-2 text-xs sm:text-sm text-neutral-700 dark:text-[#9BB0C2] font-sans">
+                        {section.tips.map((tip, i) => (
+                          <li key={i} className="flex items-start gap-2">
+                            <span className="text-blue-600 font-mono text-xs mt-0.5">•</span>
+                            <span>{renderInlineFormatting(tip)}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </section>
+              ))}
+            </div>
+
+            {/* Guide Footer & Related */}
+            <div className="mt-16 pt-8 border-t border-[#DCE8F1] dark:border-[#24384A] flex flex-col sm:flex-row items-center justify-between gap-4">
+              <Link
+                href={`/learn/${category.slug}`}
+                className="text-xs font-mono uppercase tracking-wider font-bold text-[#283D50] dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors flex items-center gap-1.5"
+              >
+                <span>&larr;</span>
+                <span>Back to {category.title} Syllabus</span>
+              </Link>
+
+              <Link
+                href="/learn"
+                className="text-xs font-mono uppercase tracking-wider font-bold text-[#687A89] hover:text-[#283D50] dark:hover:text-white transition-colors"
+              >
+                All Learning Tracks &rarr;
+              </Link>
+            </div>
+
+            {/* Related Guides in this category */}
+            {relatedGuides.length > 0 && (
+              <div className="mt-14 pt-10 border-t border-[#DCE8F1] dark:border-[#24384A]">
+                <span className="text-2xs font-mono uppercase tracking-widest font-bold text-[#687A89] block mb-4">
+                  Recommended Next Reads in {category.title}
+                </span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {relatedGuides.map((rel) => (
+                    <Link
+                      key={rel.slug}
+                      href={`/learn/${rel.categorySlug}/${rel.slug}`}
+                      className="p-5 border border-[#DCE8F1]/90 dark:border-[#24384A]/80 bg-white dark:bg-[#15212C] hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors"
+                    >
+                      <span className="text-2xs font-mono text-neutral-400 block mb-1">
+                        {rel.level} • {rel.readTime}
+                      </span>
+                      <h3 className="font-heading text-lg font-bold text-[#283D50] dark:text-white">
+                        {rel.title}
+                      </h3>
+                    </Link>
+                  ))}
+                </div>
               </div>
             )}
-          </div>
-
-          {/* Guide Sections */}
-          <div className="space-y-12">
-            {guide.sections.map((section, idx) => (
-              <section key={section.id || idx} className="space-y-5">
-                <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#283D50] dark:text-white tracking-tight pb-3 border-b border-[#DCE8F1] dark:border-[#24384A]">
-                  {section.heading}
-                </h2>
-
-                <RichContentBlocks blocks={section.content} />
-
-                {/* Code Snippet */}
-                {section.codeSnippet && (
-                  <div className="my-6 border border-[#DCE8F1] dark:border-[#24384A] overflow-hidden bg-neutral-900 text-neutral-100">
-                    <div className="flex items-center justify-between px-4 py-2 border-b border-[#24384A] bg-[#283D50] text-2xs font-mono text-neutral-400">
-                      <span>{section.codeSnippet.language.toUpperCase()}</span>
-                      {section.codeSnippet.caption && (
-                        <span>{section.codeSnippet.caption}</span>
-                      )}
-                    </div>
-                    <pre className="p-4 sm:p-5 overflow-x-auto text-xs sm:text-sm font-mono leading-relaxed">
-                      <code>{section.codeSnippet.code}</code>
-                    </pre>
-                  </div>
-                )}
-
-                {/* Tips Callout */}
-                {section.tips && (
-                  <div className="p-5 border-l-2 border-blue-600 dark:border-blue-400 bg-blue-50/50 dark:bg-blue-950/20 my-6">
-                    <span className="text-2xs font-mono uppercase tracking-widest font-bold text-blue-600 dark:text-blue-400 block mb-2">
-                      Practical Best Practices
-                    </span>
-                    <ul className="space-y-2 text-xs sm:text-sm text-neutral-700 dark:text-[#9BB0C2] font-sans">
-                      {section.tips.map((tip, i) => (
-                        <li key={i} className="flex items-start gap-2">
-                          <span className="text-blue-600 font-mono text-xs mt-0.5">•</span>
-                          <span>{renderInlineFormatting(tip)}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-              </section>
-            ))}
-          </div>
-
-          {/* Guide Footer & Related */}
-          <div className="mt-16 pt-8 border-t border-[#DCE8F1] dark:border-[#24384A] flex flex-col sm:flex-row items-center justify-between gap-4">
-            <Link
-              href={`/learn/${category.slug}`}
-              className="text-xs font-mono uppercase tracking-wider font-bold text-[#283D50] dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors flex items-center gap-1.5"
-            >
-              <span>&larr;</span>
-              <span>Back to {category.title} Syllabus</span>
-            </Link>
-
-            <Link
-              href="/learn"
-              className="text-xs font-mono uppercase tracking-wider font-bold text-[#687A89] hover:text-[#283D50] dark:hover:text-white transition-colors"
-            >
-              All Learning Tracks &rarr;
-            </Link>
-          </div>
-
-          {/* Related Guides in this category */}
-          {relatedGuides.length > 0 && (
-            <div className="mt-14 pt-10 border-t border-[#DCE8F1] dark:border-[#24384A]">
-              <span className="text-2xs font-mono uppercase tracking-widest font-bold text-[#687A89] block mb-4">
-                Recommended Next Reads in {category.title}
-              </span>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {relatedGuides.map((rel) => (
-                  <Link
-                    key={rel.slug}
-                    href={`/learn/${rel.categorySlug}/${rel.slug}`}
-                    className="p-5 border border-[#DCE8F1]/90 dark:border-[#24384A]/80 bg-white dark:bg-[#15212C] hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors"
-                  >
-                    <span className="text-2xs font-mono text-neutral-400 block mb-1">
-                      {rel.level} • {rel.readTime}
-                    </span>
-                    <h3 className="font-heading text-lg font-bold text-[#283D50] dark:text-white">
-                      {rel.title}
-                    </h3>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          )}
 
           </div>
         </article>

@@ -129,6 +129,14 @@ export function NotesFilter({ notes }: { notes: StudyNote[] }) {
             "Keep content data separated from UI components so apps scale cleanly.",
             "Compute filtered or sorted lists directly during render instead of duplicating state inside `useEffect`."
           ]
+        },
+        {
+          heading: "2. Adding Keyboard Accessibility & Persistent Preferences",
+          id: "notes-viewer-polish",
+          content: [
+            "Two small refinements elevate a study notes viewer from demo code into an everyday tool: **keyboard shortcuts** (`Escape` to clear active searches, semantic `<label>` elements tied to inputs, visible `:focus-visible` outlines) and safe optional state persistence.",
+            "When persisting non-sensitive UI preferences (such as dark mode in `localStorage`) inside server-rendered frameworks like Next.js, wrap reads inside `try/catch` and initialize before first paint so mismatched server/client states never flicker or trigger hydration warnings."
+          ]
         }
       ]
     },
@@ -151,9 +159,18 @@ export function NotesFilter({ notes }: { notes: StudyNote[] }) {
             "• **2. Success (Populated):** Display results cleanly with readable formatting.",
             "• **3. Empty State:** When `results.length === 0`, show a helpful message (*'No notes match `docker`—try clearing filters'*) rather than blank whitespace.",
             "• **4. Error + Retry:** Wrap `fetch()` in `try/catch`, check `response.ok`, never trust raw external crashes to break the entire page, and give users a working `'Try Again'` button."
+          ]
+        },
+        {
+          heading: "2. Guarding Requests With Abort Timeouts & Safe JSON Parsing",
+          id: "api-timeout-guardrails",
+          content: [
+            "Notice two common production bugs even experienced juniors miss: **`fetch()` does NOT reject on HTTP `404` or `500` responses** (you must explicitly check `if (!res.ok) throw new Error(...)`), and an upstream API that hangs silently can freeze serverless routes indefinitely unless capped with `AbortSignal.timeout(5000)`.",
+            "Always parse payloads defensively too—inspect unexpected API JSON fields locally with our [JSON Validator](/developer-tools/json-validator) or [JSON Viewer](/developer-tools/json-viewer), and mock all four UI states (Loading, Empty, Error, Populated) cleanly using generated fixtures from [Mock JSON Generator](/developer-tools/mock-json-generator)."
           ],
           keyTakeaways: [
-            "Never code only the Happy Path—explicitly design **Loading**, **Success**, **Empty**, and **Error + Retry** states for every external fetch."
+            "Never code only the Happy Path—explicitly design **Loading**, **Success**, **Empty**, and **Error + Retry** states for every external fetch.",
+            "Check `response.ok` explicitly and set request timeouts (`AbortSignal.timeout`) on every upstream fetch."
           ]
         }
       ]
@@ -177,9 +194,18 @@ export function NotesFilter({ notes }: { notes: StudyNote[] }) {
             "• **3. Zero Leaked Secrets:** Verify `.env.local` stays listed inside `.gitignore` and private API keys only execute on backend server routes, never inside `'use client'` files!",
             "• **4. Clean Production Build:** Run `npx tsc --noEmit`, `npm run lint`, and `npm run build` locally—fixing every error before pushing.",
             "• **5. Push & Verify Live URL:** Connect your GitHub repository to Vercel or Netlify for automatic HTTPS and instant preview links, then click through your live URL on your actual phone."
+          ]
+        },
+        {
+          heading: "2. Metadata, Canonical URLs & Repository Hygiene",
+          id: "launch-seo-hygiene",
+          content: [
+            "Finally, verify the fundamentals search engines and visitors rely on: ensure every public route has one clear `<h1>`, a unique page `<title>` and meta description, clean `robots.txt` rules that don't accidentally block public pages, and matching `canonical` links.",
+            "If your repository tracks Next.js, Node, Python, or OS caches cleanly from day one, generate your `.gitignore` cleanly with our [.gitignore Generator](/developer-tools/git-devops/gitignore-generator) and validate `.env.example` templates with our [Environment Variable Formatter](/developer-tools/generators/env-formatter) so zero stray secrets reach public commit logs."
           ],
           keyTakeaways: [
-            "Check `375px` mobile screens, keyboard `Tab` reachability, `.gitignore` safety, and clean `npm run build` before calling any project 'finished'."
+            "Check `375px` mobile screens, keyboard `Tab` reachability, `.gitignore` safety, and clean `npm run build` before calling any project 'finished'.",
+            "Verify distinct `<title>`, meta descriptions, and valid canonical URLs on every public route."
           ]
         }
       ]

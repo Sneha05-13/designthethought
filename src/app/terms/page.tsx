@@ -92,7 +92,50 @@ export default function TermsOfUsePage() {
 
             <div>
               <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#283D50] dark:text-[#EAF2F8] mb-3">
-                3. Modifications
+                3. Client-Side Developer Tools &amp; Outputs
+              </h2>
+              <p className="text-base leading-[1.72] mb-3">
+                Utilities inside our{" "}
+                <Link
+                  href="/developer-tools"
+                  className="text-[#527D9D] dark:text-[#7DAAC9] font-medium underline underline-offset-2"
+                >
+                  Developer Toolkit
+                </Link>{" "}
+                (including JSON, CSV, SQL, CSS, Cron, Regex, Hash, and boilerplate generators) execute
+                locally in your browser without transmitting data to our servers. Outputs are provided
+                &ldquo;as is&rdquo; for convenience and should be reviewed carefully before being
+                used in production databases, authentication systems, or customer environments.
+              </p>
+              <p className="text-base leading-[1.72]">
+                Do not rely on browser utilities to store sensitive production credentials, and note
+                that cryptographic hashes (`SHA-1`, `SHA-256`, `SHA-512`) are one-way checksum
+                digests rather than password encryption.
+              </p>
+            </div>
+
+            <div>
+              <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#283D50] dark:text-[#EAF2F8] mb-3">
+                4. External Links &amp; Service Inquiries
+              </h2>
+              <p className="text-base leading-[1.72]">
+                Design The Thought links to third-party documentation, official AI vendor websites,
+                and our Medium publication for reader reference; we do not control external sites or
+                their privacy practices. Any remote design or web development inquiry sent via our{" "}
+                <Link
+                  href="/services"
+                  className="text-[#527D9D] dark:text-[#7DAAC9] font-medium underline underline-offset-2"
+                >
+                  Services page
+                </Link>{" "}
+                opens an initial discussion—final project scope and deliverables are always agreed
+                directly in writing beforehand.
+              </p>
+            </div>
+
+            <div>
+              <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#283D50] dark:text-[#EAF2F8] mb-3">
+                5. Modifications
               </h2>
               <p className="text-base leading-[1.72]">
                 We reserve the right to revise these Terms of Use as our publication expands.

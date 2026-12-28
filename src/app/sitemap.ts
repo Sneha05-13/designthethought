@@ -7,7 +7,6 @@ import { aiBasics } from "@/data/aiBasics";
 import { guides } from "@/data/guides";
 import { aiExperiences } from "@/data/aiExperiences";
 import { allSubjects } from "@/data/learn";
-import { learnGuides } from "@/data/learnData";
 import {
   developerToolCategories,
   developerTools,
@@ -25,7 +24,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/ai-hub/tools`, lastModified: buildDate, changeFrequency: "weekly", priority: 0.85 },
     { url: `${baseUrl}/ai-hub/basics`, lastModified: buildDate, changeFrequency: "weekly", priority: 0.85 },
     { url: `${baseUrl}/ai-hub/guides`, lastModified: buildDate, changeFrequency: "weekly", priority: 0.85 },
-    { url: `${baseUrl}/ai-hub/experiences`, lastModified: buildDate, changeFrequency: "weekly", priority: 0.8 },
     { url: `${baseUrl}/tech-articles`, lastModified: buildDate, changeFrequency: "daily", priority: 0.95 },
     { url: `${baseUrl}/category/ai-tech`, lastModified: buildDate, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/category/startups-biz`, lastModified: buildDate, changeFrequency: "weekly", priority: 0.9 },
@@ -47,7 +45,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/disclosure`, lastModified: buildDate, changeFrequency: "yearly", priority: 0.3 },
   ];
 
-  // Editorial Articles (self-canonical; /my-journey/[slug] points canonically to /ai-hub/experiences/[slug])
+  // Editorial Articles (self-canonical)
   editorialArticles.forEach((article) => {
     entries.push({
       url: `${baseUrl}/articles/${article.slug}`,
@@ -72,16 +70,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
         changeFrequency: "weekly",
         priority: 0.8,
       });
-    });
-  });
-
-  // Legacy Learn Guides (where distinct from chapter slugs)
-  learnGuides.forEach((g) => {
-    entries.push({
-      url: `${baseUrl}/learn/${g.categorySlug}/${g.slug}`,
-      lastModified: new Date(toIsoDate(g.publishedDate, "2026-10-01")),
-      changeFrequency: "monthly",
-      priority: 0.75,
     });
   });
 
@@ -115,7 +103,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   aiExperiences.forEach((exp) => {
     entries.push({
-      url: `${baseUrl}/ai-hub/experiences/${exp.slug}`,
+      url: `${baseUrl}/my-journey/${exp.slug}`,
       lastModified: new Date(toIsoDate(exp.date, "2026-12-02")),
       changeFrequency: "monthly",
       priority: 0.7,

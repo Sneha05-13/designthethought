@@ -133,6 +133,25 @@ export default function DisclosurePage() {
               </p>
             </div>
 
+            <div>
+              <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#283D50] dark:text-[#EAF2F8] mb-3">
+                4. Browser Utilities &amp; Remote Services Transparency
+              </h2>
+              <p className="text-base leading-[1.72]">
+                All utilities inside Developer Toolkit operate free of charge without account walls
+                or paid tool placements. Separately, remote design and web development projects shown
+                on our{" "}
+                <Link
+                  href="/services"
+                  className="text-[#527D9D] dark:text-[#7DAAC9] font-medium underline underline-offset-2"
+                >
+                  Services page
+                </Link>{" "}
+                distinguish personal builds and internal design concepts transparently—client case
+                studies are never fabricated or published without permission.
+              </p>
+            </div>
+
             <div className="pt-6 border-t border-[#DCE8F1] dark:border-[#24384A]">
               <p className="text-sm text-[#687A89] dark:text-[#9BB0C2]">
                 Questions regarding our disclosure policies? Reach out through our{" "}

@@ -148,6 +148,13 @@ export const iotSubject: LearnSubject = {
             "**MQTT** decouples sensors from dashboards using lightweight Publish/Subscribe topics.",
             "**Wi-Fi** handles speed near outlets, **BLE** fits nearby wearables, and **LoRaWAN** reaches kilometers on tiny batteries for small payloads."
           ]
+        },
+        {
+          heading: "2. Practical Payload Sizing & Sleep Budgets",
+          id: "payload-battery-budgets",
+          content: [
+            "Turning on a cellular or Wi-Fi radio consumes tens of milliamps compared to microamps in deep sleep. To keep remote sensors running for months on a small battery, pack telemetry cleanly into compact JSON or binary payloads, buffer readings locally across short sleep windows, and enable MQTT Last Will & Testament (**LWT**) alerts so dashboards notice immediately if a field node drops offline unexpectedly."
+          ]
         }
       ]
     },
@@ -180,6 +187,13 @@ export const iotSubject: LearnSubject = {
           keyTakeaways: [
             "**Edge Computing** lowers latency, saves cellular/cloud costs, and stays resilient when internet links drop.",
             "Secure every connected product with unique credentials, encrypted brokers, and rollback-safe **OTA updates**."
+          ]
+        },
+        {
+          heading: "3. Designing Offline Message Buffering Cleanly",
+          id: "offline-buffering",
+          content: [
+            "Rural greenhouses and factory basements lose connectivity routinely. Reliable IoT firmware stores sensor batches briefly inside local flash memory using ring buffers—overwriting oldest stale samples first if storage fills—before flushing queued readings timestamped accurately when upstream MQTT/HTTPS connectivity returns."
           ]
         }
       ]

@@ -101,13 +101,25 @@ export default function AboutPage() {
                 label: "03 · My Journey",
                 title: "Journal & Notes",
                 href: "/my-journey",
-                desc: "Authentic logs about building Design The Thought, AI workflows, and lessons learned.",
+                desc: "Honest logs documenting how Design The Thought was structured, AI workflow experiments, and lessons learned.",
               },
               {
                 label: "04 · Study Library",
                 title: "Open Engineering Reference",
                 href: "/learn",
                 desc: "Multi-chapter reference curriculum across Cloud, AI, Systems, Databases, and Web Engineering.",
+              },
+              {
+                label: "05 · Developer Toolkit",
+                title: "31 Browser-Based Utilities",
+                href: "/developer-tools",
+                desc: "Free client-side JSON, CSS, SQL, Git, Cron, Regex, Hash, and code boilerplate tools with zero server uploads.",
+              },
+              {
+                label: "06 · Services",
+                title: "Digital Design & Web Builds",
+                href: "/services",
+                desc: "Remote website development, focused landing pages, editable Canva template kits, and responsive UI concepts.",
               },
             ].map((item) => (
               <Link

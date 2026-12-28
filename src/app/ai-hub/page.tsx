@@ -33,7 +33,7 @@ const AI_TOPICS = [
   { label: "Machine Learning", href: "/learn/machine-learning" },
   { label: "AI Tools", href: "/ai-hub/tools" },
   { label: "Practical AI Guides", href: "/ai-hub/guides" },
-  { label: "AI Applications & Experiences", href: "/ai-hub/experiences" },
+  { label: "Build Logs & AI Experiments", href: "/my-journey" },
 ];
 
 export const revalidate = 900;
@@ -128,11 +128,11 @@ export default function AIHubPage() {
                   </span>
                   <span className="text-xs font-heading text-[#687A89] dark:text-[#9BB0C2]">Workflow Guides</span>
                 </Link>
-                <Link href="/ai-hub/experiences" className="group p-3.5 rounded-[6px] bg-[#FFFFFF] dark:bg-[#15212C] border border-[#DCE8F1] dark:border-[#24384A] hover:border-[#A9CCE5] transition-colors">
+                <Link href="/my-journey" className="group p-3.5 rounded-[6px] bg-[#FFFFFF] dark:bg-[#15212C] border border-[#DCE8F1] dark:border-[#24384A] hover:border-[#A9CCE5] transition-colors">
                   <span className="font-heading text-2xl font-extrabold text-[#283D50] dark:text-[#EAF2F8] group-hover:text-[#527D9D] block">
                     0{aiExperiences.length}
                   </span>
-                  <span className="text-xs font-heading text-[#687A89] dark:text-[#9BB0C2]">Experiments</span>
+                  <span className="text-xs font-heading text-[#687A89] dark:text-[#9BB0C2]">Build Logs</span>
                 </Link>
               </div>
             </aside>
@@ -230,7 +230,7 @@ export default function AIHubPage() {
                   <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#283D50] dark:text-[#EAF2F8]">
                     Guides &amp; Experiments
                   </h2>
-                  <Link href="/ai-hub/experiences" className="font-heading text-xs font-bold text-[#527D9D] hover:underline">
+                  <Link href="/my-journey" className="font-heading text-xs font-bold text-[#527D9D] hover:underline">
                     All logs &rarr;
                   </Link>
                 </div>
@@ -249,7 +249,7 @@ export default function AIHubPage() {
                     </Link>
                   ))}
                   {aiExperiences.slice(0, 3).map((e) => (
-                    <Link key={e.slug} href={`/ai-hub/experiences/${e.slug}`} className="group py-4 block">
+                    <Link key={e.slug} href={`/my-journey/${e.slug}`} className="group py-4 block">
                       <div className="flex items-center justify-between gap-2 mb-1">
                         <span className="font-mono text-[10px] uppercase tracking-[0.08em] font-semibold text-[#527D9D] dark:text-[#7DAAC9]">
                           Experiment Log · {e.date}

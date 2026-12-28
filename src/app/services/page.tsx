@@ -173,12 +173,12 @@ export default function ServicesPage() {
               </article>
             ))}
 
-            {/* Honest Empty-State Slot for Future Client Work */}
-            <div className="rounded-[10px] border border-dashed border-[#A9CCE5] dark:border-[#3E6482] bg-[#FFFFFF] dark:bg-[#15212C] p-6 flex flex-col justify-between">
+            {/* Honest Collaboration Scope & Direct Availability */}
+            <div className="rounded-[10px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] p-6 flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-4">
                   <span className="inline-block font-mono text-[10px] uppercase tracking-[0.09em] font-bold px-2.5 py-1 rounded-[4px] bg-[#EAF3FA] dark:bg-[#13222F] text-[#527D9D] dark:text-[#7DAAC9]">
-                    Future Client Showcase
+                    Remote Collaborations
                   </span>
                   <FolderPlus
                     className="w-4 h-4 text-[#527D9D] dark:text-[#7DAAC9]"
@@ -186,18 +186,17 @@ export default function ServicesPage() {
                   />
                 </div>
                 <h3 className="font-heading text-xl font-bold text-[#283D50] dark:text-[#EAF2F8] mb-2">
-                  Client Case Studies Coming Soon
+                  Custom Client Builds &amp; Inquiries
                 </h3>
                 <p className="text-sm text-[#687A89] dark:text-[#9BB0C2] leading-[1.68] mb-4">
-                  This showcase space is reserved for upcoming client websites, launch landing
-                  pages, and Canva template suites once completed and approved for public display.
+                  Client testimonials or third-party logos are not displayed without explicit permission. Every engagement starts with a transparent scope review over email before any design or build work begins.
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-dashed border-[#DCE8F1] dark:border-[#24384A] flex items-center justify-between text-xs text-[#687A89] dark:text-[#9BB0C2]">
+              <div className="pt-4 border-t border-[#DCE8F1] dark:border-[#24384A] flex items-center justify-between text-xs text-[#687A89] dark:text-[#9BB0C2]">
                 <span className="inline-flex items-center gap-1.5 font-mono text-[11px]">
                   <Layers className="w-3.5 h-3.5 text-[#527D9D]" aria-hidden="true" />
-                  <span>Placeholder slot</span>
+                  <span>Direct scope review</span>
                 </span>
                 <a
                   href="#get-a-quote"

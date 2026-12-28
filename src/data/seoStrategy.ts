@@ -245,13 +245,13 @@ export const CATEGORY_SEO_META: Record<
     subtopics: [
       {
         title: "UI/UX Design Systems & Web Typography",
-        summary: "Establishing spacing scales, color hierarchy, and readable editorial typography tokens.",
-        href: "/articles/personal-branding-ui-design-systems",
+        summary: "Establishing spacing scales, color hierarchy, and readable editorial typography tokens—plus free CSS & WCAG contrast tools.",
+        href: "/developer-tools/frontend-css",
       },
       {
-        title: "Canva Workflows & Visual Identity",
-        summary: "Using Magic Studio efficiently for multi-format publishing without generic template looks.",
-        href: "/articles/canva-magic-studio-review",
+        title: "Canva Workflows & Custom Business Kits",
+        summary: "Using Magic Studio efficiently for multi-format publishing without generic sameness—or exploring custom Canva templates.",
+        href: "/services/canva-templates",
       },
       {
         title: "SEO & Searchable Content Architecture",

@@ -142,6 +142,13 @@ function calculateFinalPrice(total: number, tier: keyof typeof strategies) {
             "Rely mostly on fast **Unit** and **Integration** tests, plus a concise set of **E2E** checks on critical user flows.",
             "Avoid heavily mocking every dependency inside tests—testing fake mocks often passes even when real code is broken."
           ]
+        },
+        {
+          heading: "2. Writing High-Signal Tests Around Edge Cases",
+          id: "high-signal-edge-tests",
+          content: [
+            "Testing only obvious happy paths creates false confidence. For any parser, billing helper, or API serializer, prioritize verifying tricky boundary conditions: empty strings `\"\"`, quotes or newlines inside CSV cells, timezone boundaries around midnight UTC, duplicate submissions, and explicit error messages on malformed inputs."
+          ]
         }
       ]
     },
@@ -175,6 +182,13 @@ function calculateFinalPrice(total: number, tier: keyof typeof strategies) {
           keyTakeaways: [
             "Start with a **Modular Monolith** organized into clean folders; extract separate services only when real scaling or team boundaries demand it.",
             "Pair **Caching** (like Redis for hot reads) and **Background Queues** (for slow emails/PDFs) to scale cleanly before splitting servers."
+          ]
+        },
+        {
+          heading: "2. Common Caching & Queue Pitfalls to Watch",
+          id: "caching-queue-pitfalls",
+          content: [
+            "Two subtle pitfalls surface as apps scale: **stale cache invalidation** (caching user permissions or HTML navigation payloads too aggressively without clearing on updates) and **unbounded job retries** without idempotency keys (retrying a failed webhook five times and charging a card five times). Pair short TTL expirations cleanly with explicit cache keys and idempotent job IDs."
           ]
         }
       ]

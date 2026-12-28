@@ -83,6 +83,8 @@ export interface DeveloperToolDefinition {
     input: string;
     output: string;
   };
+  audience?: string;
+  limitations?: string;
   extraNote?: {
     title: string;
     body: string;
@@ -240,7 +242,7 @@ export const developerToolCategories: DeveloperToolCategory[] = [
   },
 ];
 
-export const developerTools: DeveloperToolDefinition[] = [
+const rawDeveloperTools: DeveloperToolDefinition[] = [
   {
     slug: "json-formatter",
     name: "JSON Formatter",
@@ -688,6 +690,142 @@ export const developerTools: DeveloperToolDefinition[] = [
   ...gitDevopsTools,
   ...developerGeneratorsTools,
 ];
+
+const TOOL_AUDIENCE_AND_LIMITATIONS: Record<
+  DeveloperToolSlug,
+  { audience: string; limitations: string }
+> = {
+  "json-formatter": {
+    audience: "Backend/frontend developers, QA testers, and API learners reading API payloads or configs.",
+    limitations: "Requires valid RFC 8259 JSON—comments, trailing commas, or single-quoted JS keys fail parsing.",
+  },
+  "json-validator": {
+    audience: "Developers debugging malformed webhooks, config files, or LLM structured JSON replies.",
+    limitations: "Checks syntax validity strictly rather than domain business rules or JSON Schema constraints.",
+  },
+  "json-minifier": {
+    audience: "Engineers compressing inline JSON scripts, query fixtures, or single-line config values.",
+    limitations: "Only strips structural whitespace outside strings; invalid JSON fails rather than force-compacting.",
+  },
+  "json-viewer": {
+    audience: "Developers and analysts exploring deeply nested REST, GraphQL, or analytics responses.",
+    limitations: "Large multi-megabyte files depend on active browser tab RAM; huge arrays paginate inside the tree.",
+  },
+  "json-to-csv": {
+    audience: "Analysts, product teams, and engineers exporting JSON API arrays into Excel or Google Sheets.",
+    limitations: "Expects an object or array of objects; arbitrary deeply nested arrays serialize as compact cell JSON strings.",
+  },
+  "csv-to-json": {
+    audience: "Data engineers, students, and builders converting spreadsheet exports into structured JSON fixtures.",
+    limitations: "Assumes the first row holds header column names; irregular files missing uniform headers need manual cleanup.",
+  },
+  "mock-json-generator": {
+    audience: "Frontend, mobile, and QA engineers building paginated lists or form mocks before APIs ship.",
+    limitations: "Uses varied synthetic pools capped at 500 records per browser run to keep preview rendering instant.",
+  },
+  "css-gradient-generator": {
+    audience: "UI designers and web developers styling banners, cards, buttons, and subtle background washes.",
+    limitations: "Generates single-gradient declarations plus solid fallback; multi-layered image-stack gradients require hand-merging.",
+  },
+  "color-palette-generator": {
+    audience: "Product designers and solo builders picking cohesive 5-color brand or UI surface swatches.",
+    limitations: "Computes mathematical HSL harmonies—always verify text/background readability inside Color Contrast Checker.",
+  },
+  "color-contrast-checker": {
+    audience: "Frontend engineers, designers, and publishers auditing WCAG AA and AAA legibility compliance.",
+    limitations: "Evaluates solid HEX foreground/background pairs; gradient or semi-transparent image overlays cannot be measured passively.",
+  },
+  "css-box-shadow-generator": {
+    audience: "UI engineers tuning layered card elevation, focus rings, and recessed inset panels.",
+    limitations: "Outputs standard CSS RGBA box-shadow rules; animated multi-layer shadows can impact scroll paint speed on low-end phones.",
+  },
+  "css-flexbox-playground": {
+    audience: "Web learners and frontend builders testing flex alignment, wrapping, and spacing visually.",
+    limitations: "Models single-container flex rules interactively; two-dimensional grid alignments belong in CSS Grid instead.",
+  },
+  "css-border-radius-generator": {
+    audience: "Frontend developers and UI designers tuning avatars, cards, alert pills, and speech-bubble shapes.",
+    limitations: "Outputs uniform clockwise border-radius rules (`px` or `%`), not dual-axis elliptical slash radii.",
+  },
+  "sql-formatter": {
+    audience: "Backend developers and analysts making single-line ORM logs or complex joins readable.",
+    limitations: "Lexical client-side formatter; exotic vendor procedural extensions (PL/SQL triggers) may need manual tweaking.",
+  },
+  "sql-query-validator": {
+    audience: "Students and backend engineers catching unclosed quotes, broken brackets, or risky un-filtered mutations.",
+    limitations: "Client-side structural syntax check only—it cannot inspect live PostgreSQL/MySQL tables, columns, or dialects.",
+  },
+  "sql-to-json-converter": {
+    audience: "Developers converting SQL INSERT seed scripts or psql pipe tables into frontend JSON fixtures.",
+    limitations: "Requires explicit column names on INSERT statements (`INSERT INTO table (col1, col2)`); omits schema-less positional inserts.",
+  },
+  "sql-insert-generator": {
+    audience: "Backend engineers and QA testers turning JSON snapshots into escaped SQL INSERT seed scripts.",
+    limitations: "Escapes values for standard SQL literals—always verify numeric precision and target table column constraints before executing.",
+  },
+  "database-schema-visualizer": {
+    audience: "Developers, CS students, and founders sketching relational tables and FK relationships before migrations.",
+    limitations: "Conceptual ER modeler outputting starter SQL DDL; does not generate database-specific migrations or indexes automatically.",
+  },
+  "sample-sql-data-generator": {
+    audience: "Developers seeding staging PostgreSQL, MySQL, or SQLite tables without touching real user PII.",
+    limitations: "Generates synthetic single-table INSERT rows (up to 200 per batch); relational foreign-key consistency across tables requires custom scripts.",
+  },
+  "gitignore-generator": {
+    audience: "Software engineers initializing clean Next.js, Node, Python, Flutter, Java, or C++ repositories.",
+    limitations: "Does not untrack files already committed in Git history—use `git rm --cached` on previously tracked artifacts.",
+  },
+  "git-command-explorer": {
+    audience: "Students and working engineers quickly verifying safe undo, stash, branch, or reflog commands.",
+    limitations: "Reference guide only—always check `git status` and active branch before running destructive flags like `--hard` or force pushes.",
+  },
+  "cron-expression-generator": {
+    audience: "Backend and DevOps builders setting up Linux crontabs, GitHub Actions, or serverless schedules.",
+    limitations: "Standard 5-field POSIX syntax only (no seconds field); schedule timezone depends on your host runtime (commonly UTC).",
+  },
+  "unix-timestamp-converter": {
+    audience: "Developers decoding JWT claims, API logs, or database epoch columns between UTC and local clocks.",
+    limitations: "Depends on valid 10-digit seconds or 13-digit milliseconds and ignores historical leap seconds per POSIX spec.",
+  },
+  "regex-tester": {
+    audience: "Developers testing validation, slug parsing, and capture-group extraction patterns against sample logs.",
+    limitations: "Executes via browser ECMAScript/V8 RegExp—Python/PCRE-specific syntax flags or lookbehinds may behave differently.",
+  },
+  "hash-generator": {
+    audience: "Developers verifying UTF-8 string digests across SHA-1, SHA-256, and SHA-512 checksums locally.",
+    limitations: "One-way Web Crypto checksums only (MD5 intentionally omitted); never store user passwords with fast raw SHA digests alone.",
+  },
+  "uuid-generator": {
+    audience: "Developers, testers, and architects creating unique correlation IDs or test primary keys.",
+    limitations: "Generates random RFC 4122 v4 UUIDs only—not time-ordered v7 IDs, and does not verify uniqueness against any live database.",
+  },
+  "env-formatter": {
+    audience: "Engineers cleaning `.env.example` templates and escaping spaces or `#` comments safely.",
+    limitations: "Best used on non-sensitive configuration templates—avoid pasting live production database passwords or private keys on shared devices.",
+  },
+  "random-data-generator": {
+    audience: "QA testers, analysts, and frontend builders creating tabular JSON and CSV spreadsheet test fixtures.",
+    limitations: "Built for flat tabular data up to 200 rows; choose Mock JSON Generator if you need nested objects or custom wrappers.",
+  },
+  "html-boilerplate-generator": {
+    audience: "Web learners and prototypers starting clean, accessible HTML5 pages without copy-pasting old snippets.",
+    limitations: "Outputs a single static HTML5 entry file without bundling frameworks, Open Graph tags, or CSS build steps.",
+  },
+  "css-boilerplate-generator": {
+    audience: "Frontend developers setting up clean `:root` tokens, border-box resets, and responsive containers.",
+    limitations: "Plain vanilla CSS starter foundation rather than a full UI component framework or utility library.",
+  },
+  "javascript-boilerplate-generator": {
+    audience: "Web learners and prototypers scaffolding DOM-ready event handlers or lightweight ES modules.",
+    limitations: "Targets modern browser DOM APIs directly without TypeScript type-checking or legacy IE/ES5 polyfills.",
+  },
+};
+
+export const developerTools: DeveloperToolDefinition[] = rawDeveloperTools.map((tool) => ({
+  ...tool,
+  audience: tool.audience ?? TOOL_AUDIENCE_AND_LIMITATIONS[tool.slug]?.audience,
+  limitations: tool.limitations ?? TOOL_AUDIENCE_AND_LIMITATIONS[tool.slug]?.limitations,
+}));
 
 export function getToolHref(tool: DeveloperToolDefinition): string {
   if (tool.categoryId === "json-data") {

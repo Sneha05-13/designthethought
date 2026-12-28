@@ -102,7 +102,7 @@ export default function ContactPage() {
                 ready to write.
               </p>
 
-              <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3">
                 <a
                   href={`https://mail.google.com/mail/?view=cm&fs=1&to=${siteConfig.contactEmail}`}
                   target="_blank"
@@ -113,7 +113,24 @@ export default function ContactPage() {
                   <span>{siteConfig.contactEmail}</span>
                   <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                 </a>
+                <a
+                  href={`mailto:${siteConfig.contactEmail}`}
+                  className="inline-flex items-center justify-center px-4 py-3 rounded-xl border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] hover:border-[#A9CCE5] text-xs font-heading uppercase tracking-[0.08em] font-bold text-[#283D50] dark:text-[#EAF2F8] transition-colors"
+                >
+                  Open Email App
+                </a>
               </div>
+              <p className="mt-4 text-xs text-[#687A89] dark:text-[#9BB0C2] leading-relaxed">
+                Looking to discuss a website, landing page, or Canva template project? Use the
+                structured brief on{" "}
+                <Link
+                  href="/services#get-a-quote"
+                  className="text-[#527D9D] dark:text-[#7DAAC9] font-semibold underline underline-offset-2"
+                >
+                  our Services page
+                </Link>
+                .
+              </p>
             </div>
 
             <div className="md:col-span-5 space-y-6">
@@ -132,24 +149,24 @@ export default function ContactPage() {
                   <li className="flex items-start gap-2.5">
                     <span className="text-[#527D9D] font-bold mt-0.5">—</span>
                     <span>
-                      <strong>Technical Corrections:</strong> Updates or verifiable fixes to code
-                      examples and explanations.
+                      <strong>Technical Corrections &amp; Tool Bugs:</strong> Verifiable fixes to
+                      code examples or edge cases in Developer Toolkit utilities.
                     </span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <span className="text-[#527D9D] font-bold mt-0.5">—</span>
                     <span>
-                      <strong>Topic &amp; Tool Ideas:</strong> Emerging workflows or tools worth
-                      covering in AI Hub.
+                      <strong>Remote Service Inquiries:</strong> Questions about website builds,
+                      landing pages, UI concepts, or custom Canva kits.
                     </span>
                   </li>
                 </ul>
               </div>
 
               <p className="text-xs text-[#687A89] dark:text-[#9BB0C2] leading-relaxed px-1">
-                <strong>Note on Independence:</strong> We do not accept paid link placements,
-                undisclosed sponsored posts, or automated PR blasts. All articles reflect
-                independent editorial judgment.
+                <strong>Note on Independence:</strong> Design The Thought operates remotely without
+                a physical storefront office and does not accept paid backlink placements, undisclosed
+                sponsored posts, or automated PR blasts.
               </p>
             </div>
           </div>

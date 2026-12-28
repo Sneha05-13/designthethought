@@ -51,7 +51,27 @@ export const programmingLanguagesSubject: LearnSubject = {
             "• **Object-Oriented / OOP (Bundled Blueprints):** Packs data and actions together inside **Classes** and objects—like a `Cart` object holding its own `items` plus `.addItem()` and `.checkout()` methods (Java, C#, C++).",
             "• **Functional (Data Pipelines Without Mutation):** Avoids editing shared variables in place. Instead, pure functions pass data cleanly through pipelines (`items.filter(...).map(...)`), guaranteeing the same input always yields the exact same output—making concurrent bugs much rarer (Haskell, Elixir, React/TypeScript).",
             "• **Declarative (*What* You Want, Not *How* to Loop):** Languages like **SQL** and **HTML/CSS** describe the final outcome (*'Give me the top 10 orders'*) while the engine chooses the execution steps."
+          ]
+        },
+        {
+          heading: "2. Side-by-Side Task Example: Imperative Loop vs. Functional Pipeline",
+          id: "paradigm-code-example",
+          content: [
+            "Modern languages rarely stick rigidly to one style—TypeScript, Python, and Rust blend ideas across paradigms. Notice how filtering even numbers compares directly between manual index looping and a pure transformation pipeline:"
           ],
+          codeSnippet: {
+            language: "typescript",
+            code: `// Imperative: tracks mutable index and push mutations manually
+const nums = [1, 2, 3, 4, 5, 6];
+const evensImp: number[] = [];
+for (let i = 0; i < nums.length; i++) {
+  if (nums[i] % 2 === 0) evensImp.push(nums[i] * 10);
+}
+
+// Functional: clear immutable data transformation
+const evensFunc = nums.filter((n) => n % 2 === 0).map((n) => n * 10);`,
+            caption: "Both return [20, 40, 60], while the functional pipeline avoids accidental shared-state side effects."
+          },
           keyTakeaways: [
             "**Imperative** gives fine-grained step control; **OOP** models domain entities; **Functional** favors immutable data flows; **Declarative** states end goals cleanly."
           ]
@@ -75,10 +95,19 @@ export const programmingLanguagesSubject: LearnSubject = {
             "• **Dynamic Typing (Python, JavaScript, Ruby):** Variables do not lock down fixed types upfront—`x` can hold `'hello'` on line 1 and `42` on line 2. Great for tiny scripts and quick prototypes, though a typo like `user.emial` crashes *only* when a real customer runs that exact branch at runtime!",
             "• **Static Typing (TypeScript, Java, Go, Rust, C++):** Checks every variable and function shape *before* your code even runs. With modern **Type Inference** (`const price = 19.99` -> TypeScript automatically knows `price` is a `number`), you get editor autocomplete and typo safety without exhausting boilerplate.",
             "• **Strong vs. Weak Coercion:** Notice another dimension! Python is dynamically typed yet **strongly** checked (`'5' + 2` throws an honest error instead of guessing), whereas weak JavaScript silently joins `'5' + 2` into `'52'`—making static **TypeScript** hugely valuable on growing teams."
+          ]
+        },
+        {
+          heading: "2. Practical Trade-Offs: Prototyping Speed vs. Refactoring Safety",
+          id: "type-tradeoffs",
+          content: [
+            "Static types eliminate entire bug categories—misspelled object keys, passing `undefined` where a date string is expected, or forgetting to update one switch branch after adding an enum option. On multi-file production apps, that instant red underline during editing saves hours of manual clicking.",
+            "The flip side appears in quick one-off exploratory data scripts or unfamiliar third-party JSON payloads: validating dynamic external shapes cleanly still requires runtime schema checks (`if (typeof data?.id === 'string')` or Zod) because TypeScript types disappear completely once compiled to browser JavaScript!"
           ],
           keyTakeaways: [
             "**Static type checkers** catch mismatched arguments and missing fields across huge codebases *before* shipping to users.",
-            "Modern **Type Inference** gives strong type safety without forcing you to annotate every obvious variable."
+            "Modern **Type Inference** gives strong type safety without forcing you to annotate every obvious variable.",
+            "Always combine static types with runtime validation when parsing external JSON or user-supplied inputs."
           ]
         }
       ]
@@ -146,6 +175,13 @@ export const programmingLanguagesSubject: LearnSubject = {
           keyTakeaways: [
             "Every compiler or linter starts with **Lexing** (words) and **Parsing** into an **AST** (meaning tree).",
             "Modern runtimes (like V8 and JVM) blend fast startup with **JIT compilation** for near-native speed on busy loops."
+          ]
+        },
+        {
+          heading: "2. Why Understanding ASTs Helps Everyday Developers",
+          id: "ast-everyday-uses",
+          content: [
+            "AST knowledge is not only for building new programming languages—everyday developer tools rely on AST transforms directly. ESLint walks your AST to flag unused variables; Prettier reprints AST nodes into consistent formatting; and SQL or JSON validators inspect token streams carefully instead of fragile string `.split()` regexes (try formatting or checking SQL tokens cleanly with our [SQL Formatter](/developer-tools/database-sql/sql-formatter))."
           ]
         }
       ]

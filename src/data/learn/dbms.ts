@@ -174,6 +174,13 @@ LIMIT 10;`,
             "Use `INNER JOIN` when both sides must match, and `LEFT JOIN` to keep unmatched rows from your primary table.",
             "Filter raw rows with `WHERE` before grouping; filter aggregated results (`SUM`, `COUNT`) with `HAVING` afterward."
           ]
+        },
+        {
+          heading: "2. Common SQL Pitfalls to Avoid on Real Tables",
+          id: "sql-pitfalls",
+          content: [
+            "Three subtle mistakes trip up beginners constantly: forgetting `NULL` does not match `=` (`WHERE email != NULL` fails silently—always write `IS NULL` or `IS NOT NULL`), running an `UPDATE` or `DELETE` without verifying a `WHERE` filter first, and writing ambiguous shared column names (`id`) across joined tables without table aliases (`u.id` vs `o.id`). Try formatting or validating SQL syntax cleanly in our browser-based [SQL Formatter](/developer-tools/database-sql/sql-formatter) and [SQL Query Validator](/developer-tools/database-sql/sql-query-validator)."
+          ]
         }
       ]
     },

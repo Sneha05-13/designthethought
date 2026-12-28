@@ -65,6 +65,13 @@ export const techCareersSubject: LearnSubject = {
             "Spend **80%** of your learning hours building, breaking, and debugging your own code—not passively watching tutorials.",
             "Stick to one clear stack until you deploy complete apps before jumping to secondary frameworks."
           ]
+        },
+        {
+          heading: "3. Practicing Real Debugging Instead of Guessing",
+          id: "debugging-habit",
+          content: [
+            "When code fails, beginners often copy entire error blocks straight into chat before reading the first line of the stack trace. Spend five minutes inspecting exact file/line numbers, inspecting Chrome DevTools Network status codes, and logging intermediate variables—that debugging reflex compounds faster than watching any syntax lecture."
+          ]
         }
       ]
     },
@@ -135,6 +142,13 @@ export const techCareersSubject: LearnSubject = {
           keyTakeaways: [
             "Replace fragile tutorial clones with **2–3 live original projects** backed by clear `README` case studies.",
             "Keep resumes clean, single-column, outcome-focused, and free of meaningless skill percentage bars."
+          ]
+        },
+        {
+          heading: "3. Including Honest Scope & Accessibility Notes",
+          id: "portfolio-honesty-a11y",
+          content: [
+            "Never inflate personal practice builds into fake commercial client contracts—engineering teams respect clarity and honesty (`Personal Experiment`, `Open Study Project`) paired with verified strengths like responsive `375px` mobile layouts, accessible keyboard controls, and clean TypeScript builds."
           ]
         }
       ]

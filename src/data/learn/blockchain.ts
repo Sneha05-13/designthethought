@@ -49,9 +49,18 @@ export const blockchainSubject: LearnSubject = {
             "When you tap a debit card at a store, your bank checks your balance in its private PostgreSQL database, subtracts `$15`, and prevents you from spending those same `$15` again (**Double-Spending**). That works smoothly because everyone trusts the bank as the single referee.",
             "Now imagine thousands of strangers running independent laptops worldwide trying to share one open ledger where *anyone* can join—and some participants might be offline, buggy, or deliberately cheating! In computer science, coordinating honest agreement despite unreliable or malicious peers is called the **Byzantine Generals Problem**.",
             "A **Blockchain** solves this by bundling verified transactions into sequential **Blocks**, linking each block cryptographically to the block before it, and enforcing shared consensus rules every honest node checks independently."
+          ]
+        },
+        {
+          heading: "2. Anatomy of a Block & Peer Broadcast Flow",
+          id: "block-anatomy-flow",
+          content: [
+            "Inside every block header sit three critical pieces: a **timestamp**, the **Previous Block Hash** linking backward to block `N - 1`, and a **Merkle Root** summarizing all transactions sealed inside block `N`.",
+            "When a user submits a transfer, nodes gossip that signed message across peer connections into temporary waiting queues (**Mempools**). Validating nodes check signatures and prior unspent balances independently before adding valid transactions into the next proposed block—meaning no single server owns the truth alone."
           ],
           keyTakeaways: [
-            "Traditional databases trust one central admin to block double-spending; blockchains replace that central referee with open verification and consensus rules."
+            "Traditional databases trust one central admin to block double-spending; blockchains replace that central referee with open verification and consensus rules.",
+            "Each block locks history backward via the prior block's hash header."
           ]
         }
       ]
@@ -112,7 +121,15 @@ export const blockchainSubject: LearnSubject = {
           content: [
             "If picking the next official block worked by counting 'one vote per computer', one attacker could spin up 100,000 fake virtual cloud servers overnight (**Sybil Attack**) and rewrite history. Consensus ties voting power to scarce real-world cost:",
             "• **Proof of Work / PoW (Bitcoin):** Specialized **Miners** spend real electricity racing to guess a random **Nonce** number that makes a block's `SHA-256` hash start with many zeros. Verifying a winning answer takes microseconds, while faking past blocks requires re-doing enormous computing work faster than the entire rest of the planet combined.",
-            "• **Proof of Stake / PoS (Ethereum, Solana):** Replaces physical mining energy with **locked cryptocurrency collateral (Staking)**. **Validators** take turns proposing and checking blocks; if a validator signs two conflicting dishonest blocks, protocol rules automatically destroy (**slash**) part of their locked deposit—slashing electricity usage by **~99.9%**!"
+            "• **Proof of Stake / PoS (Ethereum, Solana):** Replaces physical mining energy with **locked cryptocurrency collateral (Staking)**. **Validators** take turns proposing and checking blocks; if a validator signs two conflicting dishonest blocks, protocol rules automatically destroy (**slash**) part of their locked deposit—reducing continuous electrical demand dramatically compared to Proof of Work!"
+          ]
+        },
+        {
+          heading: "2. Practical Trade-Offs Between PoW and PoS",
+          id: "pow-pos-tradeoffs",
+          content: [
+            "Neither consensus model solves every goal without trade-offs. **Proof of Work** is simple to reason about physically because security comes strictly from external energy cost and hardware, avoiding stake-concentration feedback loops—yet requires substantial electricity and slower block finality.",
+            "**Proof of Stake** achieves rapid deterministic finality and runs on ordinary server hardware with minimal energy overhead, though protocols must design careful economic rules (**slashing**, minimum validator queues, and anti-cartel governance) so large early token holders do not centralize block production. Try inspecting cryptographic hashes yourself locally with our [SHA-256 Hash Generator](/developer-tools/git-devops/hash-generator)."
           ],
           keyTakeaways: [
             "**PoW** anchors security in physical computing work and electricity; **PoS** anchors security in locked financial collateral and slashing penalties."

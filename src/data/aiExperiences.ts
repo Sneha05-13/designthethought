@@ -33,10 +33,10 @@ export const aiExperiences: AIExperience[] = [
       whyITriedIt: "As someone who frequently experiments with AI, I noticed a gap between raw AI model interfaces and editorial content that is actually ready to publish. I wanted to build a publication that bridges that gap with practical analysis and hands-on workflows.",
       whatIBuiltTested: "I built the application using Next.js 16, React 19, Tailwind CSS, and the App Router. It features an integrated AI Hub directory, responsive editorial templates, and high-performance server components.",
       toolsUsed: ["Next.js 16", "Tailwind CSS", "TypeScript", "Claude", "ChatGPT"],
-      whatHappened: "Building the core UI was fast thanks to modern React frameworks. The true challenge lay in creating a cohesive design system and an intuitive information architecture connecting technical articles with interactive AI guides.",
-      whatWorked: "The combination of Next.js static page generation and clean TypeScript typing worked beautifully. The Tailwind-based design system also made the app feel premium and fast with instant dark/light theme switching.",
-      whatDidnt: "Handling multi-category routing while ensuring clean canonical paths required careful architectural planning to avoid fragmenting the user experience between publication stories and hub guides.",
-      lessonsLearned: "Building a modern web application isn't just about writing code; it's about the cohesive user experience. You have to keep navigation unified, provide clear visual hierarchy, and make learning intuitive.",
+      whatHappened: "Building the initial interface layout moved quickly with Next.js App Router and TypeScript. The real complexity surfaced later in site-wide architecture: avoiding canonical URL splits between overlapping sections, keeping Service Worker offline caching isolated from Next.js React Server Component (RSC) navigation payloads so route transitions never break, and maintaining zero hydration mismatches when scripts inject into document head.",
+      whatWorked: "Keeping editorial data typed cleanly inside modular TypeScript files paired well with static HTML generation (`npm run build`), responsive Tailwind CSS design tokens, light/dark preference initialization before paint, and local browser-first Developer Toolkit utilities.",
+      whatDidnt: "Rushing multi-category routing early created overlapping URL paths—such as duplicated experience logs and older placeholder stubs—which required systematic cleanup, permanent redirects, and XML sitemap alignment afterward.",
+      lessonsLearned: "Architecture and honest editorial organization matter just as much as visual styling. Clear navigation labels, zero fabricated placeholders, isolated client-side tool state, and unified canonical URLs keep both readers and crawlers oriented cleanly.",
       whatsNext: "The next phase involves adding more in-depth technical teardowns, expanding the AI tool review directory, and benchmarking emerging frontier reasoning models."
     }
   },
@@ -75,8 +75,8 @@ export const aiExperiences: AIExperience[] = [
       toolsUsed: ["Cursor", "GitHub Copilot", "Claude 3.5 Sonnet"],
       whatHappened: "My development speed increased noticeably, particularly for tasks I was already familiar with. Instead of typing out a standard React component, I could just describe it and hit tab. However, for complex architectural decisions, the AI often suggested overly complicated or outdated patterns.",
       whatWorked: "AI is incredible for writing regex, generating TypeScript interfaces from JSON data, and explaining cryptic error messages. Using an editor like Cursor, where the AI can read your entire codebase for context, was a massive step up from copying and pasting into a browser window.",
-      whatDidnt: "Relying on AI for major refactors often broke things. The AI sometimes hallucinated API methods for libraries that didn't exist or mixed up different versions of Next.js (App Router vs Pages Router).",
-      lessonsLearned: "You must remain the architect. You have to know what you want to build and how it should be structured. Use AI to generate the bricks, but don't let it design the house. Always review the code it generates before committing.",
+      whatDidnt: "Relying on AI for major refactors often broke things. The AI sometimes hallucinated API methods for libraries that didn't exist or mixed up different versions of Next.js (App Router vs Pages Router)—making reading the exact bundled documentation inside the workspace essential before touching code.",
+      lessonsLearned: "You must remain the architect. Treat generated snippets as rough drafts: read actual version docs first, verify every type and browser API edge case locally, and run TypeScript, ESLint, and full production builds after every coherent change.",
       whatsNext: "I'm experimenting with using AI to automatically generate unit tests for my components and write comprehensive documentation for my APIs."
     }
   },
