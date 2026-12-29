@@ -95,6 +95,7 @@ export const editorialArticles: EditorialArticle[] = [
       {
         id: "what-works-brilliantly",
         heading: "Which Features Earn Daily Keep—and Which Feel Gimmicky",
+        // TODO: Add real before/after Canva screenshots showing Magic Switch text wrapping or Magic Grab edge cleanup from an actual design you edited.
         body: [
           "In everyday editorial workflows, tools inside Canva differ sharply in practical dependability:"
         ],
@@ -200,6 +201,7 @@ export const editorialArticles: EditorialArticle[] = [
       {
         id: "three-design-pillars",
         heading: "Three Structural Rules Behind Readable Discovery Pins",
+        // TODO: Add 2-3 real 2:3 vertical pin screenshots/mockups comparing cluttered vs high-contrast typography at thumbnail scale.
         body: [
           "Consistent organic reach on visual discovery platforms comes from repeatable geometry rather than reinventing graphics from zero every post:"
         ],

@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { LearnSubject } from "@/data/learn/types";
+import { hasStandaloneChapterPages } from "@/data/learn";
 import { renderInlineFormatting } from "@/components/learn/RichText";
 
 interface SubjectCardProps {
@@ -54,8 +55,15 @@ export default function SubjectCard({ subject, featured = false }: SubjectCardPr
 
       <div className="pt-4 border-t border-[#DCE8F1] dark:border-[#24384A] flex items-center justify-between text-xs font-heading">
         <span className="font-medium text-[#687A89] dark:text-[#9BB0C2]">
-          {subject.totalChapters} {subject.totalChapters === 1 ? "Chapter" : "Chapters"} ·{" "}
-          {subject.estimatedPace.split("•")[0].trim()}
+          {subject.totalChapters}{" "}
+          {hasStandaloneChapterPages(subject.slug)
+            ? subject.totalChapters === 1
+              ? "Chapter"
+              : "Chapters"
+            : subject.totalChapters === 1
+              ? "Section"
+              : "Sections"}{" "}
+          · {subject.estimatedPace.split("·")[0].split("•")[0].trim()}
         </span>
         <Link
           href={`/learn/${subject.slug}`}

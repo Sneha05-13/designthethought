@@ -10,7 +10,7 @@ export const operatingSystemsSubject: LearnSubject = {
   kicker: "Kernel & Systems",
   accentColor: "border-l-amber-600 dark:border-l-amber-400",
   badge: "Core Curriculum",
-  estimatedPace: "6 Weeks • 4 Chapters",
+  estimatedPace: "~9 min reading · 4 Sections (Self-paced practice optional)",
   totalChapters: 4,
   whatYouWillLearn: [
     "Why the OS Kernel sits between apps and hardware using System Calls and Hardware Interrupts",
@@ -44,7 +44,7 @@ export const operatingSystemsSubject: LearnSubject = {
       chapterNumber: "01",
       title: "The Operating System Kernel & System Calls",
       subtitle: "How the OS sits safely between user applications and raw CPU, RAM, and storage hardware.",
-      readTime: "14 min read",
+      readTime: "2 min read",
       difficulty: "Beginner",
       summary: "Understand the core purpose of an Operating System, the boundary between restricted User Mode and privileged Kernel Mode, and how System Calls work.",
       sections: [
@@ -89,7 +89,7 @@ export const operatingSystemsSubject: LearnSubject = {
       chapterNumber: "02",
       title: "Processes, Threads & CPU Scheduling",
       subtitle: "How your computer runs 80 programs at once on 8 cores—without letting interactive apps freeze.",
-      readTime: "16 min read",
+      readTime: "2 min read",
       difficulty: "Intermediate",
       summary: "Contrast isolated Processes against lightweight Threads, see what happens during a Context Switch, and compare FCFS, SJF, and Round Robin scheduling.",
       sections: [
@@ -130,7 +130,7 @@ export const operatingSystemsSubject: LearnSubject = {
       chapterNumber: "03",
       title: "Concurrency, Locks & Avoiding Deadlocks",
       subtitle: "Stopping multi-threaded race bugs—and breaking circular traffic gridlocks safely.",
-      readTime: "15 min read",
+      readTime: "2 min read",
       difficulty: "Intermediate",
       summary: "See how unsynchronized threads scramble shared counters, learn how Mutexes and Semaphores guard Critical Sections, and understand the 4 Coffman Deadlock rules.",
       sections: [
@@ -163,7 +163,7 @@ export const operatingSystemsSubject: LearnSubject = {
       chapterNumber: "04",
       title: "Virtual Memory, Paging & File Systems",
       subtitle: "How programs see endless tidy memory without knowing real RAM addresses—and how files live safely on SSDs.",
-      readTime: "17 min read",
+      readTime: "2 min read",
       difficulty: "Advanced",
       summary: "Master Virtual Memory Paging, Page Tables, hardware TLB caches, LRU Page Replacement, and how File Systems map filenames through `inodes` to disk blocks.",
       sections: [

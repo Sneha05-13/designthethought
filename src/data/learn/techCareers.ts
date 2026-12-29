@@ -10,7 +10,7 @@ export const techCareersSubject: LearnSubject = {
   kicker: "Career Strategy",
   accentColor: "border-l-emerald-600 dark:border-l-emerald-400",
   badge: "Core Curriculum",
-  estimatedPace: "4 Weeks • 4 Chapters",
+  estimatedPace: "~8 min reading · 4 Sections (Self-paced practice optional)",
   totalChapters: 4,
   whatYouWillLearn: [
     "Why endless video watching ('Tutorial Purgatory') stalls growth—and how the 20/80 practice split fixes it",
@@ -39,7 +39,7 @@ export const techCareersSubject: LearnSubject = {
       chapterNumber: "01",
       title: "Escaping Tutorial Traps & Planning Your Learning Order",
       subtitle: "How to stop endlessly watching courses and start solving problems comfortably on your own.",
-      readTime: "15 min read",
+      readTime: "2 min read",
       difficulty: "Beginner",
       summary: "Break free from passive tutorial cycles with the 20/80 rule, and follow a calm 6-to-9 month sequence instead of chasing every trending framework.",
       sections: [
@@ -81,7 +81,7 @@ export const techCareersSubject: LearnSubject = {
       chapterNumber: "02",
       title: "Choosing Your Path & Everyday Git / GitHub Habits",
       subtitle: "Comparing Frontend, Backend, Full-Stack, and Data roles—and mastering version control etiquette.",
-      readTime: "15 min read",
+      readTime: "2 min read",
       difficulty: "Beginner",
       summary: "Match engineering roles honestly to what kind of work energizes you, and practice clean Git branching and commit habits teams look for.",
       sections: [
@@ -121,7 +121,7 @@ export const techCareersSubject: LearnSubject = {
       chapterNumber: "03",
       title: "Building a Portfolio & Resume That Passes 30-Second Scans",
       subtitle: "Replacing generic tutorial clones with 2–3 real projects and writing crisp architecture summaries.",
-      readTime: "14 min read",
+      readTime: "2 min read",
       difficulty: "Intermediate",
       summary: "Understand what engineering managers look for in under 30 seconds, how to structure project case studies, and clean resume formatting.",
       sections: [
@@ -159,7 +159,7 @@ export const techCareersSubject: LearnSubject = {
       chapterNumber: "04",
       title: "Technical Interviews, Take-Homes & Remote Work Habits",
       subtitle: "Communicating clearly while thinking aloud, acing take-home projects, and thriving asynchronously.",
-      readTime: "15 min read",
+      readTime: "2 min read",
       difficulty: "Intermediate",
       summary: "Prepare systematically for live coding rounds and behavioral questions (`STAR` method), and learn the written communication habits remote tech teams prize.",
       sections: [

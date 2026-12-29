@@ -10,7 +10,7 @@ export const buildProjectsSubject: LearnSubject = {
   kicker: "Hands-on Building",
   accentColor: "border-l-amber-600 dark:border-l-amber-400",
   badge: "Curriculum",
-  estimatedPace: "Hands-on Project Lab • 4 Chapters",
+  estimatedPace: "~8 min reading · 4 Sections (Self-paced practice optional)",
   totalChapters: 4,
   whatYouWillLearn: [
     "Why original useful tools beat overused calculator/to-do clones on developer portfolios",
@@ -40,7 +40,7 @@ export const buildProjectsSubject: LearnSubject = {
       chapterNumber: "01",
       title: "Picking Standout Ideas & Scoping Version 1 (MVP)",
       subtitle: "Moving beyond generic clones—and finishing what you start instead of getting stuck at 40%.",
-      readTime: "15 min read",
+      readTime: "2 min read",
       difficulty: "Beginner",
       summary: "Choose original beginner-to-intermediate software projects with real utility, and learn how a strict MVP checklist keeps scope creep from killing unfinished builds.",
       sections: [
@@ -75,7 +75,7 @@ export const buildProjectsSubject: LearnSubject = {
       chapterNumber: "02",
       title: "Build Walkthrough 1: Minimalist Study Notes Viewer",
       subtitle: "Architecting clean files, fast client filtering, keyboard navigation, and dark mode support.",
-      readTime: "16 min read",
+      readTime: "2 min read",
       difficulty: "Beginner",
       summary: "Walk through folder structure, clean typed data separation, live search filtering, and theme persistence in a clean React/Next.js web app.",
       sections: [
@@ -146,7 +146,7 @@ export function NotesFilter({ notes }: { notes: StudyNote[] }) {
       chapterNumber: "03",
       title: "Build Walkthrough 2: Handling Live APIs & Edge States",
       subtitle: "Designing for real-world latency—Loading skeletons, empty searches, timeouts, and clean error recovery.",
-      readTime: "16 min read",
+      readTime: "2 min read",
       difficulty: "Intermediate",
       summary: "Move beyond 'happy-path' coding by supporting all four real UI states (Loading, Success, Empty, Error) safely when fetching external REST APIs.",
       sections: [
@@ -181,7 +181,7 @@ export function NotesFilter({ notes }: { notes: StudyNote[] }) {
       chapterNumber: "04",
       title: "Pre-Launch Polish, Accessibility & Deploying Live",
       subtitle: "The final 30-minute inspection checklist before sharing your project URL with users or hiring leads.",
-      readTime: "14 min read",
+      readTime: "2 min read",
       difficulty: "Intermediate",
       summary: "Run responsive mobile checks, basic keyboard/accessibility audits, TypeScript/build gates, and deploy cleanly via Git + Vercel or Netlify.",
       sections: [

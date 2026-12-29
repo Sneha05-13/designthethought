@@ -10,7 +10,7 @@ export const cybersecuritySubject: LearnSubject = {
   kicker: "Information Security",
   accentColor: "border-l-rose-600 dark:border-l-rose-400",
   badge: "Core Curriculum",
-  estimatedPace: "6 Weeks • 4 Chapters",
+  estimatedPace: "~9 min reading · 4 Sections (Self-paced practice optional)",
   totalChapters: 4,
   whatYouWillLearn: [
     "The CIA Triad (Confidentiality, Integrity, Availability) and Authentication vs. Authorization",
@@ -44,7 +44,7 @@ export const cybersecuritySubject: LearnSubject = {
       chapterNumber: "01",
       title: "The CIA Triad & Everyday Cryptography",
       subtitle: "The three pillars of information security and how math locks secrets safely.",
-      readTime: "16 min read",
+      readTime: "3 min read",
       difficulty: "Beginner",
       summary: "Learn what security engineers aim to protect every day, tell Authentication apart from Authorization, and master symmetric keys, public keys, and one-way hashes.",
       sections: [
@@ -91,7 +91,7 @@ export const cybersecuritySubject: LearnSubject = {
       chapterNumber: "02",
       title: "Network Defense & Zero-Trust Architecture",
       subtitle: "Why the old 'castle-and-moat' firewall model broke down, and how modern teams verify every request.",
-      readTime: "15 min read",
+      readTime: "2 min read",
       difficulty: "Intermediate",
       summary: "Understand Firewalls, IDS/IPS monitors, VPNs, network segmentation, and the modern shift to Zero-Trust security.",
       sections: [
@@ -131,7 +131,7 @@ export const cybersecuritySubject: LearnSubject = {
       chapterNumber: "03",
       title: "Web & Application Security (OWASP Essentials)",
       subtitle: "Seeing how real website breaches happen—and the simple coding habits that stop them cold.",
-      readTime: "16 min read",
+      readTime: "2 min read",
       difficulty: "Intermediate",
       summary: "Walk through SQL Injection, Cross-Site Scripting (XSS), CSRF, and Broken Access Control with clear vulnerable vs. safe code examples.",
       sections: [
@@ -176,7 +176,7 @@ cursor.execute(
       chapterNumber: "04",
       title: "Threat Modeling, Passwords & Incident Response",
       subtitle: "Thinking like a defender before shipping code—and what teams do step by step when an attack hits.",
-      readTime: "14 min read",
+      readTime: "2 min read",
       difficulty: "Advanced",
       summary: "Practice practical Threat Modeling with four simple questions, understand credential hygiene, and walk through the 6 phases of Incident Response.",
       sections: [

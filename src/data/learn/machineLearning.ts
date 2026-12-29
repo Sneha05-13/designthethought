@@ -10,7 +10,7 @@ export const machineLearningSubject: LearnSubject = {
   kicker: "Algorithms & Intelligence",
   accentColor: "border-l-purple-600 dark:border-l-purple-400",
   badge: "Primary Guide",
-  estimatedPace: "6-8 Weeks • 6 Chapters",
+  estimatedPace: "~16 min reading · 6 Chapters (Self-paced practice optional)",
   totalChapters: 6,
   whatYouWillLearn: [
     "Why traditional step-by-step code breaks down on messy tasks, and how Machine Learning learns from examples instead",
@@ -47,7 +47,7 @@ export const machineLearningSubject: LearnSubject = {
       chapterNumber: "01",
       title: "How Machine Learning Works & The Learning Loop",
       subtitle: "How computers move from guessing randomly to making reliable predictions.",
-      readTime: "15 min read",
+      readTime: "4 min read",
       difficulty: "Beginner",
       summary: "See how Machine Learning flips regular programming upside down, and walk through the 4-step feedback loop models use to learn from their mistakes.",
       sections: [
@@ -123,7 +123,7 @@ def train_line(x, y, learning_rate=0.01, rounds=1000):
       chapterNumber: "02",
       title: "Supervised, Unsupervised & Reinforcement Learning",
       subtitle: "Three ways machines learn—with flashcards, by spotting groups, or through trial and error.",
-      readTime: "14 min read",
+      readTime: "2 min read",
       difficulty: "Beginner",
       summary: "Learn how Machine Learning tasks fall into three major groups depending on whether your dataset includes answers or relies on exploration.",
       sections: [
@@ -180,7 +180,7 @@ def train_line(x, y, learning_rate=0.01, rounds=1000):
       chapterNumber: "03",
       title: "Core Algorithms: Regression, Trees & Forests",
       subtitle: "How the most trusted beginner and industry models actually make decisions.",
-      readTime: "18 min read",
+      readTime: "3 min read",
       difficulty: "Intermediate",
       summary: "Walk through Linear Regression, Logistic Regression, Decision Trees, Random Forests, and K-Means Clustering in simple terms without drowning in heavy formulas.",
       sections: [
@@ -216,7 +216,7 @@ def train_line(x, y, learning_rate=0.01, rounds=1000):
       chapterNumber: "04",
       title: "Cleaning & Preparing Data for Learning",
       subtitle: "Why messy spreadsheets break good models, and how engineers turn raw data into clean inputs.",
-      readTime: "16 min read",
+      readTime: "2 min read",
       difficulty: "Intermediate",
       summary: "Learn how to handle blank cells, turn text categories into numbers safely, and scale numbers so huge salaries do not drown out smaller features.",
       sections: [
@@ -272,7 +272,7 @@ def train_line(x, y, learning_rate=0.01, rounds=1000):
       chapterNumber: "05",
       title: "How to Measure Model Accuracy Properly",
       subtitle: "Why 99.9% accuracy can still be useless, and how Precision, Recall, and F1-Score show the truth.",
-      readTime: "15 min read",
+      readTime: "2 min read",
       difficulty: "Intermediate",
       summary: "Discover the Accuracy Paradox on rare events, read a Confusion Matrix clearly, and choose the right metric for spam filters vs. medical screening.",
       sections: [
@@ -327,7 +327,7 @@ def train_line(x, y, learning_rate=0.01, rounds=1000):
       chapterNumber: "06",
       title: "Overfitting, Underfitting & Generalization",
       subtitle: "Why memorizing study sheets fails on the real exam, and how Regularization keeps models honest.",
-      readTime: "17 min read",
+      readTime: "3 min read",
       difficulty: "Advanced",
       summary: "Understand the Bias-Variance tradeoff with an intuitive exam analogy, spot overfitting early, and apply L1 (Lasso) and L2 (Ridge) constraints.",
       sections: [

@@ -10,7 +10,7 @@ export const dataStructuresAlgorithmsSubject: LearnSubject = {
   kicker: "Algorithms & Complexity",
   accentColor: "border-l-teal-600 dark:border-l-teal-400",
   badge: "Core Curriculum",
-  estimatedPace: "8 Weeks • 4 Chapters",
+  estimatedPace: "~8 min reading · 4 Sections (Self-paced practice optional)",
   totalChapters: 4,
   whatYouWillLearn: [
     "Measuring scaling speed cleanly with Big-O Time and Space Complexity",
@@ -44,7 +44,7 @@ export const dataStructuresAlgorithmsSubject: LearnSubject = {
       chapterNumber: "01",
       title: "Big-O Speed & Arrays vs. Linked Lists",
       subtitle: "How to predict whether code stays fast at 10 million records, and how memory layout shapes performance.",
-      readTime: "16 min read",
+      readTime: "2 min read",
       difficulty: "Beginner",
       summary: "Understand Big-O scaling with a clear phonebook binary-search example, then contrast contiguous Arrays against pointer-linked Lists.",
       sections: [
@@ -98,7 +98,7 @@ export const dataStructuresAlgorithmsSubject: LearnSubject = {
       chapterNumber: "02",
       title: "Stacks, Queues & Hash Tables",
       subtitle: "Three everyday data shapes behind Undo buttons, background task lines, and instant dictionaries.",
-      readTime: "15 min read",
+      readTime: "2 min read",
       difficulty: "Beginner",
       summary: "Compare LIFO Stacks and FIFO Queues, then look under the hood of Hash Maps to see how hash functions and collisions deliver average `O(1)` speed.",
       sections: [
@@ -130,7 +130,7 @@ export const dataStructuresAlgorithmsSubject: LearnSubject = {
       chapterNumber: "03",
       title: "Trees, Priority Heaps & Graph Pathfinding",
       subtitle: "Organizing hierarchies, grabbing urgent items fastest, and finding shortest routes across connected maps.",
-      readTime: "17 min read",
+      readTime: "2 min read",
       difficulty: "Intermediate",
       summary: "Understand Binary Search Trees, balanced trees vs. skewed failure cases, Binary Heaps for priority queues, and Graph traversal (`BFS`, `DFS`, `Dijkstra`).",
       sections: [
@@ -172,7 +172,7 @@ export const dataStructuresAlgorithmsSubject: LearnSubject = {
       chapterNumber: "04",
       title: "Recursion, Sorting, Greedy & Dynamic Programming",
       subtitle: "Four classic problem-solving blueprints—and knowing when overlapping subproblems need caching.",
-      readTime: "16 min read",
+      readTime: "2 min read",
       difficulty: "Advanced",
       summary: "Demystify Recursion with base cases, compare Merge Sort vs. Quick Sort, see when Greedy short-cuts fail, and learn Dynamic Programming with simple memoization.",
       sections: [

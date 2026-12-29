@@ -8,9 +8,9 @@ import { buildPageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/siteConfig";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Affiliate & Advertising Disclosure",
+  title: "Editorial & Advertising Disclosure",
   description:
-    "Affiliate and editorial independence disclosure for Design The Thought publication.",
+    "Editorial independence, outbound links, and advertising disclosure for Design The Thought.",
   path: "/disclosure",
 });
 
@@ -18,7 +18,7 @@ export default function DisclosurePage() {
   const breadcrumbsSchema = buildBreadcrumbSchema(
     [
       { name: "Home", url: "/" },
-      { name: "Affiliate Disclosure", url: "/disclosure" },
+      { name: "Editorial & Advertising Disclosure", url: "/disclosure" },
     ],
     siteConfig.url
   );
@@ -40,7 +40,7 @@ export default function DisclosurePage() {
               </Link>
               <span className="text-[#A9CCE5] dark:text-[#2B354C]">/</span>
               <span className="text-[#283D50] dark:text-[#EAF2F8] font-semibold">
-                Affiliate Disclosure
+                Editorial &amp; Advertising Disclosure
               </span>
             </nav>
 
@@ -48,7 +48,7 @@ export default function DisclosurePage() {
               Editorial Integrity &amp; Colophon
             </span>
             <h1 className="font-heading text-3xl sm:text-4xl lg:text-[46px] font-extrabold tracking-tight text-[#283D50] dark:text-[#EAF2F8] mb-3 leading-[1.12]">
-              Affiliate &amp; Advertising Disclosure
+              Editorial &amp; Advertising Disclosure
             </h1>
             <p className="text-xs font-heading text-[#687A89] dark:text-[#9BB0C2]">
               Last Updated: December 2026 · Design The Thought Standards
@@ -72,18 +72,18 @@ export default function DisclosurePage() {
 
             <div>
               <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#283D50] dark:text-[#EAF2F8] mb-3">
-                1. Affiliate Links and Commissions
+                1. Outbound Links &amp; Affiliate Status
               </h2>
               <p className="text-base leading-[1.72] mb-3">
-                In compliance with Federal Trade Commission (FTC) guidelines and international
-                advertising disclosure standards, please note that certain outbound links pointing
-                to software products, services, or developer tools may be affiliate links.
+                Design The Thought does <strong>not currently use affiliate partner links</strong>,
+                paid referral tracking URLs, or commission links in published articles, tool
+                directories, or study guides. All outbound tool and documentation links go directly
+                to official product websites for reader convenience.
               </p>
               <p className="text-base leading-[1.72]">
-                If you click an affiliate partner link and subsequently sign up or purchase a
-                license, Design The Thought may earn a referral fee at zero additional cost to you.
-                In many instances, partner links unlock special introductory trials or discounted
-                pricing for our readers.
+                If any affiliate partner links are introduced in the future, they will follow
+                Federal Trade Commission (FTC) and international disclosure rules and be clearly
+                disclosed on the specific pages where those links appear.
               </p>
             </div>
 
@@ -116,8 +116,8 @@ export default function DisclosurePage() {
                 </li>
               </ul>
               <p className="text-base leading-[1.72] mt-3">
-                Whether a company maintains an affiliate program or not has no bearing on our
-                editorial scores. Many of our highest-rated tools have no partner program whatsoever.
+                We do not accept payment to include tools or adjust editorial commentary. Tools are
+                selected based on relevance to everyday software, design, and learning workflows.
               </p>
             </div>
 

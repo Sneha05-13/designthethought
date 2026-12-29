@@ -10,7 +10,7 @@ export const softwareEngineeringSubject: LearnSubject = {
   kicker: "Software Craft",
   accentColor: "border-l-blue-600 dark:border-l-blue-400",
   badge: "Curriculum",
-  estimatedPace: "5 Weeks • 4 Chapters",
+  estimatedPace: "~8 min reading · 4 Sections (Self-paced practice optional)",
   totalChapters: 4,
   whatYouWillLearn: [
     "Why small messy shortcuts turn into unmaintainable 'spaghetti code' over months",
@@ -40,7 +40,7 @@ export const softwareEngineeringSubject: LearnSubject = {
       chapterNumber: "01",
       title: "Clean Code, Coupling & SOLID Principles",
       subtitle: "Organizing functions and modules so fixing one bug never accidentally breaks three unrelated features.",
-      readTime: "16 min read",
+      readTime: "2 min read",
       difficulty: "Intermediate",
       summary: "Understand high cohesion vs. tight coupling, translate all five SOLID acronyms into everyday habits, and spot premature over-engineering early.",
       sections: [
@@ -76,7 +76,7 @@ export const softwareEngineeringSubject: LearnSubject = {
       chapterNumber: "02",
       title: "Essential Design Patterns Without Over-Engineering",
       subtitle: "How Strategy, Factory, Adapter, and Observer solve recurring structure headaches cleanly.",
-      readTime: "15 min read",
+      readTime: "2 min read",
       difficulty: "Intermediate",
       summary: "Learn four battle-tested software design patterns with short real-world examples—plus warning signs of 'pattern fever'.",
       sections: [
@@ -120,7 +120,7 @@ function calculateFinalPrice(total: number, tier: keyof typeof strategies) {
       chapterNumber: "03",
       title: "Automated Testing, TDD & Shipping With Confidence",
       subtitle: "How Unit, Integration, and End-to-End tests catch bugs in seconds before users ever see them.",
-      readTime: "15 min read",
+      readTime: "2 min read",
       difficulty: "Intermediate",
       summary: "Climb the Testing Pyramid from fast Unit tests to real browser End-to-End checks, and understand practical Test-Driven Development (TDD).",
       sections: [
@@ -158,7 +158,7 @@ function calculateFinalPrice(total: number, tier: keyof typeof strategies) {
       chapterNumber: "04",
       title: "Architecture, Caching & Monoliths vs. Microservices",
       subtitle: "How growing apps handle heavier traffic cleanly—and why starting simple wins.",
-      readTime: "15 min read",
+      readTime: "2 min read",
       difficulty: "Advanced",
       summary: "Compare Modular Monoliths against Microservices honestly, and learn essential scaling tools: Read Caching, Background Job Queues, and constructive Code Reviews.",
       sections: [

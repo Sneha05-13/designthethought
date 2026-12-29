@@ -54,14 +54,14 @@ export const aiTechArticles: EditorialArticle[] = [
         id: "core-prompt-structure",
         heading: "Five Elements That Give a Prompt Real Structure",
         body: [
-          "You do not need heavy scaffolding for quick factual lookups. When drafting documents, debugging code, or analyzing notes, five simple pieces prevent most back-and-forth frustration:"
+          "You do not need heavy scaffolding for quick factual lookups. When drafting documents, debugging code, or analyzing notes, organizing instructions around Role, Context, Task, Constraints, and Format (often remembered as R.C.T.C.F.) keeps models from guessing:"
         ],
         list: [
-          "**Context:** Who you are, what project this belongs to, and any constraints like deadline or tool version.",
-          "**Exact instruction:** One clear verb describing the job—*summarize, compare, rewrite, extract,* or *quiz me*.",
-          "**Constraints:** Word limits, vocabulary rules, and things to leave out, such as filler intros or speculative numbers.",
+          "**Role & Context:** Who should answer, who the reader is, what project this belongs to, and any constraints like deadline or tool version.",
+          "**Exact Task:** One clear verb describing the job—*summarize, compare, rewrite, extract,* or *quiz me*.",
+          "**Constraints:** Word limits, vocabulary rules, and things to leave out, such as filler intros, buzzwords, or speculative numbers.",
           "**Examples:** One or two short samples showing the tone, structure, or formatting style you actually want.",
-          "**Output format:** How the reply should appear—a three-bullet list, a side-by-side table, JSON, or short paragraphs."
+          "**Output Format:** How the reply should appear—a three-bullet list, a side-by-side table, valid JSON keys, or short paragraphs."
         ],
         callout: {
           title: "The Coworker Test",
@@ -71,6 +71,7 @@ export const aiTechArticles: EditorialArticle[] = [
       {
         id: "weak-vs-improved-examples",
         heading: "Weak vs. Improved Prompts: Three Real Comparisons",
+        // TODO: Add unedited screenshots or exact raw prompt + output logs you ran yourself, plus one prompt mistake that produced bad output and how you fixed it.
         body: [
           "Small adjustments change output quality immediately. Watch how adding role, audience, and constraints reshapes three common prompts."
         ],
@@ -139,7 +140,7 @@ export const aiTechArticles: EditorialArticle[] = [
         heading: "Iterative Prompting, Few-Shot Examples, and Common Mistakes",
         body: [
           "Most experienced users rarely get a great result on message one. Treating a chat thread as an iterative editing loop—keeping what worked, cutting fluff, and testing edge cases—beats starting fresh in a blank window every time a sentence feels off.",
-          "Two lightweight habits improve tricky tasks quickly. First, **few-shot prompting**: instead of describing your voice with adjectives, paste two short paragraphs you wrote and ask the model to match their rhythm and directness. Second, **negative constraints**: spell out habits to skip, such as long warm-up paragraphs or neat concluding platitudes. Pair that with asking for step-by-step reasoning before a final decision whenever you weigh budgets or architectural tradeoffs—more ideas sit in our [prompt engineering workflow guide](/ai-hub/guides/prompt-engineering)."
+          "Two lightweight habits improve tricky tasks quickly. First, **few-shot prompting**: instead of describing your voice with adjectives, paste two short paragraphs you wrote and ask the model to match their rhythm and directness. Second, **negative constraints**: spell out habits to skip, such as long warm-up paragraphs or neat concluding platitudes. Notice also the **lost-in-the-middle effect** in long prompts—place strict output rules right at the end, and verify structured JSON replies programmatically with a [JSON Validator](/developer-tools/json-validator) rather than trusting raw text blindly."
         ],
         table: {
           caption: "Common Prompt Mistakes and Practical Adjustments",
@@ -406,13 +407,14 @@ export const aiTechArticles: EditorialArticle[] = [
           "**1. Trigger:** The starting signal—for example, a new Typeform response, a labeled Gmail thread, a webhook from Stripe, or an uploaded audio transcript.",
           "**2. Input preparation:** Trimming signatures, stripping HTML clutter, and picking only the fields the model needs so noisy metadata does not bloat prompts or leak secrets.",
           "**3. Model processing:** Calling a language model with fixed instructions and strict schema rules (such as returning JSON with `category`, `urgency`, and `summary` keys).",
-          "**4. Conditional logic and formatting:** Simple code or filter blocks that verify output fields exist, route high-priority alerts differently, or skip blank entries.",
+          "**4. Deterministic code and formatting:** Simple scripts or local parsers—such as validating syntax or running format transforms like [CSV to JSON](/developer-tools/csv-to-json) where rules are fixed—should execute deterministically with zero randomness instead of paying an LLM to guess formatting.",
           "**5. Connected output tool:** Writing the clean payload into Google Sheets, Notion, Slack, a CRM note, or an unpublished email draft ready for review."
         ]
       },
       {
         id: "two-practical-examples",
         heading: "Two Real Workflows You Can Build in Under an Hour",
+        // TODO: Add a real webhook/JSON payload snippet, workflow builder screenshot, and one broken-run error log showing how you debugged retries or missing fields.
         body: [
           "Abstract diagrams rarely click until you trace concrete payloads from trigger to final destination."
         ],
@@ -553,6 +555,7 @@ export const aiTechArticles: EditorialArticle[] = [
       {
         id: "tokens-and-illustrative-costs",
         heading: "How Tokens Work—and What Real Traffic Actually Costs",
+        // TODO: Add a real API request/response snippet, measured latency/token count from a live test call, and one bug you ran into while building with LLM APIs.
         body: [
           "Unlike fixed monthly SaaS subscriptions, model APIs meter usage by **tokens**—small fragments of words where 1,000 English tokens roughly equals ~750 words. Providers split billing into two prices: **input tokens** (everything you send: system prompt, conversation history, uploaded notes, and user message) and **output tokens** (everything the model writes back).",
           "Output tokens typically cost several times more per token than input tokens because generating text requires sequential forward passes one token at a time. Worse, multi-turn chat apps resend the *entire* prior conversation on every follow-up turn—so a 10-message chat costs far more on turn ten than on turn one.",
@@ -1409,6 +1412,7 @@ export const aiTechArticles: EditorialArticle[] = [
       {
         id: "what-is-cloud-computing",
         heading: "What Is Cloud Computing? (And Where Does the Cloud Live?)",
+        // TODO: Under service models / examples, consider adding a screenshot of your own deployment dashboard (e.g., Vercel or DNS settings) and a real free-tier limit you noticed.
         body: [
           "**Cloud computing** means delivering computing services—such as file storage, servers, databases, networking, and ready-to-use software—over the internet instead of running everything on your personal hard drive or owning a private server room. People use cloud computing every day to sync **Google Drive** folders, read **Gmail**, or open automatic photo backups across phones and laptops. Businesses rely on it because they can rent computing power on demand, avoid buying expensive hardware upfront, and scale websites or apps within seconds as traffic grows.",
           "People call it \"the cloud\" because early network engineers drew a puffy cloud icon on whiteboards to stand for external telecom networks they did not have to wire by hand. Even though the name sounds weightless, nothing digital floats in the sky. Your synced photos, shared spreadsheets, and streaming queues reside inside fortified warehouse buildings called **data centers**.",

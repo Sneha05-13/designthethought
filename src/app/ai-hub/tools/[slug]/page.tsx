@@ -295,7 +295,7 @@ export default async function AIToolPage({ params }: { params: Promise<{ slug: s
               Want to Master AI Prompting?
             </h2>
             <Link
-              href="/ai-hub/guides/prompt-engineering"
+              href="/articles/how-to-write-better-ai-prompts"
               className="inline-flex px-6 py-3 rounded-[6px] bg-[#283D50] dark:bg-[#527D9D] text-white font-heading text-sm font-semibold hover:bg-[#527D9D] dark:hover:bg-[#7DAAC9] transition-colors"
             >
               Read Prompting Guide &rarr;

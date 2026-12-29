@@ -5,8 +5,7 @@ import { editorialArticles } from "@/data/editorialArticles";
 import { aiTools } from "@/data/aiTools";
 import { aiBasics } from "@/data/aiBasics";
 import { guides } from "@/data/guides";
-import { aiExperiences } from "@/data/aiExperiences";
-import { allSubjects } from "@/data/learn";
+import { allSubjects, hasStandaloneChapterPages } from "@/data/learn";
 import {
   developerToolCategories,
   developerTools,
@@ -55,7 +54,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   });
 
-  // Learn Subjects & Chapters
+  // Learn Subjects & Chapters (standalone chapters only for flagship multi-chapter guides)
   allSubjects.forEach((s) => {
     entries.push({
       url: `${baseUrl}/learn/${s.slug}`,
@@ -63,14 +62,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.85,
     });
-    s.chapters.forEach((c) => {
-      entries.push({
-        url: `${baseUrl}/learn/${s.slug}/${c.slug}`,
-        lastModified: buildDate,
-        changeFrequency: "weekly",
-        priority: 0.8,
+    if (hasStandaloneChapterPages(s.slug)) {
+      s.chapters.forEach((c) => {
+        entries.push({
+          url: `${baseUrl}/learn/${s.slug}/${c.slug}`,
+          lastModified: buildDate,
+          changeFrequency: "weekly",
+          priority: 0.8,
+        });
       });
-    });
+    }
   });
 
   // AI Hub Detail Pages
@@ -98,15 +99,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: buildDate,
       changeFrequency: "monthly",
       priority: 0.75,
-    });
-  });
-
-  aiExperiences.forEach((exp) => {
-    entries.push({
-      url: `${baseUrl}/my-journey/${exp.slug}`,
-      lastModified: new Date(toIsoDate(exp.date, "2026-12-02")),
-      changeFrequency: "monthly",
-      priority: 0.7,
     });
   });
 

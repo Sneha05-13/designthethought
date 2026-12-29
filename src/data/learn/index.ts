@@ -1,5 +1,15 @@
 export * from "./types";
 export * from "./allSubjects";
+
+export const STANDALONE_CHAPTER_SUBJECTS = new Set([
+  "web-development",
+  "cloud-computing",
+  "machine-learning",
+]);
+
+export function hasStandaloneChapterPages(subjectSlug: string): boolean {
+  return STANDALONE_CHAPTER_SUBJECTS.has(subjectSlug);
+}
 export * from "./cloudComputing";
 export * from "./machineLearning";
 export * from "./webDevelopment";

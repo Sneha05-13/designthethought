@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import Link from "next/link";
 import { editorialArticles, getTechSubcategory } from "@/data/editorialArticles";
-import { allSubjects } from "@/data/learn";
+import { allSubjects, hasStandaloneChapterPages } from "@/data/learn";
 import { aiTools } from "@/data/aiTools";
 import { aiBasics } from "@/data/aiBasics";
 import { guides } from "@/data/guides";
@@ -82,8 +82,10 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
             id: `chapter-${s.slug}-${c.slug}`,
             title: `${c.title} (${s.shortTitle})`,
             subtitle: c.summary,
-            badge: "Chapter",
-            url: `/learn/${s.slug}/${c.slug}`,
+            badge: hasStandaloneChapterPages(s.slug) ? "Chapter" : "Study Section",
+            url: hasStandaloneChapterPages(s.slug)
+              ? `/learn/${s.slug}/${c.slug}`
+              : `/learn/${s.slug}#${c.slug}`,
           });
         }
       });
@@ -147,7 +149,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
           title: j.title,
           subtitle: j.subtitle,
           badge: "My Journey",
-          url: `/my-journey/${j.slug}`,
+          url: j.sourceUrl,
         });
       }
     });

@@ -6,9 +6,11 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import JsonLd, { buildBreadcrumbSchema } from "@/components/seo/JsonLd";
 import { renderInlineFormatting } from "@/components/learn/RichText";
+import ChapterSectionContent from "@/components/learn/ChapterSectionContent";
 import {
   allSubjects,
-  getSubjectBySlug
+  getSubjectBySlug,
+  hasStandaloneChapterPages,
 } from "@/data/learn";
 import { editorialArticles } from "@/data/editorialArticles";
 import { siteConfig } from "@/lib/siteConfig";
@@ -74,6 +76,8 @@ export default async function LearnSubjectMasterPage({
     notFound();
   }
 
+  const hasChapters = hasStandaloneChapterPages(subject.slug);
+
   const otherSubjects = allSubjects
     .filter((s) => s.slug !== subject.slug)
     .slice(0, 4);
@@ -107,7 +111,9 @@ export default async function LearnSubjectMasterPage({
     hasPart: subject.chapters.map((chapter) => ({
       "@type": "LearningResource",
       name: chapter.title,
-      url: siteConfig.getCanonicalUrl(`/learn/${subject.slug}/${chapter.slug}`),
+      url: hasChapters
+        ? siteConfig.getCanonicalUrl(`/learn/${subject.slug}/${chapter.slug}`)
+        : siteConfig.getCanonicalUrl(`/learn/${subject.slug}#${chapter.slug}`),
     })),
   };
 
@@ -127,10 +133,10 @@ export default async function LearnSubjectMasterPage({
               <Link href="/" className="hover:text-[#283D50] dark:hover:text-[#EAF2F8] transition-colors">Home</Link>
               <span className="text-[#DCE8F1] dark:text-[#24384A]">/</span>
               <Link
-                href={subject.slug === "digital-skills" ? "/category/design-growth" : "/ai-hub"}
+                href="/learn"
                 className="hover:text-[#283D50] dark:hover:text-[#EAF2F8] transition-colors"
               >
-                {subject.slug === "digital-skills" ? "Create" : "Technology"}
+                Learn
               </Link>
               <span className="text-[#DCE8F1] dark:text-[#24384A]">/</span>
               <span className="text-[#283D50] dark:text-[#EAF2F8] font-medium">{subject.shortTitle}</span>
@@ -166,7 +172,7 @@ export default async function LearnSubjectMasterPage({
                   <strong className="text-[#283D50] dark:text-white">{subject.totalChapters} In-Depth Chapters</strong>
                 </div>
                 <div className="px-3.5 py-2 border border-[#DCE8F1] dark:border-[#24384A] bg-[#E5F1FA]/70 dark:bg-[#172837]/40">
-                  <span className="text-neutral-400 mr-2">Study Pace</span>
+                  <span className="text-neutral-400 mr-2">Reading &amp; Practice</span>
                   <strong className="text-[#283D50] dark:text-white">{subject.estimatedPace}</strong>
                 </div>
                 <div className="px-3.5 py-2 border border-[#DCE8F1] dark:border-[#24384A] bg-[#E5F1FA]/70 dark:bg-[#172837]/40">
@@ -298,7 +304,7 @@ export default async function LearnSubjectMasterPage({
           </div>
         </section>
 
-        {/* Section 4: Chapter Syllabus Table of Contents */}
+        {/* Section 4: Curriculum Chapters (Standalone Links for Core Tracks / Full Consolidated Guide for Others) */}
         <section id="chapters" className="w-full border-t border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-4 mb-8 border-b border-[#DCE8F1] dark:border-[#24384A]">
@@ -307,25 +313,88 @@ export default async function LearnSubjectMasterPage({
                   Sequential Learning Path
                 </span>
                 <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#283D50] dark:text-[#EAF2F8] tracking-tight">
-                  Curriculum Chapters
+                  {hasChapters ? "Curriculum Chapters" : "Complete Study Guide"}
                 </h2>
               </div>
               <span className="text-xs font-heading font-medium text-[#687A89] dark:text-[#9BB0C2] mt-2 sm:mt-0">
-                {subject.chapters.length} Documented Chapters
+                {subject.chapters.length} {hasChapters ? "Documented Chapters" : "Connected Sections"}
               </span>
             </div>
 
-            <div className="space-y-4">
-              {subject.chapters.map((chapter) => (
-                <article
-                  key={chapter.slug}
-                  className="group border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] p-6 sm:p-7 hover:border-[#527D9D] transition-colors"
-                >
-                  <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-                    <div className="max-w-3xl">
-                      <div className="flex items-center gap-3 text-xs font-heading uppercase tracking-[0.08em] font-medium text-[#687A89] dark:text-[#9BB0C2] mb-2">
-                        <span className="font-semibold text-[#527D9D]">
-                          Chapter {chapter.chapterNumber}
+            {hasChapters ? (
+              <div className="space-y-4">
+                {subject.chapters.map((chapter) => (
+                  <article
+                    key={chapter.slug}
+                    className="group border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] p-6 sm:p-7 hover:border-[#527D9D] transition-colors"
+                  >
+                    <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                      <div className="max-w-3xl">
+                        <div className="flex items-center gap-3 text-xs font-heading uppercase tracking-[0.08em] font-medium text-[#687A89] dark:text-[#9BB0C2] mb-2">
+                          <span className="font-semibold text-[#527D9D]">
+                            Chapter {chapter.chapterNumber}
+                          </span>
+                          <span>·</span>
+                          <span>{chapter.difficulty}</span>
+                          <span>·</span>
+                          <span>{chapter.readTime}</span>
+                        </div>
+
+                        <h3 className="font-heading text-xl sm:text-2xl font-semibold text-[#283D50] dark:text-[#EAF2F8] group-hover:text-[#527D9D] transition-colors mb-2">
+                          <Link href={`/learn/${subject.slug}/${chapter.slug}`}>
+                            {renderInlineFormatting(chapter.title)}
+                          </Link>
+                        </h3>
+
+                        <p className="text-xs sm:text-sm text-[#687A89] dark:text-[#9BB0C2] leading-[1.65] font-normal">
+                          {renderInlineFormatting(chapter.summary)}
+                        </p>
+                      </div>
+
+                      <div className="shrink-0">
+                        <Link
+                          href={`/learn/${subject.slug}/${chapter.slug}`}
+                          className="inline-flex items-center gap-2 px-4 py-2 rounded-2xl border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] text-xs font-heading font-semibold text-[#283D50] dark:text-[#EAF2F8] hover:border-[#527D9D] hover:text-[#527D9D] transition-colors"
+                        >
+                          <span>Read Chapter</span>
+                          <span>&rarr;</span>
+                        </Link>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            ) : (
+              <div className="space-y-12">
+                {/* Quick Section Index */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                  {subject.chapters.map((chapter) => (
+                    <a
+                      key={chapter.slug}
+                      href={`#${chapter.slug}`}
+                      className="p-4 border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] hover:border-[#527D9D] transition-colors block"
+                    >
+                      <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#527D9D] font-bold block mb-1">
+                        Part {chapter.chapterNumber} · {chapter.readTime}
+                      </span>
+                      <span className="font-heading text-sm font-bold text-[#283D50] dark:text-[#EAF2F8] line-clamp-2">
+                        {renderInlineFormatting(chapter.title)}
+                      </span>
+                    </a>
+                  ))}
+                </div>
+
+                {/* Full Consolidated Guide Sections */}
+                <div className="space-y-16 max-w-4xl">
+                  {subject.chapters.map((chapter) => (
+                    <article
+                      key={chapter.slug}
+                      id={chapter.slug}
+                      className="scroll-mt-24 pt-10 first:pt-0 border-t first:border-t-0 border-[#DCE8F1] dark:border-[#24384A]"
+                    >
+                      <div className="flex flex-wrap items-center gap-3 text-xs font-mono uppercase tracking-[0.08em] text-[#687A89] dark:text-[#9BB0C2] mb-2">
+                        <span className="font-bold text-[#527D9D]">
+                          Part {chapter.chapterNumber}
                         </span>
                         <span>·</span>
                         <span>{chapter.difficulty}</span>
@@ -333,30 +402,29 @@ export default async function LearnSubjectMasterPage({
                         <span>{chapter.readTime}</span>
                       </div>
 
-                      <h3 className="font-heading text-xl sm:text-2xl font-semibold text-[#283D50] dark:text-[#EAF2F8] group-hover:text-[#527D9D] transition-colors mb-2">
-                        <Link href={`/learn/${subject.slug}/${chapter.slug}`}>
-                          {renderInlineFormatting(chapter.title)}
-                        </Link>
+                      <h3 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#283D50] dark:text-[#EAF2F8] tracking-tight mb-3">
+                        {renderInlineFormatting(chapter.title)}
                       </h3>
 
-                      <p className="text-xs sm:text-sm text-[#687A89] dark:text-[#9BB0C2] leading-[1.65] font-normal">
+                      <p className="text-base text-[#687A89] dark:text-[#9BB0C2] leading-[1.7] mb-8">
                         {renderInlineFormatting(chapter.summary)}
                       </p>
-                    </div>
 
-                    <div className="shrink-0">
-                      <Link
-                        href={`/learn/${subject.slug}/${chapter.slug}`}
-                        className="inline-flex items-center gap-2 px-4 py-2 rounded-2xl border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] text-xs font-heading font-semibold text-[#283D50] dark:text-[#EAF2F8] hover:border-[#527D9D] hover:text-[#527D9D] transition-colors"
-                      >
-                        <span>Read Chapter</span>
-                        <span>&rarr;</span>
-                      </Link>
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
+                      <div className="space-y-10">
+                        {chapter.sections.map((section) => (
+                          <div key={section.id} id={section.id} className="scroll-mt-24 space-y-4">
+                            <h4 className="font-heading text-xl sm:text-2xl font-bold text-[#283D50] dark:text-[#EAF2F8] pb-2 border-b border-[#DCE8F1] dark:border-[#24384A]">
+                              {renderInlineFormatting(section.heading)}
+                            </h4>
+                            <ChapterSectionContent section={section} />
+                          </div>
+                        ))}
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </section>
 
@@ -607,7 +675,7 @@ export default async function LearnSubjectMasterPage({
                     {other.tagline}
                   </p>
                   <div className="mt-4 pt-3 border-t border-neutral-100 dark:border-[#24384A]/80 text-xs font-mono text-[#283D50] dark:text-white font-bold group-hover:underline">
-                    Study Guide ({other.totalChapters} Ch.) &rarr;
+                    Study Guide ({other.totalChapters} {hasStandaloneChapterPages(other.slug) ? "Ch." : "Sections"}) &rarr;
                   </div>
                 </Link>
               ))}

@@ -10,7 +10,7 @@ export const blockchainSubject: LearnSubject = {
   kicker: "Decentralized Systems",
   accentColor: "border-l-amber-600 dark:border-l-amber-400",
   badge: "Curriculum",
-  estimatedPace: "4 Weeks • 4 Chapters",
+  estimatedPace: "~8 min reading · 4 Sections (Self-paced practice optional)",
   totalChapters: 4,
   whatYouWillLearn: [
     "Centralized bank ledgers vs. peer-to-peer distributed ledgers and Byzantine Fault Tolerance",
@@ -38,7 +38,7 @@ export const blockchainSubject: LearnSubject = {
       chapterNumber: "01",
       title: "Why Distributed Trust Is Hard (The Ledger Problem)",
       subtitle: "How peer-to-peer networks agree on one shared history without handing a central bank admin keys.",
-      readTime: "15 min read",
+      readTime: "2 min read",
       difficulty: "Beginner",
       summary: "Understand the Double-Spend and Byzantine Generals problems, and see why a plain shared database fails without cryptographic incentives.",
       sections: [
@@ -71,7 +71,7 @@ export const blockchainSubject: LearnSubject = {
       chapterNumber: "02",
       title: "Hash Chains, Merkle Trees & Public-Key Wallets",
       subtitle: "How cryptographic fingerprints expose past edits instantly and prove ownership without sharing secrets.",
-      readTime: "15 min read",
+      readTime: "2 min read",
       difficulty: "Intermediate",
       summary: "Look inside a block header, trace how Merkle Trees let lightweight phones verify one receipt among thousands, and clarify what a 'crypto wallet' actually stores.",
       sections: [
@@ -111,7 +111,7 @@ export const blockchainSubject: LearnSubject = {
       chapterNumber: "03",
       title: "Consensus: Proof of Work vs. Proof of Stake",
       subtitle: "Preventing fake Sybil bots from hijacking network votes—comparing mining electricity against validator stakes.",
-      readTime: "15 min read",
+      readTime: "2 min read",
       difficulty: "Intermediate",
       summary: "Learn why open networks cannot simply count '1 IP = 1 Vote', and compare Bitcoin's Proof of Work with Ethereum's Proof of Stake.",
       sections: [
@@ -143,7 +143,7 @@ export const blockchainSubject: LearnSubject = {
       chapterNumber: "04",
       title: "Smart Contracts, Oracles & Honest Limitations",
       subtitle: "Self-executing programs on shared ledgers—plus why blockchains do not replace normal databases.",
-      readTime: "14 min read",
+      readTime: "2 min read",
       difficulty: "Advanced",
       summary: "See how deterministic Smart Contracts and Gas fees operate, why blockchains need Oracles for real-world prices, and recognize the Blockchain Trilemma.",
       sections: [

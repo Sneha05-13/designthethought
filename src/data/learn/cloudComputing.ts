@@ -10,7 +10,7 @@ export const cloudComputingSubject: LearnSubject = {
   kicker: "Systems Architecture",
   accentColor: "border-l-sky-600 dark:border-l-sky-400",
   badge: "Primary Guide",
-  estimatedPace: "4-6 Weeks • 6 Chapters",
+  estimatedPace: "~20 min reading · 6 Chapters (Self-paced practice optional)",
   totalChapters: 6,
   whatYouWillLearn: [
     "Why companies moved from owning physical servers to renting cloud computing power",
@@ -47,7 +47,7 @@ export const cloudComputingSubject: LearnSubject = {
       chapterNumber: "01",
       title: "What Cloud Computing Is & How It Works",
       subtitle: "How computing changed from owning physical server rooms to renting resources like electricity.",
-      readTime: "14 min read",
+      readTime: "4 min read",
       difficulty: "Beginner",
       summary: "Learn why businesses stopped buying their own physical servers, what makes a system a true cloud platform, and how cloud servers differ from ordinary web hosting.",
       sections: [
@@ -130,7 +130,7 @@ export const cloudComputingSubject: LearnSubject = {
       chapterNumber: "02",
       title: "IaaS, PaaS, SaaS & Security Responsibilities",
       subtitle: "How much control do you want, and who secures each piece of your system?",
-      readTime: "16 min read",
+      readTime: "4 min read",
       difficulty: "Beginner",
       summary: "Learn the three main types of cloud services, see how much server work each handles for you, and understand the Shared Responsibility Model for keeping data safe.",
       sections: [
@@ -220,7 +220,7 @@ export const cloudComputingSubject: LearnSubject = {
       chapterNumber: "03",
       title: "Public, Private, Hybrid & Multi-Cloud Setups",
       subtitle: "Deciding where your infrastructure should live based on cost, privacy, and rules.",
-      readTime: "12 min read",
+      readTime: "2 min read",
       difficulty: "Intermediate",
       summary: "Compare the four common ways organizations place their cloud systems—from shared public platforms to private data centers and mixed setups.",
       sections: [
@@ -258,7 +258,7 @@ export const cloudComputingSubject: LearnSubject = {
       chapterNumber: "04",
       title: "Virtual Machines, Docker Containers & Kubernetes",
       subtitle: "How one physical server safely runs dozens of separate apps side by side.",
-      readTime: "18 min read",
+      readTime: "4 min read",
       difficulty: "Intermediate",
       summary: "Learn how hypervisors slice up physical hardware into virtual machines, why Docker containers became so popular, and what problem Kubernetes solves.",
       sections: [
@@ -334,7 +334,7 @@ CMD ["npm", "start"]`,
       chapterNumber: "05",
       title: "Cloud Storage & Private Networks (VPC)",
       subtitle: "Choosing the right kind of storage and keeping databases hidden inside private subnets.",
-      readTime: "15 min read",
+      readTime: "3 min read",
       difficulty: "Intermediate",
       summary: "Learn the difference between Block, Object, and File storage, and see how a Virtual Private Cloud shields internal databases from direct internet attacks.",
       sections: [
@@ -409,7 +409,7 @@ CMD ["npm", "start"]`,
       chapterNumber: "06",
       title: "AWS vs. Azure vs. GCP & Controlling Cloud Costs",
       subtitle: "Comparing the top cloud providers and preventing surprise monthly bills.",
-      readTime: "16 min read",
+      readTime: "3 min read",
       difficulty: "Advanced",
       summary: "Understand the real strengths of AWS, Microsoft Azure, and Google Cloud, and learn practical habits for keeping cloud spending under control.",
       sections: [

@@ -1,13 +1,13 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import AsyncMediumFeed from "@/components/medium/AsyncMediumFeed";
 import JsonLd, { buildBreadcrumbSchema } from "@/components/seo/JsonLd";
 import { buildPageMetadata } from "@/lib/seo";
 import { journeyEntries } from "@/data/myJourneyData";
+import { renderInlineFormatting } from "@/components/learn/RichText";
 import { siteConfig } from "@/lib/siteConfig";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -90,124 +90,94 @@ export default function MyJourneyPage() {
           </div>
         </section>
 
-        {/* 1B. Medium Personal Learning & Development Journey Posts */}
-        <AsyncMediumFeed
-          section="my-journey"
-          eyebrow="Medium · Personal Journey"
-          heading="Learning & Development Journey on Medium"
-          subheading="Stories about learning HTML, CSS, JavaScript, C programming, mastering Git, and shipping personal web & app projects."
-          band="white"
-        />
-
-        {/* 2. Storytelling Timeline */}
+        {/* 2. Consolidated Personal & Tech Journal Notes (Above Medium RSS) */}
         <section
           id="timeline"
-          className="w-full border-t border-[#DCE8F1] dark:border-[#24384A] bg-[#EAF3FA] dark:bg-[#13222F] scroll-mt-24"
+          className="w-full border-t border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] scroll-mt-24"
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-16">
-            <div className="pb-4 mb-12 border-b border-[#DCE8F1] dark:border-[#24384A] flex items-end justify-between">
+            <div className="pb-4 mb-10 border-b border-[#DCE8F1] dark:border-[#24384A] flex items-end justify-between">
               <div>
                 <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#527D9D] dark:text-[#7DAAC9] font-semibold block mb-1">
                   Chronicle
                 </span>
                 <h2 className="font-heading text-[28px] sm:text-[36px] font-extrabold text-[#283D50] dark:text-[#EAF2F8]">
-                  Chapters &amp; Milestones
+                  Build Logs, Notes &amp; Lessons Learned
                 </h2>
               </div>
               <span className="hidden sm:inline font-heading text-xs font-bold text-[#687A89] dark:text-[#9BB0C2]">
-                {journeyEntries.length} Journal Notes
+                {journeyEntries.length} Complete Journal Notes
               </span>
             </div>
 
-            <div className="border-l-2 border-[#A9CCE5] dark:border-[#33536D] pl-6 sm:pl-10 space-y-10">
-              {journeyEntries.map((entry, idx) => {
-                const worked = entry.sections.find((s) => s.heading === "What Worked Well");
-                const learned = entry.sections.find((s) => s.heading === "Key Lessons Learned");
+            <div className="border-l-2 border-[#A9CCE5] dark:border-[#33536D] pl-6 sm:pl-10 space-y-12">
+              {journeyEntries.map((entry, idx) => (
+                <article
+                  key={entry.slug}
+                  id={entry.slug}
+                  className="relative scroll-mt-24 rounded-[8px] bg-[#F4F9FD] dark:bg-[#0F1821] border border-[#DCE8F1] dark:border-[#24384A] p-7 sm:p-9"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="absolute -left-[31px] sm:-left-[47px] top-9 w-3 h-3 rounded-full bg-[#527D9D] ring-4 ring-[#FFFFFF] dark:ring-[#15212C]"
+                  />
 
-                return (
-                  <article
-                    key={entry.slug}
-                    className="relative group rounded-[8px] bg-[#FFFFFF] dark:bg-[#15212C] border border-[#DCE8F1] dark:border-[#24384A] p-7 sm:p-9 editorial-card"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="absolute -left-[31px] sm:-left-[47px] top-9 w-3 h-3 rounded-full bg-[#527D9D] ring-4 ring-[#EAF3FA] dark:ring-[#13222F]"
-                    />
-
-                    <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-[#DCE8F1] dark:border-[#24384A] text-xs font-mono uppercase tracking-[0.08em]">
-                      <div className="flex flex-wrap items-center gap-2.5 font-semibold">
-                        <span className="text-[#527D9D] dark:text-[#7DAAC9]">Chapter 0{idx + 1}</span>
-                        <span className="text-[#A9CCE5] dark:text-[#33536D]">/</span>
-                        <span className="px-2.5 py-0.5 rounded-[4px] bg-[#E5F1FA] dark:bg-[#172837] text-[#527D9D] dark:text-[#7DAAC9]">
-                          {entry.track}
-                        </span>
-                        <span className="text-[#A9CCE5] dark:text-[#33536D]">/</span>
-                        <span className="text-[#687A89] dark:text-[#9BB0C2]">{entry.theme}</span>
-                      </div>
-                      <span className="font-semibold text-[#687A89]">
-                        {entry.date} · {entry.readTime}
+                  <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-[#DCE8F1] dark:border-[#24384A] text-xs font-mono uppercase tracking-[0.08em]">
+                    <div className="flex flex-wrap items-center gap-2.5 font-semibold">
+                      <span className="text-[#527D9D] dark:text-[#7DAAC9]">Note 0{idx + 1}</span>
+                      <span className="text-[#A9CCE5] dark:text-[#33536D]">/</span>
+                      <span className="px-2.5 py-0.5 rounded-[4px] bg-[#E5F1FA] dark:bg-[#172837] text-[#527D9D] dark:text-[#7DAAC9]">
+                        {entry.track}
                       </span>
+                      <span className="text-[#A9CCE5] dark:text-[#33536D]">/</span>
+                      <span className="text-[#687A89] dark:text-[#9BB0C2]">{entry.theme}</span>
                     </div>
+                    <span className="font-semibold text-[#687A89]">
+                      {entry.date} · {entry.readTime}
+                    </span>
+                  </div>
 
-                    <h3 className="font-heading text-2xl sm:text-[28px] font-extrabold text-[#283D50] dark:text-[#EAF2F8] group-hover:text-[#527D9D] dark:group-hover:text-[#7DAAC9] transition-colors leading-snug mb-3">
-                      <Link href={`/my-journey/${entry.slug}`}>{entry.title}</Link>
-                    </h3>
+                  <h3 className="font-heading text-2xl sm:text-[28px] font-extrabold text-[#283D50] dark:text-[#EAF2F8] leading-snug mb-3">
+                    <a href={`#${entry.slug}`} className="hover:text-[#527D9D] transition-colors">
+                      {entry.title}
+                    </a>
+                  </h3>
 
-                    <p className="text-base sm:text-[17px] text-[#687A89] dark:text-[#9BB0C2] leading-[1.7] mb-6 max-w-3xl">
-                      {entry.subtitle}
-                    </p>
+                  <p className="text-base sm:text-[17px] text-[#687A89] dark:text-[#9BB0C2] leading-[1.7] mb-7 max-w-3xl">
+                    {entry.subtitle}
+                  </p>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                      {worked && (
-                        <div className="pl-4 border-l-2 border-[#A9CCE5]">
-                          <span className="font-mono text-[11px] uppercase tracking-[0.1em] font-semibold text-[#527D9D] dark:text-[#7DAAC9] block mb-1">
-                            What Held Up
-                          </span>
-                          <p className="text-sm text-[#687A89] dark:text-[#9BB0C2] leading-[1.68] line-clamp-3">
-                            {worked.body}
-                          </p>
-                        </div>
-                      )}
-                      {learned && (
-                        <div className="pl-4 border-l-2 border-[#527D9D]">
-                          <span className="font-mono text-[11px] uppercase tracking-[0.1em] font-semibold text-[#527D9D] dark:text-[#7DAAC9] block mb-1">
-                            Key Takeaway
-                          </span>
-                          <p className="text-sm text-[#687A89] dark:text-[#9BB0C2] leading-[1.68] line-clamp-3">
-                            {learned.body}
-                          </p>
-                        </div>
-                      )}
-                    </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-7">
+                    {entry.sections.map((section) => (
+                      <section key={section.heading} className="space-y-1.5">
+                        <h4 className="font-heading text-base font-bold text-[#283D50] dark:text-[#EAF2F8]">
+                          {section.heading}
+                        </h4>
+                        <p className="text-sm text-[#283D50]/90 dark:text-[#EAF2F8]/90 leading-[1.7]">
+                          {renderInlineFormatting(section.body)}
+                        </p>
+                      </section>
+                    ))}
+                  </div>
 
-                    <div className="pt-4 border-t border-[#DCE8F1] dark:border-[#24384A] flex flex-wrap items-center justify-between gap-4">
-                      <div className="flex flex-wrap gap-1.5">
-                        {entry.toolsUsed.map((tool) => (
-                          <span
-                            key={tool}
-                            className="text-xs font-medium px-2.5 py-0.5 rounded-[4px] bg-[#F4F9FD] dark:bg-[#0F1821] border border-[#DCE8F1] dark:border-[#24384A] text-[#687A89] dark:text-[#9BB0C2]"
-                          >
-                            {tool}
-                          </span>
-                        ))}
-                      </div>
-                      <Link
-                        href={`/my-journey/${entry.slug}`}
-                        className="font-heading text-xs uppercase tracking-[0.08em] font-bold text-[#283D50] dark:text-[#EAF2F8] group-hover:text-[#527D9D] dark:group-hover:text-[#7DAAC9] inline-flex items-center gap-1.5 transition-colors"
+                  <div className="pt-4 border-t border-[#DCE8F1] dark:border-[#24384A] flex flex-wrap items-center gap-1.5">
+                    {entry.toolsUsed.map((tool) => (
+                      <span
+                        key={tool}
+                        className="text-xs font-medium px-2.5 py-0.5 rounded-[4px] bg-[#FFFFFF] dark:bg-[#15212C] border border-[#DCE8F1] dark:border-[#24384A] text-[#687A89] dark:text-[#9BB0C2]"
                       >
-                        <span>Read full journal note</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      </Link>
-                    </div>
-                  </article>
-                );
-              })}
+                        {tool}
+                      </span>
+                    ))}
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>
 
         {/* 3. Track Directory Split */}
-        <section className="w-full border-t border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C]">
+        <section className="w-full border-t border-[#DCE8F1] dark:border-[#24384A] bg-[#EAF3FA] dark:bg-[#13222F]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-16">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
               <div>
@@ -221,9 +191,9 @@ export default function MyJourneyPage() {
                 </div>
                 <div className="divide-y divide-[#DCE8F1] dark:divide-[#24384A]">
                   {techEntries.map((entry) => (
-                    <Link
+                    <a
                       key={entry.slug}
-                      href={`/my-journey/${entry.slug}`}
+                      href={`#${entry.slug}`}
                       className="group py-5 block"
                     >
                       <div className="flex items-center justify-between text-xs font-mono font-semibold text-[#687A89] mb-1">
@@ -236,7 +206,7 @@ export default function MyJourneyPage() {
                       <p className="text-[15px] text-[#687A89] dark:text-[#9BB0C2] leading-[1.65]">
                         {entry.subtitle}
                       </p>
-                    </Link>
+                    </a>
                   ))}
                 </div>
               </div>
@@ -252,9 +222,9 @@ export default function MyJourneyPage() {
                 </div>
                 <div className="divide-y divide-[#DCE8F1] dark:divide-[#24384A]">
                   {personalEntries.map((entry) => (
-                    <Link
+                    <a
                       key={entry.slug}
-                      href={`/my-journey/${entry.slug}`}
+                      href={`#${entry.slug}`}
                       className="group py-5 block"
                     >
                       <div className="flex items-center justify-between text-xs font-mono font-semibold text-[#687A89] mb-1">
@@ -267,13 +237,22 @@ export default function MyJourneyPage() {
                       <p className="text-[15px] text-[#687A89] dark:text-[#9BB0C2] leading-[1.65]">
                         {entry.subtitle}
                       </p>
-                    </Link>
+                    </a>
                   ))}
                 </div>
               </div>
             </div>
           </div>
         </section>
+
+        {/* 4. Medium Personal Learning & Development Journey Posts */}
+        <AsyncMediumFeed
+          section="my-journey"
+          eyebrow="Medium · Personal Journey"
+          heading="Learning & Development Journey on Medium"
+          subheading="Stories about learning HTML, CSS, JavaScript, C programming, mastering Git, and shipping personal web & app projects."
+          band="white"
+        />
 
         {/* 4. Connected Reading Resources */}
         <section className="w-full border-t border-[#DCE8F1] dark:border-[#24384A] bg-[#E5F1FA] dark:bg-[#172837]">

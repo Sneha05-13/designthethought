@@ -190,7 +190,7 @@ export default function AboutPage() {
                   href="/disclosure"
                   className="text-[#527D9D] dark:text-[#7DAAC9] font-medium underline underline-offset-2"
                 >
-                  Editorial &amp; Affiliate Disclosure
+                  Editorial &amp; Advertising Disclosure
                 </Link>
                 .
               </li>

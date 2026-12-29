@@ -127,8 +127,8 @@ export const SEO_TOPIC_STRATEGY: TopicKeywordCluster[] = [
     ],
     recommendedGuides: [
       { title: "My Journey Field Journal", href: "/my-journey" },
-      { title: "Building Contentian Log", href: "/my-journey/building-contentian" },
-      { title: "My Daily AI Engineering Workflow", href: "/my-journey/my-ai-workflow" },
+      { title: "Building Contentian Log", href: "/my-journey#building-contentian" },
+      { title: "My Daily AI Engineering Workflow", href: "/my-journey#my-ai-workflow" },
       { title: "Browse Build Guides", href: "/learn/build-projects" },
     ],
   },

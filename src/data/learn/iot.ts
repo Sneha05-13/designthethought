@@ -10,7 +10,7 @@ export const iotSubject: LearnSubject = {
   kicker: "Hardware & Edge",
   accentColor: "border-l-orange-600 dark:border-l-orange-400",
   badge: "Curriculum",
-  estimatedPace: "5 Weeks • 4 Chapters",
+  estimatedPace: "~8 min reading · 4 Sections (Self-paced practice optional)",
   totalChapters: 4,
   whatYouWillLearn: [
     "The 4-tier IoT pipeline from physical sensor probes up to cloud dashboards",
@@ -44,7 +44,7 @@ export const iotSubject: LearnSubject = {
       chapterNumber: "01",
       title: "IoT Architecture, Microcontrollers & Edge Hardware",
       subtitle: "Choosing between tiny battery-sipping chips like the ESP32 and full Linux boards like the Raspberry Pi.",
-      readTime: "15 min read",
+      readTime: "2 min read",
       difficulty: "Beginner",
       summary: "Walk through all four layers of a connected IoT system and learn why tiny microcontrollers dominate battery-powered sensors while Raspberry Pis handle heavy Edge tasks.",
       sections: [
@@ -79,7 +79,7 @@ export const iotSubject: LearnSubject = {
       chapterNumber: "02",
       title: "Hardware Interfaces: GPIO, ADC, PWM, I2C & SPI",
       subtitle: "How chips actually talk to buttons, temperature probes, motors, and tiny OLED screens over wires.",
-      readTime: "15 min read",
+      readTime: "2 min read",
       difficulty: "Intermediate",
       summary: "Demystify pin labels on development boards: digital On/Off GPIO, reading continuous voltage via ADC, dimming LEDs with PWM, and shared digital buses (`I2C`, `SPI`).",
       sections: [
@@ -113,7 +113,7 @@ export const iotSubject: LearnSubject = {
       chapterNumber: "03",
       title: "IoT Protocols: MQTT, CoAP, BLE & LoRaWAN",
       subtitle: "Why tiny devices avoid bulky webpage requests and whisper cleanly over low-power radios.",
-      readTime: "15 min read",
+      readTime: "2 min read",
       difficulty: "Intermediate",
       summary: "Compare MQTT Publish/Subscribe against HTTP, understand QoS delivery grades, and match wireless radios (Wi-Fi, BLE, Zigbee, LoRaWAN) to battery and range limits.",
       sections: [
@@ -164,7 +164,7 @@ export const iotSubject: LearnSubject = {
       chapterNumber: "04",
       title: "Edge Computing, Offline Resilience & IoT Security",
       subtitle: "Processing decisions right where sensors sit—and preventing thousands of smart gadgets from being hijacked.",
-      readTime: "14 min read",
+      readTime: "2 min read",
       difficulty: "Advanced",
       summary: "Learn when running smart logic locally at the Edge beats cloud round trips, and master three non-negotiable IoT security practices.",
       sections: [

@@ -25,7 +25,7 @@ export const aiExperiences: AIExperience[] = [
     slug: "building-contentian",
     description: "A behind-the-scenes look at architecting an AI-powered modern technology publication.",
     category: "Build in Public",
-    readTime: "8 min read",
+    readTime: "2 min read",
     date: "Aug 14, 2026",
     featured: true,
     content: {
@@ -45,7 +45,7 @@ export const aiExperiences: AIExperience[] = [
     slug: "ai-content-experiment",
     description: "An experiment testing how well AI can turn ideas into platform-ready editorial content.",
     category: "Experiment",
-    readTime: "6 min read",
+    readTime: "2 min read",
     date: "Aug 10, 2026",
     featured: false,
     content: {
@@ -65,7 +65,7 @@ export const aiExperiences: AIExperience[] = [
     slug: "my-ai-workflow",
     description: "How AI can support planning, development, debugging and documentation while keeping humans in control.",
     category: "Workflow",
-    readTime: "7 min read",
+    readTime: "2 min read",
     date: "Aug 05, 2026",
     featured: false,
     content: {
@@ -85,7 +85,7 @@ export const aiExperiences: AIExperience[] = [
     slug: "lessons-building-with-ai",
     description: "Practical lessons about using AI for real projects, including what worked and what didn't.",
     category: "Lessons",
-    readTime: "5 min read",
+    readTime: "2 min read",
     date: "Jul 28, 2026",
     featured: true,
     content: {

@@ -10,7 +10,7 @@ interface StackOption {
   tagline: string;
   tools: { name: string; slug: string; note: string }[];
   primer: { title: string; slug: string };
-  guide: { title: string; slug: string };
+  guide: { title: string; href: string };
 }
 
 const WORKBENCH_OPTIONS: StackOption[] = [
@@ -23,7 +23,10 @@ const WORKBENCH_OPTIONS: StackOption[] = [
       { name: "ChatGPT", slug: "chatgpt", note: "Fast ideation & structured drafting" },
     ],
     primer: { title: "What Is Prompt Engineering?", slug: "what-is-prompt-engineering" },
-    guide: { title: "How to Write Better AI Prompts", slug: "prompt-engineering" },
+    guide: {
+      title: "How to Write Better AI Prompts",
+      href: "/articles/how-to-write-better-ai-prompts",
+    },
   },
   {
     id: "coding",
@@ -34,7 +37,10 @@ const WORKBENCH_OPTIONS: StackOption[] = [
       { name: "Claude", slug: "claude", note: "Systems reasoning & clean refactoring" },
     ],
     primer: { title: "What Are AI Agents?", slug: "what-are-ai-agents" },
-    guide: { title: "AI for Beginners: A Simple Starting Guide", slug: "ai-for-beginners" },
+    guide: {
+      title: "AI for Beginners: A Simple Starting Guide",
+      href: "/ai-hub/guides/ai-for-beginners",
+    },
   },
   {
     id: "design",
@@ -45,7 +51,10 @@ const WORKBENCH_OPTIONS: StackOption[] = [
       { name: "Gamma", slug: "gamma", note: "Structured decks & visual briefs" },
     ],
     primer: { title: "What Is Generative AI?", slug: "what-is-generative-ai" },
-    guide: { title: "How to Use AI for Content Creation", slug: "ai-content-creation" },
+    guide: {
+      title: "How to Use AI for Content Creation",
+      href: "/ai-hub/guides/ai-content-creation",
+    },
   },
   {
     id: "research",
@@ -56,7 +65,10 @@ const WORKBENCH_OPTIONS: StackOption[] = [
       { name: "Gemini", slug: "gemini", note: "Multimodal analysis & synthesis" },
     ],
     primer: { title: "What Is RAG?", slug: "what-is-rag" },
-    guide: { title: "How Students Can Use AI Effectively", slug: "ai-for-students" },
+    guide: {
+      title: "How Students Can Use AI Effectively",
+      href: "/ai-hub/guides/ai-for-students",
+    },
   },
   {
     id: "foundations",
@@ -67,7 +79,10 @@ const WORKBENCH_OPTIONS: StackOption[] = [
       { name: "Gemini", slug: "gemini", note: "Visual diagram explanations & study notes" },
     ],
     primer: { title: "What Is Artificial Intelligence?", slug: "what-is-artificial-intelligence" },
-    guide: { title: "How Freelancers Can Use AI", slug: "ai-for-freelancers" },
+    guide: {
+      title: "How Freelancers Can Use AI",
+      href: "/ai-hub/guides/ai-for-freelancers",
+    },
   },
 ];
 
@@ -153,7 +168,7 @@ export default function AIHubWorkbench() {
           </Link>
 
           <Link
-            href={`/ai-hub/guides/${active.guide.slug}`}
+            href={active.guide.href}
             className="group p-6 rounded-[8px] bg-[#FFFFFF] dark:bg-[#15212C] border border-[#DCE8F1] dark:border-[#24384A] border-l-4 border-l-[#A9CCE5] hover:border-[#A9CCE5] transition-colors flex flex-col justify-between"
           >
             <span className="font-mono text-[10px] uppercase tracking-[0.12em] font-semibold text-[#527D9D] dark:text-[#7DAAC9]">

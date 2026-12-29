@@ -1,5 +1,5 @@
 import React from "react";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
 import Navbar from "@/components/layout/Navbar";
@@ -10,7 +10,8 @@ import JsonLd, { buildArticleSchema, buildBreadcrumbSchema } from "@/components/
 import {
   allSubjects,
   getSubjectBySlug,
-  getChapterBySlug
+  getChapterBySlug,
+  hasStandaloneChapterPages,
 } from "@/data/learn";
 import {
   getGuideBySlug,
@@ -22,15 +23,17 @@ import { siteConfig } from "@/lib/siteConfig";
 export async function generateStaticParams() {
   const params: { category: string; slug: string }[] = [];
 
-  // All canonical subject chapters
-  allSubjects.forEach((subject) => {
-    subject.chapters.forEach((chapter) => {
-      params.push({
-        category: subject.slug,
-        slug: chapter.slug,
+  // Only keep standalone chapter pages for core multi-chapter flagship subjects
+  allSubjects
+    .filter((subject) => hasStandaloneChapterPages(subject.slug))
+    .forEach((subject) => {
+      subject.chapters.forEach((chapter) => {
+        params.push({
+          category: subject.slug,
+          slug: chapter.slug,
+        });
       });
     });
-  });
 
   return params;
 }
@@ -129,6 +132,10 @@ export default async function LearnReadingPage({
   // Case A: Subject Chapter
   const subject = getSubjectBySlug(catSlug);
   const chapter = getChapterBySlug(catSlug, slug);
+
+  if (subject && chapter && !hasStandaloneChapterPages(subject.slug)) {
+    permanentRedirect(`/learn/${subject.slug}#${chapter.slug}`);
+  }
 
   if (subject && chapter) {
     const chapterIndex = subject.chapters.findIndex((c) => c.slug === chapter.slug);

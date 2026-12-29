@@ -10,7 +10,7 @@ export const digitalSkillsSubject: LearnSubject = {
   kicker: "Creative Leverage",
   accentColor: "border-l-purple-600 dark:border-l-purple-400",
   badge: "Curriculum",
-  estimatedPace: "4 Weeks • 4 Chapters",
+  estimatedPace: "~8 min reading · 4 Sections (Self-paced practice optional)",
   totalChapters: 4,
   whatYouWillLearn: [
     "Why typographic restraint, clean grids, and generous whitespace beat decorative clutter",
@@ -38,7 +38,7 @@ export const digitalSkillsSubject: LearnSubject = {
       chapterNumber: "01",
       title: "Visual Layout & Editorial Design Restraint",
       subtitle: "Making slides, pins, and web graphics look crafted—not noisy or obviously template-generated.",
-      readTime: "13 min read",
+      readTime: "2 min read",
       difficulty: "Beginner",
       summary: "Learn four quiet design rules—limited type pairing, clear visual hierarchy, aligned margins, and whitespace—that turn ordinary Canva layouts sharp.",
       sections: [
@@ -75,7 +75,7 @@ export const digitalSkillsSubject: LearnSubject = {
       chapterNumber: "02",
       title: "Personal Branding Systems & Reusable Design Tokens",
       subtitle: "Treating your personal online identity like a clean software system instead of improvising every post.",
-      readTime: "13 min read",
+      readTime: "2 min read",
       difficulty: "Beginner",
       summary: "Define a durable 3-layer palette (Canvas, Ink, Single Accent), lock reusable asset templates, and keep visuals cohesive across platforms.",
       sections: [
@@ -110,7 +110,7 @@ export const digitalSkillsSubject: LearnSubject = {
       chapterNumber: "03",
       title: "Structured AI Prompting & Fact-Checking Workflows",
       subtitle: "Getting clear, tailored results from Claude, ChatGPT, and Gemini—while catching subtle AI mistakes.",
-      readTime: "14 min read",
+      readTime: "2 min read",
       difficulty: "Intermediate",
       summary: "Move beyond vague one-line prompts using the Context-Task-Format-Example pattern, and apply human fact-checking before publishing anything.",
       sections: [
@@ -152,7 +152,7 @@ export const digitalSkillsSubject: LearnSubject = {
       chapterNumber: "04",
       title: "No-Code Databases, Forms & Safe Workflow Automation",
       subtitle: "Connecting Notion, Airtable, Tally forms, and Zapier/Make webhooks to save hours of manual copy-pasting.",
-      readTime: "14 min read",
+      readTime: "2 min read",
       difficulty: "Intermediate",
       summary: "Think in clean Triggers -> Filters -> Actions, structure relational Notion/Airtable bases cleanly, and guard automated workflows against silent failures.",
       sections: [

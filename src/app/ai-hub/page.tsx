@@ -249,7 +249,7 @@ export default function AIHubPage() {
                     </Link>
                   ))}
                   {aiExperiences.slice(0, 3).map((e) => (
-                    <Link key={e.slug} href={`/my-journey/${e.slug}`} className="group py-4 block">
+                    <Link key={e.slug} href={`/my-journey#${e.slug}`} className="group py-4 block">
                       <div className="flex items-center justify-between gap-2 mb-1">
                         <span className="font-mono text-[10px] uppercase tracking-[0.08em] font-semibold text-[#527D9D] dark:text-[#7DAAC9]">
                           Experiment Log · {e.date}

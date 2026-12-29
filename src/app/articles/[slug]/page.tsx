@@ -400,23 +400,6 @@ export default async function ArticleDetailPage({
             </span>
           </div>
 
-          {/* Editorial & Affiliate Disclosure Notice */}
-          <div className="mt-5 p-4 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#EAF3FA] dark:bg-[#13222F] text-xs text-[#687A89] dark:text-[#9BB0C2] leading-relaxed">
-            <strong className="font-heading text-[#283D50] dark:text-[#EAF2F8]">
-              Colophon / Disclosure:
-            </strong>{" "}
-            Some references in our reporting may include independent affiliate partner links. If you
-            acquire software through these links, our publication may receive a commission without
-            cost to you. Read our full{" "}
-            <Link
-              href="/disclosure"
-              className="font-heading font-semibold text-[#527D9D] dark:text-[#7DAAC9] underline underline-offset-2"
-            >
-              Affiliate Disclosure
-            </Link>
-            .
-          </div>
-
           {/* Social Sharing & Section Return */}
           <div className="pt-8 border-t border-[#DCE8F1] dark:border-[#24384A] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm mt-10">
             <ShareArticleBar shareUrl={shareUrl} title={article.title} />

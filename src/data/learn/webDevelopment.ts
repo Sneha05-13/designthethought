@@ -10,7 +10,7 @@ export const webDevelopmentSubject: LearnSubject = {
   kicker: "Full-Stack Engineering",
   accentColor: "border-l-blue-600 dark:border-l-blue-400",
   badge: "Primary Guide",
-  estimatedPace: "8-12 Weeks • 6 Chapters",
+  estimatedPace: "~16 min reading · 6 Chapters (Self-paced practice optional)",
   totalChapters: 6,
   whatYouWillLearn: [
     "Every step behind loading a webpage: DNS lookups, TCP connections, HTTPS encryption, and browser painting",
@@ -47,7 +47,7 @@ export const webDevelopmentSubject: LearnSubject = {
       chapterNumber: "01",
       title: "How the Web Works & How Browsers Draw Pages",
       subtitle: "From typing a web address and hitting Enter to seeing sharp text and colors on your screen.",
-      readTime: "16 min read",
+      readTime: "4 min read",
       difficulty: "Beginner",
       summary: "Follow the complete journey of opening a website—finding the server over the internet, securing the connection, and turning code into pixels.",
       sections: [
@@ -98,7 +98,7 @@ export const webDevelopmentSubject: LearnSubject = {
       chapterNumber: "02",
       title: "Frontend, Backend & Where Pages Are Built",
       subtitle: "Comparing Static Sites (SSG), Server Rendering (SSR), and Browser-Built Apps (CSR).",
-      readTime: "14 min read",
+      readTime: "2 min read",
       difficulty: "Beginner",
       summary: "Clarify what code belongs on the user's device versus your server, and learn how teams choose between static pre-built pages, server rendering, and single-page apps.",
       sections: [
@@ -157,7 +157,7 @@ export const webDevelopmentSubject: LearnSubject = {
       chapterNumber: "03",
       title: "Semantic HTML5, CSS Flexbox & CSS Grid",
       subtitle: "Writing meaningful markup and building clean layouts that adapt cleanly to phones, tablets, and desktops.",
-      readTime: "18 min read",
+      readTime: "2 min read",
       difficulty: "Beginner",
       summary: "Learn why semantic tags improve accessibility and search visibility, and master the one rule that separates Flexbox from CSS Grid.",
       sections: [
@@ -214,7 +214,7 @@ export const webDevelopmentSubject: LearnSubject = {
       chapterNumber: "04",
       title: "Modern JavaScript, React & Next.js",
       subtitle: "How async JavaScript works, why React thinks in components, and how Next.js Server Components cut browser bloat.",
-      readTime: "20 min read",
+      readTime: "3 min read",
       difficulty: "Intermediate",
       summary: "Understand the JavaScript Event Loop, switch cleanly to React's component way of thinking, and see how Next.js blends server speed with smooth interactivity.",
       sections: [
@@ -273,7 +273,7 @@ export default async function ChapterPage({ params }: { params: { slug: string }
       chapterNumber: "05",
       title: "Backend APIs & Choosing a Database",
       subtitle: "How REST APIs work like restaurant waiters, and how SQL and NoSQL store data reliably.",
-      readTime: "17 min read",
+      readTime: "2 min read",
       difficulty: "Intermediate",
       summary: "Learn standard REST HTTP actions (`GET`, `POST`, `PATCH`, `DELETE`), see how backend servers connect frontend apps to data, and compare PostgreSQL with NoSQL.",
       sections: [
@@ -324,7 +324,7 @@ export default async function ChapterPage({ params }: { params: { slug: string }
       chapterNumber: "06",
       title: "Web Security, Git & Publishing Safely",
       subtitle: "Defending against common hacks, working on Git branches, and shipping zero-downtime updates.",
-      readTime: "16 min read",
+      readTime: "2 min read",
       difficulty: "Advanced",
       summary: "Protect websites from Cross-Site Scripting (XSS) and SQL Injection, keep your team codebase tidy with Git Pull Requests, and automate live deployments with CI/CD.",
       sections: [

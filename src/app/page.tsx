@@ -440,7 +440,7 @@ export default function HomePage() {
                     {journeyEntries.slice(0, 2).map((entry) => (
                       <Link
                         key={entry.slug}
-                        href={`/my-journey/${entry.slug}`}
+                        href={entry.sourceUrl}
                         className="block p-3.5 rounded-[6px] bg-[#F4F9FD] dark:bg-[#0F1821] border border-[#DCE8F1] dark:border-[#24384A] hover:border-[#A9CCE5] transition-colors"
                       >
                         <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#527D9D] dark:text-[#7DAAC9] block mb-0.5">

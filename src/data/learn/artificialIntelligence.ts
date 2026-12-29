@@ -10,7 +10,7 @@ export const artificialIntelligenceSubject: LearnSubject = {
   kicker: "Intelligence & Agents",
   accentColor: "border-l-purple-600 dark:border-l-purple-400",
   badge: "Core Curriculum",
-  estimatedPace: "6 Weeks • 4 Chapters",
+  estimatedPace: "~10 min reading · 4 Sections (Self-paced practice optional)",
   totalChapters: 4,
   whatYouWillLearn: [
     "How AI evolved from hand-written symbolic logic rules to data-driven models",
@@ -45,7 +45,7 @@ export const artificialIntelligenceSubject: LearnSubject = {
       chapterNumber: "01",
       title: "AI Foundations, Evolution & Smart Search",
       subtitle: "From Alan Turing's famous test to algorithms that systematically navigate maps and puzzles.",
-      readTime: "16 min read",
+      readTime: "3 min read",
       difficulty: "Beginner",
       summary: "Trace how Artificial Intelligence began in the 1950s, why hand-written logic rules struggled with messy perception, and how BFS, DFS, and A* solve pathfinding problems.",
       sections: [
@@ -117,7 +117,7 @@ def shortest_route(graph, start, goal):
       chapterNumber: "02",
       title: "Game Playing, Logic & Knowledge Graphs",
       subtitle: "How AI plans against an opponent, represents structured facts, and checks truth safely.",
-      readTime: "15 min read",
+      readTime: "2 min read",
       difficulty: "Intermediate",
       summary: "Learn how Minimax and Alpha-Beta pruning choose strong moves in competitive games, and how Knowledge Graphs organize real-world entities cleanly.",
       sections: [
@@ -159,7 +159,7 @@ def shortest_route(graph, start, goal):
       chapterNumber: "03",
       title: "The Transformer Revolution & Language Models",
       subtitle: "How Self-Attention unlocked models like GPT, Claude, and Gemini—and how LLMs actually predict text.",
-      readTime: "16 min read",
+      readTime: "2 min read",
       difficulty: "Intermediate",
       summary: "See why sequential RNN reading struggled on long passages, understand the core idea behind Self-Attention, and learn how pre-training and instruction tuning work.",
       sections: [
@@ -197,7 +197,7 @@ def shortest_route(graph, start, goal):
       chapterNumber: "04",
       title: "AI Agents, Tool Calling & RAG",
       subtitle: "Moving from single chat replies to AI systems that search live docs, run code, and verify steps.",
-      readTime: "16 min read",
+      readTime: "2 min read",
       difficulty: "Advanced",
       summary: "Learn how Retrieval-Augmented Generation (RAG) grounds AI in verified files, how Tool Calling works safely, and how ReAct agent loops think and act.",
       sections: [

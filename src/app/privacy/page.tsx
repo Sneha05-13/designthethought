@@ -152,15 +152,16 @@ export default function PrivacyPolicyPage() {
                 3. Future Google AdSense Advertising &amp; Third-Party Cookies
               </h2>
               <p className="text-base leading-[1.72] mb-3">
-                <strong>Current status:</strong> Google AdSense is{" "}
-                <strong>not currently running</strong> on Design The Thought, and no third-party
-                advertising scripts or ad containers are loaded on the site today.
+                <strong>Current status:</strong> Display ad units and visible advertising banners
+                are <strong>not currently rendered</strong> on Design The Thought pages (only the
+                Google AdSense verification script and account meta tag are included for site
+                review).
               </p>
               <p className="text-base leading-[1.72] mb-3">
-                If Design The Thought applies for and enables <strong>Google AdSense</strong> in
-                the future, third-party vendors—including Google—may use cookies, web beacons, IP
-                addresses, or similar browser/device identifiers to serve, cap frequency, measure
-                performance, and prevent fraud on advertisements.
+                When <strong>Google AdSense</strong> or other third-party advertising is enabled,
+                third-party vendors—including Google—may use cookies, web beacons, IP addresses, or
+                similar browser/device identifiers to serve ads, cap frequency, measure performance,
+                and prevent fraud.
               </p>
               <p className="text-base leading-[1.72] mb-3">
                 Google&apos;s use of advertising cookies enables Google and its partners to serve
@@ -274,7 +275,8 @@ export default function PrivacyPolicyPage() {
                   Medium (@learnwithme24)
                 </a>{" "}
                 or software documentation sites). Those external domains operate under their own
-                privacy policies. For affiliate and editorial independence rules, please review our{" "}
+                privacy policies. For editorial independence and advertising transparency rules,
+                please review our{" "}
                 <Link
                   href="/disclosure"
                   className="text-[#527D9D] dark:text-[#7DAAC9] font-medium underline underline-offset-2"

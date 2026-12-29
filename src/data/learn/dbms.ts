@@ -10,7 +10,7 @@ export const dbmsSubject: LearnSubject = {
   kicker: "Data Engineering",
   accentColor: "border-l-emerald-600 dark:border-l-emerald-400",
   badge: "Core Curriculum",
-  estimatedPace: "6 Weeks • 4 Chapters",
+  estimatedPace: "~9 min reading · 4 Sections (Self-paced practice optional)",
   totalChapters: 4,
   whatYouWillLearn: [
     "Why real apps outgrow spreadsheets and use a Database Management System (DBMS)",
@@ -45,7 +45,7 @@ export const dbmsSubject: LearnSubject = {
       chapterNumber: "01",
       title: "Database Fundamentals & The Relational Model",
       subtitle: "Why real software outgrows plain files and how linked tables organize information cleanly.",
-      readTime: "15 min read",
+      readTime: "2 min read",
       difficulty: "Beginner",
       summary: "See why storing data in messy text files or spreadsheets breaks down under concurrent users, and learn Edgar Codd's relational table and key design.",
       sections: [
@@ -88,7 +88,7 @@ export const dbmsSubject: LearnSubject = {
       chapterNumber: "02",
       title: "ER Modeling & Normalization (1NF to BCNF)",
       subtitle: "Designing database tables before writing code—and eliminating messy duplicate updates.",
-      readTime: "16 min read",
+      readTime: "2 min read",
       difficulty: "Intermediate",
       summary: "Sketch entities and relationships cleanly, then walk step by step through First, Second, Third, and Boyce-Codd Normal Forms using plain everyday examples.",
       sections: [
@@ -137,7 +137,7 @@ export const dbmsSubject: LearnSubject = {
       chapterNumber: "03",
       title: "Writing Practical SQL & Joining Tables",
       subtitle: "Retrieving, filtering, combining, and summarizing real data with clean SQL.",
-      readTime: "16 min read",
+      readTime: "2 min read",
       difficulty: "Beginner",
       summary: "Learn everyday SQL commands—`SELECT`, `WHERE`, `INNER JOIN` vs `LEFT JOIN`, and `GROUP BY` summaries—with clear examples explained line by line.",
       sections: [
@@ -190,7 +190,7 @@ LIMIT 10;`,
       chapterNumber: "04",
       title: "Indexing Speed, ACID Transactions & Concurrency",
       subtitle: "How B-Tree indexes find needles in haystacks in milliseconds—and how ACID prevents partial updates.",
-      readTime: "16 min read",
+      readTime: "2 min read",
       difficulty: "Advanced",
       summary: "Understand how B-Tree indexes accelerate reads (and slow down writes slightly), master all four ACID guarantees, and see how isolation levels prevent race bugs.",
       sections: [

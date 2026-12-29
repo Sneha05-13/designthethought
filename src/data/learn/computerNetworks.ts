@@ -10,7 +10,7 @@ export const computerNetworksSubject: LearnSubject = {
   kicker: "Networking & Protocols",
   accentColor: "border-l-cyan-600 dark:border-l-cyan-400",
   badge: "Core Curriculum",
-  estimatedPace: "6 Weeks • 4 Chapters",
+  estimatedPace: "~9 min reading · 4 Sections (Self-paced practice optional)",
   totalChapters: 4,
   whatYouWillLearn: [
     "Why networks split jobs across the 7-layer OSI model and 4-layer TCP/IP stack",
@@ -44,7 +44,7 @@ export const computerNetworksSubject: LearnSubject = {
       chapterNumber: "01",
       title: "The OSI Model, TCP/IP & Packet Encapsulation",
       subtitle: "How messages wrap inside nested layers like envelopes to travel cleanly across copper, Wi-Fi, and fiber.",
-      readTime: "15 min read",
+      readTime: "2 min read",
       difficulty: "Beginner",
       summary: "Demystify the 7-layer OSI reference model and 4-layer TCP/IP stack using the postal analogy, and tell Ethernet switches apart from IP routers.",
       sections: [
@@ -91,7 +91,7 @@ export const computerNetworksSubject: LearnSubject = {
       chapterNumber: "02",
       title: "IPv4 Addressing, Subnetting (CIDR), NAT & IPv6",
       subtitle: "How internet addresses split into network neighborhoods, why IPv4 ran out, and how NAT and IPv6 keep us connected.",
-      readTime: "16 min read",
+      readTime: "2 min read",
       difficulty: "Intermediate",
       summary: "Read CIDR subnet notation like `/24` confidently without confusing math, understand private vs. public IP ranges, and see why NAT and IPv6 exist.",
       sections: [
@@ -126,7 +126,7 @@ export const computerNetworksSubject: LearnSubject = {
       chapterNumber: "03",
       title: "Transport Layer: TCP Reliability vs. UDP Speed",
       subtitle: "Ports, the 3-way handshake, flow control, and why both careful TCP and fast UDP matter.",
-      readTime: "15 min read",
+      readTime: "2 min read",
       difficulty: "Intermediate",
       summary: "Learn how port numbers separate apps on one server, trace TCP's 3-way handshake and packet recovery, and see why real-time media prefers UDP.",
       sections: [
@@ -163,7 +163,7 @@ export const computerNetworksSubject: LearnSubject = {
       chapterNumber: "04",
       title: "DNS, HTTP Evolution (1.1 to HTTP/3) & BGP Routing",
       subtitle: "How browsers find domain names globally, speed up downloads, and route around broken fiber cables.",
-      readTime: "15 min read",
+      readTime: "2 min read",
       difficulty: "Advanced",
       summary: "Follow the hierarchical DNS lookup chain, compare HTTP/1.1, HTTP/2, and HTTP/3 (QUIC), and see how OSPF and BGP connect independent ISPs into one global internet.",
       sections: [

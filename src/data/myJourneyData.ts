@@ -46,7 +46,7 @@ function mapExperienceToJourney(exp: AIExperience): JourneyEntry {
     theme: mapped.theme,
     date: exp.date,
     readTime: exp.readTime,
-    sourceUrl: `/my-journey/${exp.slug}`,
+    sourceUrl: `/my-journey#${exp.slug}`,
     toolsUsed: exp.content.toolsUsed,
     sections: [
       { heading: "Background & Starting Point", body: exp.content.introduction },
