@@ -12,7 +12,8 @@ import { aiTools } from "@/data/aiTools";
 import { aiBasics } from "@/data/aiBasics";
 import { guides } from "@/data/guides";
 import { journeyEntries } from "@/data/myJourneyData";
-import { allSubjects } from "@/data/learn";
+import { developerToolCategories, developerTools } from "@/data/developerTools";
+// LEARN_PAUSED: import { allSubjects } from "@/data/learn";
 import {
   editorialArticles,
   TECH_ARTICLE_SUBCATEGORIES,
@@ -23,7 +24,7 @@ import {
 export const metadata: Metadata = buildPageMetadata({
   title: "Design The Thought — Creative Technology & Digital Publication",
   description:
-    "Explore technology, understand artificial intelligence, read open study guides, and follow real software engineering build notes.",
+    "Explore technology, understand artificial intelligence, use free browser developer tools, and follow real software engineering build notes.",
   path: "/",
   absoluteTitle: true,
 });
@@ -82,7 +83,7 @@ export default function HomePage() {
     .slice(0, 6);
 
   const featuredTools = aiTools.filter((t) => t.featured).slice(0, 3);
-  const featuredSubjects = allSubjects.slice(0, 4);
+  // LEARN_PAUSED: const featuredSubjects = allSubjects.slice(0, 4);
 
   const breadcrumbsSchema = buildBreadcrumbSchema(
     [{ name: "Home", url: "/" }],
@@ -94,7 +95,7 @@ export default function HomePage() {
     "@type": "CollectionPage",
     name: "Design The Thought — Creative Technology & Digital Publication",
     description:
-      "Explore technology, understand artificial intelligence, read open study guides, and follow real software engineering build notes.",
+      "Explore technology, understand artificial intelligence, use free browser developer tools, and follow real software engineering build notes.",
     url: siteConfig.url,
     inLanguage: "en",
     isPartOf: {
@@ -109,7 +110,7 @@ export default function HomePage() {
         { "@type": "ListItem", position: 4, url: siteConfig.getCanonicalUrl("/category/startups-biz"), name: "Startups & Biz" },
         { "@type": "ListItem", position: 5, url: siteConfig.getCanonicalUrl("/category/design-growth"), name: "Design & Growth" },
         { "@type": "ListItem", position: 6, url: siteConfig.getCanonicalUrl("/my-journey"), name: "My Journey" },
-        { "@type": "ListItem", position: 7, url: siteConfig.getCanonicalUrl("/learn"), name: "Open Study Library" },
+        { "@type": "ListItem", position: 7, url: siteConfig.getCanonicalUrl("/developer-tools"), name: "Developer Toolkit" },
       ],
     },
   };
@@ -139,7 +140,7 @@ export default function HomePage() {
 
               <p className="text-base sm:text-lg text-[#687A89] dark:text-[#9BB0C2] leading-[1.7] max-w-xl mb-8">
                 Thoughtful articles, practical AI tool guides, software engineering build logs,
-                and open multi-chapter study notes built for calm, focused reading.
+                and browser-based developer tools built for calm, focused work.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 mb-10">
@@ -164,7 +165,7 @@ export default function HomePage() {
                 <span className="text-[#A9CCE5]">/</span>
                 <span>{aiTools.length} AI Tool Reviews</span>
                 <span className="text-[#A9CCE5]">/</span>
-                <span>{allSubjects.length} Open Study Subjects</span>
+                <span>{developerTools.length} Developer Tools</span>
                 <span className="text-[#A9CCE5]">/</span>
                 <span>{TECH_ARTICLE_SUBCATEGORIES.length} Core Desks</span>
               </div>
@@ -463,37 +464,37 @@ export default function HomePage() {
                 </Link>
               </div>
 
-              {/* Destination 4: Open Study Library (/learn) */}
+              {/* Destination 4: Developer Toolkit (/developer-tools) */}
               <div className="lg:col-span-7 rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#EAF3FA] dark:bg-[#13222F] p-7 sm:p-8 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between gap-3 mb-4">
                     <span className="px-2.5 py-0.5 rounded-[4px] bg-[#FFFFFF] dark:bg-[#15212C] border border-[#DCE8F1] dark:border-[#24384A] font-mono text-[11px] uppercase tracking-[0.1em] font-semibold text-[#527D9D] dark:text-[#7DAAC9]">
-                      04 · Study Library
+                      04 · Developer Toolkit
                     </span>
                     <span className="font-mono text-xs text-[#687A89] dark:text-[#9BB0C2]">
-                      {allSubjects.length} Study Subjects
+                      {developerTools.length} Browser Tools
                     </span>
                   </div>
 
                   <h3 className="font-heading text-2xl sm:text-[26px] font-extrabold text-[#283D50] dark:text-[#EAF2F8] mb-3">
-                    Open Engineering &amp; CS Study Guides
+                    Privacy-First Developer Utilities
                   </h3>
                   <p className="text-sm sm:text-base text-[#687A89] dark:text-[#9BB0C2] leading-[1.7] mb-5">
-                    Multi-chapter curricula across cloud architecture, machine learning, web development, operating systems, databases, and engineering design.
+                    Format JSON, generate CSS layouts and accessible palettes, inspect SQL schemas, and test regular expressions locally in your browser.
                   </p>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-6">
-                    {featuredSubjects.map((subject) => (
+                    {developerToolCategories.slice(0, 4).map((category) => (
                       <Link
-                        key={subject.slug}
-                        href={`/learn/${subject.slug}`}
+                        key={category.id}
+                        href={category.href}
                         className="p-4 rounded-[6px] bg-[#FFFFFF] dark:bg-[#15212C] border border-[#DCE8F1] dark:border-[#24384A] hover:border-[#A9CCE5] transition-colors"
                       >
                         <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#527D9D] dark:text-[#7DAAC9] block mb-1">
-                          {subject.domain}
+                          {category.badge}
                         </span>
                         <span className="font-heading text-sm font-bold text-[#283D50] dark:text-[#EAF2F8] leading-snug block">
-                          {subject.shortTitle}
+                          {category.name}
                         </span>
                       </Link>
                     ))}
@@ -501,10 +502,10 @@ export default function HomePage() {
                 </div>
 
                 <Link
-                  href="/learn"
+                  href="/developer-tools"
                   className="inline-flex items-center gap-2 font-heading text-xs uppercase tracking-[0.08em] font-bold text-[#527D9D] dark:text-[#7DAAC9] hover:underline w-fit"
                 >
-                  <span>Open Study Library</span>
+                  <span>Open Developer Toolkit</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </Link>
               </div>
@@ -594,7 +595,7 @@ export default function HomePage() {
                   Built for Clarity in an Age of Rapid Technological Change.
                 </h2>
                 <p className="text-base sm:text-lg text-[#687A89] dark:text-[#9BB0C2] leading-[1.75] max-w-2xl mb-6">
-                  Design The Thought exists to make complex ideas approachable without watering them down. From transformer architectures and practical developer tooling to open study notes and startup strategy, every page is written to reward careful reading.
+                  Design The Thought exists to make complex ideas approachable without watering them down. From transformer architectures and practical developer tooling to startup strategy and honest build notes, every page is written to reward careful reading.
                 </p>
                 <div className="flex flex-wrap gap-3">
                   <Link
@@ -604,10 +605,10 @@ export default function HomePage() {
                     About Design The Thought
                   </Link>
                   <Link
-                    href="/learn"
+                    href="/developer-tools"
                     className="px-5 py-2.5 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] hover:border-[#A9CCE5] text-[#283D50] dark:text-[#EAF2F8] font-heading text-xs uppercase tracking-[0.08em] font-bold transition-colors"
                   >
-                    Browse Study Library
+                    Browse Developer Toolkit
                   </Link>
                 </div>
               </div>
@@ -623,10 +624,10 @@ export default function HomePage() {
                 </div>
                 <div className="p-5 rounded-[8px] bg-[#FFFFFF] dark:bg-[#15212C] border border-[#DCE8F1] dark:border-[#24384A]">
                   <span className="font-heading text-3xl font-extrabold text-[#283D50] dark:text-[#EAF2F8] block mb-1">
-                    18
+                    {developerTools.length}
                   </span>
                   <span className="font-heading text-xs font-semibold text-[#687A89] dark:text-[#9BB0C2]">
-                    Multi-Chapter Study Subjects
+                    Browser Developer Tools
                   </span>
                 </div>
                 <div className="p-5 rounded-[8px] bg-[#FFFFFF] dark:bg-[#15212C] border border-[#DCE8F1] dark:border-[#24384A]">

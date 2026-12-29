@@ -46,7 +46,7 @@ export const SEO_TOPIC_STRATEGY: TopicKeywordCluster[] = [
       { title: "AI Hub: AI Explained & Tools", href: "/ai-hub" },
       { title: "How LLMs Generate Responses", href: "/articles/how-do-large-language-models-generate-responses" },
       { title: "AI Agents vs. Workflows", href: "/articles/should-you-build-an-ai-agent-or-workflow" },
-      { title: "Web Development Study Guide", href: "/learn/web-development" },
+      { title: "Developer Toolkit", href: "/developer-tools" },
     ],
   },
   {
@@ -73,8 +73,8 @@ export const SEO_TOPIC_STRATEGY: TopicKeywordCluster[] = [
     recommendedGuides: [
       { title: "Startups & Biz Editorial Index", href: "/category/startups-biz" },
       { title: "Building in Public with AI", href: "/articles/building-in-public-with-ai" },
-      { title: "Tech Careers & Solo Building", href: "/learn/tech-careers" },
-      { title: "Project Execution Guides", href: "/learn/build-projects" },
+      { title: "Freelancing Digital Toolkit", href: "/articles/freelance-digital-toolkit" },
+      { title: "Solo Founder Micro-SaaS Playbook", href: "/articles/micro-saas-startup-playbook" },
     ],
   },
   {
@@ -102,7 +102,7 @@ export const SEO_TOPIC_STRATEGY: TopicKeywordCluster[] = [
       { title: "Canva AI & Magic Studio Guide", href: "/articles/canva-magic-studio-review" },
       { title: "Personal Design Systems for Growth", href: "/articles/personal-branding-ui-design-systems" },
       { title: "Pinterest Visual Systems", href: "/articles/pinterest-visual-systems" },
-      { title: "Digital Skills Study Track", href: "/learn/digital-skills" },
+      { title: "Frontend & CSS Developer Tools", href: "/developer-tools/frontend-css" },
     ],
   },
   {
@@ -129,7 +129,7 @@ export const SEO_TOPIC_STRATEGY: TopicKeywordCluster[] = [
       { title: "My Journey Field Journal", href: "/my-journey" },
       { title: "Building Contentian Log", href: "/my-journey#building-contentian" },
       { title: "My Daily AI Engineering Workflow", href: "/my-journey#my-ai-workflow" },
-      { title: "Browse Build Guides", href: "/learn/build-projects" },
+      { title: "Developer Toolkit Utilities", href: "/developer-tools" },
     ],
   },
 ];
@@ -166,14 +166,14 @@ export const CATEGORY_SEO_META: Record<
         href: "/articles/should-you-build-an-ai-agent-or-workflow",
       },
       {
-        title: "JavaScript, React, Next.js & Web Systems",
-        summary: "Browser rendering, frontend vs. backend strategies, APIs, and modern deployment patterns.",
-        href: "/learn/web-development",
+        title: "Cloud Computing & Modern Infrastructure",
+        summary: "How cloud data centers, virtual machines, IaaS/PaaS/SaaS models, and CDNs power modern apps.",
+        href: "/articles/what-is-cloud-computing",
       },
       {
-        title: "Cybersecurity, AI Privacy & Cloud Architecture",
-        summary: "How data is handled inside AI tools, cloud scaling tradeoffs, and foundational systems security.",
-        href: "/learn/cybersecurity",
+        title: "AI Privacy, Security & API Architecture",
+        summary: "How data is handled inside AI tools, key protection, latency, and cost guardrails.",
+        href: "/articles/how-does-ai-use-your-personal-data",
       },
     ],
     relatedCategories: [
@@ -207,7 +207,7 @@ export const CATEGORY_SEO_META: Record<
       {
         title: "SaaS Models, Pricing & Digital Products",
         summary: "Structuring predictable recurring value, unit economics, and solo creator products.",
-        href: "/learn/digital-skills",
+        href: "/articles/modern-side-hustles-digital-leverage",
       },
       {
         title: "Marketing, Customer Acquisition & Positioning",
@@ -216,8 +216,8 @@ export const CATEGORY_SEO_META: Record<
       },
       {
         title: "Career Leverage & Independent Building",
-        summary: "Transitioning technical problem-solving into long-term product and career independence.",
-        href: "/learn/tech-careers",
+        summary: "Building lean software workflows and solo freelance revenue outside traditional teams.",
+        href: "/articles/freelance-digital-toolkit",
       },
     ],
     relatedCategories: [

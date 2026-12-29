@@ -294,10 +294,10 @@ export default async function CategoryPage({
                   Platform Section
                 </span>
                 <h3 className="font-heading text-xl font-bold text-[#283D50] dark:text-[#EAF2F8] group-hover:text-[#527D9D] transition-colors mb-2">
-                  AI Hub &amp; Study Library &rarr;
+                  AI Hub &amp; Tools Directory &rarr;
                 </h3>
                 <p className="text-sm text-[#687A89] dark:text-[#9BB0C2] leading-[1.65]">
-                  Browse honest AI tool reviews, plain-English primers, and open computer science references.
+                  Browse honest AI tool reviews, plain-English primers, and workflow guides.
                 </p>
               </Link>
             </div>

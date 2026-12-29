@@ -97,7 +97,7 @@ export default async function Image() {
               lineHeight: 1.45,
             }}
           >
-            Explore artificial intelligence, technology essays, startup strategy, study guides, and real builder journals.
+            Explore artificial intelligence, technology essays, startup strategy, developer tools, and real builder journals.
           </div>
         </div>
 

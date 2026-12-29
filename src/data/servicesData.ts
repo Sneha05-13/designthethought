@@ -749,7 +749,7 @@ export const selectedWorkItems: SelectedWorkItem[] = [
     badge: "Personal Project · Live Build",
     badgeTone: "personal",
     title: "Design The Thought & Developer Toolkit",
-    subtitle: "Independent publication, study library & 31 browser-based developer utilities",
+    subtitle: "Independent publication, editorial guides & 31 browser-based developer utilities",
     description:
       "A personal web design and Next.js engineering project built end-to-end with a custom light-blue editorial system, dark mode support, responsive navigation, and an integrated browser toolkit.",
     highlights: ["Next.js App Router", "Custom Editorial UI", "31 Client-Side Tools", "Responsive System"],

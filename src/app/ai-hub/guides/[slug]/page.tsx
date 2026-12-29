@@ -328,12 +328,12 @@ const GuideContent = ({ slug }: { slug: string }) => {
             >
               How AI Is Changing Education
             </Link>{" "}
-            or our structured{" "}
+            or our{" "}
             <Link
-              href="/learn"
+              href="/tech-articles"
               className="text-[#527D9D] dark:text-[#7DAAC9] font-medium underline underline-offset-2"
             >
-              Study Library
+              Tech Articles archive
             </Link>
             .
           </p>

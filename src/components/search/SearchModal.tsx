@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import Link from "next/link";
 import { editorialArticles, getTechSubcategory } from "@/data/editorialArticles";
-import { allSubjects, hasStandaloneChapterPages } from "@/data/learn";
+// LEARN_PAUSED: import { allSubjects, hasStandaloneChapterPages } from "@/data/learn";
 import { aiTools } from "@/data/aiTools";
 import { aiBasics } from "@/data/aiBasics";
 import { guides } from "@/data/guides";
@@ -57,39 +57,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
 
     const items: SearchResultItem[] = [];
 
-    // 1. Tech Articles & Series
-    allSubjects.forEach((s) => {
-      if (
-        s.title.toLowerCase().includes(trimmed) ||
-        s.shortTitle.toLowerCase().includes(trimmed) ||
-        s.tagline.toLowerCase().includes(trimmed)
-      ) {
-        items.push({
-          id: `subject-${s.slug}`,
-          title: s.title,
-          subtitle: s.tagline,
-          badge: "Tech Guide",
-          url: `/learn/${s.slug}`,
-        });
-      }
-
-      s.chapters.forEach((c) => {
-        if (
-          c.title.toLowerCase().includes(trimmed) ||
-          c.summary.toLowerCase().includes(trimmed)
-        ) {
-          items.push({
-            id: `chapter-${s.slug}-${c.slug}`,
-            title: `${c.title} (${s.shortTitle})`,
-            subtitle: c.summary,
-            badge: hasStandaloneChapterPages(s.slug) ? "Chapter" : "Study Section",
-            url: hasStandaloneChapterPages(s.slug)
-              ? `/learn/${s.slug}/${c.slug}`
-              : `/learn/${s.slug}#${c.slug}`,
-          });
-        }
-      });
-    });
+    // LEARN_PAUSED: Learn subjects & chapters excluded from search while Learn section is hidden
 
     // 2. AI Hub Tools, Basics & Guides
     aiTools.forEach((t) => {
@@ -245,7 +213,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search AI Hub, Tech Articles, Study Guides, or My Journey..."
+            placeholder="Search AI Hub, Tech Articles, Tools, Services, or My Journey..."
             className="w-full bg-transparent text-sm text-[#283D50] dark:text-[#EAF2F8] placeholder-[#687A89] focus:outline-hidden font-sans"
           />
           {query && (
@@ -273,7 +241,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                 Search Design The Thought
               </p>
               <p className="text-xs mb-5">
-                Instant lookup across AI Hub tools, primers, Tech Articles, Study Guides, and My Journey.
+                Instant lookup across AI Hub tools, primers, Tech Articles, Developer Toolkit, Services, and My Journey.
               </p>
               <div className="flex flex-wrap justify-center gap-2">
                 {["Claude", "RAG", "Startups", "Prompt Engineering", "AI Agents", "System Design"].map((term) => (

@@ -1511,7 +1511,7 @@ export const aiTechArticles: EditorialArticle[] = [
           {
             heading: "Core Cloud Services Businesses Rent",
             body: [
-              "Underneath consumer apps, companies assemble specialized cloud building blocks rather than inventing infrastructure from scratch: **on-demand compute** (virtual servers and serverless functions), **object and block storage** (for PDFs, backups, and media), **managed databases**, **authentication services**, **analytics pipelines**, and **CDN routing**. If you want to explore those technical layers hands-on, see our structured [Cloud Computing Architecture guide](/learn/cloud-computing)."
+              "Underneath consumer apps, companies assemble specialized cloud building blocks rather than inventing infrastructure from scratch: **on-demand compute** (virtual servers and serverless functions), **object and block storage** (for PDFs, backups, and media), **managed databases**, **authentication services**, **analytics pipelines**, and **CDN routing**."
             ]
           }
         ]

@@ -63,8 +63,8 @@ export default function AboutPage() {
             </h1>
             <p className="text-base sm:text-lg text-[#687A89] dark:text-[#9BB0C2] leading-[1.7] max-w-2xl">
               Design The Thought is an independent creative technology publication focused on
-              artificial intelligence, startup and design writing, builder journals, and open
-              computer science study guides.
+              artificial intelligence, startup and design writing, builder journals, and practical
+              browser developer tools.
             </p>
           </div>
         </section>
@@ -104,10 +104,10 @@ export default function AboutPage() {
                 desc: "Honest logs documenting how Design The Thought was structured, AI workflow experiments, and lessons learned.",
               },
               {
-                label: "04 · Study Library",
-                title: "Open Engineering Reference",
-                href: "/learn",
-                desc: "Multi-chapter reference curriculum across Cloud, AI, Systems, Databases, and Web Engineering.",
+                label: "04 · AI Explained",
+                title: "Plain-English AI Primers",
+                href: "/ai-hub/basics",
+                desc: "Foundational explainers covering Artificial Intelligence, Generative AI, LLMs, RAG, Prompt Engineering, and AI Agents.",
               },
               {
                 label: "05 · Developer Toolkit",
@@ -151,7 +151,7 @@ export default function AboutPage() {
               Design The Thought is created and written by an independent builder and learner documenting real progress across artificial intelligence, front-end and full-stack web development (HTML, CSS, JavaScript, React.js, Next.js), C programming, mobile app exploration, Git workflows, and product design.
             </p>
             <p className="text-sm sm:text-base text-[#687A89] dark:text-[#9BB0C2] leading-[1.72]">
-              Alongside deep technical essays and structured open study chapters hosted on this domain, weekly beginner-friendly coding notes and personal reflections are published natively on Medium at{" "}
+              Alongside technical articles and practical explainers hosted on this domain, weekly beginner-friendly coding notes and personal reflections are published natively on Medium at{" "}
               <a
                 href={siteConfig.mediumUrl}
                 target="_blank"

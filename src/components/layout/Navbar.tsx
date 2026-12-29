@@ -27,14 +27,11 @@ export default function Navbar() {
           (pathname.startsWith("/ai-hub") &&
             !pathname.startsWith("/ai-hub/experiences") &&
             pathname !== "/ai-hub/guides/ai-content-creation") ||
-          pathname.startsWith("/category/ai-tech") ||
-          (pathname.startsWith("/learn") &&
-            !pathname.startsWith("/learn/digital-skills"))
+          pathname.startsWith("/category/ai-tech")
         );
       case "Create":
         return (
           pathname.startsWith("/category/design-growth") ||
-          pathname.startsWith("/learn/digital-skills") ||
           pathname === "/ai-hub/guides/ai-content-creation"
         );
       case "Tools":

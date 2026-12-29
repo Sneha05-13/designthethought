@@ -148,10 +148,10 @@ export default function DeveloperToolkitPage() {
                   </p>
                   <div className="pt-2 border-t border-[#DCE8F1] dark:border-[#24384A] flex flex-wrap items-center justify-between gap-3 text-xs">
                     <Link
-                      href="/learn"
+                      href="/tech-articles"
                       className="font-heading font-semibold text-[#527D9D] dark:text-[#7DAAC9] hover:text-[#283D50] dark:hover:text-[#EAF2F8] inline-flex items-center gap-1"
                     >
-                      <span>Explore Computer Science Study Library</span>
+                      <span>Explore Tech Articles</span>
                       <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </Link>
                     <Link

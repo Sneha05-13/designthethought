@@ -36,7 +36,7 @@ export default function Footer() {
 
             <p className="text-sm text-[#687A89] dark:text-[#9BB0C2] leading-[1.7]">
               Thoughtful essays covering artificial intelligence, software craftsmanship, startup
-              thinking, open computer science guides, and personal build notes.
+              thinking, browser developer utilities, and personal build notes.
             </p>
 
             {/* Verified Publication Profile */}
@@ -115,10 +115,10 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="/learn"
+                  href="/developer-tools"
                   className="hover:text-[#283D50] dark:hover:text-[#EAF2F8] transition-colors"
                 >
-                  Study Library
+                  Developer Toolkit
                 </Link>
               </li>
             </ul>

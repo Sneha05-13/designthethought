@@ -5,7 +5,7 @@ import { editorialArticles } from "@/data/editorialArticles";
 import { aiTools } from "@/data/aiTools";
 import { aiBasics } from "@/data/aiBasics";
 import { guides } from "@/data/guides";
-import { allSubjects, hasStandaloneChapterPages } from "@/data/learn";
+// LEARN_PAUSED: import { allSubjects, hasStandaloneChapterPages } from "@/data/learn";
 import {
   developerToolCategories,
   developerTools,
@@ -28,7 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/category/startups-biz`, lastModified: buildDate, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/category/design-growth`, lastModified: buildDate, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/my-journey`, lastModified: buildDate, changeFrequency: "weekly", priority: 0.85 },
-    { url: `${baseUrl}/learn`, lastModified: buildDate, changeFrequency: "weekly", priority: 0.9 },
+    // LEARN_PAUSED: { url: `${baseUrl}/learn`, lastModified: buildDate, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/developer-tools`, lastModified: buildDate, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/services`, lastModified: buildDate, changeFrequency: "weekly", priority: 0.9 },
     ...serviceCategories.map((service) => ({
@@ -54,26 +54,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   });
 
-  // Learn Subjects & Chapters (standalone chapters only for flagship multi-chapter guides)
-  allSubjects.forEach((s) => {
-    entries.push({
-      url: `${baseUrl}/learn/${s.slug}`,
-      lastModified: buildDate,
-      changeFrequency: "weekly",
-      priority: 0.85,
-    });
-    if (hasStandaloneChapterPages(s.slug)) {
-      s.chapters.forEach((c) => {
-        entries.push({
-          url: `${baseUrl}/learn/${s.slug}/${c.slug}`,
-          lastModified: buildDate,
-          changeFrequency: "weekly",
-          priority: 0.8,
-        });
-      });
-    }
-  });
-
+  // LEARN_PAUSED: Learn subjects & chapters excluded from sitemap while temporarily redirected
   // AI Hub Detail Pages
   aiTools.forEach((tool) => {
     entries.push({

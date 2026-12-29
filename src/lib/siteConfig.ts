@@ -19,7 +19,7 @@ export const siteConfig = {
   author: {
     name: "Design The Thought",
     role: "Editorial & Engineering Desk",
-    bio: "Independent digital writer and self-taught developer documenting artificial intelligence, web development (HTML, CSS, JavaScript, React, Next.js), software building, and structured study notes.",
+    bio: "Independent digital writer and self-taught developer documenting artificial intelligence, web development (HTML, CSS, JavaScript, React, Next.js), software building, and browser-based developer tools.",
   },
   techSubcategories: [
     {

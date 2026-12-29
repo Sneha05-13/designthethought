@@ -262,7 +262,7 @@ export default function MyJourneyPage() {
                 Continue Reading
               </span>
               <h2 className="font-heading text-[26px] sm:text-[32px] font-extrabold text-[#283D50] dark:text-[#EAF2F8]">
-                Related Articles &amp; Learning Guides
+                Related Articles &amp; Tools
               </h2>
             </div>
 
@@ -283,32 +283,32 @@ export default function MyJourneyPage() {
               </Link>
 
               <Link
-                href="/learn/tech-careers"
+                href="/articles/micro-saas-startup-playbook"
                 className="group p-6 rounded-[8px] bg-[#FFFFFF] dark:bg-[#15212C] border border-[#DCE8F1] dark:border-[#24384A] editorial-card"
               >
                 <span className="font-mono text-xs uppercase tracking-[0.08em] font-semibold text-[#527D9D] dark:text-[#7DAAC9] block mb-2">
-                  Career Reflections
+                  Independent Building
                 </span>
                 <h3 className="font-heading text-xl font-bold text-[#283D50] dark:text-[#EAF2F8] group-hover:text-[#527D9D] dark:group-hover:text-[#7DAAC9] transition-colors mb-2">
-                  Tech Careers Roadmap
+                  Solo Founder Micro-SaaS Playbook
                 </h3>
                 <p className="text-sm text-[#687A89] dark:text-[#9BB0C2] leading-[1.65]">
-                  Honest lessons on escaping tutorial loops, structuring portfolios, and working remotely.
+                  Validating niche software ideas early, pricing cleanly, and growing organically.
                 </p>
               </Link>
 
               <Link
-                href="/learn/build-projects"
+                href="/developer-tools"
                 className="group p-6 rounded-[8px] bg-[#FFFFFF] dark:bg-[#15212C] border border-[#DCE8F1] dark:border-[#24384A] editorial-card"
               >
                 <span className="font-mono text-xs uppercase tracking-[0.08em] font-semibold text-[#527D9D] dark:text-[#7DAAC9] block mb-2">
-                  Hands-On Building
+                  Browser Utilities
                 </span>
                 <h3 className="font-heading text-xl font-bold text-[#283D50] dark:text-[#EAF2F8] group-hover:text-[#527D9D] dark:group-hover:text-[#7DAAC9] transition-colors mb-2">
-                  Project Guides &amp; Build Notes
+                  Developer Toolkit
                 </h3>
                 <p className="text-sm text-[#687A89] dark:text-[#9BB0C2] leading-[1.65]">
-                  Practical walkthroughs for scoping small software builds and deploying cleanly.
+                  31 client-side JSON, CSS, SQL, Git, and generator utilities built to run locally.
                 </p>
               </Link>
             </div>

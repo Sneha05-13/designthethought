@@ -76,8 +76,8 @@ export default function DisclosurePage() {
               </h2>
               <p className="text-base leading-[1.72] mb-3">
                 Design The Thought does <strong>not currently use affiliate partner links</strong>,
-                paid referral tracking URLs, or commission links in published articles, tool
-                directories, or study guides. All outbound tool and documentation links go directly
+                paid referral tracking URLs, or commission links in published articles or tool
+                directories. All outbound tool and documentation links go directly
                 to official product websites for reader convenience.
               </p>
               <p className="text-base leading-[1.72]">

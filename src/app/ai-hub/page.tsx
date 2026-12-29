@@ -30,7 +30,7 @@ const AI_TOPICS = [
   { label: "Large Language Models", href: "/ai-hub/basics/what-are-large-language-models" },
   { label: "ChatGPT", href: "/ai-hub/tools/chatgpt" },
   { label: "AI Agents", href: "/ai-hub/basics/what-are-ai-agents" },
-  { label: "Machine Learning", href: "/learn/machine-learning" },
+  { label: "Machine Learning", href: "/articles/ai-vs-machine-learning-vs-deep-learning" },
   { label: "AI Tools", href: "/ai-hub/tools" },
   { label: "Practical AI Guides", href: "/ai-hub/guides" },
   { label: "Build Logs & AI Experiments", href: "/my-journey" },
