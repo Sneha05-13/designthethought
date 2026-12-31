@@ -1,6 +1,7 @@
 import React from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
@@ -8,11 +9,16 @@ import Footer from "@/components/layout/Footer";
 import ArticleCard from "@/components/editorial/ArticleCard";
 import ReadingProgressBar from "@/components/editorial/ReadingProgressBar";
 import ShareArticleBar from "@/components/editorial/ShareArticleBar";
-import JsonLd, { buildArticleSchema, buildBreadcrumbSchema } from "@/components/seo/JsonLd";
+import JsonLd, {
+  buildArticleSchema,
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+} from "@/components/seo/JsonLd";
 import TopicClusterLinks from "@/components/seo/TopicClusterLinks";
 import { buildPageMetadata } from "@/lib/seo";
 import { renderInlineFormatting } from "@/components/learn/RichText";
 import {
+  ArticleCodeBlock,
   editorialArticles,
   getArticleBySlug,
   getTechSubcategory,
@@ -35,6 +41,7 @@ export async function generateMetadata({
   if (!article) return {};
 
   const description = article.metaDescription || article.subtitle || article.excerpt;
+  const imageUrl = article.coverImage ? `${siteConfig.url}${article.coverImage}` : undefined;
 
   return buildPageMetadata({
     title: article.seoTitle || article.title,
@@ -43,12 +50,37 @@ export async function generateMetadata({
     type: "article",
     publishedTime: article.publishedDate,
     authors: [article.author.name],
+    imageUrl,
     imageAlt: article.coverAlt || article.title,
   });
 }
 
 function renderFormattedText(text: string): React.ReactNode {
   return renderInlineFormatting(text);
+}
+
+function renderCodeBlock(block: ArticleCodeBlock) {
+  return (
+    <div className="my-7 rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] overflow-hidden bg-[#15212C] text-[#EAF2F8]">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-[#24384A] bg-[#0F1821] text-[11px] font-mono uppercase tracking-[0.08em] text-[#9BB0C2]">
+        <span className="font-bold text-[#7DAAC9]">{block.language}</span>
+        {block.caption && <span>{block.caption}</span>}
+      </div>
+      <pre className="p-4 sm:p-5 overflow-x-auto text-xs sm:text-sm font-mono leading-[1.65] text-[#EAF2F8]">
+        <code>{block.code}</code>
+      </pre>
+      {block.output && (
+        <div className="border-t border-[#24384A] bg-[#0F1821]/85 px-4 sm:px-5 py-3.5">
+          <span className="block text-[10px] font-mono uppercase tracking-[0.1em] font-semibold text-[#7DAAC9] mb-1.5">
+            Expected Output
+          </span>
+          <pre className="overflow-x-auto text-xs sm:text-[13px] font-mono leading-[1.6] text-[#DCE8F1]">
+            <code>{block.output}</code>
+          </pre>
+        </div>
+      )}
+    </div>
+  );
 }
 
 export default async function ArticleDetailPage({
@@ -78,6 +110,9 @@ export default async function ArticleDetailPage({
   const subcategoryHref = `/category/${subcategory.id}`;
   const canonicalUrl = `${siteConfig.url}/articles/${article.slug}`;
   const shareUrl = canonicalUrl;
+  const articleImageUrl = article.coverImage
+    ? `${siteConfig.url}${article.coverImage}`
+    : undefined;
 
   const articleSchema = buildArticleSchema({
     title: article.title,
@@ -89,7 +124,11 @@ export default async function ArticleDetailPage({
     category: subcategory.label,
     siteName: siteConfig.name,
     siteUrl: siteConfig.url,
+    imageUrl: articleImageUrl,
   });
+
+  const faqSchema =
+    article.faqs && article.faqs.length > 0 ? buildFaqSchema(article.faqs) : null;
 
   const breadcrumbsSchema = buildBreadcrumbSchema(
     [
@@ -106,6 +145,7 @@ export default async function ArticleDetailPage({
       <ReadingProgressBar />
       <JsonLd data={articleSchema} />
       <JsonLd data={breadcrumbsSchema} />
+      {faqSchema && <JsonLd data={faqSchema} />}
 
       <Navbar />
 
@@ -186,6 +226,19 @@ export default async function ArticleDetailPage({
                 <span>{article.readTime}</span>
               </div>
             </div>
+
+            {article.coverImage && (
+              <figure className="mt-8 overflow-hidden rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C]">
+                <Image
+                  src={article.coverImage}
+                  alt={article.coverAlt}
+                  width={1200}
+                  height={675}
+                  priority
+                  className="w-full h-auto object-cover"
+                />
+              </figure>
+            )}
           </div>
         </header>
 
@@ -291,6 +344,8 @@ export default async function ArticleDetailPage({
                   </div>
                 )}
 
+                {section.codeBlock && renderCodeBlock(section.codeBlock)}
+
                 {section.subsections && (
                   <div className="space-y-8 my-8">
                     {section.subsections.map((sub, sIdx) => (
@@ -321,6 +376,7 @@ export default async function ArticleDetailPage({
                             ))}
                           </ul>
                         )}
+                        {sub.codeBlock && renderCodeBlock(sub.codeBlock)}
                       </div>
                     ))}
                   </div>

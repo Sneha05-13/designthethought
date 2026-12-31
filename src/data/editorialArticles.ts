@@ -1,10 +1,18 @@
 import { aiTechArticles } from "./articles/aiTechArticles";
 import { startupsBizArticles } from "./articles/startupsBizArticles";
 
+export interface ArticleCodeBlock {
+  language: string;
+  caption?: string;
+  code: string;
+  output?: string;
+}
+
 export interface ArticleSubsection {
   heading: string;
   body: string[];
   list?: string[];
+  codeBlock?: ArticleCodeBlock;
 }
 
 export interface ArticleTable {
@@ -23,6 +31,7 @@ export interface ArticleSection {
   };
   quote?: string;
   list?: string[];
+  codeBlock?: ArticleCodeBlock;
   subsections?: ArticleSubsection[];
   table?: ArticleTable;
 }
@@ -45,6 +54,7 @@ export interface EditorialArticle {
   publishedDate: string;
   featured?: boolean;
   trending?: boolean;
+  coverImage?: string;
   coverAlt: string;
   author: {
     name: string;
