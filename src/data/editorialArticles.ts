@@ -52,6 +52,7 @@ export interface EditorialArticle {
   categorySlug: "ai-tech" | "startups-biz" | "design-growth";
   readTime: string;
   publishedDate: string;
+  updatedDate?: string;
   featured?: boolean;
   trending?: boolean;
   coverImage?: string;

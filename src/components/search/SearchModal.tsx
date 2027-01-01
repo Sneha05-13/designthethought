@@ -158,7 +158,39 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
       }
     });
 
-    // 6. Published Editorial Articles (Tech Articles unified archive)
+    // 6. Platform Hubs (2.0 Sections)
+    [
+      {
+        id: "hub-build-code",
+        title: "Build & Code — Python, Web Dev & Projects",
+        subtitle: "Tutorials, starter boilerplates, Python with AI, Next.js workflows, and builder logs.",
+        badge: "Section",
+        url: "/build-and-code",
+      },
+      {
+        id: "hub-tech-explained",
+        title: "Tech Explained — AI, Cloud, Networking & Security",
+        subtitle: "Plain-English explainers on cloud computing, AI, 5G, databases, and privacy.",
+        badge: "Section",
+        url: "/tech-explained",
+      },
+      {
+        id: "hub-design-studio",
+        title: "Design Studio — UI/UX, Typography, Color & CSS Tools",
+        subtitle: "Design system guides, Canva workflows, CSS & contrast generators, and UI services.",
+        badge: "Section",
+        url: "/design-studio",
+      },
+    ].forEach((hub) => {
+      if (
+        hub.title.toLowerCase().includes(trimmed) ||
+        hub.subtitle.toLowerCase().includes(trimmed)
+      ) {
+        items.push(hub);
+      }
+    });
+
+    // 7. Published Editorial Articles (Tech Articles unified archive)
     editorialArticles.forEach((art) => {
       const sub = getTechSubcategory(art);
       if (
@@ -213,7 +245,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search AI Hub, Tech Articles, Tools, Services, or My Journey..."
+            placeholder="Search AI Hub, Build & Code, Tech Explained, Free Tools, or Design Studio..."
             className="w-full bg-transparent text-sm text-[#283D50] dark:text-[#EAF2F8] placeholder-[#687A89] focus:outline-hidden font-sans"
           />
           {query && (
@@ -241,10 +273,10 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                 Search Design The Thought
               </p>
               <p className="text-xs mb-5">
-                Instant lookup across AI Hub tools, primers, Tech Articles, Developer Toolkit, Services, and My Journey.
+                Instant lookup across AI Hub, Build &amp; Code, Tech Explained, Free Tools, Design Studio, Services, and My Journey.
               </p>
               <div className="flex flex-wrap justify-center gap-2">
-                {["Claude", "RAG", "Startups", "Prompt Engineering", "AI Agents", "System Design"].map((term) => (
+                {["Python", "Claude", "Cloud", "CSS Gradient", "Startups", "JSON"].map((term) => (
                   <button
                     key={term}
                     type="button"

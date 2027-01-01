@@ -74,14 +74,14 @@ export default function DeveloperToolkitPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl mb-8">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[4px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#E5F1FA] dark:bg-[#172837] text-[#527D9D] dark:text-[#7DAAC9] text-[11px] font-mono uppercase tracking-[0.1em] font-semibold mb-4">
-                <span>Design The Thought · Developer Utilities</span>
+                <span>Design The Thought · Free Browser Utilities</span>
               </div>
 
               <h1 className="font-heading text-3xl sm:text-5xl font-extrabold tracking-tight text-[#283D50] dark:text-[#EAF2F8] leading-[1.12] mb-4">
-                Developer Toolkit
+                Free Developer Tools
               </h1>
               <p className="text-lg sm:text-xl text-[#687A89] dark:text-[#9BB0C2] leading-relaxed">
-                Simple, fast and free tools for everyday development. Clean formatting, strict syntax validation, tree inspection, and CSV conversion directly inside your browser.
+                Fast, browser-based utilities across code formatting, CSS &amp; color design, SQL &amp; JSON data workflows, Git &amp; DevOps helpers, and starter code generators.
               </p>
             </div>
 

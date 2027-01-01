@@ -16,6 +16,11 @@ import { aiTools } from "@/data/aiTools";
 import { aiBasics } from "@/data/aiBasics";
 import { guides } from "@/data/guides";
 import { aiExperiences } from "@/data/aiExperiences";
+import HubResourceExplorer from "@/components/sections/HubResourceExplorer";
+import {
+  AI_HUB_CATEGORIES,
+  getAiHubDiscoveryResources,
+} from "@/data/platformCatalog";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "AI Hub — Tools, Explanations, Applications & Experiments",
@@ -48,6 +53,7 @@ export default function AIHubPage() {
   );
 
   const featuredTools = aiTools.filter((t) => t.featured);
+  const discoveryResources = getAiHubDiscoveryResources();
 
   return (
     <div className="min-h-screen w-full overflow-x-clip flex flex-col bg-[#F4F9FD] dark:bg-[#0F1821] text-[#283D50] dark:text-[#EAF2F8] transition-colors">
@@ -143,6 +149,19 @@ export default function AIHubPage() {
         <section className="w-full border-t border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-16">
             <AIHubWorkbench />
+          </div>
+        </section>
+
+        {/* 2B. FILTERABLE AI HUB TOPIC EXPLORER */}
+        <section className="w-full border-t border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-16">
+            <HubResourceExplorer
+              items={discoveryResources}
+              categories={AI_HUB_CATEGORIES}
+              eyebrow="Organized AI Discovery"
+              heading="Browse Tools, Tutorials, Comparisons & Guides"
+              searchPlaceholder="Filter AI tools, Python with AI, students, design..."
+            />
           </div>
         </section>
 

@@ -49,6 +49,7 @@ export async function generateMetadata({
     path: `/articles/${article.slug}`,
     type: "article",
     publishedTime: article.publishedDate,
+    modifiedTime: article.updatedDate || article.publishedDate,
     authors: [article.author.name],
     imageUrl,
     imageAlt: article.coverAlt || article.title,
@@ -119,6 +120,7 @@ export default async function ArticleDetailPage({
     description: article.metaDescription || article.subtitle || article.excerpt,
     url: canonicalUrl,
     publishedAt: article.publishedDate,
+    modifiedAt: article.updatedDate || article.publishedDate,
     authorName: article.author.name,
     authorRole: article.author.role,
     category: subcategory.label,
@@ -220,8 +222,14 @@ export default async function ArticleDetailPage({
                 </div>
               </div>
 
-              <div className="flex items-center gap-4 font-mono font-semibold">
+              <div className="flex flex-wrap items-center gap-4 font-mono font-semibold">
                 <span>{article.publishedDate}</span>
+                {article.updatedDate && (
+                  <>
+                    <span>·</span>
+                    <span>Updated {article.updatedDate}</span>
+                  </>
+                )}
                 <span>·</span>
                 <span>{article.readTime}</span>
               </div>

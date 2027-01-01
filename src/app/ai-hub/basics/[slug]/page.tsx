@@ -2050,7 +2050,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
           <ol>
             <li><strong>Start with everyday multimodal tools:</strong> Upload a chart, handwritten page, or UI screenshot to a vision-capable assistant and test where it reads accurately versus where it misreads small numbers.</li>
             <li><strong>Learn image fundamentals:</strong> Understand pixels, resolution, aspect ratios, and color channels alongside core concepts from <Link href="/ai-hub/basics/what-is-artificial-intelligence" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">What Is Artificial Intelligence?</Link></li>
-            <li><strong>Try small builder projects:</strong> Once comfortable with basic Python, experiment with open tools like OpenCV or hosted vision APIs to build a receipt OCR extractor or object detector—and dive deeper in our <Link href="/learn/deep-learning" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">Deep Learning curriculum</Link>.</li>
+            <li><strong>Try small builder projects:</strong> Once comfortable with basic Python, experiment with open tools like OpenCV or hosted vision APIs to build a receipt OCR extractor or object detector—and dive deeper in our <Link href="/articles/ai-vs-machine-learning-vs-deep-learning" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">AI vs. Machine Learning vs. Deep Learning guide</Link>.</li>
           </ol>
 
           <h2>Frequently Asked Questions</h2>
@@ -2154,7 +2154,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
             <li><strong>Document and receipt intake:</strong> Combining OCR with language models to pull vendor names, dates, and totals from scanned vendor invoices into accounting spreadsheets.</li>
             <li><strong>Meeting notes and follow-ups:</strong> Turning call transcripts into clear action-item lists assigned to owners in project tools instead of buried audio files.</li>
             <li><strong>Content repurposing pipelines:</strong> Converting long interviews, podcasts, or tutorials into clean newsletter drafts, chapter timestamps, and accessible summaries while preserving the creator&apos;s own voice and editing judgment.</li>
-            <li><strong>Personal study organization:</strong> Students can turn messy lecture notes into active-recall quiz questions or weekly study schedules—while remembering to verify important facts directly against textbooks (see <Link href="/ai-hub/guides/ai-workflows" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">Build Your First AI Workflow</Link>).</li>
+            <li><strong>Personal study organization:</strong> Students can turn messy lecture notes into active-recall quiz questions or weekly study schedules—while remembering to verify important facts directly against textbooks (see <Link href="/articles/building-your-first-ai-workflow" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">How to Build Your First AI Workflow</Link>).</li>
           </ul>
 
           <h2>Benefits, Limitations, and Common Misconceptions</h2>

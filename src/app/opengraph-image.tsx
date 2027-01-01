@@ -81,13 +81,13 @@ export default async function Image() {
           <div
             style={{
               color: "#283D50",
-              fontSize: "62px",
+              fontSize: "56px",
               fontWeight: 700,
-              lineHeight: 1.1,
+              lineHeight: 1.12,
               letterSpacing: "-1.5px",
             }}
           >
-            Stay Curious. Discover More.
+            From an idea to something that actually works.
           </div>
           <div
             style={{
@@ -97,7 +97,7 @@ export default async function Image() {
               lineHeight: 1.45,
             }}
           >
-            Explore artificial intelligence, technology essays, startup strategy, developer tools, and real builder journals.
+            AI, Code, Technology &amp; Creativity — practical guides, explained tech, free developer tools, and design workflows.
           </div>
         </div>
 

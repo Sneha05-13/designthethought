@@ -16,32 +16,31 @@ export default function Navbar() {
   const isActive = (label: string, href: string) => {
     if (href === "/") return pathname === "/";
     switch (label) {
-      case "Discover":
+      case "AI Hub":
         return (
+          pathname.startsWith("/ai-hub") &&
+          !pathname.startsWith("/ai-hub/experiences")
+        );
+      case "Build & Code":
+        return (
+          pathname.startsWith("/build-and-code") ||
+          pathname.startsWith("/my-journey")
+        );
+      case "Tech Explained":
+        return (
+          pathname.startsWith("/tech-explained") ||
           pathname.startsWith("/tech-articles") ||
+          pathname.startsWith("/category/ai-tech") ||
           pathname.startsWith("/category/startups-biz") ||
           pathname.startsWith("/articles")
         );
-      case "AI Hub":
-        return (
-          (pathname.startsWith("/ai-hub") &&
-            !pathname.startsWith("/ai-hub/experiences") &&
-            pathname !== "/ai-hub/guides/ai-content-creation") ||
-          pathname.startsWith("/category/ai-tech")
-        );
-      case "Create":
-        return (
-          pathname.startsWith("/category/design-growth") ||
-          pathname === "/ai-hub/guides/ai-content-creation"
-        );
-      case "Tools":
+      case "Free Tools":
         return pathname.startsWith("/developer-tools");
-      case "Services":
-        return pathname.startsWith("/services");
-      case "My Journey":
+      case "Design Studio":
         return (
-          pathname.startsWith("/my-journey") ||
-          pathname.startsWith("/ai-hub/experiences")
+          pathname.startsWith("/design-studio") ||
+          pathname.startsWith("/category/design-growth") ||
+          pathname.startsWith("/services")
         );
       default:
         return pathname.startsWith(href);
@@ -67,24 +66,24 @@ export default function Navbar() {
       <header className="sticky top-0 z-40 w-full bg-[#FFFFFF]/95 dark:bg-[#15212C]/95 backdrop-blur-xs border-b border-[#DCE8F1] dark:border-[#24384A] transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex h-16 lg:h-[74px] items-center justify-between gap-4">
-            {/* Brand Wordmark */}
+            {/* Left: Design The Thought Wordmark */}
             <Link
               href="/"
               onClick={() => setIsMobileMenuOpen(false)}
               className="flex items-center gap-2.5 group shrink-0"
             >
-              <span className="w-8 h-8 rounded-[6px] bg-[#283D50] dark:bg-[#EAF2F8] text-[#F4F9FD] dark:text-[#0F1821] font-heading font-extrabold text-xs flex items-center justify-center tracking-tight transition-colors group-hover:bg-[#527D9D] dark:group-hover:bg-[#7DAAC9]">
+              <span className="w-8 h-8 rounded-[8px] bg-[#2563EB] text-white font-heading font-extrabold text-xs flex items-center justify-center tracking-tight shadow-xs transition-colors group-hover:bg-[#1D4ED8]">
                 DT
               </span>
-              <span className="font-heading text-base sm:text-lg xl:text-[19px] font-bold tracking-[-0.02em] text-[#283D50] dark:text-[#EAF2F8] leading-none transition-colors group-hover:text-[#527D9D] dark:group-hover:text-[#7DAAC9] whitespace-nowrap">
+              <span className="font-heading text-base sm:text-[17px] font-bold tracking-[-0.02em] text-[#0F172A] dark:text-[#EAF2F8] leading-none transition-colors group-hover:text-[#2563EB] dark:group-hover:text-[#7DAAC9] whitespace-nowrap">
                 Design The Thought
               </span>
             </Link>
 
-            {/* Flat Primary Navigation: Home | Discover | AI Hub | Create | Tools | Services | My Journey */}
+            {/* Center: Home | AI Hub | Build & Code | Tech Explained | Free Tools | Design Studio */}
             <nav
               aria-label="Primary navigation"
-              className="hidden lg:flex items-center gap-4 xl:gap-7 text-[14px] xl:text-[15px] font-heading font-semibold text-[#687A89] dark:text-[#9BB0C2]"
+              className="hidden lg:flex items-center gap-5 xl:gap-6 text-[13.5px] xl:text-[14px] font-heading font-medium text-[#475569] dark:text-[#9BB0C2]"
             >
               {siteConfig.navLinks.map((link) => {
                 const active = isActive(link.label, link.href);
@@ -93,41 +92,38 @@ export default function Navbar() {
                     key={link.href}
                     href={link.href}
                     aria-current={active ? "page" : undefined}
-                    className={`py-2 relative inline-flex items-center transition-colors whitespace-nowrap group ${
+                    className={`py-2 relative inline-flex items-center transition-colors whitespace-nowrap ${
                       active
-                        ? "text-[#283D50] dark:text-[#EAF2F8] font-bold"
-                        : "hover:text-[#283D50] dark:hover:text-[#EAF2F8]"
+                        ? "text-[#2563EB] dark:text-[#7DAAC9] font-semibold"
+                        : "hover:text-[#0F172A] dark:hover:text-[#EAF2F8]"
                     }`}
                   >
                     <span>{link.label}</span>
-                    <span
-                      className={`absolute bottom-0 left-0 right-0 h-[2px] transition-all duration-200 ${
-                        active
-                          ? "bg-[#527D9D] opacity-100 scale-x-100"
-                          : "bg-[#A9CCE5] opacity-0 scale-x-0 group-hover:opacity-100 group-hover:scale-x-100"
-                      }`}
-                    />
                   </Link>
                 );
               })}
             </nav>
 
-            {/* Desktop Controls */}
-            <div className="hidden lg:flex items-center gap-2.5 shrink-0">
+            {/* Right: Search + Theme + Prominent Blue CTA Button ("Explore") */}
+            <div className="hidden lg:flex items-center gap-2 shrink-0">
               <button
                 type="button"
                 onClick={() => setIsSearchOpen(true)}
-                className="flex items-center gap-2 h-9 px-3 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] text-[13px] font-heading font-semibold text-[#687A89] dark:text-[#9BB0C2] hover:text-[#283D50] dark:hover:text-[#EAF2F8] hover:border-[#A9CCE5] transition-colors cursor-pointer"
-                aria-label="Search articles and guides"
+                className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#E2E8F0] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#0F1821] text-[#475569] dark:text-[#9BB0C2] hover:text-[#2563EB] hover:border-[#BFDBFE] transition-colors cursor-pointer"
+                aria-label="Search articles and tools (Ctrl+K)"
+                title="Search (⌘K / Ctrl+K)"
               >
-                <Search className="w-3.5 h-3.5 text-[#527D9D] dark:text-[#7DAAC9]" />
-                <span>Search</span>
-                <kbd className="hidden xl:inline-block text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#E5F1FA] dark:bg-[#172837] text-[#527D9D] dark:text-[#9BB0C2]">
-                  ⌘K
-                </kbd>
+                <Search className="w-4 h-4" />
               </button>
 
               <ThemeToggle />
+
+              <Link
+                href="/tech-articles"
+                className="inline-flex items-center justify-center h-9 px-4 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-heading text-[13px] font-semibold shadow-xs transition-colors whitespace-nowrap"
+              >
+                Explore
+              </Link>
             </div>
 
             {/* Mobile & Tablet Controls */}
@@ -172,15 +168,24 @@ export default function Navbar() {
                   onClick={() => setIsMobileMenuOpen(false)}
                   className={`flex items-center justify-between px-4 py-3 rounded-[6px] font-heading text-base font-semibold transition-colors ${
                     active
-                      ? "bg-[#D3E8F7] dark:bg-[#1E3346] text-[#283D50] dark:text-[#EAF2F8]"
-                      : "text-[#687A89] dark:text-[#9BB0C2] hover:bg-[#EAF3FA] dark:hover:bg-[#13222F] hover:text-[#283D50] dark:hover:text-[#EAF2F8]"
+                      ? "bg-[#EFF6FF] dark:bg-[#1E3346] text-[#2563EB] dark:text-[#EAF2F8]"
+                      : "text-[#475569] dark:text-[#9BB0C2] hover:bg-[#EAF3FA] dark:hover:bg-[#13222F] hover:text-[#0F172A] dark:hover:text-[#EAF2F8]"
                   }`}
                 >
                   <span>{link.label}</span>
-                  {active && <span className="w-1.5 h-1.5 rounded-full bg-[#527D9D]" />}
+                  {active && <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB]" />}
                 </Link>
               );
             })}
+            <div className="pt-3 mt-2 border-t border-[#DCE8F1] dark:border-[#24384A]">
+              <Link
+                href="/tech-articles"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="flex items-center justify-center w-full py-2.5 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-heading text-sm font-semibold transition-colors"
+              >
+                Explore
+              </Link>
+            </div>
           </nav>
         )}
       </header>

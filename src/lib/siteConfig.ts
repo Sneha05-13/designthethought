@@ -8,9 +8,10 @@ const defaultSiteUrl = "https://designthethought.com";
 export const siteConfig = {
   name: "Design The Thought",
   shortName: "DesignTheThought",
-  tagline: "Stay Curious. Discover More.",
+  tagline: "From an idea to something that actually works.",
+  subTagline: "AI, Code, Technology & Creativity.",
   description:
-    "Explore technology, understand artificial intelligence and discover ideas that inspire you to think differently.",
+    "AI, Code, Technology & Creativity. Learn something useful, understand how technology works, discover practical AI tools, build real digital projects, and use free developer tools.",
   url: process.env.NEXT_PUBLIC_SITE_URL || defaultSiteUrl,
   gaMeasurementId: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "G-3C580VTTW3",
   contactEmail: "outofcuriositymind@gmail.com",
@@ -43,12 +44,11 @@ export const siteConfig = {
   ],
   navLinks: [
     { label: "Home", href: "/" },
-    { label: "Discover", href: "/tech-articles" },
     { label: "AI Hub", href: "/ai-hub" },
-    { label: "Create", href: "/category/design-growth" },
-    { label: "Tools", href: "/developer-tools" },
-    { label: "Services", href: "/services" },
-    { label: "My Journey", href: "/my-journey" },
+    { label: "Build & Code", href: "/build-and-code" },
+    { label: "Tech Explained", href: "/tech-explained" },
+    { label: "Free Tools", href: "/developer-tools" },
+    { label: "Design Studio", href: "/design-studio" },
   ],
   socialLinks: [
     { label: "Medium", href: "https://medium.com/@learnwithme24" },

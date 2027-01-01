@@ -20,6 +20,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [
     { url: baseUrl, lastModified: buildDate, changeFrequency: "daily", priority: 1.0 },
     { url: `${baseUrl}/ai-hub`, lastModified: buildDate, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${baseUrl}/build-and-code`, lastModified: buildDate, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${baseUrl}/tech-explained`, lastModified: buildDate, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${baseUrl}/design-studio`, lastModified: buildDate, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/ai-hub/tools`, lastModified: buildDate, changeFrequency: "weekly", priority: 0.85 },
     { url: `${baseUrl}/ai-hub/basics`, lastModified: buildDate, changeFrequency: "weekly", priority: 0.85 },
     { url: `${baseUrl}/ai-hub/guides`, lastModified: buildDate, changeFrequency: "weekly", priority: 0.85 },

@@ -35,8 +35,8 @@ export default function Footer() {
             </div>
 
             <p className="text-sm text-[#687A89] dark:text-[#9BB0C2] leading-[1.7]">
-              Thoughtful essays covering artificial intelligence, software craftsmanship, startup
-              thinking, browser developer utilities, and personal build notes.
+              {siteConfig.subTagline} Practical guides, clear tech explainers, free browser
+              developer tools, design workflows, and real builder logs.
             </p>
 
             {/* Verified Publication Profile */}
@@ -78,9 +78,17 @@ export default function Footer() {
           {/* Topics & Resources */}
           <div className="md:col-span-3 flex flex-col gap-3">
             <h3 className="font-heading text-xs uppercase tracking-[0.1em] font-bold text-[#283D50] dark:text-[#EAF2F8]">
-              Topics &amp; Library
+              Explore More
             </h3>
             <ul className="flex flex-col gap-2.5 text-sm font-medium">
+              <li>
+                <Link
+                  href="/tech-articles"
+                  className="hover:text-[#283D50] dark:hover:text-[#EAF2F8] transition-colors"
+                >
+                  All Articles
+                </Link>
+              </li>
               <li>
                 <Link
                   href="/category/ai-tech"
@@ -107,18 +115,18 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="/ai-hub/tools"
+                  href="/my-journey"
                   className="hover:text-[#283D50] dark:hover:text-[#EAF2F8] transition-colors"
                 >
-                  AI Tools Directory
+                  My Journey
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/developer-tools"
+                  href="/services"
                   className="hover:text-[#283D50] dark:hover:text-[#EAF2F8] transition-colors"
                 >
-                  Developer Toolkit
+                  Services
                 </Link>
               </li>
             </ul>
