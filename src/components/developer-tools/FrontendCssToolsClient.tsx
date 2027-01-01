@@ -54,7 +54,7 @@ function CopyCssButton({
     <button
       type="button"
       onClick={handleCopy}
-      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[6px] bg-[#283D50] dark:bg-[#527D9D] text-white font-heading text-xs font-semibold hover:bg-[#527D9D] dark:hover:bg-[#7DAAC9] transition-colors cursor-pointer"
+      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#2563EB] text-white font-heading text-xs font-semibold hover:bg-[#1D4ED8] transition-colors cursor-pointer"
     >
       {copied ? (
         <>
@@ -114,15 +114,15 @@ export function CssGradientClient() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
       <div className="lg:col-span-6 space-y-5">
-        <div className="p-5 rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] space-y-4">
+        <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="font-heading text-xs uppercase tracking-[0.08em] font-bold text-[#283D50] dark:text-[#EAF2F8]">
+            <span className="font-heading text-xs uppercase tracking-[0.08em] font-bold text-slate-900 dark:text-slate-100">
               Gradient Controls
             </span>
             <button
               type="button"
               onClick={() => setConfig(INITIAL_GRADIENT)}
-              className="inline-flex items-center gap-1 text-xs font-heading font-semibold text-[#687A89] hover:text-[#283D50] dark:text-[#9BB0C2] dark:hover:text-[#EAF2F8] cursor-pointer"
+              className="inline-flex items-center gap-1 text-xs font-heading font-semibold text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Reset</span>
@@ -135,10 +135,10 @@ export function CssGradientClient() {
                 key={type}
                 type="button"
                 onClick={() => setConfig((p) => ({ ...p, type }))}
-                className={`py-2 px-3 rounded-[6px] border text-xs font-heading font-semibold capitalize cursor-pointer transition-colors ${
+                className={`py-2 px-3 rounded-xl border text-xs font-heading font-semibold capitalize cursor-pointer transition-colors ${
                   config.type === type
-                    ? "border-[#527D9D] bg-[#283D50] dark:bg-[#527D9D] text-white"
-                    : "border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] text-[#283D50] dark:text-[#EAF2F8]"
+                    ? "border-[#2563EB] bg-[#2563EB] text-white"
+                    : "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100"
                 }`}
               >
                 {type}
@@ -148,7 +148,7 @@ export function CssGradientClient() {
 
           {config.type === "radial" ? (
             <div className="flex items-center gap-3">
-              <span className="text-xs font-heading font-semibold text-[#687A89] dark:text-[#9BB0C2]">
+              <span className="text-xs font-heading font-semibold text-slate-600 dark:text-slate-400">
                 Shape:
               </span>
               {(["circle", "ellipse"] as const).map((shape) => (
@@ -156,10 +156,10 @@ export function CssGradientClient() {
                   key={shape}
                   type="button"
                   onClick={() => setConfig((p) => ({ ...p, radialShape: shape }))}
-                  className={`px-3 py-1.5 rounded-[5px] border text-xs font-heading font-semibold capitalize cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-full border text-xs font-heading font-semibold capitalize cursor-pointer ${
                     config.radialShape === shape
-                      ? "border-[#527D9D] bg-[#E5F1FA] dark:bg-[#172837] text-[#283D50] dark:text-[#EAF2F8]"
-                      : "border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] text-[#687A89] dark:text-[#9BB0C2]"
+                      ? "border-[#2563EB] bg-blue-50 dark:bg-blue-950/60 text-slate-900 dark:text-slate-100"
+                      : "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400"
                   }`}
                 >
                   {shape}
@@ -170,7 +170,7 @@ export function CssGradientClient() {
             <div>
               <div className="flex justify-between text-xs font-heading font-semibold mb-1.5">
                 <label htmlFor="grad-angle">Angle</label>
-                <span className="font-mono text-[#527D9D] dark:text-[#7DAAC9]">
+                <span className="font-mono text-[#2563EB] dark:text-blue-400">
                   {config.angle}deg
                 </span>
               </div>
@@ -183,20 +183,20 @@ export function CssGradientClient() {
                 onChange={(e) =>
                   setConfig((p) => ({ ...p, angle: Number(e.target.value) }))
                 }
-                className="w-full accent-[#527D9D]"
+                className="w-full accent-[#2563EB]"
               />
             </div>
           )}
 
-          <div className="space-y-3 pt-2 border-t border-[#DCE8F1] dark:border-[#24384A]">
+          <div className="space-y-3 pt-2 border-t border-slate-200 dark:border-slate-800">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-heading font-bold uppercase tracking-[0.06em] text-[#527D9D] dark:text-[#7DAAC9]">
+              <span className="text-xs font-heading font-bold uppercase tracking-[0.06em] text-[#2563EB] dark:text-blue-400">
                 Color Stops
               </span>
               <button
                 type="button"
                 onClick={addStop}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[4px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] text-xs font-heading font-semibold hover:border-[#527D9D] cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-heading font-semibold hover:border-[#2563EB] cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Add Stop</span>
@@ -206,7 +206,7 @@ export function CssGradientClient() {
             {config.stops.map((stop, idx) => (
               <div
                 key={stop.id}
-                className="flex flex-wrap items-center gap-3 p-2.5 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C]"
+                className="flex flex-wrap items-center gap-3 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
               >
                 <input
                   type="color"
@@ -225,7 +225,7 @@ export function CssGradientClient() {
                   onChange={(e) =>
                     updateStop(stop.id, { position: Number(e.target.value) })
                   }
-                  className="flex-1 min-w-[100px] accent-[#527D9D]"
+                  className="flex-1 min-w-[100px] accent-[#2563EB]"
                 />
                 <span className="font-mono text-xs w-9 text-right">{stop.position}%</span>
                 <button
@@ -233,7 +233,7 @@ export function CssGradientClient() {
                   onClick={() => removeStop(stop.id)}
                   disabled={config.stops.length <= 2}
                   aria-label={`Remove stop ${idx + 1}`}
-                  className="p-1 text-[#687A89] hover:text-rose-600 disabled:opacity-30 cursor-pointer"
+                  className="p-1 text-slate-600 hover:text-rose-600 disabled:opacity-30 cursor-pointer"
                 >
                   <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
@@ -245,17 +245,17 @@ export function CssGradientClient() {
 
       <div className="lg:col-span-6 space-y-5">
         <div
-          className="h-60 sm:h-72 rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] flex items-end p-5"
+          className="h-60 sm:h-72 rounded-2xl border border-slate-200 dark:border-slate-800 flex items-end p-5"
           style={{ backgroundImage: value }}
           aria-label="Live gradient preview"
         >
-          <span className="px-2.5 py-1 rounded-[4px] bg-white/90 text-[#283D50] font-mono text-xs font-semibold">
+          <span className="px-2.5 py-1 rounded-full bg-white/90 text-slate-900 font-mono text-xs font-semibold">
             Live Preview
           </span>
         </div>
 
-        <div className="rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] overflow-hidden">
-          <div className="px-4 py-2.5 bg-[#EAF3FA] dark:bg-[#13222F] border-b border-[#DCE8F1] dark:border-[#24384A] flex items-center justify-between">
+        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 overflow-hidden">
+          <div className="px-4 py-2.5 bg-blue-50/60 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
             <span className="font-heading text-xs uppercase tracking-[0.08em] font-bold">
               Generated CSS
             </span>
@@ -307,12 +307,12 @@ export function ColorPaletteClient() {
 
   return (
     <div className="space-y-5">
-      <div className="p-3.5 rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] flex flex-wrap items-center justify-between gap-3">
+      <div className="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={handleGenerate}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[6px] bg-[#283D50] dark:bg-[#527D9D] text-white font-heading text-xs font-semibold hover:bg-[#527D9D] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#2563EB] text-white font-heading text-xs font-semibold hover:bg-[#1D4ED8] transition-colors cursor-pointer"
           >
             <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Generate Palette</span>
@@ -325,7 +325,7 @@ export function ColorPaletteClient() {
             id="palette-harmony"
             value={harmony}
             onChange={(e) => setHarmony(e.target.value as PaletteHarmony)}
-            className="h-8 px-2.5 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] text-xs font-heading"
+            className="h-8 px-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-heading"
           >
             <option value="analogous">Analogous</option>
             <option value="monochromatic">Monochromatic</option>
@@ -339,7 +339,7 @@ export function ColorPaletteClient() {
           <button
             type="button"
             onClick={() => setSwatches(INITIAL_PALETTE)}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] text-xs font-heading font-semibold cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-heading font-semibold cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Reset</span>
@@ -352,7 +352,7 @@ export function ColorPaletteClient() {
         {swatches.map((swatch, idx) => (
           <div
             key={idx}
-            className="rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] overflow-hidden flex flex-col"
+            className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden flex flex-col"
           >
             <div
               className="h-32 p-3 flex items-start justify-end"
@@ -362,7 +362,7 @@ export function ColorPaletteClient() {
                 type="button"
                 onClick={() => toggleLock(idx)}
                 aria-label={swatch.locked ? `Unlock ${swatch.hex}` : `Lock ${swatch.hex}`}
-                className="inline-flex items-center gap-1 px-2 py-1 rounded bg-white/90 text-[#283D50] text-[11px] font-heading font-semibold shadow-xs cursor-pointer"
+                className="inline-flex items-center gap-1 px-2 py-1 rounded bg-white/90 text-slate-900 text-[11px] font-heading font-semibold shadow-xs cursor-pointer"
               >
                 {swatch.locked ? (
                   <>
@@ -388,10 +388,10 @@ export function ColorPaletteClient() {
                   key={entry.key}
                   type="button"
                   onClick={() => copyValue(entry.val, entry.key)}
-                  className="w-full flex items-center justify-between gap-2 px-2 py-1.5 rounded bg-[#F4F9FD] dark:bg-[#0F1821] hover:bg-[#E5F1FA] dark:hover:bg-[#172837] text-left cursor-pointer"
+                  className="w-full flex items-center justify-between gap-2 px-2 py-1.5 rounded bg-slate-50/70 dark:bg-slate-950 hover:bg-blue-50 dark:hover:bg-blue-950/50 text-left cursor-pointer"
                 >
-                  <span className="text-[#687A89] dark:text-[#9BB0C2]">{entry.label}</span>
-                  <span className="truncate font-semibold text-[#283D50] dark:text-[#EAF2F8]">
+                  <span className="text-slate-600 dark:text-slate-400">{entry.label}</span>
+                  <span className="truncate font-semibold text-slate-900 dark:text-slate-100">
                     {copiedKey === entry.key ? "Copied!" : entry.val}
                   </span>
                 </button>
@@ -420,7 +420,7 @@ export function ColorContrastClient() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
       <div className="lg:col-span-5 space-y-4">
-        <div className="p-5 rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] space-y-4">
+        <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 space-y-4">
           <div className="flex items-center justify-between">
             <span className="font-heading text-xs uppercase tracking-[0.08em] font-bold">
               Color Selection
@@ -431,7 +431,7 @@ export function ColorContrastClient() {
                 setFgInput(validBg);
                 setBgInput(validFg);
               }}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] text-xs font-heading font-semibold cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-heading font-semibold cursor-pointer"
             >
               <ArrowLeftRight className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Swap</span>
@@ -449,14 +449,14 @@ export function ColorContrastClient() {
                   aria-label="Pick foreground color"
                   value={validFg}
                   onChange={(e) => setFgInput(e.target.value.toUpperCase())}
-                  className="w-10 h-10 rounded cursor-pointer border border-[#DCE8F1]"
+                  className="w-10 h-10 rounded cursor-pointer border border-slate-200"
                 />
                 <input
                   id="contrast-fg"
                   type="text"
                   value={fgInput}
                   onChange={(e) => setFgInput(e.target.value)}
-                  className="flex-1 h-10 px-3 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] font-mono text-sm"
+                  className="flex-1 h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 font-mono text-sm"
                 />
               </div>
             </div>
@@ -471,29 +471,29 @@ export function ColorContrastClient() {
                   aria-label="Pick background color"
                   value={validBg}
                   onChange={(e) => setBgInput(e.target.value.toUpperCase())}
-                  className="w-10 h-10 rounded cursor-pointer border border-[#DCE8F1]"
+                  className="w-10 h-10 rounded cursor-pointer border border-slate-200"
                 />
                 <input
                   id="contrast-bg"
                   type="text"
                   value={bgInput}
                   onChange={(e) => setBgInput(e.target.value)}
-                  className="flex-1 h-10 px-3 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] font-mono text-sm"
+                  className="flex-1 h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 font-mono text-sm"
                 />
               </div>
             </div>
           </div>
 
           {report && report.suggestedFgHex && (
-            <div className="p-3.5 rounded-[6px] border border-[#A9CCE5] dark:border-[#3E6482] bg-[#E5F1FA] dark:bg-[#172837] space-y-2">
-              <p className="text-xs text-[#283D50] dark:text-[#EAF2F8]">
+            <div className="p-3.5 rounded-xl border border-blue-200 dark:border-blue-800/70 bg-blue-50 dark:bg-blue-950/60 space-y-2">
+              <p className="text-xs text-slate-900 dark:text-slate-100">
                 Contrast is below WCAG AA (4.5:1) for normal text. Suggested accessible foreground:{" "}
                 <strong className="font-mono">{report.suggestedFgHex}</strong>
               </p>
               <button
                 type="button"
                 onClick={() => setFgInput(report.suggestedFgHex!)}
-                className="px-3 py-1.5 rounded bg-[#283D50] dark:bg-[#527D9D] text-white text-xs font-heading font-semibold cursor-pointer"
+                className="px-3 py-1.5 rounded bg-[#2563EB] text-white text-xs font-heading font-semibold cursor-pointer"
               >
                 Apply {report.suggestedFgHex}
               </button>
@@ -505,11 +505,11 @@ export function ColorContrastClient() {
       <div className="lg:col-span-7 space-y-5">
         {report && (
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-            <div className="col-span-2 sm:col-span-1 p-3.5 rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#EAF3FA] dark:bg-[#13222F]">
-              <div className="text-[11px] font-mono uppercase text-[#687A89] dark:text-[#9BB0C2]">
+            <div className="col-span-2 sm:col-span-1 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-blue-50/60 dark:bg-slate-900">
+              <div className="text-[11px] font-mono uppercase text-slate-600 dark:text-slate-400">
                 Ratio
               </div>
-              <div className="font-heading text-xl font-extrabold text-[#283D50] dark:text-[#EAF2F8]">
+              <div className="font-heading text-xl font-extrabold text-slate-900 dark:text-slate-100">
                 {report.ratioLabel}
               </div>
             </div>
@@ -521,7 +521,7 @@ export function ColorContrastClient() {
             ].map((item) => (
               <div
                 key={item.label}
-                className={`p-3.5 rounded-[8px] border ${badgeClass(item.ok)}`}
+                className={`p-3.5 rounded-2xl border ${badgeClass(item.ok)}`}
               >
                 <div className="text-[11px] font-mono uppercase">{item.label}</div>
                 <div className="font-heading text-base font-bold">
@@ -533,7 +533,7 @@ export function ColorContrastClient() {
         )}
 
         <div
-          className="p-6 sm:p-8 rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] space-y-3"
+          className="p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3"
           style={{ backgroundColor: validBg, color: validFg }}
         >
           <span className="font-mono text-xs uppercase tracking-[0.08em] opacity-80 block">
@@ -588,7 +588,7 @@ export function BoxShadowClient() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
       <div className="lg:col-span-6 space-y-4">
-        <div className="p-5 rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] space-y-4">
+        <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="font-heading text-xs uppercase tracking-[0.08em] font-bold">
               Shadow Layers ({layers.length})
@@ -597,7 +597,7 @@ export function BoxShadowClient() {
               <button
                 type="button"
                 onClick={addLayer}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] text-xs font-heading font-semibold cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-heading font-semibold cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Add Shadow</span>
@@ -608,7 +608,7 @@ export function BoxShadowClient() {
                   setLayers(INITIAL_SHADOWS);
                   setSelectedId("s-1");
                 }}
-                className="text-xs font-heading font-semibold text-[#687A89] hover:text-[#283D50] cursor-pointer"
+                className="text-xs font-heading font-semibold text-slate-600 hover:text-slate-900 cursor-pointer"
               >
                 Reset
               </button>
@@ -623,8 +623,8 @@ export function BoxShadowClient() {
                   onClick={() => setSelectedId(layer.id)}
                   className={`px-3 py-1 rounded text-xs font-heading font-semibold border cursor-pointer ${
                     layer.id === activeLayer?.id
-                      ? "border-[#527D9D] bg-[#283D50] dark:bg-[#527D9D] text-white"
-                      : "border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C]"
+                      ? "border-[#2563EB] bg-[#2563EB] text-white"
+                      : "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
                   }`}
                 >
                   Layer {idx + 1}
@@ -638,7 +638,7 @@ export function BoxShadowClient() {
                       setLayers(next);
                       setSelectedId(next[0].id);
                     }}
-                    className="p-1 text-[#687A89] hover:text-rose-600 cursor-pointer"
+                    className="p-1 text-slate-600 hover:text-rose-600 cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                   </button>
@@ -648,7 +648,7 @@ export function BoxShadowClient() {
           </div>
 
           {activeLayer && (
-            <div className="space-y-3 pt-2 border-t border-[#DCE8F1] dark:border-[#24384A]">
+            <div className="space-y-3 pt-2 border-t border-slate-200 dark:border-slate-800">
               {[
                 { id: "sh-x", label: "Horizontal Offset (X)", min: -40, max: 40, val: activeLayer.x, key: "x" as const, unit: "px" },
                 { id: "sh-y", label: "Vertical Offset (Y)", min: -40, max: 40, val: activeLayer.y, key: "y" as const, unit: "px" },
@@ -658,7 +658,7 @@ export function BoxShadowClient() {
                 <div key={ctrl.id}>
                   <div className="flex justify-between text-xs font-heading font-semibold mb-1">
                     <label htmlFor={ctrl.id}>{ctrl.label}</label>
-                    <span className="font-mono text-[#527D9D] dark:text-[#7DAAC9]">
+                    <span className="font-mono text-[#2563EB] dark:text-blue-400">
                       {ctrl.val}{ctrl.unit}
                     </span>
                   </div>
@@ -671,7 +671,7 @@ export function BoxShadowClient() {
                     onChange={(e) =>
                       updateActive({ [ctrl.key]: Number(e.target.value) })
                     }
-                    className="w-full accent-[#527D9D]"
+                    className="w-full accent-[#2563EB]"
                   />
                 </div>
               ))}
@@ -679,7 +679,7 @@ export function BoxShadowClient() {
               <div>
                 <div className="flex justify-between text-xs font-heading font-semibold mb-1">
                   <label htmlFor="sh-op">Opacity</label>
-                  <span className="font-mono text-[#527D9D] dark:text-[#7DAAC9]">
+                  <span className="font-mono text-[#2563EB] dark:text-blue-400">
                     {Math.round(activeLayer.opacity * 100)}%
                   </span>
                 </div>
@@ -693,7 +693,7 @@ export function BoxShadowClient() {
                   onChange={(e) =>
                     updateActive({ opacity: Number(e.target.value) })
                   }
-                  className="w-full accent-[#527D9D]"
+                  className="w-full accent-[#2563EB]"
                 />
               </div>
 
@@ -713,7 +713,7 @@ export function BoxShadowClient() {
                     type="checkbox"
                     checked={activeLayer.inset}
                     onChange={(e) => updateActive({ inset: e.target.checked })}
-                    className="accent-[#527D9D]"
+                    className="accent-[#2563EB]"
                   />
                   <span>Inset shadow</span>
                 </label>
@@ -724,17 +724,17 @@ export function BoxShadowClient() {
       </div>
 
       <div className="lg:col-span-6 space-y-5">
-        <div className="h-64 rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] flex items-center justify-center p-8">
+        <div className="h-64 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 flex items-center justify-center p-8">
           <div
-            className="w-48 h-28 rounded-[8px] bg-[#FFFFFF] dark:bg-[#15212C] border border-[#DCE8F1] dark:border-[#24384A] flex items-center justify-center text-xs font-heading font-bold text-[#283D50] dark:text-[#EAF2F8]"
+            className="w-48 h-28 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-xs font-heading font-bold text-slate-900 dark:text-slate-100"
             style={{ boxShadow: value }}
           >
             Preview Surface
           </div>
         </div>
 
-        <div className="rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] overflow-hidden">
-          <div className="px-4 py-2.5 bg-[#EAF3FA] dark:bg-[#13222F] border-b border-[#DCE8F1] dark:border-[#24384A] flex items-center justify-between">
+        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+          <div className="px-4 py-2.5 bg-blue-50/60 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
             <span className="font-heading text-xs uppercase tracking-[0.08em] font-bold">
               Generated CSS
             </span>
@@ -787,7 +787,7 @@ export function FlexboxPlaygroundClient() {
 
   return (
     <div className="space-y-5">
-      <div className="p-4 rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {[
           {
             id: "fb-dir",
@@ -838,7 +838,7 @@ export function FlexboxPlaygroundClient() {
               id={ctrl.id}
               value={ctrl.value}
               onChange={(e) => ctrl.onChange(e.target.value)}
-              className="w-full h-9 px-2.5 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] text-xs font-mono"
+              className="w-full h-9 px-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-mono"
             >
               {ctrl.options.map((opt) => (
                 <option key={opt} value={opt}>
@@ -852,7 +852,7 @@ export function FlexboxPlaygroundClient() {
         <div>
           <div className="flex justify-between text-xs font-mono font-semibold mb-1.5">
             <label htmlFor="fb-gap">gap</label>
-            <span className="text-[#527D9D] dark:text-[#7DAAC9]">{config.gap}px</span>
+            <span className="text-[#2563EB] dark:text-blue-400">{config.gap}px</span>
           </div>
           <input
             id="fb-gap"
@@ -861,7 +861,7 @@ export function FlexboxPlaygroundClient() {
             max={40}
             value={config.gap}
             onChange={(e) => setConfig((p) => ({ ...p, gap: Number(e.target.value) }))}
-            className="w-full accent-[#527D9D]"
+            className="w-full accent-[#2563EB]"
           />
         </div>
       </div>
@@ -872,7 +872,7 @@ export function FlexboxPlaygroundClient() {
             type="button"
             onClick={addItem}
             disabled={items.length >= 10}
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] text-xs font-heading font-semibold disabled:opacity-40 cursor-pointer"
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 text-xs font-heading font-semibold disabled:opacity-40 cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Add Item</span>
@@ -880,14 +880,14 @@ export function FlexboxPlaygroundClient() {
           <button
             type="button"
             onClick={() => moveSelected(-1)}
-            className="px-2.5 py-1.5 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] text-xs font-heading font-semibold cursor-pointer"
+            className="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-heading font-semibold cursor-pointer"
           >
             Move Earlier
           </button>
           <button
             type="button"
             onClick={() => moveSelected(1)}
-            className="px-2.5 py-1.5 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] text-xs font-heading font-semibold cursor-pointer"
+            className="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-heading font-semibold cursor-pointer"
           >
             Move Later
           </button>
@@ -895,7 +895,7 @@ export function FlexboxPlaygroundClient() {
             type="button"
             onClick={removeSelected}
             disabled={items.length <= 1}
-            className="px-2.5 py-1.5 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] text-xs font-heading font-semibold text-rose-700 dark:text-rose-300 disabled:opacity-40 cursor-pointer"
+            className="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-heading font-semibold text-rose-700 dark:text-rose-300 disabled:opacity-40 cursor-pointer"
           >
             Remove Selected
           </button>
@@ -908,14 +908,14 @@ export function FlexboxPlaygroundClient() {
             setItems([1, 2, 3, 4]);
             setSelectedItem(1);
           }}
-          className="text-xs font-heading font-semibold text-[#687A89] hover:text-[#283D50] cursor-pointer"
+          className="text-xs font-heading font-semibold text-slate-600 hover:text-slate-900 cursor-pointer"
         >
           Reset Stage
         </button>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div className="lg:col-span-7 min-h-[260px] p-4 rounded-[8px] border border-[#A9CCE5] dark:border-[#3E6482] bg-[#F4F9FD] dark:bg-[#0F1821]">
+        <div className="lg:col-span-7 min-h-[260px] p-4 rounded-2xl border border-blue-200 dark:border-blue-800/70 bg-slate-50/70 dark:bg-slate-950">
           <div
             className="w-full h-full min-h-[220px]"
             style={{
@@ -933,10 +933,10 @@ export function FlexboxPlaygroundClient() {
                 key={num}
                 type="button"
                 onClick={() => setSelectedItem(num)}
-                className={`px-5 py-3 rounded-[6px] font-mono text-sm font-bold border transition-colors cursor-pointer ${
+                className={`px-5 py-3 rounded-xl font-mono text-sm font-bold border transition-colors cursor-pointer ${
                   selectedItem === num
-                    ? "bg-[#283D50] dark:bg-[#527D9D] text-white border-[#283D50]"
-                    : "bg-[#FFFFFF] dark:bg-[#15212C] text-[#283D50] dark:text-[#EAF2F8] border-[#DCE8F1] dark:border-[#24384A]"
+                    ? "bg-[#2563EB] text-white border-[#2563EB]"
+                    : "bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border-slate-200 dark:border-slate-800"
                 }`}
                 style={{ minHeight: idx % 2 === 1 ? "58px" : "44px" }}
               >
@@ -946,8 +946,8 @@ export function FlexboxPlaygroundClient() {
           </div>
         </div>
 
-        <div className="lg:col-span-5 rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] overflow-hidden flex flex-col">
-          <div className="px-4 py-2.5 bg-[#EAF3FA] dark:bg-[#13222F] border-b border-[#DCE8F1] dark:border-[#24384A] flex items-center justify-between">
+        <div className="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col">
+          <div className="px-4 py-2.5 bg-blue-50/60 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
             <span className="font-heading text-xs uppercase tracking-[0.08em] font-bold">
               Generated Flexbox CSS
             </span>
@@ -993,7 +993,7 @@ export function BorderRadiusClient() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
       <div className="lg:col-span-6 space-y-4">
-        <div className="p-5 rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] space-y-4">
+        <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-3">
               <label className="inline-flex items-center gap-2 text-xs font-heading font-semibold cursor-pointer">
@@ -1001,7 +1001,7 @@ export function BorderRadiusClient() {
                   type="checkbox"
                   checked={linked}
                   onChange={(e) => setLinked(e.target.checked)}
-                  className="accent-[#527D9D]"
+                  className="accent-[#2563EB]"
                 />
                 <span>Link corners</span>
               </label>
@@ -1012,7 +1012,7 @@ export function BorderRadiusClient() {
                 onChange={(e) =>
                   setConfig((p) => ({ ...p, unit: e.target.value as "px" | "%" }))
                 }
-                className="h-7 px-2 rounded border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] text-xs font-mono"
+                className="h-7 px-2 rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-mono"
               >
                 <option value="px">px</option>
                 <option value="%">%</option>
@@ -1022,7 +1022,7 @@ export function BorderRadiusClient() {
             <button
               type="button"
               onClick={() => setConfig(RADIUS_PRESETS[0].cfg)}
-              className="text-xs font-heading font-semibold text-[#687A89] hover:text-[#283D50] cursor-pointer"
+              className="text-xs font-heading font-semibold text-slate-600 hover:text-slate-900 cursor-pointer"
             >
               Reset
             </button>
@@ -1034,14 +1034,14 @@ export function BorderRadiusClient() {
                 key={p.label}
                 type="button"
                 onClick={() => setConfig(p.cfg)}
-                className="px-2.5 py-1 rounded border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] text-xs font-heading font-semibold hover:border-[#527D9D] cursor-pointer"
+                className="px-2.5 py-1 rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-heading font-semibold hover:border-[#2563EB] cursor-pointer"
               >
                 {p.label}
               </button>
             ))}
           </div>
 
-          <div className="space-y-3 pt-2 border-t border-[#DCE8F1] dark:border-[#24384A]">
+          <div className="space-y-3 pt-2 border-t border-slate-200 dark:border-slate-800">
             {[
               { id: "br-tl", label: "Top Left", key: "topLeft" as const, val: config.topLeft },
               { id: "br-tr", label: "Top Right", key: "topRight" as const, val: config.topRight },
@@ -1051,7 +1051,7 @@ export function BorderRadiusClient() {
               <div key={c.id}>
                 <div className="flex justify-between text-xs font-heading font-semibold mb-1">
                   <label htmlFor={c.id}>{c.label}</label>
-                  <span className="font-mono text-[#527D9D] dark:text-[#7DAAC9]">
+                  <span className="font-mono text-[#2563EB] dark:text-blue-400">
                     {c.val}{config.unit}
                   </span>
                 </div>
@@ -1062,7 +1062,7 @@ export function BorderRadiusClient() {
                   max={config.unit === "%" ? 50 : 120}
                   value={c.val}
                   onChange={(e) => updateCorner(c.key, Number(e.target.value))}
-                  className="w-full accent-[#527D9D]"
+                  className="w-full accent-[#2563EB]"
                 />
               </div>
             ))}
@@ -1071,17 +1071,17 @@ export function BorderRadiusClient() {
       </div>
 
       <div className="lg:col-span-6 space-y-5">
-        <div className="h-64 rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] flex items-center justify-center p-8">
+        <div className="h-64 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 flex items-center justify-center p-8">
           <div
-            className="w-44 h-44 bg-[#D3E8F7] dark:bg-[#1E3346] border-2 border-[#527D9D] flex items-center justify-center font-mono text-xs font-bold text-[#283D50] dark:text-[#EAF2F8]"
+            className="w-44 h-44 bg-blue-100/80 dark:bg-blue-950/70 border-2 border-[#2563EB] flex items-center justify-center font-mono text-xs font-bold text-slate-900 dark:text-slate-100"
             style={{ borderRadius: value }}
           >
             {value}
           </div>
         </div>
 
-        <div className="rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] overflow-hidden">
-          <div className="px-4 py-2.5 bg-[#EAF3FA] dark:bg-[#13222F] border-b border-[#DCE8F1] dark:border-[#24384A] flex items-center justify-between">
+        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+          <div className="px-4 py-2.5 bg-blue-50/60 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
             <span className="font-heading text-xs uppercase tracking-[0.08em] font-bold">
               Generated CSS
             </span>

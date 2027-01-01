@@ -32,8 +32,8 @@ export default function GlobalError({ error, retry, reset }: GlobalErrorProps) {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#F4F9FD",
-          color: "#283D50",
+          backgroundColor: "#FFFFFF",
+          color: "#0F172A",
           fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
           padding: "24px",
         }}
@@ -44,8 +44,8 @@ export default function GlobalError({ error, retry, reset }: GlobalErrorProps) {
             maxWidth: "480px",
             width: "100%",
             backgroundColor: "#FFFFFF",
-            border: "1px solid #DCE8F1",
-            borderRadius: "8px",
+            border: "1px solid #E2E8F0",
+            borderRadius: "16px",
             padding: "32px",
             textAlign: "center",
           }}
@@ -57,7 +57,7 @@ export default function GlobalError({ error, retry, reset }: GlobalErrorProps) {
               letterSpacing: "0.1em",
               textTransform: "uppercase",
               fontWeight: 700,
-              color: "#527D9D",
+              color: "#2563EB",
             }}
           >
             Design The Thought
@@ -65,11 +65,11 @@ export default function GlobalError({ error, retry, reset }: GlobalErrorProps) {
           <h1 style={{ margin: "0 0 12px", fontSize: "24px", fontWeight: 700 }}>
             Something went wrong loading this page
           </h1>
-          <p style={{ margin: "0 0 20px", fontSize: "15px", lineHeight: 1.6, color: "#687A89" }}>
+          <p style={{ margin: "0 0 20px", fontSize: "15px", lineHeight: 1.6, color: "#475569" }}>
             Please try again or reload the page to load the latest application version.
           </p>
           {error.digest && (
-            <p style={{ margin: "0 0 20px", fontSize: "12px", fontFamily: "monospace", color: "#687A89" }}>
+            <p style={{ margin: "0 0 20px", fontSize: "12px", fontFamily: "monospace", color: "#475569" }}>
               Error reference: {error.digest}
             </p>
           )}
@@ -81,7 +81,7 @@ export default function GlobalError({ error, retry, reset }: GlobalErrorProps) {
                 padding: "10px 20px",
                 borderRadius: "9999px",
                 border: "none",
-                backgroundColor: "#283D50",
+                backgroundColor: "#2563EB",
                 color: "#FFFFFF",
                 fontSize: "14px",
                 fontWeight: 600,
@@ -96,9 +96,9 @@ export default function GlobalError({ error, retry, reset }: GlobalErrorProps) {
               style={{
                 padding: "10px 20px",
                 borderRadius: "9999px",
-                border: "1px solid #DCE8F1",
-                backgroundColor: "#F4F9FD",
-                color: "#283D50",
+                border: "1px solid #E2E8F0",
+                backgroundColor: "#FFFFFF",
+                color: "#0F172A",
                 fontSize: "14px",
                 fontWeight: 600,
                 cursor: "pointer",

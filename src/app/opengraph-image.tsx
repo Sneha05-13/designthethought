@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Design The Thought — Warm Blue Digital Publication";
+export const alt = "Design The Thought — AI, Code, Technology & Creativity";
 export const size = {
   width: 1200,
   height: 630,
@@ -18,10 +18,10 @@ export default async function Image() {
           flexDirection: "column",
           alignItems: "flex-start",
           justifyContent: "space-between",
-          backgroundColor: "#F4F9FD",
+          backgroundColor: "#FFFFFF",
           padding: "76px 80px",
           fontFamily: "system-ui, -apple-system, sans-serif",
-          border: "1px solid #DCE8F1",
+          border: "1px solid #E2E8F0",
         }}
       >
         <div
@@ -35,12 +35,12 @@ export default async function Image() {
             style={{
               width: "44px",
               height: "44px",
-              borderRadius: "8px",
-              backgroundColor: "#283D50",
+              borderRadius: "10px",
+              backgroundColor: "#2563EB",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              color: "#F4F9FD",
+              color: "#FFFFFF",
               fontSize: "18px",
               fontWeight: 700,
             }}
@@ -49,7 +49,7 @@ export default async function Image() {
           </div>
           <div
             style={{
-              color: "#283D50",
+              color: "#0F172A",
               fontSize: "26px",
               fontWeight: 700,
               letterSpacing: "-0.4px",
@@ -69,35 +69,25 @@ export default async function Image() {
         >
           <div
             style={{
-              color: "#527D9D",
+              color: "#2563EB",
               fontSize: "18px",
               fontWeight: 700,
               letterSpacing: "2px",
               textTransform: "uppercase",
             }}
           >
-            Independent Technology Publication
+            AI, Code, Technology & Creativity
           </div>
           <div
             style={{
-              color: "#283D50",
+              color: "#0F172A",
               fontSize: "56px",
               fontWeight: 700,
               lineHeight: 1.12,
               letterSpacing: "-1.5px",
             }}
           >
-            From an idea to something that actually works.
-          </div>
-          <div
-            style={{
-              color: "#687A89",
-              fontSize: "24px",
-              fontWeight: 400,
-              lineHeight: 1.45,
-            }}
-          >
-            AI, Code, Technology &amp; Creativity — practical guides, explained tech, free developer tools, and design workflows.
+            Turn your ideas into something real.
           </div>
         </div>
 
@@ -107,23 +97,14 @@ export default async function Image() {
             alignItems: "center",
             justifyContent: "space-between",
             width: "100%",
-            borderTop: "1px solid #DCE8F1",
-            paddingTop: "28px",
-            color: "#687A89",
-            fontSize: "18px",
-            fontWeight: 600,
+            borderTop: "1px solid #E2E8F0",
+            paddingTop: "26px",
+            color: "#475569",
+            fontSize: "20px",
           }}
         >
-          <div>designthethought.com</div>
-          <div style={{ display: "flex", gap: "16px" }}>
-            <span>Home</span>
-            <span>·</span>
-            <span>AI Hub</span>
-            <span>·</span>
-            <span>Tech Articles</span>
-            <span>·</span>
-            <span>My Journey</span>
-          </div>
+          <div>AI Hub · Build & Code · Tech Explained · Free Tools · Design Studio</div>
+          <div style={{ color: "#2563EB", fontWeight: 700 }}>designthethought.com</div>
         </div>
       </div>
     ),

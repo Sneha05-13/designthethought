@@ -13,13 +13,13 @@ export default function AIExperienceCard({
   return (
     <Link
       href={`/ai-hub/experiences/${slug}`}
-      className="flex flex-col p-6 rounded-[8px] bg-[#FFFFFF] dark:bg-[#15212C] border border-[#DCE8F1] dark:border-[#24384A] hover:border-[#A9CCE5] dark:hover:border-[#33536D] editorial-card group h-full"
+      className="flex flex-col p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 dtt-card group h-full"
     >
       <div className="flex justify-between items-start mb-4 gap-2">
-        <span className="inline-block px-2.5 py-0.5 rounded-[4px] font-heading text-[11px] uppercase tracking-[0.08em] border border-[#DCE8F1] dark:border-[#24384A] text-[#527D9D] dark:text-[#7DAAC9] bg-[#E5F1FA] dark:bg-[#172837] font-semibold">
+        <span className="inline-block px-2.5 py-0.5 rounded-full text-[11px] border border-blue-200/70 dark:border-blue-800/70 text-[#2563EB] dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 font-semibold">
           {category}
         </span>
-        <div className="flex items-center gap-2 text-xs font-medium text-[#687A89] dark:text-[#9BB0C2]">
+        <div className="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
           <span>{date}</span>
           <span className="flex items-center gap-1">
             <Clock className="w-3 h-3" /> {readTime}
@@ -27,15 +27,15 @@ export default function AIExperienceCard({
         </div>
       </div>
 
-      <h3 className="font-heading text-xl font-bold text-[#283D50] dark:text-[#EAF2F8] mb-2.5 group-hover:text-[#527D9D] dark:group-hover:text-[#7DAAC9] transition-colors leading-snug">
+      <h3 className="font-heading text-xl font-bold text-slate-900 dark:text-white mb-2.5 group-hover:text-[#2563EB] dark:group-hover:text-blue-400 transition-colors leading-snug">
         {title}
       </h3>
 
-      <p className="text-[#687A89] dark:text-[#9BB0C2] text-sm leading-[1.65] mb-6 flex-1">
+      <p className="text-slate-600 dark:text-slate-400 text-sm leading-[1.65] mb-6 flex-1">
         {description}
       </p>
 
-      <div className="pt-3.5 border-t border-[#DCE8F1] dark:border-[#24384A] inline-flex items-center gap-1.5 font-heading text-xs font-semibold text-[#283D50] dark:text-[#EAF2F8] group-hover:text-[#527D9D] dark:group-hover:text-[#7DAAC9] mt-auto">
+      <div className="pt-3.5 border-t border-slate-100 dark:border-slate-800 inline-flex items-center gap-1.5 font-heading text-xs font-semibold text-[#2563EB] dark:text-blue-400 mt-auto">
         Read Experience{" "}
         <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
       </div>

@@ -25,9 +25,9 @@ export default function RootSegmentError({ error, retry, reset }: ErrorBoundaryP
   };
 
   return (
-    <div className="min-h-screen w-full overflow-x-clip flex items-center justify-center bg-[#F4F9FD] dark:bg-[#0F1821] text-[#283D50] dark:text-[#EAF2F8] px-4 py-16">
-      <div className="max-w-lg w-full text-center rounded-[8px] bg-[#FFFFFF] dark:bg-[#15212C] border border-[#DCE8F1] dark:border-[#24384A] p-8 sm:p-10">
-        <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E5F1FA] dark:bg-[#172837] text-[11px] font-heading uppercase tracking-[0.12em] font-bold text-[#527D9D] dark:text-[#7DAAC9] mb-4">
+    <div className="min-h-screen w-full overflow-x-clip flex items-center justify-center bg-slate-50/70 dark:bg-slate-950 text-slate-900 dark:text-slate-100 px-4 py-16">
+      <div className="max-w-lg w-full text-center rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 sm:p-10">
+        <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 text-[11px] font-heading uppercase tracking-[0.12em] font-bold text-[#2563EB] dark:text-blue-400 mb-4">
           Temporary Load Error
         </span>
 
@@ -35,13 +35,13 @@ export default function RootSegmentError({ error, retry, reset }: ErrorBoundaryP
           Unable to Render This Page
         </h1>
 
-        <p className="text-sm sm:text-base text-[#687A89] dark:text-[#9BB0C2] leading-[1.7] mb-6">
+        <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-[1.7] mb-6">
           Something interrupted loading this view. Try recovering below or reload the page to fetch
           the latest version.
         </p>
 
         {error.digest && (
-          <p className="text-xs font-mono text-[#687A89] dark:text-[#9BB0C2] mb-6">
+          <p className="text-xs font-mono text-slate-600 dark:text-slate-400 mb-6">
             Error reference: {error.digest}
           </p>
         )}
@@ -50,20 +50,20 @@ export default function RootSegmentError({ error, retry, reset }: ErrorBoundaryP
           <button
             type="button"
             onClick={handleRetry}
-            className="w-full sm:w-auto px-5 py-2.5 rounded-full bg-[#283D50] dark:bg-[#527D9D] text-white text-sm font-heading font-semibold hover:bg-[#527D9D] dark:hover:bg-[#7DAAC9] transition-colors cursor-pointer"
+            className="w-full sm:w-auto px-5 py-2.5 rounded-full bg-[#2563EB] text-white text-sm font-heading font-semibold hover:bg-[#1D4ED8] transition-colors cursor-pointer"
           >
             Try Again
           </button>
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="w-full sm:w-auto px-5 py-2.5 rounded-full border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] text-[#283D50] dark:text-[#EAF2F8] text-sm font-heading font-semibold hover:border-[#527D9D] transition-colors cursor-pointer"
+            className="w-full sm:w-auto px-5 py-2.5 rounded-full border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 text-slate-900 dark:text-slate-100 text-sm font-heading font-semibold hover:border-[#2563EB] transition-colors cursor-pointer"
           >
             Reload Page
           </button>
           <Link
             href="/"
-            className="w-full sm:w-auto px-5 py-2.5 rounded-full border border-[#DCE8F1] dark:border-[#24384A] text-[#527D9D] dark:text-[#7DAAC9] text-sm font-heading font-semibold hover:underline"
+            className="w-full sm:w-auto px-5 py-2.5 rounded-full border border-slate-200 dark:border-slate-800 text-[#2563EB] dark:text-blue-400 text-sm font-heading font-semibold hover:underline"
           >
             Homepage
           </Link>

@@ -69,7 +69,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 const TopicContent = ({ slug }: { slug: string }) => {
-  const baseClasses = "[&>h2]:font-heading [&>h2]:text-2xl [&>h2]:font-bold [&>h2]:text-[#283D50] dark:[&>h2]:text-[#EAF2F8] [&>h2]:mt-10 [&>h2]:mb-4 [&>p]:text-[#283D50]/90 dark:[&>p]:text-[#EAF2F8]/90 [&>p]:leading-[1.75] [&>p]:mb-6 [&>p]:text-base sm:[&>p]:text-[17px] [&>ul]:list-disc [&>ul]:pl-6 [&>ul]:mb-6 [&>ul>li]:mb-3 [&>ul>li]:text-[#283D50]/90 dark:[&>ul>li]:text-[#EAF2F8]/90 [&>ul>li]:text-base sm:[&>ul>li]:text-[17px] [&>ol]:list-decimal [&>ol]:pl-6 [&>ol]:mb-6 [&>ol>li]:mb-3 [&>ol>li]:text-[#283D50]/90 dark:[&>ol>li]:text-[#EAF2F8]/90 [&>ol>li]:text-base sm:[&>ol>li]:text-[17px] [&>strong]:font-semibold [&>strong]:text-[#283D50] dark:[&>strong]:text-[#EAF2F8]";
+  const baseClasses = "[&>h2]:font-heading [&>h2]:text-2xl [&>h2]:font-bold [&>h2]:text-slate-900 dark:[&>h2]:text-white [&>h2]:mt-10 [&>h2]:mb-4 [&>p]:text-slate-700 dark:[&>p]:text-slate-300 [&>p]:leading-[1.75] [&>p]:mb-6 [&>p]:text-base sm:[&>p]:text-[17px] [&>ul]:list-disc [&>ul]:pl-6 [&>ul]:mb-6 [&>ul>li]:mb-3 [&>ul>li]:text-slate-700 dark:[&>ul>li]:text-slate-300 [&>ul>li]:text-base sm:[&>ul>li]:text-[17px] [&>ol]:list-decimal [&>ol]:pl-6 [&>ol]:mb-6 [&>ol>li]:mb-3 [&>ol>li]:text-slate-700 dark:[&>ol>li]:text-slate-300 [&>ol>li]:text-base sm:[&>ol>li]:text-[17px] [&>strong]:font-semibold [&>strong]:text-slate-900 dark:[&>strong]:text-white [&_a]:text-[#2563EB] dark:[&_a]:text-blue-400";
 
   switch (slug) {
     case "what-is-artificial-intelligence":
@@ -213,7 +213,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
             While traditional AI mostly analyzes data to make a prediction or classification, <strong>Generative AI</strong> takes things a step further. It uses the patterns it learned during training to create entirely new, original content.
           </p>
           <p>
-            Generative AI can create new text, images, audio, video, and even computer code. If you want to learn more about how this specific type of AI works, check out our guide on <Link href="/ai-hub/basics/what-is-generative-ai" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">What Is Generative AI?</Link>
+            Generative AI can create new text, images, audio, video, and even computer code. If you want to learn more about how this specific type of AI works, check out our guide on <Link href="/ai-hub/basics/what-is-generative-ai" className="text-[#2563EB] dark:text-blue-400 hover:underline">What Is Generative AI?</Link>
           </p>
 
           <h2>How AI Can Help Students</h2>
@@ -248,7 +248,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
             <li><strong>Content repurposing:</strong> Taking a long script and automatically turning it into a Twitter thread.</li>
           </ul>
           <p>
-            Tools designed specifically for creators, like <Link href="/ai-hub/tools" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">Design The Thought AI Hub</Link>, are built around these exact concepts, offering AI-assisted workflows to generate and manage high-quality content faster.
+            Tools designed specifically for creators, like <Link href="/ai-hub/tools" className="text-[#2563EB] dark:text-blue-400 hover:underline">Design The Thought AI Hub</Link>, are built around these exact concepts, offering AI-assisted workflows to generate and manage high-quality content faster.
           </p>
 
           <h2>How AI Can Help Businesses</h2>
@@ -334,53 +334,53 @@ const TopicContent = ({ slug }: { slug: string }) => {
             Let&apos;s clear up some widespread misconceptions:
           </p>
           <div className="space-y-4 my-6">
-            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DCE8F1] dark:border-white/10">
+            <div className="p-4 bg-white dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-white/10">
               <p className="font-bold text-red-500 mb-1">Myth: AI understands everything like a human.</p>
-              <p className="text-zinc-700 dark:text-zinc-300 mb-0"><strong>Reality:</strong> AI systems process mathematical patterns. They do not have true understanding or consciousness, and they can easily make silly mistakes.</p>
+              <p className="text-slate-700 dark:text-slate-300 mb-0"><strong>Reality:</strong> AI systems process mathematical patterns. They do not have true understanding or consciousness, and they can easily make silly mistakes.</p>
             </div>
-            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DCE8F1] dark:border-white/10">
+            <div className="p-4 bg-white dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-white/10">
               <p className="font-bold text-red-500 mb-1">Myth: AI always gives correct answers.</p>
-              <p className="text-zinc-700 dark:text-zinc-300 mb-0"><strong>Reality:</strong> AI outputs should always be verified. They are statistical guessing engines and can confidently hallucinate false information.</p>
+              <p className="text-slate-700 dark:text-slate-300 mb-0"><strong>Reality:</strong> AI outputs should always be verified. They are statistical guessing engines and can confidently hallucinate false information.</p>
             </div>
-            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DCE8F1] dark:border-white/10">
+            <div className="p-4 bg-white dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-white/10">
               <p className="font-bold text-red-500 mb-1">Myth: You need to be an AI expert to use AI.</p>
-              <p className="text-zinc-700 dark:text-zinc-300 mb-0"><strong>Reality:</strong> Beginners can easily start with simple conversational tools and no-code workflows. You don&apos;t need to know the math to use the product.</p>
+              <p className="text-slate-700 dark:text-slate-300 mb-0"><strong>Reality:</strong> Beginners can easily start with simple conversational tools and no-code workflows. You don&apos;t need to know the math to use the product.</p>
             </div>
           </div>
 
           <h2>Frequently Asked Questions</h2>
           <div className="space-y-6 my-8">
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">What is AI in simple words?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">AI is a technology that allows computers to perform tasks that usually require human intelligence, like recognizing patterns, understanding language, or making decisions.</p>
+              <h3 className="font-bold text-xl text-slate-900 dark:text-white">What is AI in simple words?</h3>
+              <p className="mt-2 text-slate-700 dark:text-slate-300">AI is a technology that allows computers to perform tasks that usually require human intelligence, like recognizing patterns, understanding language, or making decisions.</p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">Is AI the same as machine learning?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">No. Machine learning is the specific technique used to achieve AI. It is the process of training a computer with data rather than programming it with rules.</p>
+              <h3 className="font-bold text-xl text-slate-900 dark:text-white">Is AI the same as machine learning?</h3>
+              <p className="mt-2 text-slate-700 dark:text-slate-300">No. Machine learning is the specific technique used to achieve AI. It is the process of training a computer with data rather than programming it with rules.</p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">What is generative AI?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">It is a type of AI that can create entirely new, original content like text, images, or code based on patterns it has learned.</p>
+              <h3 className="font-bold text-xl text-slate-900 dark:text-white">What is generative AI?</h3>
+              <p className="mt-2 text-slate-700 dark:text-slate-300">It is a type of AI that can create entirely new, original content like text, images, or code based on patterns it has learned.</p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">Do I need coding to learn AI?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">Not to use it! Anyone can use consumer AI tools. You only need to learn coding if you want to build custom AI software yourself.</p>
+              <h3 className="font-bold text-xl text-slate-900 dark:text-white">Do I need coding to learn AI?</h3>
+              <p className="mt-2 text-slate-700 dark:text-slate-300">Not to use it! Anyone can use consumer AI tools. You only need to learn coding if you want to build custom AI software yourself.</p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">Can students use AI?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">Yes, it is an excellent tool for summarizing notes, explaining complex topics, and brainstorming. However, students must verify the facts and ensure they are still doing the actual learning.</p>
+              <h3 className="font-bold text-xl text-slate-900 dark:text-white">Can students use AI?</h3>
+              <p className="mt-2 text-slate-700 dark:text-slate-300">Yes, it is an excellent tool for summarizing notes, explaining complex topics, and brainstorming. However, students must verify the facts and ensure they are still doing the actual learning.</p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">Can AI make mistakes?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">Absolutely. AI systems are prone to &quot;hallucinations&quot; where they invent facts and present them with extreme confidence.</p>
+              <h3 className="font-bold text-xl text-slate-900 dark:text-white">Can AI make mistakes?</h3>
+              <p className="mt-2 text-slate-700 dark:text-slate-300">Absolutely. AI systems are prone to &quot;hallucinations&quot; where they invent facts and present them with extreme confidence.</p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">Is AI replacing humans?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">AI replaces repetitive tasks, not whole humans. People who learn to use AI effectively will likely replace those who refuse to adapt to the technology.</p>
+              <h3 className="font-bold text-xl text-slate-900 dark:text-white">Is AI replacing humans?</h3>
+              <p className="mt-2 text-slate-700 dark:text-slate-300">AI replaces repetitive tasks, not whole humans. People who learn to use AI effectively will likely replace those who refuse to adapt to the technology.</p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">How can I start learning AI?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">Start by exploring free tools like ChatGPT. Try giving it tasks you usually do manually and learn how to write better instructions (prompts) to get better results.</p>
+              <h3 className="font-bold text-xl text-slate-900 dark:text-white">How can I start learning AI?</h3>
+              <p className="mt-2 text-slate-700 dark:text-slate-300">Start by exploring free tools like ChatGPT. Try giving it tasks you usually do manually and learn how to write better instructions (prompts) to get better results.</p>
             </div>
           </div>
 
@@ -392,21 +392,21 @@ const TopicContent = ({ slug }: { slug: string }) => {
             The best way to understand AI is to use it. Don&apos;t be intimidated by the technical jargon. Start experimenting with simple tools, try out small projects, and gradually build your knowledge. You are already taking the perfect first step!
           </p>
 
-          <div className="mt-12 pt-8 border-t border-[#DCE8F1] dark:border-white/10">
-            <h3 className="text-xl font-bold text-zinc-900 dark:text-white mb-4">Continue Learning</h3>
+          <div className="mt-12 pt-8 border-t border-slate-200 dark:border-white/10">
+            <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-4">Continue Learning</h3>
             <ul className="space-y-2 !list-none !pl-0">
               <li>
-                <Link href="/ai-hub/basics/what-is-generative-ai" className="inline-flex items-center text-[#527D9D] dark:text-[#7DAAC9] hover:underline font-medium">
+                <Link href="/ai-hub/basics/what-is-generative-ai" className="inline-flex items-center text-[#2563EB] dark:text-blue-400 hover:underline font-medium">
                   <ChevronRight className="w-4 h-4 mr-1" /> What Is Generative AI?
                 </Link>
               </li>
               <li>
-                <Link href="/ai-hub/basics/what-is-ai-automation" className="inline-flex items-center text-[#527D9D] dark:text-[#7DAAC9] hover:underline font-medium">
+                <Link href="/ai-hub/basics/what-is-ai-automation" className="inline-flex items-center text-[#2563EB] dark:text-blue-400 hover:underline font-medium">
                   <ChevronRight className="w-4 h-4 mr-1" /> What Is AI Automation?
                 </Link>
               </li>
               <li>
-                <Link href="/ai-hub/basics/what-is-ai-vision" className="inline-flex items-center text-[#527D9D] dark:text-[#7DAAC9] hover:underline font-medium">
+                <Link href="/ai-hub/basics/what-is-ai-vision" className="inline-flex items-center text-[#2563EB] dark:text-blue-400 hover:underline font-medium">
                   <ChevronRight className="w-4 h-4 mr-1" /> What Is AI Vision?
                 </Link>
               </li>
@@ -467,33 +467,33 @@ const TopicContent = ({ slug }: { slug: string }) => {
           <div className="overflow-x-auto my-6">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-zinc-100 dark:bg-zinc-800">
-                  <th className="p-3 border border-[#DCE8F1] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Traditional AI</th>
-                  <th className="p-3 border border-[#DCE8F1] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Generative AI</th>
+                <tr className="bg-slate-100 dark:bg-slate-800">
+                  <th className="p-3 border border-slate-200 dark:border-slate-700 font-bold text-slate-900 dark:text-white">Traditional AI</th>
+                  <th className="p-3 border border-slate-200 dark:border-slate-700 font-bold text-slate-900 dark:text-white">Generative AI</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300">
+                  <td className="p-3 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">
                     <strong>Primary Goal:</strong> Classify, predict, detect, or recommend based on data.
                   </td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300">
+                  <td className="p-3 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">
                     <strong>Primary Goal:</strong> Create new content based on a prompt.
                   </td>
                 </tr>
                 <tr>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300">
+                  <td className="p-3 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">
                     <strong>Example Task:</strong> Detecting if an email is spam or not.
                   </td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300">
+                  <td className="p-3 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">
                     <strong>Example Task:</strong> Writing a polite email to a customer.
                   </td>
                 </tr>
                 <tr>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300">
+                  <td className="p-3 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">
                     <strong>Output Type:</strong> Numbers, categories, or labels (e.g., &quot;80% match&quot;).
                   </td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300">
+                  <td className="p-3 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">
                     <strong>Output Type:</strong> Text, images, audio, video, or code.
                   </td>
                 </tr>
@@ -533,7 +533,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
             LLMs generate text by predicting the next most logical word (or &quot;token&quot;) in a sequence, over and over again, incredibly fast. Because they have seen so much language during training, they appear to reason, summarize, and converse naturally. However, it is important to remember that they do not truly &quot;understand&quot; language the way a human does; they are performing highly advanced pattern matching.
           </p>
           <p>
-            To learn more about the broader concepts, you can read our guide on <Link href="/ai-hub/basics/what-is-artificial-intelligence" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">What Is Artificial Intelligence?</Link>
+            To learn more about the broader concepts, you can read our guide on <Link href="/ai-hub/basics/what-is-artificial-intelligence" className="text-[#2563EB] dark:text-blue-400 hover:underline">What Is Artificial Intelligence?</Link>
           </p>
 
           <h2>Types of Generative AI</h2>
@@ -605,7 +605,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
             <li><strong>Ask for revisions:</strong> If the first result isn&apos;t quite right, reply and ask it to adjust the tone or expand on a specific point.</li>
           </ul>
 
-          <div className="bg-purple-50 dark:bg-purple-900/10 p-6 rounded-2xl border border-purple-100 dark:border-purple-500/20 my-6 text-zinc-900 dark:text-white">
+          <div className="bg-purple-50 dark:bg-purple-900/10 p-6 rounded-2xl border border-purple-100 dark:border-purple-500/20 my-6 text-slate-900 dark:text-white">
             <p className="font-bold mb-2">A Simple Prompt Template:</p>
             <p className="font-mono text-sm sm:text-base">
               [Goal] + [Context] + [Audience] + [Tone] + [Format] + [Constraints]
@@ -660,7 +660,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
             <li>Repurposing long-form content (like a podcast) into short-form content (like a Twitter thread).</li>
           </ul>
           <p>
-            Tools like <Link href="/ai-hub/tools" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">our curated AI directory</Link> are specifically designed for this workflow, helping creators easily turn a basic idea or image into structured, ready-to-use content elements without wrestling with complex prompts.
+            Tools like <Link href="/ai-hub/tools" className="text-[#2563EB] dark:text-blue-400 hover:underline">our curated AI directory</Link> are specifically designed for this workflow, helping creators easily turn a basic idea or image into structured, ready-to-use content elements without wrestling with complex prompts.
           </p>
 
           <h2>Generative AI for Developers</h2>
@@ -793,66 +793,66 @@ const TopicContent = ({ slug }: { slug: string }) => {
             Let&apos;s separate fact from fiction:
           </p>
           <div className="space-y-4 my-6">
-            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DCE8F1] dark:border-white/10">
+            <div className="p-4 bg-white dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-white/10">
               <p className="font-bold text-red-500 mb-1">Myth: Generative AI always gives correct answers.</p>
-              <p className="text-zinc-700 dark:text-zinc-300 mb-0"><strong>Reality:</strong> It can and will generate incorrect or misleading information (hallucinations) with total confidence.</p>
+              <p className="text-slate-700 dark:text-slate-300 mb-0"><strong>Reality:</strong> It can and will generate incorrect or misleading information (hallucinations) with total confidence.</p>
             </div>
-            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DCE8F1] dark:border-white/10">
+            <div className="p-4 bg-white dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-white/10">
               <p className="font-bold text-red-500 mb-1">Myth: Generative AI understands everything like a human.</p>
-              <p className="text-zinc-700 dark:text-zinc-300 mb-0"><strong>Reality:</strong> Its capabilities come from massive scale, complex model architecture, and pattern matching—not from human-like sentient understanding.</p>
+              <p className="text-slate-700 dark:text-slate-300 mb-0"><strong>Reality:</strong> Its capabilities come from massive scale, complex model architecture, and pattern matching—not from human-like sentient understanding.</p>
             </div>
-            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DCE8F1] dark:border-white/10">
+            <div className="p-4 bg-white dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-white/10">
               <p className="font-bold text-red-500 mb-1">Myth: AI-generated content needs no human review.</p>
-              <p className="text-zinc-700 dark:text-zinc-300 mb-0"><strong>Reality:</strong> Important outputs should always be reviewed, edited, and verified by a human before being used.</p>
+              <p className="text-slate-700 dark:text-slate-300 mb-0"><strong>Reality:</strong> Important outputs should always be reviewed, edited, and verified by a human before being used.</p>
             </div>
-            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DCE8F1] dark:border-white/10">
+            <div className="p-4 bg-white dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-white/10">
               <p className="font-bold text-red-500 mb-1">Myth: You need to be a programmer to use Generative AI.</p>
-              <p className="text-zinc-700 dark:text-zinc-300 mb-0"><strong>Reality:</strong> You do not need to code! The vast majority of generative AI tools have simple, chat-based interfaces anyone can use.</p>
+              <p className="text-slate-700 dark:text-slate-300 mb-0"><strong>Reality:</strong> You do not need to code! The vast majority of generative AI tools have simple, chat-based interfaces anyone can use.</p>
             </div>
           </div>
 
           <h2>Frequently Asked Questions</h2>
           <div className="space-y-6 my-8">
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">What is Generative AI in simple words?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">It is a type of artificial intelligence that can create brand-new content (like text, images, or audio) based on instructions you give it.</p>
+              <h3 className="font-bold text-xl text-slate-900 dark:text-white">What is Generative AI in simple words?</h3>
+              <p className="mt-2 text-slate-700 dark:text-slate-300">It is a type of artificial intelligence that can create brand-new content (like text, images, or audio) based on instructions you give it.</p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">What is the difference between AI and Generative AI?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">AI is the broad concept of machines performing intelligent tasks. Generative AI is a specific subfield of AI focused entirely on generating new content.</p>
+              <h3 className="font-bold text-xl text-slate-900 dark:text-white">What is the difference between AI and Generative AI?</h3>
+              <p className="mt-2 text-slate-700 dark:text-slate-300">AI is the broad concept of machines performing intelligent tasks. Generative AI is a specific subfield of AI focused entirely on generating new content.</p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">What can Generative AI create?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">It can create essays, poems, code, photorealistic images, digital art, voiceovers, music, and even short videos.</p>
+              <h3 className="font-bold text-xl text-slate-900 dark:text-white">What can Generative AI create?</h3>
+              <p className="mt-2 text-slate-700 dark:text-slate-300">It can create essays, poems, code, photorealistic images, digital art, voiceovers, music, and even short videos.</p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">How does Generative AI work?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">It studies massive amounts of data, learns the underlying patterns and rules of that data, and uses those patterns to construct a new response to a user&apos;s prompt.</p>
+              <h3 className="font-bold text-xl text-slate-900 dark:text-white">How does Generative AI work?</h3>
+              <p className="mt-2 text-slate-700 dark:text-slate-300">It studies massive amounts of data, learns the underlying patterns and rules of that data, and uses those patterns to construct a new response to a user&apos;s prompt.</p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">What is an LLM?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">A Large Language Model (LLM) is a type of generative AI specifically designed to understand, process, and generate human language.</p>
+              <h3 className="font-bold text-xl text-slate-900 dark:text-white">What is an LLM?</h3>
+              <p className="mt-2 text-slate-700 dark:text-slate-300">A Large Language Model (LLM) is a type of generative AI specifically designed to understand, process, and generate human language.</p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">What is a prompt?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">A prompt is the written instruction or question you provide to the AI system to tell it what you want it to do.</p>
+              <h3 className="font-bold text-xl text-slate-900 dark:text-white">What is a prompt?</h3>
+              <p className="mt-2 text-slate-700 dark:text-slate-300">A prompt is the written instruction or question you provide to the AI system to tell it what you want it to do.</p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">Can Generative AI make mistakes?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">Yes. Because it predicts answers based on patterns rather than retrieving verified facts, it can confidently generate completely incorrect information.</p>
+              <h3 className="font-bold text-xl text-slate-900 dark:text-white">Can Generative AI make mistakes?</h3>
+              <p className="mt-2 text-slate-700 dark:text-slate-300">Yes. Because it predicts answers based on patterns rather than retrieving verified facts, it can confidently generate completely incorrect information.</p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">Do I need coding to use Generative AI?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">No. Most generative AI tools are designed to be used with natural language, just like having a conversation.</p>
+              <h3 className="font-bold text-xl text-slate-900 dark:text-white">Do I need coding to use Generative AI?</h3>
+              <p className="mt-2 text-slate-700 dark:text-slate-300">No. Most generative AI tools are designed to be used with natural language, just like having a conversation.</p>
             </div>
           </div>
 
-          <div className="bg-[#F4F9FD] dark:bg-zinc-800/50 p-6 rounded-2xl border border-[#DCE8F1] dark:border-white/10 my-8">
+          <div className="bg-slate-50/70 dark:bg-slate-800/50 p-6 rounded-2xl border border-slate-200 dark:border-white/10 my-8">
             <h3 className="font-bold text-lg mb-3">Sources &amp; Further Reading</h3>
             <ul className="text-sm space-y-2 mb-0">
-              <li><a href="https://www.ibm.com/topics/generative-ai" target="_blank" rel="noopener noreferrer" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">IBM: What is Generative AI?</a></li>
-              <li><a href="https://cloud.google.com/use-cases/generative-ai" target="_blank" rel="noopener noreferrer" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">Google Cloud: Generative AI Concepts</a></li>
-              <li><a href="https://www.microsoft.com/en-us/ai" target="_blank" rel="noopener noreferrer" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">Microsoft AI Resources</a></li>
+              <li><a href="https://www.ibm.com/topics/generative-ai" target="_blank" rel="noopener noreferrer" className="text-[#2563EB] dark:text-blue-400 hover:underline">IBM: What is Generative AI?</a></li>
+              <li><a href="https://cloud.google.com/use-cases/generative-ai" target="_blank" rel="noopener noreferrer" className="text-[#2563EB] dark:text-blue-400 hover:underline">Google Cloud: Generative AI Concepts</a></li>
+              <li><a href="https://www.microsoft.com/en-us/ai" target="_blank" rel="noopener noreferrer" className="text-[#2563EB] dark:text-blue-400 hover:underline">Microsoft AI Resources</a></li>
             </ul>
           </div>
 
@@ -864,21 +864,21 @@ const TopicContent = ({ slug }: { slug: string }) => {
             The absolute best way to understand Generative AI is to learn the basics, experiment with real tools, acknowledge their limitations, and start building things yourself. Tools like Contentian are built on this exact philosophy—helping you learn and create with AI safely and effectively.
           </p>
 
-          <div className="mt-12 pt-8 border-t border-[#DCE8F1] dark:border-white/10">
-            <h3 className="text-xl font-bold text-zinc-900 dark:text-white mb-4">Continue Learning</h3>
+          <div className="mt-12 pt-8 border-t border-slate-200 dark:border-white/10">
+            <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-4">Continue Learning</h3>
             <ul className="space-y-2 !list-none !pl-0">
               <li>
-                <Link href="/ai-hub/basics/what-is-artificial-intelligence" className="inline-flex items-center text-[#527D9D] dark:text-[#7DAAC9] hover:underline font-medium">
+                <Link href="/ai-hub/basics/what-is-artificial-intelligence" className="inline-flex items-center text-[#2563EB] dark:text-blue-400 hover:underline font-medium">
                   <ChevronRight className="w-4 h-4 mr-1" /> What Is Artificial Intelligence?
                 </Link>
               </li>
               <li>
-                <Link href="/ai-hub/basics/what-is-ai-automation" className="inline-flex items-center text-[#527D9D] dark:text-[#7DAAC9] hover:underline font-medium">
+                <Link href="/ai-hub/basics/what-is-ai-automation" className="inline-flex items-center text-[#2563EB] dark:text-blue-400 hover:underline font-medium">
                   <ChevronRight className="w-4 h-4 mr-1" /> What Is AI Automation?
                 </Link>
               </li>
               <li>
-                <Link href="/ai-hub/basics/what-is-ai-vision" className="inline-flex items-center text-[#527D9D] dark:text-[#7DAAC9] hover:underline font-medium">
+                <Link href="/ai-hub/basics/what-is-ai-vision" className="inline-flex items-center text-[#2563EB] dark:text-blue-400 hover:underline font-medium">
                   <ChevronRight className="w-4 h-4 mr-1" /> What Is AI Vision?
                 </Link>
               </li>
@@ -894,7 +894,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
           <p>
             You open ChatGPT and type:
           </p>
-          <p className="italic bg-[#F4F9FD] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#DCE8F1] dark:border-white/10">
+          <p className="italic bg-slate-50/70 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-200 dark:border-white/10">
             &quot;Explain JavaScript promises like I&apos;m a beginner.&quot;
           </p>
           <p>
@@ -903,7 +903,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
           <p>
             Then you ask:
           </p>
-          <p className="italic bg-[#F4F9FD] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#DCE8F1] dark:border-white/10">
+          <p className="italic bg-slate-50/70 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-200 dark:border-white/10">
             &quot;Now give me a simple example.&quot;
           </p>
           <p>
@@ -918,17 +918,17 @@ const TopicContent = ({ slug }: { slug: string }) => {
             A <strong>Large Language Model (LLM)</strong> is a machine-learning model designed to process and generate human language. Let&apos;s break that down:
           </p>
           <div className="grid gap-4 md:grid-cols-3 my-8">
-            <div className="p-5 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DCE8F1] dark:border-white/10">
-              <h3 className="font-bold text-lg mb-2 text-[#527D9D] dark:text-[#7DAAC9]">LARGE</h3>
-              <p className="text-sm text-zinc-700 dark:text-zinc-300 mb-0">Trained using very large datasets (massive amounts of text) and huge numbers of model parameters. There is no single universal numerical threshold for &quot;large.&quot;</p>
+            <div className="p-5 bg-white dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-white/10">
+              <h3 className="font-bold text-lg mb-2 text-[#2563EB] dark:text-blue-400">LARGE</h3>
+              <p className="text-sm text-slate-700 dark:text-slate-300 mb-0">Trained using very large datasets (massive amounts of text) and huge numbers of model parameters. There is no single universal numerical threshold for &quot;large.&quot;</p>
             </div>
-            <div className="p-5 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DCE8F1] dark:border-white/10">
-              <h3 className="font-bold text-lg mb-2 text-[#527D9D] dark:text-[#7DAAC9]">LANGUAGE</h3>
-              <p className="text-sm text-zinc-700 dark:text-zinc-300 mb-0">Designed primarily to work with language and related text-based tasks (like writing, summarizing, or translating).</p>
+            <div className="p-5 bg-white dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-white/10">
+              <h3 className="font-bold text-lg mb-2 text-[#2563EB] dark:text-blue-400">LANGUAGE</h3>
+              <p className="text-sm text-slate-700 dark:text-slate-300 mb-0">Designed primarily to work with language and related text-based tasks (like writing, summarizing, or translating).</p>
             </div>
-            <div className="p-5 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DCE8F1] dark:border-white/10">
-              <h3 className="font-bold text-lg mb-2 text-[#527D9D] dark:text-[#7DAAC9]">MODEL</h3>
-              <p className="text-sm text-zinc-700 dark:text-zinc-300 mb-0">A trained mathematical system that learns patterns from data rather than following strict human-programmed rules.</p>
+            <div className="p-5 bg-white dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-white/10">
+              <h3 className="font-bold text-lg mb-2 text-[#2563EB] dark:text-blue-400">MODEL</h3>
+              <p className="text-sm text-slate-700 dark:text-slate-300 mb-0">A trained mathematical system that learns patterns from data rather than following strict human-programmed rules.</p>
             </div>
           </div>
 
@@ -1122,23 +1122,23 @@ const TopicContent = ({ slug }: { slug: string }) => {
           <div className="overflow-x-auto my-6">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-zinc-100 dark:bg-zinc-800">
-                  <th className="p-3 border border-[#DCE8F1] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Search Engine (e.g., Google)</th>
-                  <th className="p-3 border border-[#DCE8F1] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">LLM (e.g., ChatGPT)</th>
+                <tr className="bg-slate-100 dark:bg-slate-800">
+                  <th className="p-3 border border-slate-200 dark:border-slate-700 font-bold text-slate-900 dark:text-white">Search Engine (e.g., Google)</th>
+                  <th className="p-3 border border-slate-200 dark:border-slate-700 font-bold text-slate-900 dark:text-white">LLM (e.g., ChatGPT)</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300">Retrieves information from indexed sources.</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300">Generates responses based on learned statistical patterns.</td>
+                  <td className="p-3 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">Retrieves information from indexed sources.</td>
+                  <td className="p-3 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">Generates responses based on learned statistical patterns.</td>
                 </tr>
                 <tr>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300">Excellent for finding verified, current information.</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300">Excellent for summarizing and transforming information.</td>
+                  <td className="p-3 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">Excellent for finding verified, current information.</td>
+                  <td className="p-3 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">Excellent for summarizing and transforming information.</td>
                 </tr>
                 <tr>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300">Provides links and sources.</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300">Can produce entirely new text, but may not provide sources natively.</td>
+                  <td className="p-3 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">Provides links and sources.</td>
+                  <td className="p-3 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">Can produce entirely new text, but may not provide sources natively.</td>
                 </tr>
               </tbody>
             </table>
@@ -1155,7 +1155,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
             <strong>Generative AI</strong> is the broad category of models that generate new content (text, images, audio, video).
           </p>
           <p>
-            <strong>Large Language Models (LLMs)</strong> are a specific type of generative model primarily focused on language and text. To see the bigger picture, explore <Link href="/ai-hub/basics/what-is-generative-ai" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">What Is Generative AI?</Link>
+            <strong>Large Language Models (LLMs)</strong> are a specific type of generative model primarily focused on language and text. To see the bigger picture, explore <Link href="/ai-hub/basics/what-is-generative-ai" className="text-[#2563EB] dark:text-blue-400 hover:underline">What Is Generative AI?</Link>
           </p>
 
           <h2>LLMs vs AI Agents</h2>
@@ -1199,7 +1199,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
             For creators, LLMs are game-changers for avoiding the &quot;blank page.&quot; They are used to generate ideas, headlines, captions, blog outlines, and to repurpose long content into short-form formats.
           </p>
           <p>
-            At <Link href="/ai-hub" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">Contentian AI Hub</Link>, we use AI-assisted generation specifically to help creators turn rough ideas or images into polished content elements like titles and descriptions, dramatically speeding up the workflow.
+            At <Link href="/ai-hub" className="text-[#2563EB] dark:text-blue-400 hover:underline">Contentian AI Hub</Link>, we use AI-assisted generation specifically to help creators turn rough ideas or images into polished content elements like titles and descriptions, dramatically speeding up the workflow.
           </p>
 
           <h2>How LLMs Are Used by Developers</h2>
@@ -1226,15 +1226,15 @@ const TopicContent = ({ slug }: { slug: string }) => {
             Ready to dive deeper? Follow this roadmap:
           </p>
           <ol>
-            <li><strong>Step 1:</strong> Understand <Link href="/ai-hub/basics/what-is-artificial-intelligence" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">basic AI</Link>.</li>
-            <li><strong>Step 2:</strong> Understand <Link href="/ai-hub/basics/what-is-generative-ai" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">Generative AI</Link>.</li>
+            <li><strong>Step 1:</strong> Understand <Link href="/ai-hub/basics/what-is-artificial-intelligence" className="text-[#2563EB] dark:text-blue-400 hover:underline">basic AI</Link>.</li>
+            <li><strong>Step 2:</strong> Understand <Link href="/ai-hub/basics/what-is-generative-ai" className="text-[#2563EB] dark:text-blue-400 hover:underline">Generative AI</Link>.</li>
             <li><strong>Step 3:</strong> Learn what tokens and context windows mean.</li>
             <li><strong>Step 4:</strong> Learn basic prompting techniques.</li>
             <li><strong>Step 5:</strong> Experiment with different LLMs (try the exact same prompt in three different tools).</li>
             <li><strong>Step 6:</strong> Compare their outputs.</li>
             <li><strong>Step 7:</strong> Build a small LLM-powered project using no-code tools.</li>
             <li><strong>Step 8:</strong> Learn APIs and frameworks (if you code).</li>
-            <li><strong>Step 9:</strong> Explore advanced topics like Retrieval-Augmented Generation (RAG) and <Link href="/ai-hub/basics/what-is-ai-automation" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">AI Automation</Link>.</li>
+            <li><strong>Step 9:</strong> Explore advanced topics like Retrieval-Augmented Generation (RAG) and <Link href="/ai-hub/basics/what-is-ai-automation" className="text-[#2563EB] dark:text-blue-400 hover:underline">AI Automation</Link>.</li>
           </ol>
 
           <h2>Beginner LLM Project Ideas</h2>
@@ -1253,82 +1253,82 @@ const TopicContent = ({ slug }: { slug: string }) => {
 
           <h2>Common LLM Myths</h2>
           <div className="space-y-4 my-6">
-            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DCE8F1] dark:border-white/10">
+            <div className="p-4 bg-white dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-white/10">
               <p className="font-bold text-red-500 mb-1">Myth: LLMs store every website they have ever seen.</p>
-              <p className="text-zinc-700 dark:text-zinc-300 mb-0"><strong>Reality:</strong> Training involves learning statistical patterns from datasets. The architecture is more complex than simply storing a searchable copy of the internet.</p>
+              <p className="text-slate-700 dark:text-slate-300 mb-0"><strong>Reality:</strong> Training involves learning statistical patterns from datasets. The architecture is more complex than simply storing a searchable copy of the internet.</p>
             </div>
-            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DCE8F1] dark:border-white/10">
+            <div className="p-4 bg-white dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-white/10">
               <p className="font-bold text-red-500 mb-1">Myth: LLMs understand everything like humans.</p>
-              <p className="text-zinc-700 dark:text-zinc-300 mb-0"><strong>Reality:</strong> They process patterns and context but do not have human-like understanding, reasoning, or consciousness.</p>
+              <p className="text-slate-700 dark:text-slate-300 mb-0"><strong>Reality:</strong> They process patterns and context but do not have human-like understanding, reasoning, or consciousness.</p>
             </div>
-            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DCE8F1] dark:border-white/10">
+            <div className="p-4 bg-white dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-white/10">
               <p className="font-bold text-red-500 mb-1">Myth: LLMs always know the latest information.</p>
-              <p className="text-zinc-700 dark:text-zinc-300 mb-0"><strong>Reality:</strong> Current information depends entirely on the model&apos;s cutoff date, integrated tools, and retrieval systems.</p>
+              <p className="text-slate-700 dark:text-slate-300 mb-0"><strong>Reality:</strong> Current information depends entirely on the model&apos;s cutoff date, integrated tools, and retrieval systems.</p>
             </div>
-            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DCE8F1] dark:border-white/10">
+            <div className="p-4 bg-white dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-white/10">
               <p className="font-bold text-red-500 mb-1">Myth: The biggest model is always the best model.</p>
-              <p className="text-zinc-700 dark:text-zinc-300 mb-0"><strong>Reality:</strong> Model quality depends heavily on the task, architecture, training data quality, context, and evaluation methods.</p>
+              <p className="text-slate-700 dark:text-slate-300 mb-0"><strong>Reality:</strong> Model quality depends heavily on the task, architecture, training data quality, context, and evaluation methods.</p>
             </div>
           </div>
 
           <h2>Frequently Asked Questions</h2>
           <div className="space-y-6 my-8">
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">What is an LLM in simple words?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">An LLM is a complex computer program trained on massive amounts of text to predict and generate human-like language.</p>
+              <h3 className="font-bold text-xl text-slate-900 dark:text-white">What is an LLM in simple words?</h3>
+              <p className="mt-2 text-slate-700 dark:text-slate-300">An LLM is a complex computer program trained on massive amounts of text to predict and generate human-like language.</p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">What does LLM stand for?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">Large Language Model.</p>
+              <h3 className="font-bold text-xl text-slate-900 dark:text-white">What does LLM stand for?</h3>
+              <p className="mt-2 text-slate-700 dark:text-slate-300">Large Language Model.</p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">How does an LLM work?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">It breaks text down into tokens, analyzes patterns learned during training, considers your context, and predicts the next most logical sequence of tokens.</p>
+              <h3 className="font-bold text-xl text-slate-900 dark:text-white">How does an LLM work?</h3>
+              <p className="mt-2 text-slate-700 dark:text-slate-300">It breaks text down into tokens, analyzes patterns learned during training, considers your context, and predicts the next most logical sequence of tokens.</p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">What are tokens?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">Tokens are the basic building blocks of text for a model. They can be whole words, syllables, or single characters.</p>
+              <h3 className="font-bold text-xl text-slate-900 dark:text-white">What are tokens?</h3>
+              <p className="mt-2 text-slate-700 dark:text-slate-300">Tokens are the basic building blocks of text for a model. They can be whole words, syllables, or single characters.</p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">What is a Transformer?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">A Transformer is the underlying neural network architecture that allows modern LLMs to efficiently process context and relationships between words.</p>
+              <h3 className="font-bold text-xl text-slate-900 dark:text-white">What is a Transformer?</h3>
+              <p className="mt-2 text-slate-700 dark:text-slate-300">A Transformer is the underlying neural network architecture that allows modern LLMs to efficiently process context and relationships between words.</p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">What is an LLM context window?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">It is the maximum amount of text the model can consider at one time when generating a response.</p>
+              <h3 className="font-bold text-xl text-slate-900 dark:text-white">What is an LLM context window?</h3>
+              <p className="mt-2 text-slate-700 dark:text-slate-300">It is the maximum amount of text the model can consider at one time when generating a response.</p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">Are ChatGPT and Claude LLMs?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">ChatGPT and Claude are AI assistants powered by underlying LLMs (like GPT-4 or Claude 3).</p>
+              <h3 className="font-bold text-xl text-slate-900 dark:text-white">Are ChatGPT and Claude LLMs?</h3>
+              <p className="mt-2 text-slate-700 dark:text-slate-300">ChatGPT and Claude are AI assistants powered by underlying LLMs (like GPT-4 or Claude 3).</p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">Is an LLM the same as Generative AI?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">LLMs are a specific type of Generative AI focused exclusively on text and language.</p>
+              <h3 className="font-bold text-xl text-slate-900 dark:text-white">Is an LLM the same as Generative AI?</h3>
+              <p className="mt-2 text-slate-700 dark:text-slate-300">LLMs are a specific type of Generative AI focused exclusively on text and language.</p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">Can LLMs make mistakes?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">Yes, they frequently make confident mistakes called hallucinations.</p>
+              <h3 className="font-bold text-xl text-slate-900 dark:text-white">Can LLMs make mistakes?</h3>
+              <p className="mt-2 text-slate-700 dark:text-slate-300">Yes, they frequently make confident mistakes called hallucinations.</p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">Do I need coding to use an LLM?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">Not at all! Anyone can use these tools through normal conversation without knowing how to write code.</p>
+              <h3 className="font-bold text-xl text-slate-900 dark:text-white">Do I need coding to use an LLM?</h3>
+              <p className="mt-2 text-slate-700 dark:text-slate-300">Not at all! Anyone can use these tools through normal conversation without knowing how to write code.</p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">Can LLMs access the internet?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">By themselves, no. However, many modern AI products have built-in tools that allow the LLM to search the internet before responding.</p>
+              <h3 className="font-bold text-xl text-slate-900 dark:text-white">Can LLMs access the internet?</h3>
+              <p className="mt-2 text-slate-700 dark:text-slate-300">By themselves, no. However, many modern AI products have built-in tools that allow the LLM to search the internet before responding.</p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">What is the difference between an LLM and an AI agent?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">An LLM is the language processing &quot;brain,&quot; whereas an AI agent is a broader system that uses an LLM alongside tools and planning mechanisms to take actions.</p>
+              <h3 className="font-bold text-xl text-slate-900 dark:text-white">What is the difference between an LLM and an AI agent?</h3>
+              <p className="mt-2 text-slate-700 dark:text-slate-300">An LLM is the language processing &quot;brain,&quot; whereas an AI agent is a broader system that uses an LLM alongside tools and planning mechanisms to take actions.</p>
             </div>
           </div>
 
-          <div className="bg-[#F4F9FD] dark:bg-zinc-800/50 p-6 rounded-2xl border border-[#DCE8F1] dark:border-white/10 my-8">
+          <div className="bg-slate-50/70 dark:bg-slate-800/50 p-6 rounded-2xl border border-slate-200 dark:border-white/10 my-8">
             <h3 className="font-bold text-lg mb-3">Sources &amp; Further Reading</h3>
             <ul className="text-sm space-y-2 mb-0">
-              <li><a href="https://www.nist.gov/itl/ai-risk-management-framework/ai-glossary" target="_blank" rel="noopener noreferrer" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">NIST: Large Language Model glossary</a></li>
-              <li><a href="https://developers.google.com/machine-learning/resources/intro-llms" target="_blank" rel="noopener noreferrer" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">Google Machine Learning: Introduction to Large Language Models</a></li>
-              <li><a href="https://developers.google.com/machine-learning/resources/transformers-llms" target="_blank" rel="noopener noreferrer" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">Google Machine Learning: Transformers and LLMs</a></li>
+              <li><a href="https://www.nist.gov/itl/ai-risk-management-framework/ai-glossary" target="_blank" rel="noopener noreferrer" className="text-[#2563EB] dark:text-blue-400 hover:underline">NIST: Large Language Model glossary</a></li>
+              <li><a href="https://developers.google.com/machine-learning/resources/intro-llms" target="_blank" rel="noopener noreferrer" className="text-[#2563EB] dark:text-blue-400 hover:underline">Google Machine Learning: Introduction to Large Language Models</a></li>
+              <li><a href="https://developers.google.com/machine-learning/resources/transformers-llms" target="_blank" rel="noopener noreferrer" className="text-[#2563EB] dark:text-blue-400 hover:underline">Google Machine Learning: Transformers and LLMs</a></li>
             </ul>
           </div>
 
@@ -1340,21 +1340,21 @@ const TopicContent = ({ slug }: { slug: string }) => {
             Start with the basics, experiment with prompts, understand their limitations, and gradually move toward building your own AI-powered projects. The best way to learn is by doing—so open up an LLM and start experimenting!
           </p>
 
-          <div className="mt-12 pt-8 border-t border-[#DCE8F1] dark:border-white/10">
-            <h3 className="text-xl font-bold text-zinc-900 dark:text-white mb-4">Continue Learning</h3>
+          <div className="mt-12 pt-8 border-t border-slate-200 dark:border-white/10">
+            <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-4">Continue Learning</h3>
             <ul className="space-y-2 !list-none !pl-0">
               <li>
-                <Link href="/ai-hub/basics/what-is-artificial-intelligence" className="inline-flex items-center text-[#527D9D] dark:text-[#7DAAC9] hover:underline font-medium">
+                <Link href="/ai-hub/basics/what-is-artificial-intelligence" className="inline-flex items-center text-[#2563EB] dark:text-blue-400 hover:underline font-medium">
                   <ChevronRight className="w-4 h-4 mr-1" /> What Is Artificial Intelligence?
                 </Link>
               </li>
               <li>
-                <Link href="/ai-hub/basics/what-is-generative-ai" className="inline-flex items-center text-[#527D9D] dark:text-[#7DAAC9] hover:underline font-medium">
+                <Link href="/ai-hub/basics/what-is-generative-ai" className="inline-flex items-center text-[#2563EB] dark:text-blue-400 hover:underline font-medium">
                   <ChevronRight className="w-4 h-4 mr-1" /> What Is Generative AI?
                 </Link>
               </li>
               <li>
-                <Link href="/ai-hub/basics/what-is-ai-automation" className="inline-flex items-center text-[#527D9D] dark:text-[#7DAAC9] hover:underline font-medium">
+                <Link href="/ai-hub/basics/what-is-ai-automation" className="inline-flex items-center text-[#2563EB] dark:text-blue-400 hover:underline font-medium">
                   <ChevronRight className="w-4 h-4 mr-1" /> What Is AI Automation?
                 </Link>
               </li>
@@ -1409,7 +1409,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
           <p>
             Despite the word &quot;engineering,&quot; it is not about using complicated programming jargon or secret code words. The core goal is combining:
           </p>
-          <div className="bg-[#E5F1FA] dark:bg-indigo-900/10 p-6 rounded-2xl border border-[#DCE8F1] dark:border-indigo-500/20 my-6 text-center text-lg font-bold text-indigo-900 dark:text-indigo-200">
+          <div className="bg-blue-50 dark:bg-blue-900/10 p-6 rounded-2xl border border-slate-200 dark:border-blue-500/20 my-6 text-center text-lg font-bold text-blue-900 dark:text-blue-200">
             Clear Intent + Useful Context + Desired Outcome + Appropriate Constraints
           </div>
 
@@ -1438,32 +1438,32 @@ const TopicContent = ({ slug }: { slug: string }) => {
           </p>
           <div className="space-y-6 my-8">
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">1. Goal / Task</h3>
-              <p className="mt-1 text-zinc-700 dark:text-zinc-300">The core action you want the AI to take. <br/><span className="italic text-sm">Example: &quot;Write a welcome email.&quot;</span></p>
+              <h3 className="font-bold text-xl text-slate-900 dark:text-white">1. Goal / Task</h3>
+              <p className="mt-1 text-slate-700 dark:text-slate-300">The core action you want the AI to take. <br/><span className="italic text-sm">Example: &quot;Write a welcome email.&quot;</span></p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">2. Context</h3>
-              <p className="mt-1 text-zinc-700 dark:text-zinc-300">Background information that helps the AI understand the situation. <br/><span className="italic text-sm">Example: &quot;I just launched a new fitness app for busy parents.&quot;</span></p>
+              <h3 className="font-bold text-xl text-slate-900 dark:text-white">2. Context</h3>
+              <p className="mt-1 text-slate-700 dark:text-slate-300">Background information that helps the AI understand the situation. <br/><span className="italic text-sm">Example: &quot;I just launched a new fitness app for busy parents.&quot;</span></p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">3. Audience</h3>
-              <p className="mt-1 text-zinc-700 dark:text-zinc-300">Who will be reading or using the output. <br/><span className="italic text-sm">Example: &quot;The audience is people who have never worked out before.&quot;</span></p>
+              <h3 className="font-bold text-xl text-slate-900 dark:text-white">3. Audience</h3>
+              <p className="mt-1 text-slate-700 dark:text-slate-300">Who will be reading or using the output. <br/><span className="italic text-sm">Example: &quot;The audience is people who have never worked out before.&quot;</span></p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">4. Role or Perspective</h3>
-              <p className="mt-1 text-zinc-700 dark:text-zinc-300">A persona the AI should adopt. <br/><span className="italic text-sm">Example: &quot;Act as an encouraging personal trainer.&quot;</span></p>
+              <h3 className="font-bold text-xl text-slate-900 dark:text-white">4. Role or Perspective</h3>
+              <p className="mt-1 text-slate-700 dark:text-slate-300">A persona the AI should adopt. <br/><span className="italic text-sm">Example: &quot;Act as an encouraging personal trainer.&quot;</span></p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">5. Constraints</h3>
-              <p className="mt-1 text-zinc-700 dark:text-zinc-300">Limits on what the AI can do. <br/><span className="italic text-sm">Example: &quot;Keep it under 150 words and avoid using fitness jargon.&quot;</span></p>
+              <h3 className="font-bold text-xl text-slate-900 dark:text-white">5. Constraints</h3>
+              <p className="mt-1 text-slate-700 dark:text-slate-300">Limits on what the AI can do. <br/><span className="italic text-sm">Example: &quot;Keep it under 150 words and avoid using fitness jargon.&quot;</span></p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">6. Output Format</h3>
-              <p className="mt-1 text-zinc-700 dark:text-zinc-300">How the final answer should be structured. <br/><span className="italic text-sm">Example: &quot;Format this as a bulleted checklist.&quot;</span></p>
+              <h3 className="font-bold text-xl text-slate-900 dark:text-white">6. Output Format</h3>
+              <p className="mt-1 text-slate-700 dark:text-slate-300">How the final answer should be structured. <br/><span className="italic text-sm">Example: &quot;Format this as a bulleted checklist.&quot;</span></p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">7. Examples</h3>
-              <p className="mt-1 text-zinc-700 dark:text-zinc-300">Providing a sample of what a good output looks like. <br/><span className="italic text-sm">Example: &quot;Here is an example of an email I like: [Example Email]&quot;</span></p>
+              <h3 className="font-bold text-xl text-slate-900 dark:text-white">7. Examples</h3>
+              <p className="mt-1 text-slate-700 dark:text-slate-300">Providing a sample of what a good output looks like. <br/><span className="italic text-sm">Example: &quot;Here is an example of an email I like: [Example Email]&quot;</span></p>
             </div>
           </div>
 
@@ -1473,28 +1473,28 @@ const TopicContent = ({ slug }: { slug: string }) => {
           </p>
 
           <h3>Example 1 — Writing</h3>
-          <div className="bg-[#F4F9FD] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#DCE8F1] dark:border-white/10 mb-6">
-            <p className="mb-2"><strong>Basic:</strong> <br/><span className="italic text-zinc-600 dark:text-zinc-400">&quot;Write a blog about AI.&quot;</span></p>
-            <p className="mb-0"><strong>Better:</strong> <br/><span className="italic text-indigo-700 dark:text-indigo-300">&quot;Write a beginner-friendly 1200-word article explaining Generative AI to college students. Use simple language, H2 headings, practical examples, and include a short FAQ at the end.&quot;</span></p>
+          <div className="bg-slate-50/70 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-200 dark:border-white/10 mb-6">
+            <p className="mb-2"><strong>Basic:</strong> <br/><span className="italic text-slate-600 dark:text-slate-400">&quot;Write a blog about AI.&quot;</span></p>
+            <p className="mb-0"><strong>Better:</strong> <br/><span className="italic text-blue-700 dark:text-blue-300">&quot;Write a beginner-friendly 1200-word article explaining Generative AI to college students. Use simple language, H2 headings, practical examples, and include a short FAQ at the end.&quot;</span></p>
           </div>
 
           <h3>Example 2 — Coding</h3>
-          <div className="bg-[#F4F9FD] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#DCE8F1] dark:border-white/10 mb-6">
-            <p className="mb-2"><strong>Basic:</strong> <br/><span className="italic text-zinc-600 dark:text-zinc-400">&quot;Fix this code.&quot;</span></p>
-            <p className="mb-0"><strong>Better:</strong> <br/><span className="italic text-indigo-700 dark:text-indigo-300">&quot;You are helping a beginner debug this JavaScript function. Explain the error first, then provide the corrected code, and briefly explain what changed.&quot;</span></p>
+          <div className="bg-slate-50/70 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-200 dark:border-white/10 mb-6">
+            <p className="mb-2"><strong>Basic:</strong> <br/><span className="italic text-slate-600 dark:text-slate-400">&quot;Fix this code.&quot;</span></p>
+            <p className="mb-0"><strong>Better:</strong> <br/><span className="italic text-blue-700 dark:text-blue-300">&quot;You are helping a beginner debug this JavaScript function. Explain the error first, then provide the corrected code, and briefly explain what changed.&quot;</span></p>
           </div>
 
           <h3>Example 3 — Content Creation</h3>
-          <div className="bg-[#F4F9FD] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#DCE8F1] dark:border-white/10 mb-8">
-            <p className="mb-2"><strong>Basic:</strong> <br/><span className="italic text-zinc-600 dark:text-zinc-400">&quot;Give me Instagram captions.&quot;</span></p>
-            <p className="mb-0"><strong>Better:</strong> <br/><span className="italic text-indigo-700 dark:text-indigo-300">&quot;Generate 5 short Instagram captions for a premium mobile phone store launching a new smartphone. Use a modern but friendly tone. Avoid excessive emojis. Keep each caption under 80 words.&quot;</span></p>
+          <div className="bg-slate-50/70 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-200 dark:border-white/10 mb-8">
+            <p className="mb-2"><strong>Basic:</strong> <br/><span className="italic text-slate-600 dark:text-slate-400">&quot;Give me Instagram captions.&quot;</span></p>
+            <p className="mb-0"><strong>Better:</strong> <br/><span className="italic text-blue-700 dark:text-blue-300">&quot;Generate 5 short Instagram captions for a premium mobile phone store launching a new smartphone. Use a modern but friendly tone. Avoid excessive emojis. Keep each caption under 80 words.&quot;</span></p>
           </div>
 
           <h2>Context: One of the Most Important Parts</h2>
           <p>
             Without context, the AI has to invent assumptions about your life, project, or business.
           </p>
-          <div className="border-l-4 border-indigo-500 pl-4 my-6 py-2">
+          <div className="border-l-4 border-blue-500 pl-4 my-6 py-2">
             <p className="mb-2"><strong>Without context:</strong> <br/> <em>&quot;Write a product description.&quot;</em></p>
             <p className="mb-0"><strong>With context:</strong> <br/> <em>&quot;I am creating a Pinterest pin for a minimalist productivity planner aimed at college students. Write a concise description with a helpful, inspirational tone.&quot;</em></p>
           </div>
@@ -1545,7 +1545,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
           <p>
             Sometimes describing what you want is harder than just showing an example. Providing examples is an excellent way to force the AI to follow a specific pattern.
           </p>
-          <div className="bg-[#F4F9FD] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#DCE8F1] dark:border-white/10 my-6">
+          <div className="bg-slate-50/70 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-200 dark:border-white/10 my-6">
             <p className="font-mono text-sm mb-0">
               Input: &quot;Productivity app&quot;<br/>
               Output: &quot;Plan smarter, get more done.&quot;<br/><br/>
@@ -1566,19 +1566,19 @@ const TopicContent = ({ slug }: { slug: string }) => {
           <div className="overflow-x-auto my-6">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-zinc-100 dark:bg-zinc-800">
-                  <th className="p-3 border border-[#DCE8F1] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Zero-Shot Prompting</th>
-                  <th className="p-3 border border-[#DCE8F1] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Few-Shot Prompting</th>
+                <tr className="bg-slate-100 dark:bg-slate-800">
+                  <th className="p-3 border border-slate-200 dark:border-slate-700 font-bold text-slate-900 dark:text-white">Zero-Shot Prompting</th>
+                  <th className="p-3 border border-slate-200 dark:border-slate-700 font-bold text-slate-900 dark:text-white">Few-Shot Prompting</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300">You give the AI the task with <strong>zero</strong> previous examples.</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300">You give the AI the task with <strong>a few</strong> previous examples to guide it.</td>
+                  <td className="p-3 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">You give the AI the task with <strong>zero</strong> previous examples.</td>
+                  <td className="p-3 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">You give the AI the task with <strong>a few</strong> previous examples to guide it.</td>
                 </tr>
                 <tr>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300">Best for simple, straightforward tasks.</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300">Best for tasks requiring a highly specific format, tone, or complex pattern.</td>
+                  <td className="p-3 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">Best for simple, straightforward tasks.</td>
+                  <td className="p-3 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">Best for tasks requiring a highly specific format, tone, or complex pattern.</td>
                 </tr>
               </tbody>
             </table>
@@ -1610,35 +1610,35 @@ const TopicContent = ({ slug }: { slug: string }) => {
           <div className="overflow-x-auto my-6">
             <table className="w-full text-left border-collapse text-sm">
               <thead>
-                <tr className="bg-zinc-100 dark:bg-zinc-800">
-                  <th className="p-3 border border-[#DCE8F1] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">Problem</th>
-                  <th className="p-3 border border-[#DCE8F1] dark:border-zinc-700 font-bold text-zinc-900 dark:text-white">How to Fix It (Refinement)</th>
+                <tr className="bg-slate-100 dark:bg-slate-800">
+                  <th className="p-3 border border-slate-200 dark:border-slate-700 font-bold text-slate-900 dark:text-white">Problem</th>
+                  <th className="p-3 border border-slate-200 dark:border-slate-700 font-bold text-slate-900 dark:text-white">How to Fix It (Refinement)</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700 font-medium">Too generic</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700">Add context and specify your exact target audience.</td>
+                  <td className="p-3 border border-slate-200 dark:border-slate-700 font-medium">Too generic</td>
+                  <td className="p-3 border border-slate-200 dark:border-slate-700">Add context and specify your exact target audience.</td>
                 </tr>
                 <tr>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700 font-medium">Too long</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700">Specify a strict maximum word count or paragraph limit.</td>
+                  <td className="p-3 border border-slate-200 dark:border-slate-700 font-medium">Too long</td>
+                  <td className="p-3 border border-slate-200 dark:border-slate-700">Specify a strict maximum word count or paragraph limit.</td>
                 </tr>
                 <tr>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700 font-medium">Wrong tone</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700">Explicitly describe the desired tone (e.g., &quot;professional but friendly&quot;).</td>
+                  <td className="p-3 border border-slate-200 dark:border-slate-700 font-medium">Wrong tone</td>
+                  <td className="p-3 border border-slate-200 dark:border-slate-700">Explicitly describe the desired tone (e.g., &quot;professional but friendly&quot;).</td>
                 </tr>
                 <tr>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700 font-medium">Wrong format</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700">Specify the exact structure (e.g., &quot;Use bullet points&quot;).</td>
+                  <td className="p-3 border border-slate-200 dark:border-slate-700 font-medium">Wrong format</td>
+                  <td className="p-3 border border-slate-200 dark:border-slate-700">Specify the exact structure (e.g., &quot;Use bullet points&quot;).</td>
                 </tr>
                 <tr>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700 font-medium">Missed a requirement</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700">State the requirement clearly and explicitly at the end of the prompt.</td>
+                  <td className="p-3 border border-slate-200 dark:border-slate-700 font-medium">Missed a requirement</td>
+                  <td className="p-3 border border-slate-200 dark:border-slate-700">State the requirement clearly and explicitly at the end of the prompt.</td>
                 </tr>
                 <tr>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700 font-medium">Factually uncertain</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-zinc-700">Ask the AI for its sources and independently verify important claims.</td>
+                  <td className="p-3 border border-slate-200 dark:border-slate-700 font-medium">Factually uncertain</td>
+                  <td className="p-3 border border-slate-200 dark:border-slate-700">Ask the AI for its sources and independently verify important claims.</td>
                 </tr>
               </tbody>
             </table>
@@ -1670,21 +1670,21 @@ const TopicContent = ({ slug }: { slug: string }) => {
             Here are a few reusable prompt templates you can adapt for your own needs:
           </p>
           <div className="space-y-4 my-6">
-            <div className="p-4 bg-[#F4F9FD] dark:bg-zinc-800/50 rounded-xl border border-[#DCE8F1] dark:border-white/10">
-              <h3 className="text-sm font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-2">Template 1: Learning</h3>
-              <p className="italic text-zinc-800 dark:text-zinc-200 mb-0">&quot;Explain [TOPIC] to a beginner who knows [BACKGROUND]. Use [EXAMPLE TYPE]. Keep the explanation [LENGTH]. End with [DESIRED OUTPUT].&quot;</p>
+            <div className="p-4 bg-slate-50/70 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-white/10">
+              <h3 className="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Template 1: Learning</h3>
+              <p className="italic text-slate-800 dark:text-slate-200 mb-0">&quot;Explain [TOPIC] to a beginner who knows [BACKGROUND]. Use [EXAMPLE TYPE]. Keep the explanation [LENGTH]. End with [DESIRED OUTPUT].&quot;</p>
             </div>
-            <div className="p-4 bg-[#F4F9FD] dark:bg-zinc-800/50 rounded-xl border border-[#DCE8F1] dark:border-white/10">
-              <h3 className="text-sm font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-2">Template 2: Content Creation</h3>
-              <p className="italic text-zinc-800 dark:text-zinc-200 mb-0">&quot;Create [CONTENT TYPE] about [TOPIC] for [AUDIENCE]. Use a [TONE] tone. Keep it under [LIMIT]. Include [REQUIREMENTS]. Avoid [THINGS TO AVOID].&quot;</p>
+            <div className="p-4 bg-slate-50/70 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-white/10">
+              <h3 className="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Template 2: Content Creation</h3>
+              <p className="italic text-slate-800 dark:text-slate-200 mb-0">&quot;Create [CONTENT TYPE] about [TOPIC] for [AUDIENCE]. Use a [TONE] tone. Keep it under [LIMIT]. Include [REQUIREMENTS]. Avoid [THINGS TO AVOID].&quot;</p>
             </div>
-            <div className="p-4 bg-[#F4F9FD] dark:bg-zinc-800/50 rounded-xl border border-[#DCE8F1] dark:border-white/10">
-              <h3 className="text-sm font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-2">Template 3: Coding Assistance</h3>
-              <p className="italic text-zinc-800 dark:text-zinc-200 mb-0">&quot;You are helping me understand [TECHNOLOGY]. My goal is [GOAL]. Here is my code: [PASTE CODE]. First explain the problem simply. Then provide the corrected version. Then explain the changes.&quot;</p>
+            <div className="p-4 bg-slate-50/70 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-white/10">
+              <h3 className="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Template 3: Coding Assistance</h3>
+              <p className="italic text-slate-800 dark:text-slate-200 mb-0">&quot;You are helping me understand [TECHNOLOGY]. My goal is [GOAL]. Here is my code: [PASTE CODE]. First explain the problem simply. Then provide the corrected version. Then explain the changes.&quot;</p>
             </div>
-            <div className="p-4 bg-[#F4F9FD] dark:bg-zinc-800/50 rounded-xl border border-[#DCE8F1] dark:border-white/10">
-              <h3 className="text-sm font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-2">Template 4: Research</h3>
-              <p className="italic text-zinc-800 dark:text-zinc-200 mb-0">&quot;Help me understand [TOPIC]. Separate established facts from uncertain claims. Where possible, identify reliable sources I can verify.&quot;</p>
+            <div className="p-4 bg-slate-50/70 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-white/10">
+              <h3 className="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Template 4: Research</h3>
+              <p className="italic text-slate-800 dark:text-slate-200 mb-0">&quot;Help me understand [TOPIC]. Separate established facts from uncertain claims. Where possible, identify reliable sources I can verify.&quot;</p>
             </div>
           </div>
 
@@ -1695,11 +1695,11 @@ const TopicContent = ({ slug }: { slug: string }) => {
           <p>
             For example, instead of struggling with an empty page, a creator can use a structured prompt like:
           </p>
-          <div className="bg-[#F4F9FD] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#DCE8F1] dark:border-white/10 my-4">
+          <div className="bg-slate-50/70 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-200 dark:border-white/10 my-4">
             <p className="italic mb-0">&quot;I am creating a Pinterest pin about a minimalist digital planner. Give me 3 catchy, SEO-friendly titles and a 2-sentence description that includes relevant keywords. Make it inspiring.&quot;</p>
           </div>
           <p>
-            Tools like <Link href="/ai-hub/tools" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">Contentian AI Tools</Link> are built to handle exactly this kind of structured generation, helping users turn raw ideas or uploaded images into polished content elements without needing to write complex manual prompts every time.
+            Tools like <Link href="/ai-hub/tools" className="text-[#2563EB] dark:text-blue-400 hover:underline">Contentian AI Tools</Link> are built to handle exactly this kind of structured generation, helping users turn raw ideas or uploaded images into polished content elements without needing to write complex manual prompts every time.
           </p>
 
           <h2>Prompt Engineering for Students</h2>
@@ -1717,7 +1717,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
           <p>
             <strong>Practical Coding Prompt Example:</strong>
           </p>
-          <div className="bg-[#F4F9FD] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#DCE8F1] dark:border-white/10 my-4">
+          <div className="bg-slate-50/70 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-200 dark:border-white/10 my-4">
             <p className="italic mb-0">&quot;Review the following Python function for potential security vulnerabilities. List any issues in bullet points, then provide a refactored version of the function that follows modern best practices.&quot;</p>
           </div>
 
@@ -1818,13 +1818,13 @@ const TopicContent = ({ slug }: { slug: string }) => {
           <p>
             Want to see the difference firsthand? Try this quick exercise. Open an AI tool and send this basic prompt:
           </p>
-          <div className="bg-[#F4F9FD] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#DCE8F1] dark:border-white/10 my-4">
+          <div className="bg-slate-50/70 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-200 dark:border-white/10 my-4">
             <p className="italic mb-0">&quot;Give me ideas for a website.&quot;</p>
           </div>
           <p>
             Review the answer. Now, start a new chat and improve it by adding specific details:
           </p>
-          <div className="bg-[#F4F9FD] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#DCE8F1] dark:border-white/10 my-4">
+          <div className="bg-slate-50/70 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-200 dark:border-white/10 my-4">
             <p className="italic mb-0">&quot;I am a beginner web developer looking for portfolio project ideas. Give me 3 ideas for a simple e-commerce website aimed at local coffee shops. Describe the main goal of each site, list 3 required features, and suggest a clean, modern design style. Format the output with clear bullet points.&quot;</p>
           </div>
           <p>
@@ -1833,81 +1833,81 @@ const TopicContent = ({ slug }: { slug: string }) => {
 
           <h2>Myths About Prompt Engineering</h2>
           <div className="space-y-4 my-6">
-            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DCE8F1] dark:border-white/10">
+            <div className="p-4 bg-white dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-white/10">
               <p className="font-bold text-red-500 mb-1">Myth: There is one perfect prompt.</p>
-              <p className="text-zinc-700 dark:text-zinc-300 mb-0"><strong>Reality:</strong> Good prompting depends heavily on the specific task, the model being used, and the desired outcome.</p>
+              <p className="text-slate-700 dark:text-slate-300 mb-0"><strong>Reality:</strong> Good prompting depends heavily on the specific task, the model being used, and the desired outcome.</p>
             </div>
-            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DCE8F1] dark:border-white/10">
+            <div className="p-4 bg-white dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-white/10">
               <p className="font-bold text-red-500 mb-1">Myth: Long prompts are always better.</p>
-              <p className="text-zinc-700 dark:text-zinc-300 mb-0"><strong>Reality:</strong> Relevant, focused information matters much more than unnecessary length.</p>
+              <p className="text-slate-700 dark:text-slate-300 mb-0"><strong>Reality:</strong> Relevant, focused information matters much more than unnecessary length.</p>
             </div>
-            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DCE8F1] dark:border-white/10">
+            <div className="p-4 bg-white dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-white/10">
               <p className="font-bold text-red-500 mb-1">Myth: You need coding knowledge.</p>
-              <p className="text-zinc-700 dark:text-zinc-300 mb-0"><strong>Reality:</strong> Basic, highly effective prompting is based on clear natural language and can be learned without writing any code.</p>
+              <p className="text-slate-700 dark:text-slate-300 mb-0"><strong>Reality:</strong> Basic, highly effective prompting is based on clear natural language and can be learned without writing any code.</p>
             </div>
-            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DCE8F1] dark:border-white/10">
+            <div className="p-4 bg-white dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-white/10">
               <p className="font-bold text-red-500 mb-1">Myth: Prompt engineering guarantees correct answers.</p>
-              <p className="text-zinc-700 dark:text-zinc-300 mb-0"><strong>Reality:</strong> Prompting vastly improves instruction adherence and output format, but it cannot guarantee absolute factual accuracy.</p>
+              <p className="text-slate-700 dark:text-slate-300 mb-0"><strong>Reality:</strong> Prompting vastly improves instruction adherence and output format, but it cannot guarantee absolute factual accuracy.</p>
             </div>
-            <div className="p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-[#DCE8F1] dark:border-white/10">
+            <div className="p-4 bg-white dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-white/10">
               <p className="font-bold text-red-500 mb-1">Myth: You need special secret words.</p>
-              <p className="text-zinc-700 dark:text-zinc-300 mb-0"><strong>Reality:</strong> Clear goals, useful context, and iterative refinement are far more important than any &quot;secret hack&quot; phrases.</p>
+              <p className="text-slate-700 dark:text-slate-300 mb-0"><strong>Reality:</strong> Clear goals, useful context, and iterative refinement are far more important than any &quot;secret hack&quot; phrases.</p>
             </div>
           </div>
 
           <h2>Frequently Asked Questions</h2>
           <div className="space-y-6 my-8">
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">What is prompt engineering in simple words?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">It is the skill of writing clear, detailed instructions for an AI so it gives you the exact output you need.</p>
+              <h3 className="font-bold text-xl text-slate-900 dark:text-white">What is prompt engineering in simple words?</h3>
+              <p className="mt-2 text-slate-700 dark:text-slate-300">It is the skill of writing clear, detailed instructions for an AI so it gives you the exact output you need.</p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">Is prompt engineering difficult?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">The basics are very easy to learn. It requires good communication skills and a willingness to test and adjust your requests.</p>
+              <h3 className="font-bold text-xl text-slate-900 dark:text-white">Is prompt engineering difficult?</h3>
+              <p className="mt-2 text-slate-700 dark:text-slate-300">The basics are very easy to learn. It requires good communication skills and a willingness to test and adjust your requests.</p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">Do I need coding to learn prompt engineering?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">No, you can prompt using everyday conversational language.</p>
+              <h3 className="font-bold text-xl text-slate-900 dark:text-white">Do I need coding to learn prompt engineering?</h3>
+              <p className="mt-2 text-slate-700 dark:text-slate-300">No, you can prompt using everyday conversational language.</p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">What makes a prompt good?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">A good prompt combines a clear goal, useful context, defined constraints, and a specific requested output format.</p>
+              <h3 className="font-bold text-xl text-slate-900 dark:text-white">What makes a prompt good?</h3>
+              <p className="mt-2 text-slate-700 dark:text-slate-300">A good prompt combines a clear goal, useful context, defined constraints, and a specific requested output format.</p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">Should prompts be long?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">They should be as long as necessary to provide relevant context, but they shouldn&apos;t include confusing, unnecessary fluff.</p>
+              <h3 className="font-bold text-xl text-slate-900 dark:text-white">Should prompts be long?</h3>
+              <p className="mt-2 text-slate-700 dark:text-slate-300">They should be as long as necessary to provide relevant context, but they shouldn&apos;t include confusing, unnecessary fluff.</p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">What is zero-shot prompting?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">Asking the AI to perform a task without providing any previous examples.</p>
+              <h3 className="font-bold text-xl text-slate-900 dark:text-white">What is zero-shot prompting?</h3>
+              <p className="mt-2 text-slate-700 dark:text-slate-300">Asking the AI to perform a task without providing any previous examples.</p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">What is few-shot prompting?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">Providing the AI with a few examples of the desired output format before asking it to complete the task.</p>
+              <h3 className="font-bold text-xl text-slate-900 dark:text-white">What is few-shot prompting?</h3>
+              <p className="mt-2 text-slate-700 dark:text-slate-300">Providing the AI with a few examples of the desired output format before asking it to complete the task.</p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">Can prompt engineering prevent AI hallucinations?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">It can reduce them by providing stricter context and constraints, but it cannot entirely prevent the model from occasionally inventing facts.</p>
+              <h3 className="font-bold text-xl text-slate-900 dark:text-white">Can prompt engineering prevent AI hallucinations?</h3>
+              <p className="mt-2 text-slate-700 dark:text-slate-300">It can reduce them by providing stricter context and constraints, but it cannot entirely prevent the model from occasionally inventing facts.</p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">Does prompt engineering work with image AI?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">Yes! Describing style, lighting, composition, and mood drastically improves image generation results.</p>
+              <h3 className="font-bold text-xl text-slate-900 dark:text-white">Does prompt engineering work with image AI?</h3>
+              <p className="mt-2 text-slate-700 dark:text-slate-300">Yes! Describing style, lighting, composition, and mood drastically improves image generation results.</p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">Can prompt engineering improve ChatGPT responses?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">Absolutely. Taking the time to craft a structured prompt is the single best way to get higher-quality responses from tools like ChatGPT.</p>
+              <h3 className="font-bold text-xl text-slate-900 dark:text-white">Can prompt engineering improve ChatGPT responses?</h3>
+              <p className="mt-2 text-slate-700 dark:text-slate-300">Absolutely. Taking the time to craft a structured prompt is the single best way to get higher-quality responses from tools like ChatGPT.</p>
             </div>
             <div>
-              <h3 className="font-bold text-xl text-zinc-900 dark:text-white">How can I practice prompt engineering?</h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300">Take a task you usually do (like writing an email), ask the AI to do it with a basic prompt, then iterate by adding context and constraints until it is perfect.</p>
+              <h3 className="font-bold text-xl text-slate-900 dark:text-white">How can I practice prompt engineering?</h3>
+              <p className="mt-2 text-slate-700 dark:text-slate-300">Take a task you usually do (like writing an email), ask the AI to do it with a basic prompt, then iterate by adding context and constraints until it is perfect.</p>
             </div>
           </div>
 
-          <div className="bg-[#F4F9FD] dark:bg-zinc-800/50 p-6 rounded-2xl border border-[#DCE8F1] dark:border-white/10 my-8">
+          <div className="bg-slate-50/70 dark:bg-slate-800/50 p-6 rounded-2xl border border-slate-200 dark:border-white/10 my-8">
             <h3 className="font-bold text-lg mb-3">Sources &amp; Further Reading</h3>
             <ul className="text-sm space-y-2 mb-0">
-              <li><a href="https://platform.openai.com/docs/guides/prompt-engineering" target="_blank" rel="noopener noreferrer" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">OpenAI: Prompt Engineering Guide</a></li>
-              <li><a href="https://cloud.google.com/vertex-ai/docs/generative-ai/learn/prompt-design-strategies" target="_blank" rel="noopener noreferrer" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">Google AI: Prompt Design Strategies</a></li>
+              <li><a href="https://platform.openai.com/docs/guides/prompt-engineering" target="_blank" rel="noopener noreferrer" className="text-[#2563EB] dark:text-blue-400 hover:underline">OpenAI: Prompt Engineering Guide</a></li>
+              <li><a href="https://cloud.google.com/vertex-ai/docs/generative-ai/learn/prompt-design-strategies" target="_blank" rel="noopener noreferrer" className="text-[#2563EB] dark:text-blue-400 hover:underline">Google AI: Prompt Design Strategies</a></li>
             </ul>
           </div>
 
@@ -1919,26 +1919,26 @@ const TopicContent = ({ slug }: { slug: string }) => {
             The absolute best way to learn is to experiment. Follow the cycle: <strong>Ask &rarr; Review &rarr; Refine &rarr; Repeat</strong>. Start experimenting with simple tasks today!
           </p>
 
-          <div className="mt-12 pt-8 border-t border-[#DCE8F1] dark:border-white/10">
-            <h3 className="text-xl font-bold text-zinc-900 dark:text-white mb-4">Continue Learning</h3>
+          <div className="mt-12 pt-8 border-t border-slate-200 dark:border-white/10">
+            <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-4">Continue Learning</h3>
             <ul className="space-y-2 !list-none !pl-0">
               <li>
-                <Link href="/ai-hub/basics/what-is-artificial-intelligence" className="inline-flex items-center text-[#527D9D] dark:text-[#7DAAC9] hover:underline font-medium">
+                <Link href="/ai-hub/basics/what-is-artificial-intelligence" className="inline-flex items-center text-[#2563EB] dark:text-blue-400 hover:underline font-medium">
                   <ChevronRight className="w-4 h-4 mr-1" /> What Is Artificial Intelligence?
                 </Link>
               </li>
               <li>
-                <Link href="/ai-hub/basics/what-is-generative-ai" className="inline-flex items-center text-[#527D9D] dark:text-[#7DAAC9] hover:underline font-medium">
+                <Link href="/ai-hub/basics/what-is-generative-ai" className="inline-flex items-center text-[#2563EB] dark:text-blue-400 hover:underline font-medium">
                   <ChevronRight className="w-4 h-4 mr-1" /> What Is Generative AI?
                 </Link>
               </li>
               <li>
-                <Link href="/ai-hub/basics/what-are-large-language-models" className="inline-flex items-center text-[#527D9D] dark:text-[#7DAAC9] hover:underline font-medium">
+                <Link href="/ai-hub/basics/what-are-large-language-models" className="inline-flex items-center text-[#2563EB] dark:text-blue-400 hover:underline font-medium">
                   <ChevronRight className="w-4 h-4 mr-1" /> What Are Large Language Models?
                 </Link>
               </li>
               <li>
-                <Link href="/ai-hub/basics/what-is-ai-automation" className="inline-flex items-center text-[#527D9D] dark:text-[#7DAAC9] hover:underline font-medium">
+                <Link href="/ai-hub/basics/what-is-ai-automation" className="inline-flex items-center text-[#2563EB] dark:text-blue-400 hover:underline font-medium">
                   <ChevronRight className="w-4 h-4 mr-1" /> What Is AI Automation?
                 </Link>
               </li>
@@ -1971,7 +1971,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
             <li><strong>Scene-level prediction:</strong> Deeper layers compare those assembled clues against patterns learned during training to output probabilities—for example, predicting with high confidence that a region contains a bicycle rather than a motorcycle.</li>
           </ol>
 
-          <h3 className="font-heading text-xl font-semibold text-[#283D50] dark:text-[#EAF2F8] mt-7 mb-3">
+          <h3 className="font-heading text-xl font-semibold text-slate-900 dark:text-slate-100 mt-7 mb-3">
             Image Processing vs. AI Vision vs. Generative AI
           </h3>
           <p>
@@ -1980,7 +1980,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
           <ul>
             <li><strong>Image processing</strong> alters pixel appearance directly—cropping, sharpening, rotating, or adjusting exposure—without knowing what the picture shows.</li>
             <li><strong>AI Vision (computer vision)</strong> analyzes existing visual media to extract meaning, labels, coordinates, or transcribed text.</li>
-            <li><strong>Generative visual AI</strong> creates brand-new images or edits scenes from scratch using text prompts (explored further in our <Link href="/ai-hub/basics/what-is-generative-ai" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">Generative AI guide</Link> and tools like <Link href="/ai-hub/tools/leonardo-ai" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">Leonardo AI</Link>).</li>
+            <li><strong>Generative visual AI</strong> creates brand-new images or edits scenes from scratch using text prompts (explored further in our <Link href="/ai-hub/basics/what-is-generative-ai" className="text-[#2563EB] dark:text-blue-400 hover:underline">Generative AI guide</Link> and tools like <Link href="/ai-hub/tools/leonardo-ai" className="text-[#2563EB] dark:text-blue-400 hover:underline">Leonardo AI</Link>).</li>
           </ul>
           <p>
             Today, <strong>multimodal models</strong> increasingly connect all three. You can photograph a broken circuit board or a confusing spreadsheet screenshot, ask a multimodal assistant what needs fixing, and combine visual inspection with language reasoning in one step.
@@ -1990,19 +1990,19 @@ const TopicContent = ({ slug }: { slug: string }) => {
           <p>
             Rather than one monolithic skill, AI Vision breaks down into specialized tasks depending on what an application needs to know:
           </p>
-          <h3 className="font-heading text-xl font-semibold text-[#283D50] dark:text-[#EAF2F8] mt-7 mb-3">
+          <h3 className="font-heading text-xl font-semibold text-slate-900 dark:text-slate-100 mt-7 mb-3">
             Classification, Detection, and Segmentation
           </h3>
           <p>
             <strong>Image classification</strong> assigns an overall label to a picture (such as sorting camera roll photos into receipts, pets, or landscapes). <strong>Object detection</strong> goes further by drawing bounding boxes around multiple items and locating where each sits—essential when a dashboard camera tracks both a cyclist and an oncoming van. <strong>Image segmentation</strong> traces pixel-precise silhouettes around each subject, which is how meeting software swaps out your background without cutting off your ears.
           </p>
-          <h3 className="font-heading text-xl font-semibold text-[#283D50] dark:text-[#EAF2F8] mt-7 mb-3">
+          <h3 className="font-heading text-xl font-semibold text-slate-900 dark:text-slate-100 mt-7 mb-3">
             Optical Character Recognition (OCR) and Document Parsing
           </h3>
           <p>
             <strong>OCR</strong> locates printed or handwritten characters inside scanned files, packaging labels, and photographs, turning pixels into searchable, copyable text. Paired with layout analysis, modern vision models can extract itemized totals from skewed phone photos of paper invoices directly into bookkeeping tools.
           </p>
-          <h3 className="font-heading text-xl font-semibold text-[#283D50] dark:text-[#EAF2F8] mt-7 mb-3">
+          <h3 className="font-heading text-xl font-semibold text-slate-900 dark:text-slate-100 mt-7 mb-3">
             Face Detection vs. Face Recognition
           </h3>
           <p>
@@ -2019,7 +2019,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
             <li><strong>Transportation and driver assistance:</strong> Lane-keeping cameras, automatic emergency braking, and autonomous navigation combine visual lane detection with depth sensors to monitor traffic signs, pedestrians, and road markings in real time.</li>
             <li><strong>Accessibility tools:</strong> Mobile apps read printed menus aloud, identify currency bills, and narrate surroundings for people with low vision or blindness.</li>
             <li><strong>Agriculture and environmental monitoring:</strong> Drone and satellite imagery spots crop water stress, pest outbreaks, and deforestation patterns across large acreage faster than ground surveys allow.</li>
-            <li><strong>Everyday study and digital creation:</strong> Students photograph whiteboard diagrams or handwritten notes to turn messy ink into digital summaries, while creators inspect screenshots, generate alt-text descriptions, and organize large reference folders (see our <Link href="/ai-hub/guides/ai-for-students" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">AI guide for students</Link>).</li>
+            <li><strong>Everyday study and digital creation:</strong> Students photograph whiteboard diagrams or handwritten notes to turn messy ink into digital summaries, while creators inspect screenshots, generate alt-text descriptions, and organize large reference folders (see our <Link href="/ai-hub/guides/ai-for-students" className="text-[#2563EB] dark:text-blue-400 hover:underline">AI guide for students</Link>).</li>
           </ul>
 
           <h2>Benefits, Technical Limits, and Common Misconceptions</h2>
@@ -2030,14 +2030,14 @@ const TopicContent = ({ slug }: { slug: string }) => {
             <li><strong>Sensitivity to lighting, blur, and occlusion:</strong> Heavy rain, harsh glare, motion blur, or an object half-hidden behind a parked truck can drop model accuracy sharply.</li>
             <li><strong>Context blindness:</strong> A vision detector can label a person holding a kitchen knife or running down a sidewalk, yet it cannot reliably understand social context—whether someone is cooking dinner, jogging for fitness, or fleeing danger.</li>
             <li><strong>Training-data bias and rare edge cases:</strong> Models perform poorly on objects, skin tones, lighting conditions, or regional street signs that were underrepresented in their training datasets.</li>
-            <li><strong>Adversarial surprises and synthetic media:</strong> Subtle visual noise invisible to people—or fabricated synthetic imagery—can fool classifiers, which is why verification matters increasingly alongside the rise of <Link href="/articles/what-are-deepfakes" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">AI deepfakes</Link>.</li>
+            <li><strong>Adversarial surprises and synthetic media:</strong> Subtle visual noise invisible to people—or fabricated synthetic imagery—can fool classifiers, which is why verification matters increasingly alongside the rise of <Link href="/articles/what-are-deepfakes" className="text-[#2563EB] dark:text-blue-400 hover:underline">AI deepfakes</Link>.</li>
           </ul>
 
-          <h3 className="font-heading text-xl font-semibold text-[#283D50] dark:text-[#EAF2F8] mt-7 mb-3">
+          <h3 className="font-heading text-xl font-semibold text-slate-900 dark:text-slate-100 mt-7 mb-3">
             Privacy and Biometric Consent Challenges
           </h3>
           <p>
-            Unlike text typed intentionally into a search bar, cameras capture bystanders passively. Always-on facial recognition, retail tracking, and medical image uploads raise serious questions around consent, data retention, and unauthorized profiling. Responsible teams minimize face storage, keep biometric processing on the user&apos;s own device whenever feasible, and apply strict access rules like those covered in our guide on <Link href="/articles/how-does-ai-use-your-personal-data" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">how AI handles personal data</Link>.
+            Unlike text typed intentionally into a search bar, cameras capture bystanders passively. Always-on facial recognition, retail tracking, and medical image uploads raise serious questions around consent, data retention, and unauthorized profiling. Responsible teams minimize face storage, keep biometric processing on the user&apos;s own device whenever feasible, and apply strict access rules like those covered in our guide on <Link href="/articles/how-does-ai-use-your-personal-data" className="text-[#2563EB] dark:text-blue-400 hover:underline">how AI handles personal data</Link>.
           </p>
 
           <h2>Where AI Vision Is Headed—and How Beginners Can Start</h2>
@@ -2049,30 +2049,30 @@ const TopicContent = ({ slug }: { slug: string }) => {
           </p>
           <ol>
             <li><strong>Start with everyday multimodal tools:</strong> Upload a chart, handwritten page, or UI screenshot to a vision-capable assistant and test where it reads accurately versus where it misreads small numbers.</li>
-            <li><strong>Learn image fundamentals:</strong> Understand pixels, resolution, aspect ratios, and color channels alongside core concepts from <Link href="/ai-hub/basics/what-is-artificial-intelligence" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">What Is Artificial Intelligence?</Link></li>
-            <li><strong>Try small builder projects:</strong> Once comfortable with basic Python, experiment with open tools like OpenCV or hosted vision APIs to build a receipt OCR extractor or object detector—and dive deeper in our <Link href="/articles/ai-vs-machine-learning-vs-deep-learning" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">AI vs. Machine Learning vs. Deep Learning guide</Link>.</li>
+            <li><strong>Learn image fundamentals:</strong> Understand pixels, resolution, aspect ratios, and color channels alongside core concepts from <Link href="/ai-hub/basics/what-is-artificial-intelligence" className="text-[#2563EB] dark:text-blue-400 hover:underline">What Is Artificial Intelligence?</Link></li>
+            <li><strong>Try small builder projects:</strong> Once comfortable with basic Python, experiment with open tools like OpenCV or hosted vision APIs to build a receipt OCR extractor or object detector—and dive deeper in our <Link href="/articles/ai-vs-machine-learning-vs-deep-learning" className="text-[#2563EB] dark:text-blue-400 hover:underline">AI vs. Machine Learning vs. Deep Learning guide</Link>.</li>
           </ol>
 
           <h2>Frequently Asked Questions</h2>
           <div className="space-y-6 my-8">
             <div>
-              <h3 className="font-heading font-bold text-lg text-[#283D50] dark:text-[#EAF2F8]">What is AI Vision in simple words?</h3>
+              <h3 className="font-heading font-bold text-lg text-slate-900 dark:text-slate-100">What is AI Vision in simple words?</h3>
               <p className="mt-2">AI Vision (computer vision) is technology that lets computers analyze images and video—made of pixel numbers—to recognize objects, read text, and interpret visual scenes.</p>
             </div>
             <div>
-              <h3 className="font-heading font-bold text-lg text-[#283D50] dark:text-[#EAF2F8]">Is AI Vision the same as computer vision?</h3>
+              <h3 className="font-heading font-bold text-lg text-slate-900 dark:text-slate-100">Is AI Vision the same as computer vision?</h3>
               <p className="mt-2">In everyday use, yes. Computer vision is the broader academic and engineering field (including older mathematical filters), while AI Vision specifically highlights modern machine-learning and multimodal models.</p>
             </div>
             <div>
-              <h3 className="font-heading font-bold text-lg text-[#283D50] dark:text-[#EAF2F8]">Can AI Vision analyze video as well as photos?</h3>
+              <h3 className="font-heading font-bold text-lg text-slate-900 dark:text-slate-100">Can AI Vision analyze video as well as photos?</h3>
               <p className="mt-2">Yes. Digital video is a sequence of still frames played rapidly, so vision models can track moving objects, read gestures, or summarize actions across frames—though processing continuous video requires far more compute than checking single images.</p>
             </div>
             <div>
-              <h3 className="font-heading font-bold text-lg text-[#283D50] dark:text-[#EAF2F8]">Does AI Vision actually &quot;see&quot; like humans do?</h3>
+              <h3 className="font-heading font-bold text-lg text-slate-900 dark:text-slate-100">Does AI Vision actually &quot;see&quot; like humans do?</h3>
               <p className="mt-2">No. It matches statistical patterns across pixel grids without real-world common sense or conscious awareness, which explains why strange camera angles or visual illusions can confuse a model that passed benchmark tests.</p>
             </div>
             <div>
-              <h3 className="font-heading font-bold text-lg text-[#283D50] dark:text-[#EAF2F8]">Do I need to know how to code to use AI Vision?</h3>
+              <h3 className="font-heading font-bold text-lg text-slate-900 dark:text-slate-100">Do I need to know how to code to use AI Vision?</h3>
               <p className="mt-2">No. Anyone can use built-in vision features in document scanners, translation apps, or multimodal chatbots without coding. Programming becomes helpful only when integrating vision models into custom software or hardware products.</p>
             </div>
           </div>
@@ -2092,39 +2092,39 @@ const TopicContent = ({ slug }: { slug: string }) => {
 
           <h2>AI Automation vs. Traditional Scripts vs. AI Agents</h2>
           <p>
-            People frequently lump every automated tool together under &quot;AI agents,&quot; yet picking the right approach depends on how predictable your task is. A simple rule-based script stays cheapest and fastest when inputs never vary, AI automation handles messy inputs inside fixed guardrails, and full <Link href="/ai-hub/basics/what-are-ai-agents" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">AI agents</Link> plan open-ended multi-step work on their own.
+            People frequently lump every automated tool together under &quot;AI agents,&quot; yet picking the right approach depends on how predictable your task is. A simple rule-based script stays cheapest and fastest when inputs never vary, AI automation handles messy inputs inside fixed guardrails, and full <Link href="/ai-hub/basics/what-are-ai-agents" className="text-[#2563EB] dark:text-blue-400 hover:underline">AI agents</Link> plan open-ended multi-step work on their own.
           </p>
 
           <div className="overflow-x-auto my-6">
             <table className="w-full text-left border-collapse text-sm">
               <thead>
-                <tr className="bg-[#EAF3FA] dark:bg-[#13222F]">
-                  <th className="p-3 border border-[#DCE8F1] dark:border-[#24384A] font-heading font-bold text-[#283D50] dark:text-[#EAF2F8]">Approach</th>
-                  <th className="p-3 border border-[#DCE8F1] dark:border-[#24384A] font-heading font-bold text-[#283D50] dark:text-[#EAF2F8]">How It Works</th>
-                  <th className="p-3 border border-[#DCE8F1] dark:border-[#24384A] font-heading font-bold text-[#283D50] dark:text-[#EAF2F8]">Best Fit</th>
+                <tr className="bg-blue-50/60 dark:bg-slate-900">
+                  <th className="p-3 border border-slate-200 dark:border-slate-800 font-heading font-bold text-slate-900 dark:text-slate-100">Approach</th>
+                  <th className="p-3 border border-slate-200 dark:border-slate-800 font-heading font-bold text-slate-900 dark:text-slate-100">How It Works</th>
+                  <th className="p-3 border border-slate-200 dark:border-slate-800 font-heading font-bold text-slate-900 dark:text-slate-100">Best Fit</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A] font-semibold">Traditional Automation</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A]">Strict if-this-then-that triggers following fixed rules</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A]">Form submissions, billing alerts, scheduled backups</td>
+                  <td className="p-3 border border-slate-200 dark:border-slate-800 font-semibold">Traditional Automation</td>
+                  <td className="p-3 border border-slate-200 dark:border-slate-800">Strict if-this-then-that triggers following fixed rules</td>
+                  <td className="p-3 border border-slate-200 dark:border-slate-800">Form submissions, billing alerts, scheduled backups</td>
                 </tr>
                 <tr>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A] font-semibold">AI Automation Workflow</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A]">Predefined pipeline using AI steps for reading, tagging, or drafting</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A]">Email triage, invoice parsing, meeting summaries, content formatting</td>
+                  <td className="p-3 border border-slate-200 dark:border-slate-800 font-semibold">AI Automation Workflow</td>
+                  <td className="p-3 border border-slate-200 dark:border-slate-800">Predefined pipeline using AI steps for reading, tagging, or drafting</td>
+                  <td className="p-3 border border-slate-200 dark:border-slate-800">Email triage, invoice parsing, meeting summaries, content formatting</td>
                 </tr>
                 <tr>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A] font-semibold">AI Agent</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A]">Goal-driven loop dynamically choosing tools based on intermediate results</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A]">Open-ended research, code debugging, multi-app problem solving</td>
+                  <td className="p-3 border border-slate-200 dark:border-slate-800 font-semibold">AI Agent</td>
+                  <td className="p-3 border border-slate-200 dark:border-slate-800">Goal-driven loop dynamically choosing tools based on intermediate results</td>
+                  <td className="p-3 border border-slate-200 dark:border-slate-800">Open-ended research, code debugging, multi-app problem solving</td>
                 </tr>
               </tbody>
             </table>
           </div>
           <p>
-            Whenever a sequence of steps stays consistent from run to run, deterministic automation paired with one or two targeted AI steps is far cheaper, faster, and easier to debug than giving an autonomous agent free rein—a tradeoff we examine closely in <Link href="/articles/should-you-build-an-ai-agent-or-workflow" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">AI agent vs. traditional workflow design</Link>.
+            Whenever a sequence of steps stays consistent from run to run, deterministic automation paired with one or two targeted AI steps is far cheaper, faster, and easier to debug than giving an autonomous agent free rein—a tradeoff we examine closely in <Link href="/articles/should-you-build-an-ai-agent-or-workflow" className="text-[#2563EB] dark:text-blue-400 hover:underline">AI agent vs. traditional workflow design</Link>.
           </p>
 
           <h2>How a Practical AI Automation Workflow Runs</h2>
@@ -2138,7 +2138,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
             <li><strong>Draft preparation and review:</strong> The workflow saves the structured details in a project tracker and places a polite, tailored draft reply inside the inbox so a human clicks send after a quick glance.</li>
           </ol>
 
-          <h3 className="font-heading text-xl font-semibold text-[#283D50] dark:text-[#EAF2F8] mt-7 mb-3">
+          <h3 className="font-heading text-xl font-semibold text-slate-900 dark:text-slate-100 mt-7 mb-3">
             Why Structured Outputs Make Workflows Dependable
           </h3>
           <p>
@@ -2154,7 +2154,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
             <li><strong>Document and receipt intake:</strong> Combining OCR with language models to pull vendor names, dates, and totals from scanned vendor invoices into accounting spreadsheets.</li>
             <li><strong>Meeting notes and follow-ups:</strong> Turning call transcripts into clear action-item lists assigned to owners in project tools instead of buried audio files.</li>
             <li><strong>Content repurposing pipelines:</strong> Converting long interviews, podcasts, or tutorials into clean newsletter drafts, chapter timestamps, and accessible summaries while preserving the creator&apos;s own voice and editing judgment.</li>
-            <li><strong>Personal study organization:</strong> Students can turn messy lecture notes into active-recall quiz questions or weekly study schedules—while remembering to verify important facts directly against textbooks (see <Link href="/articles/building-your-first-ai-workflow" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">How to Build Your First AI Workflow</Link>).</li>
+            <li><strong>Personal study organization:</strong> Students can turn messy lecture notes into active-recall quiz questions or weekly study schedules—while remembering to verify important facts directly against textbooks (see <Link href="/articles/building-your-first-ai-workflow" className="text-[#2563EB] dark:text-blue-400 hover:underline">How to Build Your First AI Workflow</Link>).</li>
           </ul>
 
           <h2>Benefits, Limitations, and Common Misconceptions</h2>
@@ -2168,7 +2168,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
             <li><strong>Loss of human nuance:</strong> Automatically sending unreviewed AI replies to upset customers or sensitive partners often damages trust far more than a slightly slower personal note.</li>
           </ul>
 
-          <h3 className="font-heading text-xl font-semibold text-[#283D50] dark:text-[#EAF2F8] mt-7 mb-3">
+          <h3 className="font-heading text-xl font-semibold text-slate-900 dark:text-slate-100 mt-7 mb-3">
             Keep a Human-in-the-Loop for High-Impact Steps
           </h3>
           <p>
@@ -2187,30 +2187,30 @@ const TopicContent = ({ slug }: { slug: string }) => {
           </p>
           <ol>
             <li><strong>Pick one boring bottleneck:</strong> Choose a weekly chore you already understand well—like sorting incoming inquiries or summarizing weekly notes—rather than automating an entire department on day one.</li>
-            <li><strong>Separate rules from AI:</strong> Use ordinary code or visual triggers (in tools like Zapier, Make, n8n, or simple scripts) for anything fixed, and call an AI model strictly for the fuzzy interpretation step (see <Link href="/articles/building-your-first-ai-workflow" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">How to Build Your First AI Workflow</Link>).</li>
+            <li><strong>Separate rules from AI:</strong> Use ordinary code or visual triggers (in tools like Zapier, Make, n8n, or simple scripts) for anything fixed, and call an AI model strictly for the fuzzy interpretation step (see <Link href="/articles/building-your-first-ai-workflow" className="text-[#2563EB] dark:text-blue-400 hover:underline">How to Build Your First AI Workflow</Link>).</li>
             <li><strong>Test edge cases before going live:</strong> Feed weird, incomplete, and blank inputs through your flow, add fallback handling, and keep human approval in place wherever mistakes would be visible or expensive.</li>
           </ol>
 
           <h2>Frequently Asked Questions</h2>
           <div className="space-y-6 my-8">
             <div>
-              <h3 className="font-heading font-bold text-lg text-[#283D50] dark:text-[#EAF2F8]">What is AI automation in simple words?</h3>
+              <h3 className="font-heading font-bold text-lg text-slate-900 dark:text-slate-100">What is AI automation in simple words?</h3>
               <p className="mt-2">AI automation combines automated app workflows with artificial intelligence so computers can understand messy text, emails, or documents and carry out routine follow-up tasks automatically.</p>
             </div>
             <div>
-              <h3 className="font-heading font-bold text-lg text-[#283D50] dark:text-[#EAF2F8]">Do I need to know how to code to use AI automation?</h3>
+              <h3 className="font-heading font-bold text-lg text-slate-900 dark:text-slate-100">Do I need to know how to code to use AI automation?</h3>
               <p className="mt-2">No. Visual no-code workflow tools let beginners connect email, spreadsheets, calendars, and AI steps using drag-and-drop triggers and plain-English prompts. Coding helps later when customizing complex logic or reducing API costs.</p>
             </div>
             <div>
-              <h3 className="font-heading font-bold text-lg text-[#283D50] dark:text-[#EAF2F8]">How is AI automation different from an AI agent?</h3>
+              <h3 className="font-heading font-bold text-lg text-slate-900 dark:text-slate-100">How is AI automation different from an AI agent?</h3>
               <p className="mt-2">AI automation runs along a fixed path you design ahead of time (step A, then step B, then step C). An AI agent decides its own next tool or step dynamically inside a loop to pursue a broader goal.</p>
             </div>
             <div>
-              <h3 className="font-heading font-bold text-lg text-[#283D50] dark:text-[#EAF2F8]">What tasks should I avoid automating fully with AI?</h3>
+              <h3 className="font-heading font-bold text-lg text-slate-900 dark:text-slate-100">What tasks should I avoid automating fully with AI?</h3>
               <p className="mt-2">Avoid fully unsupervised AI actions involving financial transfers, legal commitments, medical decisions, account deletions, or sensitive customer disputes—keep a human review step before final execution.</p>
             </div>
             <div>
-              <h3 className="font-heading font-bold text-lg text-[#283D50] dark:text-[#EAF2F8]">Will AI automation replace human jobs completely?</h3>
+              <h3 className="font-heading font-bold text-lg text-slate-900 dark:text-slate-100">Will AI automation replace human jobs completely?</h3>
               <p className="mt-2">In practice, automation mostly removes repetitive sub-tasks—sorting inbox queues, extracting form fields, and drafting boilerplate notes—shifting human work toward oversight, judgment, exception handling, and direct customer relationships.</p>
             </div>
           </div>
@@ -2222,15 +2222,15 @@ const TopicContent = ({ slug }: { slug: string }) => {
         <div className={baseClasses}>
           <h2>What Is RAG (Retrieval-Augmented Generation)?</h2>
           <p>
-            Imagine asking a company chatbot: <em>&quot;How many days of parental leave do salaried staff receive?&quot;</em> A standard <Link href="/ai-hub/basics/what-are-large-language-models" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">Large Language Model (LLM)</Link> knows plenty about general employment law, yet it has never seen your employer&apos;s private handbook—and if the policy changed last month, its older training data is out of date.
+            Imagine asking a company chatbot: <em>&quot;How many days of parental leave do salaried staff receive?&quot;</em> A standard <Link href="/ai-hub/basics/what-are-large-language-models" className="text-[#2563EB] dark:text-blue-400 hover:underline">Large Language Model (LLM)</Link> knows plenty about general employment law, yet it has never seen your employer&apos;s private handbook—and if the policy changed last month, its older training data is out of date.
           </p>
           <p>
             <strong>Retrieval-Augmented Generation (RAG)</strong> solves that gap at question time. Instead of expecting the model to memorize private or fast-changing records, a RAG application searches an approved knowledge source first, pulls back the relevant paragraphs, and passes them into the prompt as reference material before the LLM writes a reply. You get the fluency of modern language generation paired with verifiable, updatable facts.
           </p>
 
-          <div className="bg-[#E5F1FA] dark:bg-indigo-900/10 p-6 rounded-2xl border border-[#DCE8F1] dark:border-indigo-500/20 my-6 text-center">
-            <h3 className="font-heading font-bold text-lg mb-3 text-[#283D50] dark:text-indigo-200">Core RAG Pattern</h3>
-            <p className="text-sm font-mono text-[#527D9D] dark:text-indigo-300 mb-0 leading-loose">
+          <div className="bg-blue-50 dark:bg-blue-900/10 p-6 rounded-2xl border border-slate-200 dark:border-blue-500/20 my-6 text-center">
+            <h3 className="font-heading font-bold text-lg mb-3 text-slate-900 dark:text-blue-200">Core RAG Pattern</h3>
+            <p className="text-sm font-mono text-[#2563EB] dark:text-blue-300 mb-0 leading-loose">
               User Question &rarr; Search Approved Knowledge Store &rarr; Attach Top Matches as Context &rarr; LLM Writes Grounded Answer
             </p>
           </div>
@@ -2240,7 +2240,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
             Behind the scenes, most RAG systems split the work into two separate stages: preparing searchable documents ahead of time (<strong>indexing</strong>) and fetching relevant snippets whenever a person asks a question (<strong>retrieval and generation</strong>).
           </p>
 
-          <h3 className="font-heading text-xl font-semibold text-[#283D50] dark:text-[#EAF2F8] mt-7 mb-3">
+          <h3 className="font-heading text-xl font-semibold text-slate-900 dark:text-slate-100 mt-7 mb-3">
             Phase 1: Ingestion, Chunking, and Embeddings
           </h3>
           <ol>
@@ -2249,20 +2249,20 @@ const TopicContent = ({ slug }: { slug: string }) => {
             <li><strong>Embeddings and indexing:</strong> Each chunk is passed through an <strong>embedding model</strong>, converting text into a list of numbers (a vector) that captures semantic relationships. For instance, &quot;forgot my login password&quot; and &quot;reset account credentials&quot; land near each other mathematically even without sharing exact words. Those vectors and metadata tags go into a <strong>vector database</strong> or hybrid search index.</li>
           </ol>
 
-          <h3 className="font-heading text-xl font-semibold text-[#283D50] dark:text-[#EAF2F8] mt-7 mb-3">
+          <h3 className="font-heading text-xl font-semibold text-slate-900 dark:text-slate-100 mt-7 mb-3">
             Phase 2: Retrieval, Prompt Grounding, and Generation
           </h3>
           <ol>
             <li><strong>Search (Retrieval):</strong> When a user asks a question, the system converts the query into an embedding and runs similarity or hybrid search across indexed chunks, often applying a second <strong>reranker</strong> pass to keep only the sharpest matches.</li>
-            <li><strong>Prompt augmentation:</strong> Retrieved excerpts are placed directly inside the system prompt alongside clear rules—such as answering strictly from the provided excerpts and stating when an answer is missing (connecting directly to good <Link href="/ai-hub/basics/what-is-prompt-engineering" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">prompt engineering</Link>).</li>
+            <li><strong>Prompt augmentation:</strong> Retrieved excerpts are placed directly inside the system prompt alongside clear rules—such as answering strictly from the provided excerpts and stating when an answer is missing (connecting directly to good <Link href="/ai-hub/basics/what-is-prompt-engineering" className="text-[#2563EB] dark:text-blue-400 hover:underline">prompt engineering</Link>).</li>
             <li><strong>Response and citations:</strong> The LLM synthesizes a plain-English answer grounded in those passages, and well-built interfaces display clickable links back to the source files so users can verify wording directly.</li>
           </ol>
 
-          <div className="bg-[#F4F9FD] dark:bg-zinc-800/50 p-4 rounded-xl border border-[#DCE8F1] dark:border-white/10 my-5 text-sm font-mono text-[#283D50] dark:text-zinc-200 leading-relaxed">
-            <span className="text-[#687A89] dark:text-zinc-400">System:</span> Answer using ONLY the retrieved policy excerpt below.<br/>
-            <span className="text-[#687A89] dark:text-zinc-400">Retrieved Excerpt (Handbook Section 4.2):</span> &quot;Full-time employees receive 16 weeks of paid parental leave within 12 months of birth or adoption.&quot;<br/>
-            <span className="text-[#687A89] dark:text-zinc-400">Question:</span> How much paid parental leave do full-time staff receive?<br/>
-            <span className="text-[#687A89] dark:text-zinc-400">Grounded Answer:</span> Full-time employees receive 16 weeks of paid parental leave within 12 months of birth or adoption (Handbook Section 4.2).
+          <div className="bg-slate-50/70 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-200 dark:border-white/10 my-5 text-sm font-mono text-slate-900 dark:text-slate-200 leading-relaxed">
+            <span className="text-slate-600 dark:text-slate-400">System:</span> Answer using ONLY the retrieved policy excerpt below.<br/>
+            <span className="text-slate-600 dark:text-slate-400">Retrieved Excerpt (Handbook Section 4.2):</span> &quot;Full-time employees receive 16 weeks of paid parental leave within 12 months of birth or adoption.&quot;<br/>
+            <span className="text-slate-600 dark:text-slate-400">Question:</span> How much paid parental leave do full-time staff receive?<br/>
+            <span className="text-slate-600 dark:text-slate-400">Grounded Answer:</span> Full-time employees receive 16 weeks of paid parental leave within 12 months of birth or adoption (Handbook Section 4.2).
           </div>
 
           <p>
@@ -2272,27 +2272,27 @@ const TopicContent = ({ slug }: { slug: string }) => {
           <div className="overflow-x-auto my-6">
             <table className="w-full text-left border-collapse text-sm">
               <thead>
-                <tr className="bg-[#EAF3FA] dark:bg-[#13222F]">
-                  <th className="p-3 border border-[#DCE8F1] dark:border-[#24384A] font-heading font-bold text-[#283D50] dark:text-[#EAF2F8]">Capability</th>
-                  <th className="p-3 border border-[#DCE8F1] dark:border-[#24384A] font-heading font-bold text-[#283D50] dark:text-[#EAF2F8]">Standalone LLM</th>
-                  <th className="p-3 border border-[#DCE8F1] dark:border-[#24384A] font-heading font-bold text-[#283D50] dark:text-[#EAF2F8]">LLM With RAG</th>
+                <tr className="bg-blue-50/60 dark:bg-slate-900">
+                  <th className="p-3 border border-slate-200 dark:border-slate-800 font-heading font-bold text-slate-900 dark:text-slate-100">Capability</th>
+                  <th className="p-3 border border-slate-200 dark:border-slate-800 font-heading font-bold text-slate-900 dark:text-slate-100">Standalone LLM</th>
+                  <th className="p-3 border border-slate-200 dark:border-slate-800 font-heading font-bold text-slate-900 dark:text-slate-100">LLM With RAG</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A] font-semibold">Private company files</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A]">Cannot access internal files safely</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A]">Searches authorized internal documents at query time</td>
+                  <td className="p-3 border border-slate-200 dark:border-slate-800 font-semibold">Private company files</td>
+                  <td className="p-3 border border-slate-200 dark:border-slate-800">Cannot access internal files safely</td>
+                  <td className="p-3 border border-slate-200 dark:border-slate-800">Searches authorized internal documents at query time</td>
                 </tr>
                 <tr>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A] font-semibold">Updating facts</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A]">Requires expensive retraining or fine-tuning</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A]">Immediate once new files are re-indexed</td>
+                  <td className="p-3 border border-slate-200 dark:border-slate-800 font-semibold">Updating facts</td>
+                  <td className="p-3 border border-slate-200 dark:border-slate-800">Requires expensive retraining or fine-tuning</td>
+                  <td className="p-3 border border-slate-200 dark:border-slate-800">Immediate once new files are re-indexed</td>
                 </tr>
                 <tr>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A] font-semibold">Source verification</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A]">Blends patterns without reliable citations</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A]">Can attach exact document names and page sections</td>
+                  <td className="p-3 border border-slate-200 dark:border-slate-800 font-semibold">Source verification</td>
+                  <td className="p-3 border border-slate-200 dark:border-slate-800">Blends patterns without reliable citations</td>
+                  <td className="p-3 border border-slate-200 dark:border-slate-800">Can attach exact document names and page sections</td>
                 </tr>
               </tbody>
             </table>
@@ -2308,11 +2308,11 @@ const TopicContent = ({ slug }: { slug: string }) => {
             <li><strong>RAG:</strong> Supplies up-to-date external facts dynamically at query time. Many production systems pair both—using fine-tuning for consistent tone while relying on RAG for current facts.</li>
           </ul>
 
-          <h3 className="font-heading text-xl font-semibold text-[#283D50] dark:text-[#EAF2F8] mt-7 mb-3">
+          <h3 className="font-heading text-xl font-semibold text-slate-900 dark:text-slate-100 mt-7 mb-3">
             Basic Vector Search vs. Hybrid Retrieval and Agentic RAG
           </h3>
           <p>
-            Pure vector search excels on conceptual questions, yet it can stumble on exact invoice numbers, SKU codes, or acronyms. Production pipelines increasingly use <strong>hybrid search</strong>—combining classic keyword matching (BM25) with semantic vector search—alongside <strong>agentic RAG</strong>, where an <Link href="/ai-hub/basics/what-are-ai-agents" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">AI agent</Link> rewrites poor queries and searches multiple times if the first batch of excerpts lacks an answer.
+            Pure vector search excels on conceptual questions, yet it can stumble on exact invoice numbers, SKU codes, or acronyms. Production pipelines increasingly use <strong>hybrid search</strong>—combining classic keyword matching (BM25) with semantic vector search—alongside <strong>agentic RAG</strong>, where an <Link href="/ai-hub/basics/what-are-ai-agents" className="text-[#2563EB] dark:text-blue-400 hover:underline">AI agent</Link> rewrites poor queries and searches multiple times if the first batch of excerpts lacks an answer.
           </p>
 
           <h2>Real-World Applications of RAG</h2>
@@ -2320,7 +2320,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
             <li><strong>Internal knowledge assistants:</strong> Employees find onboarding rules, engineering runbooks, and benefits documents across scattered folders without digging manually.</li>
             <li><strong>Customer support helpdesks:</strong> Drafts answers strictly from published product manuals and troubleshooting guides, linking buyers to matching help articles.</li>
             <li><strong>Software documentation copilots:</strong> Retrieves the exact API version docs a developer needs instead of relying on outdated code examples memorized years earlier.</li>
-            <li><strong>Research and education libraries:</strong> Helps students query approved syllabi, textbooks, and lecture notes while checking quoted passages directly (similar to research workflows in tools like <Link href="/ai-hub/tools/perplexity" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">Perplexity</Link>).</li>
+            <li><strong>Research and education libraries:</strong> Helps students query approved syllabi, textbooks, and lecture notes while checking quoted passages directly (similar to research workflows in tools like <Link href="/ai-hub/tools/perplexity" className="text-[#2563EB] dark:text-blue-400 hover:underline">Perplexity</Link>).</li>
           </ul>
 
           <h2>Benefits, Challenges, and Common RAG Myths</h2>
@@ -2328,7 +2328,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
             RAG dramatically expands what off-the-shelf models can handle reliably without training models from scratch, yet poorly tuned pipelines break in subtle ways:
           </p>
           <ul>
-            <li><strong>Myth — &quot;RAG stops hallucinations completely&quot;:</strong> Retrieval lowers guesswork, yet hallucinations still occur if the retriever fetches outdated documents, splits a caveat off from its paragraph, or the model overrides the context with strong training assumptions (read more on <Link href="/articles/why-do-ai-models-hallucinate" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">why AI models hallucinate</Link>).</li>
+            <li><strong>Myth — &quot;RAG stops hallucinations completely&quot;:</strong> Retrieval lowers guesswork, yet hallucinations still occur if the retriever fetches outdated documents, splits a caveat off from its paragraph, or the model overrides the context with strong training assumptions (read more on <Link href="/articles/why-do-ai-models-hallucinate" className="text-[#2563EB] dark:text-blue-400 hover:underline">why AI models hallucinate</Link>).</li>
             <li><strong>Garbage in, garbage out:</strong> Outdated wikis containing conflicting policies guarantee conflicting answers, no matter how capable the language model is.</li>
             <li><strong>Access-control leaks:</strong> A company chatbot must verify user permissions <em>before</em> returning search chunks, otherwise an intern might accidentally receive salary spreadsheets pulled from an executive folder.</li>
             <li><strong>Indirect prompt injection:</strong> Malicious text hidden inside an uploaded external file can attempt to hijack the model&apos;s behavior unless retrieved text is strictly isolated as untrusted data.</li>
@@ -2342,36 +2342,36 @@ const TopicContent = ({ slug }: { slug: string }) => {
           <h2>Frequently Asked Questions</h2>
           <div className="space-y-6 my-8">
             <div>
-              <h3 className="font-heading font-bold text-lg text-[#283D50] dark:text-[#EAF2F8]">What does RAG stand for in AI?</h3>
+              <h3 className="font-heading font-bold text-lg text-slate-900 dark:text-slate-100">What does RAG stand for in AI?</h3>
               <p className="mt-2">RAG stands for Retrieval-Augmented Generation—an architecture where an AI system retrieves relevant external documents before generating its response.</p>
             </div>
             <div>
-              <h3 className="font-heading font-bold text-lg text-[#283D50] dark:text-[#EAF2F8]">Does RAG eliminate AI hallucinations?</h3>
+              <h3 className="font-heading font-bold text-lg text-slate-900 dark:text-slate-100">Does RAG eliminate AI hallucinations?</h3>
               <p className="mt-2">No. Grounding answers in retrieved text reduces unsupported claims significantly, yet mistakes still happen when search retrieves irrelevant passages or the model misreads context.</p>
             </div>
             <div>
-              <h3 className="font-heading font-bold text-lg text-[#283D50] dark:text-[#EAF2F8]">Do all RAG systems require a vector database?</h3>
+              <h3 className="font-heading font-bold text-lg text-slate-900 dark:text-slate-100">Do all RAG systems require a vector database?</h3>
               <p className="mt-2">No. While vector databases are popular for meaning-based semantic search, many effective RAG systems use keyword search, SQL queries, or a hybrid combination of keywords and vectors.</p>
             </div>
             <div>
-              <h3 className="font-heading font-bold text-lg text-[#283D50] dark:text-[#EAF2F8]">What is the difference between RAG and fine-tuning?</h3>
+              <h3 className="font-heading font-bold text-lg text-slate-900 dark:text-slate-100">What is the difference between RAG and fine-tuning?</h3>
               <p className="mt-2">RAG supplies current external facts to a model during a conversation without changing its weights, whereas fine-tuning runs additional training rounds to reshape a model&apos;s style, behavior, or specialized formatting.</p>
             </div>
             <div>
-              <h3 className="font-heading font-bold text-lg text-[#283D50] dark:text-[#EAF2F8]">What are chunks and embeddings?</h3>
+              <h3 className="font-heading font-bold text-lg text-slate-900 dark:text-slate-100">What are chunks and embeddings?</h3>
               <p className="mt-2">Chunks are focused smaller sections split out from long documents, and embeddings are numeric vectors representing each chunk&apos;s semantic meaning so software can locate related passages fast.</p>
             </div>
             <div>
-              <h3 className="font-heading font-bold text-lg text-[#283D50] dark:text-[#EAF2F8]">Can beginners build a simple RAG project?</h3>
+              <h3 className="font-heading font-bold text-lg text-slate-900 dark:text-slate-100">Can beginners build a simple RAG project?</h3>
               <p className="mt-2">Yes. A straightforward document Q&amp;A tool—extracting text from notes, splitting paragraphs, and sending the top matching sections alongside a prompt—is one of the clearest beginner developer projects for understanding applied LLMs.</p>
             </div>
           </div>
 
-          <div className="bg-[#F4F9FD] dark:bg-zinc-800/50 p-6 rounded-2xl border border-[#DCE8F1] dark:border-white/10 my-8">
+          <div className="bg-slate-50/70 dark:bg-slate-800/50 p-6 rounded-2xl border border-slate-200 dark:border-white/10 my-8">
             <h3 className="font-heading font-bold text-lg mb-3">Sources &amp; Further Reading</h3>
             <ul className="text-sm space-y-2 mb-0">
-              <li><a href="https://aws.amazon.com/what-is/retrieval-augmented-generation/" target="_blank" rel="noopener noreferrer" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">AWS: What Is Retrieval-Augmented Generation?</a></li>
-              <li><a href="https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview" target="_blank" rel="noopener noreferrer" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">Microsoft Learn: RAG Architecture Overview</a></li>
+              <li><a href="https://aws.amazon.com/what-is/retrieval-augmented-generation/" target="_blank" rel="noopener noreferrer" className="text-[#2563EB] dark:text-blue-400 hover:underline">AWS: What Is Retrieval-Augmented Generation?</a></li>
+              <li><a href="https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview" target="_blank" rel="noopener noreferrer" className="text-[#2563EB] dark:text-blue-400 hover:underline">Microsoft Learn: RAG Architecture Overview</a></li>
             </ul>
           </div>
         </div>
@@ -2385,7 +2385,7 @@ const TopicContent = ({ slug }: { slug: string }) => {
             Ask a standard chatbot how to fix a failing unit test, and it replies with advice inside a chat bubble. Give that same goal to a coding-capable <strong>AI agent</strong>, and it can read the project files, run the test command, inspect the error trace, edit the buggy function, re-run the suite to verify the pass, and report back what changed.
           </p>
           <p>
-            An AI agent is not simply a smarter model with a catchier label. It is a complete software system that wraps an AI reasoning model—usually a <Link href="/ai-hub/basics/what-are-large-language-models" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">Large Language Model (LLM)</Link>—inside an execution loop with instructions, working state, and external tools so the software can take actions, check results, and iterate toward a goal. Autonomy still spans a wide spectrum: some agents pause for permission before every edit, while others operate inside tightly scoped sandboxes.
+            An AI agent is not simply a smarter model with a catchier label. It is a complete software system that wraps an AI reasoning model—usually a <Link href="/ai-hub/basics/what-are-large-language-models" className="text-[#2563EB] dark:text-blue-400 hover:underline">Large Language Model (LLM)</Link>—inside an execution loop with instructions, working state, and external tools so the software can take actions, check results, and iterate toward a goal. Autonomy still spans a wide spectrum: some agents pause for permission before every edit, while others operate inside tightly scoped sandboxes.
           </p>
 
           <h2>AI Agent vs. Chatbot vs. Workflow Automation</h2>
@@ -2395,61 +2395,61 @@ const TopicContent = ({ slug }: { slug: string }) => {
           <div className="overflow-x-auto my-6">
             <table className="w-full text-left border-collapse text-sm">
               <thead>
-                <tr className="bg-[#EAF3FA] dark:bg-[#13222F]">
-                  <th className="p-3 border border-[#DCE8F1] dark:border-[#24384A] font-heading font-bold text-[#283D50] dark:text-[#EAF2F8]">System Type</th>
-                  <th className="p-3 border border-[#DCE8F1] dark:border-[#24384A] font-heading font-bold text-[#283D50] dark:text-[#EAF2F8]">Control Flow</th>
-                  <th className="p-3 border border-[#DCE8F1] dark:border-[#24384A] font-heading font-bold text-[#283D50] dark:text-[#EAF2F8]">Typical Capability</th>
+                <tr className="bg-blue-50/60 dark:bg-slate-900">
+                  <th className="p-3 border border-slate-200 dark:border-slate-800 font-heading font-bold text-slate-900 dark:text-slate-100">System Type</th>
+                  <th className="p-3 border border-slate-200 dark:border-slate-800 font-heading font-bold text-slate-900 dark:text-slate-100">Control Flow</th>
+                  <th className="p-3 border border-slate-200 dark:border-slate-800 font-heading font-bold text-slate-900 dark:text-slate-100">Typical Capability</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A] font-semibold">Standard Chatbot</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A]">Single request &rarr; single response</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A]">Drafting text, explaining ideas, answering direct questions</td>
+                  <td className="p-3 border border-slate-200 dark:border-slate-800 font-semibold">Standard Chatbot</td>
+                  <td className="p-3 border border-slate-200 dark:border-slate-800">Single request &rarr; single response</td>
+                  <td className="p-3 border border-slate-200 dark:border-slate-800">Drafting text, explaining ideas, answering direct questions</td>
                 </tr>
                 <tr>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A] font-semibold">AI Automation Workflow</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A]">Developer defines fixed Step 1 &rarr; Step 2 &rarr; Step 3 path</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A]">Repeatable inbox triage, receipt parsing, CRM syncing</td>
+                  <td className="p-3 border border-slate-200 dark:border-slate-800 font-semibold">AI Automation Workflow</td>
+                  <td className="p-3 border border-slate-200 dark:border-slate-800">Developer defines fixed Step 1 &rarr; Step 2 &rarr; Step 3 path</td>
+                  <td className="p-3 border border-slate-200 dark:border-slate-800">Repeatable inbox triage, receipt parsing, CRM syncing</td>
                 </tr>
                 <tr>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A] font-semibold">AI Agent</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A]">Model chooses next step dynamically based on observations</td>
-                  <td className="p-3 border border-[#DCE8F1] dark:border-[#24384A]">Debugging code, researching across sites, multi-step problem solving</td>
+                  <td className="p-3 border border-slate-200 dark:border-slate-800 font-semibold">AI Agent</td>
+                  <td className="p-3 border border-slate-200 dark:border-slate-800">Model chooses next step dynamically based on observations</td>
+                  <td className="p-3 border border-slate-200 dark:border-slate-800">Debugging code, researching across sites, multi-step problem solving</td>
                 </tr>
               </tbody>
             </table>
           </div>
           <p>
-            Fixed <Link href="/ai-hub/basics/what-is-ai-automation" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">AI automation workflows</Link> remain cheaper and more predictable whenever the required sequence is known upfront. Agents earn their keep when the path cannot be hardcoded ahead of time because each next move depends on what a previous search, command, or API returned.
+            Fixed <Link href="/ai-hub/basics/what-is-ai-automation" className="text-[#2563EB] dark:text-blue-400 hover:underline">AI automation workflows</Link> remain cheaper and more predictable whenever the required sequence is known upfront. Agents earn their keep when the path cannot be hardcoded ahead of time because each next move depends on what a previous search, command, or API returned.
           </p>
 
           <h2>How the Agent Loop Works Under the Hood</h2>
           <p>
             Most agent frameworks run a cycle often described as <strong>Observe &rarr; Plan &rarr; Act &rarr; Evaluate</strong>:
           </p>
-          <div className="bg-zinc-900 text-green-400 p-5 rounded-xl font-mono text-sm leading-loose my-6 overflow-x-auto whitespace-nowrap">
+          <div className="bg-slate-900 text-green-400 p-5 rounded-xl font-mono text-sm leading-loose my-6 overflow-x-auto whitespace-nowrap">
             Goal + Instructions &rarr; Model Plans Step &rarr; Calls Tool &rarr; Observes Tool Output &rarr; Repeats Until Done or Stopped
           </div>
           <p>
             Consider a simple research task: <em>&quot;Find two ergonomic office chairs under $400 with lumbar support and summarize their warranty terms.&quot;</em> On turn one, the agent queries a product search tool. Looking at the results, it notices one popular chair actually lists at $479, discards that option on turn two, fetches the warranty pages for the two remaining candidates on turn three, and finishes only once both warranty terms are verified. Each decision adapts dynamically to what the previous step uncovered.
           </p>
 
-          <h3 className="font-heading text-xl font-semibold text-[#283D50] dark:text-[#EAF2F8] mt-7 mb-3">
+          <h3 className="font-heading text-xl font-semibold text-slate-900 dark:text-slate-100 mt-7 mb-3">
             1. Instructions and Planning
           </h3>
           <p>
-            A system prompt sets the agent&apos;s role, safety limits, and stopping conditions—drawing heavily on disciplined <Link href="/ai-hub/basics/what-is-prompt-engineering" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">prompt engineering</Link>. Faced with a broad request like <em>&quot;Compare three project tools under $20 per seat,&quot;</em> the model decomposes the goal into smaller lookup and synthesis sub-tasks.
+            A system prompt sets the agent&apos;s role, safety limits, and stopping conditions—drawing heavily on disciplined <Link href="/ai-hub/basics/what-is-prompt-engineering" className="text-[#2563EB] dark:text-blue-400 hover:underline">prompt engineering</Link>. Faced with a broad request like <em>&quot;Compare three project tools under $20 per seat,&quot;</em> the model decomposes the goal into smaller lookup and synthesis sub-tasks.
           </p>
 
-          <h3 className="font-heading text-xl font-semibold text-[#283D50] dark:text-[#EAF2F8] mt-7 mb-3">
+          <h3 className="font-heading text-xl font-semibold text-slate-900 dark:text-slate-100 mt-7 mb-3">
             2. Function / Tool Calling
           </h3>
           <p>
-            On its own, an LLM can only output text tokens. <strong>Tool calling</strong> bridges language into real actions: the developer gives the model a menu of typed functions (search docs, query a database, run code, check calendar slots). When the model decides it needs outside information, it outputs a structured call instead of guessing, the host runtime executes that tool, and the output flows back into the conversation so the agent reacts to real facts. Notice <Link href="/ai-hub/basics/what-is-rag" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">RAG document lookup</Link> often acts as one tool inside an agent&apos;s toolkit.
+            On its own, an LLM can only output text tokens. <strong>Tool calling</strong> bridges language into real actions: the developer gives the model a menu of typed functions (search docs, query a database, run code, check calendar slots). When the model decides it needs outside information, it outputs a structured call instead of guessing, the host runtime executes that tool, and the output flows back into the conversation so the agent reacts to real facts. Notice <Link href="/ai-hub/basics/what-is-rag" className="text-[#2563EB] dark:text-blue-400 hover:underline">RAG document lookup</Link> often acts as one tool inside an agent&apos;s toolkit.
           </p>
 
-          <h3 className="font-heading text-xl font-semibold text-[#283D50] dark:text-[#EAF2F8] mt-7 mb-3">
+          <h3 className="font-heading text-xl font-semibold text-slate-900 dark:text-slate-100 mt-7 mb-3">
             3. Context State vs. Long-Term Memory
           </h3>
           <p>
@@ -2458,15 +2458,15 @@ const TopicContent = ({ slug }: { slug: string }) => {
 
           <h2>Single Agents vs. Multi-Agent Systems</h2>
           <p>
-            In a <strong>single-agent</strong> setup, one model owns planning and every tool call. In a <strong>multi-agent system</strong>, specialized agents split roles—for example, a research agent gathers sources while a coding agent edits files and a review agent verifies tests. Multi-agent designs help isolate large context windows on complex jobs, yet they also multiply token bills, latency, and coordination errors, so starting with one well-scoped agent is almost always smarter (see our breakdown on <Link href="/articles/should-you-build-an-ai-agent-or-workflow" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">when to build an agent vs. a workflow</Link>).
+            In a <strong>single-agent</strong> setup, one model owns planning and every tool call. In a <strong>multi-agent system</strong>, specialized agents split roles—for example, a research agent gathers sources while a coding agent edits files and a review agent verifies tests. Multi-agent designs help isolate large context windows on complex jobs, yet they also multiply token bills, latency, and coordination errors, so starting with one well-scoped agent is almost always smarter (see our breakdown on <Link href="/articles/should-you-build-an-ai-agent-or-workflow" className="text-[#2563EB] dark:text-blue-400 hover:underline">when to build an agent vs. a workflow</Link>).
           </p>
 
           <h2>Real-World Applications Today</h2>
           <ul>
-            <li><strong>Software engineering:</strong> Coding assistants like <Link href="/ai-hub/tools/cursor" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">Cursor</Link> inspect multi-file repositories, trace build errors, propose edits, and verify passing tests in tight feedback loops.</li>
+            <li><strong>Software engineering:</strong> Coding assistants like <Link href="/ai-hub/tools/cursor" className="text-[#2563EB] dark:text-blue-400 hover:underline">Cursor</Link> inspect multi-file repositories, trace build errors, propose edits, and verify passing tests in tight feedback loops.</li>
             <li><strong>Deep web and document research:</strong> Research agents run layered searches across dozens of sources, cross-check figures, and compile cited briefing memos.</li>
             <li><strong>Customer support and IT operations:</strong> Support systems look up live order tracking, check return eligibility against policy documents, and prepare refund drafts for quick human sign-off.</li>
-            <li><strong>Workplace productivity:</strong> Teams use scoped agents to summarize cross-channel project updates and prepare structured briefs (explored further in <Link href="/articles/future-of-ai-agents-productivity" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">AI agents in everyday productivity</Link>).</li>
+            <li><strong>Workplace productivity:</strong> Teams use scoped agents to summarize cross-channel project updates and prepare structured briefs (explored further in <Link href="/articles/future-of-ai-agents-productivity" className="text-[#2563EB] dark:text-blue-400 hover:underline">AI agents in everyday productivity</Link>).</li>
           </ul>
 
           <h2>Risks, Guardrails, and Misconceptions</h2>
@@ -2491,36 +2491,36 @@ const TopicContent = ({ slug }: { slug: string }) => {
           <h2>Frequently Asked Questions</h2>
           <div className="space-y-6 my-8">
             <div>
-              <h3 className="font-heading font-bold text-lg text-[#283D50] dark:text-[#EAF2F8]">What is an AI agent in simple words?</h3>
+              <h3 className="font-heading font-bold text-lg text-slate-900 dark:text-slate-100">What is an AI agent in simple words?</h3>
               <p className="mt-2">An AI agent is a software system where an AI model can break down a goal, use external tools like search or code runners, check the outcome, and take follow-up steps until the job finishes.</p>
             </div>
             <div>
-              <h3 className="font-heading font-bold text-lg text-[#283D50] dark:text-[#EAF2F8]">How is an AI agent different from a chatbot?</h3>
+              <h3 className="font-heading font-bold text-lg text-slate-900 dark:text-slate-100">How is an AI agent different from a chatbot?</h3>
               <p className="mt-2">A standard chatbot answers individual prompts inside a conversation, whereas an agent executes multi-step loops—calling external APIs, reading files, inspecting errors, and iterating before returning a final result.</p>
             </div>
             <div>
-              <h3 className="font-heading font-bold text-lg text-[#283D50] dark:text-[#EAF2F8]">What is the difference between AI agents and automation?</h3>
+              <h3 className="font-heading font-bold text-lg text-slate-900 dark:text-slate-100">What is the difference between AI agents and automation?</h3>
               <p className="mt-2">Traditional automation follows rigid predefined rules every run. AI agents choose steps dynamically based on changing context and tool results, though fixed workflows remain faster and safer for predictable chores.</p>
             </div>
             <div>
-              <h3 className="font-heading font-bold text-lg text-[#283D50] dark:text-[#EAF2F8]">How does RAG fit inside an AI agent?</h3>
+              <h3 className="font-heading font-bold text-lg text-slate-900 dark:text-slate-100">How does RAG fit inside an AI agent?</h3>
               <p className="mt-2">RAG often serves as one tool the agent decides to call whenever it needs to search private documents or current knowledge stores before completing its task.</p>
             </div>
             <div>
-              <h3 className="font-heading font-bold text-lg text-[#283D50] dark:text-[#EAF2F8]">Are autonomous AI agents safe to leave unsupervised?</h3>
+              <h3 className="font-heading font-bold text-lg text-slate-900 dark:text-slate-100">Are autonomous AI agents safe to leave unsupervised?</h3>
               <p className="mt-2">Not for high-stakes actions. Safe deployments combine read-only defaults, strict loop/budget limits, sandboxed execution, and human approval checkpoints before sending emails, spending money, or modifying critical records.</p>
             </div>
             <div>
-              <h3 className="font-heading font-bold text-lg text-[#283D50] dark:text-[#EAF2F8]">When should I skip building an AI agent?</h3>
+              <h3 className="font-heading font-bold text-lg text-slate-900 dark:text-slate-100">When should I skip building an AI agent?</h3>
               <p className="mt-2">Skip an agent whenever a single well-crafted prompt or a deterministic workflow solves the job reliably—agents add latency, token cost, and unpredictability you only want when flexible problem-solving is truly needed.</p>
             </div>
           </div>
 
-          <div className="bg-[#F4F9FD] dark:bg-zinc-800/50 p-6 rounded-2xl border border-[#DCE8F1] dark:border-white/10 my-8">
+          <div className="bg-slate-50/70 dark:bg-slate-800/50 p-6 rounded-2xl border border-slate-200 dark:border-white/10 my-8">
             <h3 className="font-heading font-bold text-lg mb-3">Sources &amp; Further Reading</h3>
             <ul className="text-sm space-y-2 mb-0">
-              <li><a href="https://cloud.google.com/use-cases/ai-agents" target="_blank" rel="noopener noreferrer" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">Google Cloud: What Are AI Agents?</a></li>
-              <li><a href="https://aws.amazon.com/what-is/ai-agents/" target="_blank" rel="noopener noreferrer" className="text-[#527D9D] dark:text-[#7DAAC9] hover:underline">AWS: AI Agents Explained</a></li>
+              <li><a href="https://cloud.google.com/use-cases/ai-agents" target="_blank" rel="noopener noreferrer" className="text-[#2563EB] dark:text-blue-400 hover:underline">Google Cloud: What Are AI Agents?</a></li>
+              <li><a href="https://aws.amazon.com/what-is/ai-agents/" target="_blank" rel="noopener noreferrer" className="text-[#2563EB] dark:text-blue-400 hover:underline">AWS: AI Agents Explained</a></li>
             </ul>
           </div>
         </div>
@@ -2561,56 +2561,56 @@ export default async function AIBasicsArticlePage({ params }: { params: Promise<
   });
 
   return (
-    <div className="min-h-screen w-full overflow-x-clip flex flex-col bg-[#F4F9FD] dark:bg-[#0F1821] text-[#283D50] dark:text-[#EAF2F8] transition-colors">
+    <div className="min-h-screen w-full overflow-x-clip flex flex-col bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-50 transition-colors">
       <JsonLd data={[breadcrumbsSchema, articleSchema]} />
       <Navbar />
       <AIHubSubnav />
       <main className="flex-1 w-full">
 
         {/* Editorial Header */}
-        <section className="w-full bg-[#F4F9FD] dark:bg-[#0F1821] py-12 sm:py-14">
-          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-10">
-            <Link href="/ai-hub/basics" className="inline-flex items-center gap-2 font-heading text-xs font-semibold text-[#687A89] hover:text-[#527D9D] dark:text-[#9BB0C2] transition-colors mb-6">
+        <section className="w-full dtt-hero-glow border-b border-slate-200/80 dark:border-slate-800 py-12 sm:py-14">
+          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <Link href="/ai-hub/basics" className="inline-flex items-center gap-2 font-heading text-xs font-semibold text-slate-500 hover:text-[#2563EB] dark:text-slate-400 transition-colors mb-6">
               <ChevronLeft className="w-4 h-4" /> Back to AI Explained
             </Link>
 
-            <nav className="flex flex-wrap items-center font-heading text-xs uppercase tracking-[0.08em] text-[#687A89] dark:text-[#9BB0C2] font-medium mb-8">
-              <Link href="/" className="hover:text-[#527D9D] transition-colors">
+            <nav className="flex flex-wrap items-center font-heading text-xs text-slate-500 dark:text-slate-400 font-medium mb-8">
+              <Link href="/" className="hover:text-[#2563EB] transition-colors">
                 Home
               </Link>
-              <ChevronRight className="w-3.5 h-3.5 mx-2 text-[#A9CCE5]" />
-              <Link href="/ai-hub" className="hover:text-[#527D9D] transition-colors">
+              <ChevronRight className="w-3.5 h-3.5 mx-2 text-slate-300 dark:text-slate-600" />
+              <Link href="/ai-hub" className="hover:text-[#2563EB] transition-colors">
                 AI Hub
               </Link>
-              <ChevronRight className="w-3.5 h-3.5 mx-2 text-[#A9CCE5]" />
-              <Link href="/ai-hub/basics" className="hover:text-[#527D9D] transition-colors">
+              <ChevronRight className="w-3.5 h-3.5 mx-2 text-slate-300 dark:text-slate-600" />
+              <Link href="/ai-hub/basics" className="hover:text-[#2563EB] transition-colors">
                 AI Explained
               </Link>
-              <ChevronRight className="w-3.5 h-3.5 mx-2 text-[#A9CCE5]" />
-              <span className="text-[#283D50] dark:text-[#EAF2F8] truncate font-semibold">{topic.title}</span>
+              <ChevronRight className="w-3.5 h-3.5 mx-2 text-slate-300 dark:text-slate-600" />
+              <span className="text-slate-900 dark:text-white truncate font-semibold">{topic.title}</span>
             </nav>
 
             <div className="flex items-center gap-3 mb-5">
-              <span className="inline-block px-2.5 py-0.5 rounded-[4px] font-heading text-xs uppercase tracking-[0.08em] font-semibold border border-[#DCE8F1] dark:border-[#24384A] text-[#527D9D] dark:text-[#7DAAC9] bg-[#E5F1FA] dark:bg-[#172837]">
+              <span className="inline-block px-3 py-1 rounded-full font-heading text-xs font-semibold border border-blue-200/80 dark:border-blue-800/70 text-[#2563EB] dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60">
                 AI Explained
               </span>
-              <span className="flex items-center gap-1 text-xs font-heading font-medium text-[#687A89] dark:text-[#9BB0C2]">
+              <span className="flex items-center gap-1 text-xs font-heading font-medium text-slate-500 dark:text-slate-400">
                 <Clock className="w-3 h-3" /> {topic.readTime}
               </span>
             </div>
 
-            <h1 className="font-heading text-3xl md:text-4xl lg:text-[44px] font-bold tracking-tight text-[#283D50] dark:text-[#EAF2F8] mb-5 leading-[1.14]">
+            <h1 className="font-heading text-3xl md:text-4xl lg:text-[44px] font-extrabold tracking-tight text-slate-900 dark:text-white mb-5 leading-[1.12]">
               {topic.title}
             </h1>
-            <p className="text-lg sm:text-xl text-[#687A89] dark:text-[#9BB0C2] leading-[1.68]">
+            <p className="text-lg sm:text-xl text-slate-600 dark:text-slate-400 leading-[1.68]">
               {topic.description}
             </p>
           </div>
         </section>
 
         {/* Article Content Panel */}
-        <article className="w-full border-t border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C]">
-          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-16">
+        <article className="w-full bg-white dark:bg-slate-950">
+          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
             <TopicContent slug={topic.slug} />
           </div>
         </article>
@@ -2619,17 +2619,17 @@ export default async function AIBasicsArticlePage({ params }: { params: Promise<
         <TopicClusterLinks currentPath={`/ai-hub/basics/${topic.slug}`} />
 
         {/* CTA */}
-        <section className="w-full border-t border-[#DCE8F1] dark:border-[#24384A] bg-[#EAF3FA] dark:bg-[#13222F] py-14 px-6 text-center">
+        <section className="w-full border-t border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 py-14 px-6 text-center">
           <div className="max-w-4xl mx-auto">
-            <span className="font-mono text-xs uppercase tracking-[0.08em] text-[#527D9D] dark:text-[#7DAAC9] font-semibold block mb-2">
+            <span className="inline-block px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 text-xs font-semibold text-[#2563EB] dark:text-blue-300 mb-3">
               Explore Directory
             </span>
-            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#283D50] dark:text-[#EAF2F8] mb-6">
+            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-6">
               Ready to Explore AI Tools?
             </h2>
             <Link
               href="/ai-hub/tools"
-              className="inline-flex px-6 py-3 rounded-[6px] bg-[#283D50] dark:bg-[#527D9D] text-white font-heading text-sm font-semibold hover:bg-[#527D9D] dark:hover:bg-[#7DAAC9] transition-colors"
+              className="inline-flex px-6 py-3 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-heading text-sm font-semibold shadow-sm shadow-blue-600/20 transition-all"
             >
               Discover AI Tools &rarr;
             </Link>

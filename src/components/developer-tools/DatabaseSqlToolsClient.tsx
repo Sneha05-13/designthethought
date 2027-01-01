@@ -86,7 +86,7 @@ export function SqlFormatterClient({
               setMode(next);
               if (input.trim()) runFormat(input, next, uppercase);
             }}
-            className="h-8 px-2.5 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] text-xs font-heading"
+            className="h-8 px-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-heading"
           >
             <option value="readable">Readable Indented</option>
             <option value="compact">Compact Single-Line</option>
@@ -101,7 +101,7 @@ export function SqlFormatterClient({
                 setUppercase(next);
                 if (input.trim()) runFormat(input, mode, next);
               }}
-              className="accent-[#527D9D]"
+              className="accent-[#2563EB]"
             />
             <span>Uppercase keywords</span>
           </label>
@@ -200,16 +200,16 @@ export function SqlValidatorClient({
           />
         </div>
 
-        <div className="lg:col-span-5 rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] p-5 space-y-4">
+        <div className="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 p-5 space-y-4">
           <h2 className="font-heading text-xs uppercase tracking-[0.08em] font-bold">
             Syntax Diagnostics
           </h2>
 
           {report ? (
             <div className="space-y-3 text-sm">
-              <div className="text-xs font-mono text-[#687A89] dark:text-[#9BB0C2]">
+              <div className="text-xs font-mono text-slate-600 dark:text-slate-400">
                 Detected Statement:{" "}
-                <strong className="text-[#283D50] dark:text-[#EAF2F8]">
+                <strong className="text-slate-900 dark:text-slate-100">
                   {report.statementType}
                 </strong>
               </div>
@@ -247,7 +247,7 @@ export function SqlValidatorClient({
               )}
             </div>
           ) : (
-            <p className="text-xs text-[#687A89] dark:text-[#9BB0C2] leading-relaxed">
+            <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
               This browser utility verifies quotes, comment blocks, balanced parentheses, commas, and clause structure locally without executing SQL on a database server.
             </p>
           )}
@@ -405,7 +405,7 @@ export function SqlInsertGeneratorClient({
             type="text"
             value={tableName}
             onChange={(e) => setTableName(e.target.value)}
-            className="w-28 h-8 px-2.5 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] font-mono text-xs"
+            className="w-28 h-8 px-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 font-mono text-xs"
           />
           <label htmlFor="ins-cols" className="text-xs font-heading font-semibold">
             Columns:
@@ -416,7 +416,7 @@ export function SqlInsertGeneratorClient({
             value={columnsRaw}
             onChange={(e) => setColumnsRaw(e.target.value)}
             placeholder="Auto from JSON"
-            className="w-36 h-8 px-2.5 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] font-mono text-xs"
+            className="w-36 h-8 px-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 font-mono text-xs"
           />
           <label className="inline-flex items-center gap-1.5 text-xs font-heading font-semibold cursor-pointer">
             <input
@@ -427,7 +427,7 @@ export function SqlInsertGeneratorClient({
                 setSingleBatch(next);
                 if (recordsJson.trim()) runGenerate(recordsJson, tableName, columnsRaw, next);
               }}
-              className="accent-[#527D9D]"
+              className="accent-[#2563EB]"
             />
             <span>Multi-row batch</span>
           </label>
@@ -571,7 +571,7 @@ export function SchemaVisualizerClient() {
     <div className="space-y-6">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* Table & Column Builder */}
-        <div className="lg:col-span-5 p-4 rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] space-y-4">
+        <div className="lg:col-span-5 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="font-heading text-xs uppercase tracking-[0.08em] font-bold">
               Schema Builder
@@ -582,7 +582,7 @@ export function SchemaVisualizerClient() {
                 setTables(INITIAL_SCHEMA_TABLES);
                 setActiveTableIdx(0);
               }}
-              className="text-xs font-heading font-semibold text-[#687A89] hover:text-[#283D50] cursor-pointer"
+              className="text-xs font-heading font-semibold text-slate-600 hover:text-slate-900 cursor-pointer"
             >
               Reset Example
             </button>
@@ -595,12 +595,12 @@ export function SchemaVisualizerClient() {
               onChange={(e) => setNewTableName(e.target.value)}
               placeholder="New table name..."
               aria-label="New table name"
-              className="flex-1 h-8 px-2.5 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] font-mono text-xs"
+              className="flex-1 h-8 px-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 font-mono text-xs"
             />
             <button
               type="button"
               onClick={addTable}
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-[6px] bg-[#283D50] dark:bg-[#527D9D] text-white text-xs font-heading font-semibold cursor-pointer"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#2563EB] text-white text-xs font-heading font-semibold cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Add Table</span>
@@ -615,8 +615,8 @@ export function SchemaVisualizerClient() {
                 onClick={() => setActiveTableIdx(idx)}
                 className={`px-2.5 py-1 rounded text-xs font-mono font-semibold border cursor-pointer ${
                   idx === activeTableIdx
-                    ? "border-[#527D9D] bg-[#283D50] dark:bg-[#527D9D] text-white"
-                    : "border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C]"
+                    ? "border-[#2563EB] bg-[#2563EB] text-white"
+                    : "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
                 }`}
               >
                 {t.name}
@@ -625,15 +625,15 @@ export function SchemaVisualizerClient() {
           </div>
 
           {activeTable && (
-            <div className="space-y-2 pt-2 border-t border-[#DCE8F1] dark:border-[#24384A]">
+            <div className="space-y-2 pt-2 border-t border-slate-200 dark:border-slate-800">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-mono font-bold text-[#527D9D] dark:text-[#7DAAC9]">
+                <span className="text-xs font-mono font-bold text-[#2563EB] dark:text-blue-400">
                   Editing: {activeTable.name}
                 </span>
                 <button
                   type="button"
                   onClick={addColumnToActive}
-                  className="inline-flex items-center gap-1 px-2 py-1 rounded border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] text-[11px] font-heading font-semibold cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2 py-1 rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-[11px] font-heading font-semibold cursor-pointer"
                 >
                   <Plus className="w-3 h-3" aria-hidden="true" />
                   <span>Add Column</span>
@@ -644,7 +644,7 @@ export function SchemaVisualizerClient() {
                 {activeTable.columns.map((col, cIdx) => (
                   <div
                     key={cIdx}
-                    className="p-2.5 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] space-y-2"
+                    className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-2"
                   >
                     <div className="flex items-center gap-2">
                       <input
@@ -652,21 +652,21 @@ export function SchemaVisualizerClient() {
                         aria-label="Column name"
                         value={col.name}
                         onChange={(e) => updateColumn(cIdx, { name: e.target.value })}
-                        className="w-1/2 h-7 px-2 rounded border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] font-mono text-xs"
+                        className="w-1/2 h-7 px-2 rounded border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 font-mono text-xs"
                       />
                       <input
                         type="text"
                         aria-label="Column type"
                         value={col.type}
                         onChange={(e) => updateColumn(cIdx, { type: e.target.value })}
-                        className="w-1/2 h-7 px-2 rounded border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] font-mono text-xs"
+                        className="w-1/2 h-7 px-2 rounded border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 font-mono text-xs"
                       />
                       <button
                         type="button"
                         onClick={() => removeColumn(cIdx)}
                         disabled={activeTable.columns.length <= 1}
                         aria-label="Delete column"
-                        className="p-1 text-[#687A89] hover:text-rose-600 disabled:opacity-30 cursor-pointer"
+                        className="p-1 text-slate-600 hover:text-rose-600 disabled:opacity-30 cursor-pointer"
                       >
                         <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                       </button>
@@ -678,7 +678,7 @@ export function SchemaVisualizerClient() {
                           type="checkbox"
                           checked={Boolean(col.isPrimaryKey)}
                           onChange={(e) => updateColumn(cIdx, { isPrimaryKey: e.target.checked })}
-                          className="accent-[#527D9D]"
+                          className="accent-[#2563EB]"
                         />
                         <span>PK</span>
                       </label>
@@ -693,7 +693,7 @@ export function SchemaVisualizerClient() {
                               referencesColumn: col.referencesColumn || "id",
                             })
                           }
-                          className="accent-[#527D9D]"
+                          className="accent-[#2563EB]"
                         />
                         <span>FK</span>
                       </label>
@@ -707,7 +707,7 @@ export function SchemaVisualizerClient() {
                               referencesColumn: "id",
                             })
                           }
-                          className="h-6 px-1.5 rounded border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] font-mono text-[11px]"
+                          className="h-6 px-1.5 rounded border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 font-mono text-[11px]"
                         >
                           {tables.map((targetTbl) => (
                             <option key={targetTbl.name} value={targetTbl.name}>
@@ -726,7 +726,7 @@ export function SchemaVisualizerClient() {
 
         {/* Visual Entity Diagram + Relationships */}
         <div className="lg:col-span-7 space-y-4">
-          <div className="p-4 rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] space-y-4">
+          <div className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 space-y-4">
             <span className="font-heading text-xs uppercase tracking-[0.08em] font-bold block">
               Visual Schema Diagram ({tables.length} Tables · {relationships.length} Relations)
             </span>
@@ -735,13 +735,13 @@ export function SchemaVisualizerClient() {
               {tables.map((tbl) => (
                 <div
                   key={tbl.name}
-                  className="rounded-[8px] border border-[#A9CCE5] dark:border-[#3E6482] bg-[#FFFFFF] dark:bg-[#15212C] overflow-hidden"
+                  className="rounded-2xl border border-blue-200 dark:border-blue-800/70 bg-white dark:bg-slate-900 overflow-hidden"
                 >
-                  <div className="px-3.5 py-2 bg-[#283D50] dark:bg-[#1E3346] text-white font-mono text-xs font-bold flex items-center justify-between">
+                  <div className="px-3.5 py-2 bg-[#2563EB] dark:bg-blue-950/70 text-white font-mono text-xs font-bold flex items-center justify-between">
                     <span>{tbl.name}</span>
                     <span className="text-[10px] opacity-80">{tbl.columns.length} cols</span>
                   </div>
-                  <div className="divide-y divide-[#DCE8F1] dark:divide-[#24384A] text-xs font-mono">
+                  <div className="divide-y divide-slate-200/80 dark:divide-slate-800 text-xs font-mono">
                     {tbl.columns.map((col, idx) => (
                       <div key={idx} className="px-3.5 py-2 flex items-center justify-between gap-2">
                         <div className="flex items-center gap-1.5 min-w-0">
@@ -750,12 +750,12 @@ export function SchemaVisualizerClient() {
                           )}
                           <span className="truncate font-semibold">{col.name}</span>
                           {col.isForeignKey && (
-                            <span className="px-1 py-0.5 rounded bg-[#E5F1FA] dark:bg-[#172837] text-[10px] text-[#527D9D]">
+                            <span className="px-1 py-0.5 rounded bg-blue-50 dark:bg-blue-950/60 text-[10px] text-[#2563EB]">
                               FK
                             </span>
                           )}
                         </div>
-                        <span className="text-[11px] text-[#687A89] dark:text-[#9BB0C2] shrink-0">
+                        <span className="text-[11px] text-slate-600 dark:text-slate-400 shrink-0">
                           {col.type}
                         </span>
                       </div>
@@ -766,17 +766,17 @@ export function SchemaVisualizerClient() {
             </div>
 
             {relationships.length > 0 && (
-              <div className="pt-3 border-t border-[#DCE8F1] dark:border-[#24384A] flex flex-wrap gap-2">
+              <div className="pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap gap-2">
                 {relationships.map((rel, i) => (
                   <span
                     key={i}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] font-mono text-[11px]"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 font-mono text-[11px]"
                   >
                     <span>
                       {rel.fromTable}.{rel.fromColumn}
                     </span>
-                    <ArrowRight className="w-3 h-3 text-[#527D9D]" aria-hidden="true" />
-                    <span className="font-bold text-[#527D9D] dark:text-[#7DAAC9]">
+                    <ArrowRight className="w-3 h-3 text-[#2563EB]" aria-hidden="true" />
+                    <span className="font-bold text-[#2563EB] dark:text-blue-400">
                       {rel.toTable}.{rel.toColumn}
                     </span>
                   </span>
@@ -863,8 +863,8 @@ export function SampleSqlDataClient() {
 
   return (
     <div className="space-y-4">
-      <div className="p-3.5 rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] flex flex-wrap items-center gap-2">
-        <span className="font-heading text-xs uppercase tracking-[0.08em] font-bold text-[#527D9D] dark:text-[#7DAAC9] mr-2">
+      <div className="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 flex flex-wrap items-center gap-2">
+        <span className="font-heading text-xs uppercase tracking-[0.08em] font-bold text-[#2563EB] dark:text-blue-400 mr-2">
           Templates:
         </span>
         {(["users", "products", "employees", "orders"] as const).map((key) => (
@@ -872,10 +872,10 @@ export function SampleSqlDataClient() {
             key={key}
             type="button"
             onClick={() => handleTemplate(key)}
-            className={`px-3 py-1.5 rounded-[6px] border text-xs font-heading font-semibold capitalize cursor-pointer ${
+            className={`px-3 py-1.5 rounded-xl border text-xs font-heading font-semibold capitalize cursor-pointer ${
               templateKey === key
-                ? "border-[#527D9D] bg-[#283D50] dark:bg-[#527D9D] text-white"
-                : "border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C]"
+                ? "border-[#2563EB] bg-[#2563EB] text-white"
+                : "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
             }`}
           >
             {key}
@@ -906,7 +906,7 @@ export function SampleSqlDataClient() {
             type="text"
             value={tableName}
             onChange={(e) => setTableName(e.target.value)}
-            className="w-28 h-8 px-2.5 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] font-mono text-xs"
+            className="w-28 h-8 px-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 font-mono text-xs"
           />
           <label htmlFor="sql-sample-count" className="text-xs font-heading font-semibold">
             Rows:
@@ -918,14 +918,14 @@ export function SampleSqlDataClient() {
             max={200}
             value={count}
             onChange={(e) => setCount(Number(e.target.value) || 1)}
-            className="w-20 h-8 px-2.5 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] font-mono text-xs"
+            className="w-20 h-8 px-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 font-mono text-xs"
           />
           <label className="inline-flex items-center gap-1.5 text-xs font-heading font-semibold cursor-pointer">
             <input
               type="checkbox"
               checked={singleBatch}
               onChange={(e) => setSingleBatch(e.target.checked)}
-              className="accent-[#527D9D]"
+              className="accent-[#2563EB]"
             />
             <span>Batch VALUES</span>
           </label>
@@ -935,7 +935,7 @@ export function SampleSqlDataClient() {
       <StatusBanner status={status} />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div className="lg:col-span-5 p-4 rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] space-y-3">
+        <div className="lg:col-span-5 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 space-y-3">
           <div className="flex items-center justify-between">
             <span className="font-heading text-xs uppercase tracking-[0.08em] font-bold">
               Column Mapping ({fields.length})
@@ -945,7 +945,7 @@ export function SampleSqlDataClient() {
               onClick={() =>
                 setFields((p) => [...p, { col: `field_${p.length + 1}`, type: "text" }])
               }
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] text-xs font-heading font-semibold cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-heading font-semibold cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Add Column</span>
@@ -964,7 +964,7 @@ export function SampleSqlDataClient() {
                       prev.map((item, i) => (i === idx ? { ...item, col: e.target.value } : item))
                     )
                   }
-                  className="w-1/2 h-8 px-2 rounded border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] font-mono text-xs"
+                  className="w-1/2 h-8 px-2 rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 font-mono text-xs"
                 />
                 <select
                   aria-label={`Field type ${idx + 1}`}
@@ -974,7 +974,7 @@ export function SampleSqlDataClient() {
                       prev.map((item, i) => (i === idx ? { ...item, type: e.target.value } : item))
                     )
                   }
-                  className="w-1/2 h-8 px-2 rounded border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] font-mono text-xs"
+                  className="w-1/2 h-8 px-2 rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 font-mono text-xs"
                 >
                   {MOCK_FIELD_TYPES.map((ft) => (
                     <option key={ft.id} value={ft.id}>
@@ -990,7 +990,7 @@ export function SampleSqlDataClient() {
                     )
                   }
                   aria-label="Remove column"
-                  className="p-1 text-[#687A89] hover:text-rose-600 cursor-pointer"
+                  className="p-1 text-slate-600 hover:text-rose-600 cursor-pointer"
                 >
                   <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>

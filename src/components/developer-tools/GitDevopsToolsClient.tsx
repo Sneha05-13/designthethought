@@ -38,7 +38,7 @@ function InlineCopyButton({ text, label = "Copy" }: { text: string; label?: stri
       type="button"
       onClick={handleCopy}
       disabled={!text}
-      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[4px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] hover:border-[#527D9D] text-xs font-heading font-semibold disabled:opacity-40 cursor-pointer"
+      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-[#2563EB] text-xs font-heading font-semibold disabled:opacity-40 cursor-pointer"
     >
       {copied ? (
         <>
@@ -47,7 +47,7 @@ function InlineCopyButton({ text, label = "Copy" }: { text: string; label?: stri
         </>
       ) : (
         <>
-          <Copy className="w-3 h-3 text-[#527D9D]" aria-hidden="true" />
+          <Copy className="w-3 h-3 text-[#2563EB]" aria-hidden="true" />
           <span>{label}</span>
         </>
       )}
@@ -98,10 +98,10 @@ export function GitignoreGeneratorClient() {
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div className="lg:col-span-5 p-4 rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] space-y-4">
+        <div className="lg:col-span-5 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 space-y-4">
           {groups.map((group) => (
             <div key={group}>
-              <h2 className="font-heading text-xs uppercase tracking-[0.08em] font-bold text-[#527D9D] dark:text-[#7DAAC9] mb-2">
+              <h2 className="font-heading text-xs uppercase tracking-[0.08em] font-bold text-[#2563EB] dark:text-blue-400 mb-2">
                 {group}
               </h2>
               <div className="flex flex-wrap gap-2">
@@ -113,10 +113,10 @@ export function GitignoreGeneratorClient() {
                       type="button"
                       onClick={() => toggleId(tpl.id)}
                       aria-pressed={checked}
-                      className={`px-3 py-1.5 rounded-[6px] border text-xs font-heading font-semibold transition-colors cursor-pointer ${
+                      className={`px-3 py-1.5 rounded-xl border text-xs font-heading font-semibold transition-colors cursor-pointer ${
                         checked
-                          ? "border-[#527D9D] bg-[#283D50] dark:bg-[#527D9D] text-white"
-                          : "border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] hover:border-[#A9CCE5]"
+                          ? "border-[#2563EB] bg-[#2563EB] text-white"
+                          : "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-blue-200"
                       }`}
                     >
                       {tpl.label}
@@ -175,10 +175,10 @@ export function GitCommandExplorerClient() {
 
   return (
     <div className="space-y-5">
-      <div className="p-4 rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] space-y-3">
+      <div className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 space-y-3">
         <div className="relative max-w-md">
           <Search
-            className="w-4 h-4 text-[#527D9D] absolute left-3 top-1/2 -translate-y-1/2"
+            className="w-4 h-4 text-[#2563EB] absolute left-3 top-1/2 -translate-y-1/2"
             aria-hidden="true"
           />
           <input
@@ -187,7 +187,7 @@ export function GitCommandExplorerClient() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search Git commands (e.g., revert, branch, reflog)..."
             aria-label="Search Git commands"
-            className="w-full h-10 pl-9 pr-3 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] text-sm"
+            className="w-full h-10 pl-9 pr-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-sm"
           />
         </div>
 
@@ -197,10 +197,10 @@ export function GitCommandExplorerClient() {
               key={cat}
               type="button"
               onClick={() => setCategory(cat)}
-              className={`px-3 py-1 rounded-[5px] border text-xs font-heading font-semibold cursor-pointer ${
+              className={`px-3 py-1 rounded-full border text-xs font-heading font-semibold cursor-pointer ${
                 category === cat
-                  ? "border-[#527D9D] bg-[#283D50] dark:bg-[#527D9D] text-white"
-                  : "border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C]"
+                  ? "border-[#2563EB] bg-[#2563EB] text-white"
+                  : "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
               }`}
             >
               {cat}
@@ -213,27 +213,27 @@ export function GitCommandExplorerClient() {
         {filtered.map((item) => (
           <div
             key={item.id}
-            className="p-5 rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] flex flex-col justify-between gap-3"
+            className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 flex flex-col justify-between gap-3"
           >
             <div>
               <div className="flex items-center justify-between gap-2 mb-2">
-                <span className="font-mono text-sm font-bold text-[#283D50] dark:text-[#EAF2F8]">
+                <span className="font-mono text-sm font-bold text-slate-900 dark:text-slate-100">
                   {item.command}
                 </span>
-                <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[#E5F1FA] dark:bg-[#172837] text-[#527D9D] dark:text-[#7DAAC9] font-semibold">
+                <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950/60 text-[#2563EB] dark:text-blue-400 font-semibold">
                   {item.category}
                 </span>
               </div>
-              <p className="text-xs sm:text-sm text-[#687A89] dark:text-[#9BB0C2] leading-relaxed mb-3">
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-3">
                 {item.description}
               </p>
               <div className="space-y-1.5 text-xs font-mono">
-                <div className="px-3 py-2 rounded bg-[#FFFFFF] dark:bg-[#15212C] border border-[#DCE8F1] dark:border-[#24384A] flex items-center justify-between gap-2">
+                <div className="px-3 py-2 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
                   <span className="truncate">{item.syntax}</span>
                   <InlineCopyButton text={item.syntax} label="Syntax" />
                 </div>
-                <div className="px-3 py-2 rounded bg-[#FFFFFF] dark:bg-[#15212C] border border-[#DCE8F1] dark:border-[#24384A] flex items-center justify-between gap-2">
-                  <span className="truncate text-[#527D9D] dark:text-[#7DAAC9]">
+                <div className="px-3 py-2 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+                  <span className="truncate text-[#2563EB] dark:text-blue-400">
                     {item.example}
                   </span>
                   <InlineCopyButton text={item.example} label="Example" />
@@ -253,8 +253,8 @@ export function CronGeneratorClient() {
 
   return (
     <div className="space-y-5">
-      <div className="p-3.5 rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] flex flex-wrap items-center gap-2">
-        <span className="font-heading text-xs uppercase tracking-[0.08em] font-bold text-[#527D9D] dark:text-[#7DAAC9] mr-1">
+      <div className="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 flex flex-wrap items-center gap-2">
+        <span className="font-heading text-xs uppercase tracking-[0.08em] font-bold text-[#2563EB] dark:text-blue-400 mr-1">
           Presets:
         </span>
         {CRON_PRESETS.map((preset) => (
@@ -262,7 +262,7 @@ export function CronGeneratorClient() {
             key={preset.label}
             type="button"
             onClick={() => setParts(preset.parts)}
-            className="px-2.5 py-1 rounded-[5px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] hover:border-[#527D9D] text-xs font-heading font-semibold cursor-pointer"
+            className="px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-[#2563EB] text-xs font-heading font-semibold cursor-pointer"
           >
             {preset.label}
           </button>
@@ -279,7 +279,7 @@ export function CronGeneratorClient() {
         ].map((field) => (
           <div
             key={field.id}
-            className="p-3.5 rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821]"
+            className="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950"
           >
             <label htmlFor={field.id} className="block text-[11px] font-heading font-bold mb-1.5">
               {field.label}
@@ -289,19 +289,19 @@ export function CronGeneratorClient() {
               type="text"
               value={parts[field.key]}
               onChange={(e) => setParts((p) => ({ ...p, [field.key]: e.target.value }))}
-              className="w-full h-9 px-3 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] font-mono text-sm text-center"
+              className="w-full h-9 px-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 font-mono text-sm text-center"
             />
           </div>
         ))}
       </div>
 
       {result.valid ? (
-        <div className="p-5 rounded-[8px] border border-[#A9CCE5] dark:border-[#3E6482] bg-[#EAF3FA] dark:bg-[#13222F] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="p-5 rounded-2xl border border-blue-200 dark:border-blue-800/70 bg-blue-50/60 dark:bg-slate-900 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
-            <div className="font-mono text-xl sm:text-2xl font-bold text-[#283D50] dark:text-[#EAF2F8]">
+            <div className="font-mono text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100">
               {result.expression}
             </div>
-            <p className="text-sm text-[#283D50]/90 dark:text-[#EAF2F8]/90">
+            <p className="text-sm text-slate-700 dark:text-slate-300">
               {result.description}
             </p>
           </div>
@@ -313,7 +313,7 @@ export function CronGeneratorClient() {
         />
       )}
 
-      <div className="p-4 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] text-xs text-[#687A89] dark:text-[#9BB0C2] leading-relaxed">
+      <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
         <strong>Standard Cron Limitations &amp; Timezones:</strong> Standard 5-field POSIX cron runs at 1-minute resolution without seconds and omits timezone data inside the expression itself. Cloud schedulers (GitHub Actions, Vercel Cron) typically evaluate in <strong>UTC</strong>, while local Linux servers use the host timezone.
       </div>
     </div>
@@ -330,7 +330,7 @@ export function UnixTimestampClient({ exampleInput }: { exampleInput: string }) 
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <div className="p-5 rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] space-y-4">
+      <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-heading text-sm uppercase tracking-[0.08em] font-bold">
             Timestamp &rarr; Readable Date
@@ -338,7 +338,7 @@ export function UnixTimestampClient({ exampleInput }: { exampleInput: string }) 
           <button
             type="button"
             onClick={() => setTsInput(String(Math.floor(Date.now() / 1000)))}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] text-xs font-heading font-semibold cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-heading font-semibold cursor-pointer"
           >
             <RefreshCw className="w-3 h-3" aria-hidden="true" />
             <span>Use Current Time</span>
@@ -352,13 +352,13 @@ export function UnixTimestampClient({ exampleInput }: { exampleInput: string }) 
             value={tsInput}
             onChange={(e) => setTsInput(e.target.value)}
             placeholder="e.g. 1766572800"
-            className="flex-1 min-w-[160px] h-10 px-3 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] font-mono text-sm"
+            className="flex-1 min-w-[160px] h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 font-mono text-sm"
           />
           <select
             aria-label="Timestamp unit"
             value={unit}
             onChange={(e) => setUnit(e.target.value as "auto" | "seconds" | "milliseconds")}
-            className="h-10 px-2.5 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] text-xs font-heading"
+            className="h-10 px-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-heading"
           >
             <option value="auto">Auto-detect</option>
             <option value="seconds">Seconds</option>
@@ -377,9 +377,9 @@ export function UnixTimestampClient({ exampleInput }: { exampleInput: string }) 
             ].map((row) => (
               <div
                 key={row.label}
-                className="flex items-center justify-between gap-2 px-3 py-2 rounded bg-[#FFFFFF] dark:bg-[#15212C] border border-[#DCE8F1] dark:border-[#24384A]"
+                className="flex items-center justify-between gap-2 px-3 py-2 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800"
               >
-                <dt className="text-[#687A89] dark:text-[#9BB0C2] shrink-0">{row.label}</dt>
+                <dt className="text-slate-600 dark:text-slate-400 shrink-0">{row.label}</dt>
                 <dd className="flex items-center gap-2 min-w-0">
                   <span className="truncate font-semibold">{row.val}</span>
                   <InlineCopyButton text={row.val} />
@@ -392,7 +392,7 @@ export function UnixTimestampClient({ exampleInput }: { exampleInput: string }) 
         )}
       </div>
 
-      <div className="p-5 rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] space-y-4">
+      <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 space-y-4">
         <h2 className="font-heading text-sm uppercase tracking-[0.08em] font-bold">
           Date / ISO String &rarr; Unix Timestamp
         </h2>
@@ -403,7 +403,7 @@ export function UnixTimestampClient({ exampleInput }: { exampleInput: string }) 
           value={dateInput}
           onChange={(e) => setDateInput(e.target.value)}
           placeholder="2026-12-24T12:00:00Z"
-          className="w-full h-10 px-3 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] font-mono text-sm"
+          className="w-full h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 font-mono text-sm"
         />
 
         {dateResult.ok ? (
@@ -415,9 +415,9 @@ export function UnixTimestampClient({ exampleInput }: { exampleInput: string }) 
             ].map((row) => (
               <div
                 key={row.label}
-                className="flex items-center justify-between gap-2 px-3 py-2 rounded bg-[#FFFFFF] dark:bg-[#15212C] border border-[#DCE8F1] dark:border-[#24384A]"
+                className="flex items-center justify-between gap-2 px-3 py-2 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800"
               >
-                <dt className="text-[#687A89] dark:text-[#9BB0C2] shrink-0">{row.label}</dt>
+                <dt className="text-slate-600 dark:text-slate-400 shrink-0">{row.label}</dt>
                 <dd className="flex items-center gap-2 min-w-0">
                   <span className="truncate font-semibold">{row.val}</span>
                   <InlineCopyButton text={row.val} />
@@ -464,7 +464,7 @@ export function RegexTesterClient({ exampleInput }: { exampleInput: string }) {
       nodes.push(
         <mark
           key={idx}
-          className="px-0.5 rounded bg-[#D3E8F7] dark:bg-[#1E3346] text-[#283D50] dark:text-[#EAF2F8] font-semibold"
+          className="px-0.5 rounded bg-blue-100/80 dark:bg-blue-950/70 text-slate-900 dark:text-slate-100 font-semibold"
         >
           {m.match || "(empty)"}
         </mark>
@@ -479,9 +479,9 @@ export function RegexTesterClient({ exampleInput }: { exampleInput: string }) {
 
   return (
     <div className="space-y-4">
-      <div className="p-4 rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] space-y-3">
+      <div className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 space-y-3">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="font-heading text-xs uppercase tracking-[0.08em] font-bold text-[#527D9D] dark:text-[#7DAAC9]">
+          <span className="font-heading text-xs uppercase tracking-[0.08em] font-bold text-[#2563EB] dark:text-blue-400">
             Examples:
           </span>
           {REGEX_PRESETS.map((p) => (
@@ -493,7 +493,7 @@ export function RegexTesterClient({ exampleInput }: { exampleInput: string }) {
                 setFlags(p.flags);
                 setSampleText(exampleInput);
               }}
-              className="px-2.5 py-1 rounded border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] text-xs font-heading font-semibold cursor-pointer"
+              className="px-2.5 py-1 rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-heading font-semibold cursor-pointer"
             >
               {p.label}
             </button>
@@ -501,8 +501,8 @@ export function RegexTesterClient({ exampleInput }: { exampleInput: string }) {
         </div>
 
         <div className="flex flex-col sm:flex-row gap-3">
-          <div className="flex-1 flex items-center rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] px-3">
-            <span className="font-mono text-sm text-[#687A89]">/</span>
+          <div className="flex-1 flex items-center rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3">
+            <span className="font-mono text-sm text-slate-600">/</span>
             <input
               type="text"
               aria-label="Regular expression pattern"
@@ -510,7 +510,7 @@ export function RegexTesterClient({ exampleInput }: { exampleInput: string }) {
               onChange={(e) => setPattern(e.target.value)}
               className="flex-1 h-10 px-1.5 font-mono text-sm bg-transparent focus:outline-none"
             />
-            <span className="font-mono text-sm text-[#687A89]">/{flags}</span>
+            <span className="font-mono text-sm text-slate-600">/{flags}</span>
           </div>
 
           <div className="flex items-center gap-1.5">
@@ -520,10 +520,10 @@ export function RegexTesterClient({ exampleInput }: { exampleInput: string }) {
                 type="button"
                 onClick={() => toggleFlag(flag)}
                 aria-pressed={flags.includes(flag)}
-                className={`w-9 h-10 rounded-[6px] border font-mono text-xs font-bold cursor-pointer ${
+                className={`w-9 h-10 rounded-xl border font-mono text-xs font-bold cursor-pointer ${
                   flags.includes(flag)
-                    ? "border-[#527D9D] bg-[#283D50] dark:bg-[#527D9D] text-white"
-                    : "border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C]"
+                    ? "border-[#2563EB] bg-[#2563EB] text-white"
+                    : "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
                 }`}
               >
                 {flag}
@@ -556,31 +556,31 @@ export function RegexTesterClient({ exampleInput }: { exampleInput: string }) {
         />
 
         <div className="space-y-4">
-          <div className="rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] overflow-hidden">
-            <div className="px-4 py-2.5 bg-[#EAF3FA] dark:bg-[#13222F] border-b border-[#DCE8F1] dark:border-[#24384A] font-heading text-xs uppercase tracking-[0.08em] font-bold">
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 overflow-hidden">
+            <div className="px-4 py-2.5 bg-blue-50/60 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 font-heading text-xs uppercase tracking-[0.08em] font-bold">
               Match Highlights
             </div>
-            <div className="p-4 bg-[#FFFFFF] dark:bg-[#15212C] font-mono text-xs sm:text-[13px] whitespace-pre-wrap leading-relaxed min-h-[140px]">
+            <div className="p-4 bg-white dark:bg-slate-900 font-mono text-xs sm:text-[13px] whitespace-pre-wrap leading-relaxed min-h-[140px]">
               {highlightedNodes}
             </div>
           </div>
 
           {result.ok && result.matches.length > 0 && (
-            <div className="rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] p-4 max-h-56 overflow-y-auto space-y-2 text-xs font-mono">
+            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 p-4 max-h-56 overflow-y-auto space-y-2 text-xs font-mono">
               <div className="font-heading text-xs uppercase tracking-[0.08em] font-bold">
                 Matches &amp; Capture Groups
               </div>
               {result.matches.map((m, idx) => (
                 <div
                   key={idx}
-                  className="p-2 rounded bg-[#FFFFFF] dark:bg-[#15212C] border border-[#DCE8F1] dark:border-[#24384A]"
+                  className="p-2 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800"
                 >
                   <div>
                     <strong>#{idx + 1}</strong> [{m.index}..{m.endIndex}]:{" "}
-                    <span className="text-[#527D9D] dark:text-[#7DAAC9]">{m.match}</span>
+                    <span className="text-[#2563EB] dark:text-blue-400">{m.match}</span>
                   </div>
                   {m.groups.length > 0 && (
-                    <div className="mt-1 text-[11px] text-[#687A89] dark:text-[#9BB0C2]">
+                    <div className="mt-1 text-[11px] text-slate-600 dark:text-slate-400">
                       Groups: {m.groups.map((g, gi) => `$${gi + 1}="${g}"`).join(", ")}
                     </div>
                   )}
@@ -634,8 +634,8 @@ export function HashGeneratorClient({
 
   return (
     <div className="space-y-4">
-      <div className="flex items-start gap-2.5 p-3.5 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#EAF3FA] dark:bg-[#13222F] text-xs text-[#283D50] dark:text-[#EAF2F8]">
-        <AlertTriangle className="w-4 h-4 text-[#527D9D] shrink-0 mt-0.5" aria-hidden="true" />
+      <div className="flex items-start gap-2.5 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-blue-50/60 dark:bg-slate-900 text-xs text-slate-900 dark:text-slate-100">
+        <AlertTriangle className="w-4 h-4 text-[#2563EB] shrink-0 mt-0.5" aria-hidden="true" />
         <span>
           Hashes are <strong>one-way digests</strong> for integrity checksums, not reversible encryption. MD5 is omitted because Web Crypto intentionally omits legacy algorithms; do not use raw SHA hashes directly for password storage.
         </span>
@@ -673,15 +673,15 @@ export function HashGeneratorClient({
           {(["SHA-256", "SHA-512", "SHA-1"] as HashAlgorithmName[]).map((alg) => (
             <div
               key={alg}
-              className="p-4 rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] space-y-2"
+              className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 space-y-2"
             >
               <div className="flex items-center justify-between">
-                <span className="font-heading text-xs uppercase tracking-[0.08em] font-bold text-[#527D9D] dark:text-[#7DAAC9]">
+                <span className="font-heading text-xs uppercase tracking-[0.08em] font-bold text-[#2563EB] dark:text-blue-400">
                   {alg}
                 </span>
                 <InlineCopyButton text={hashes?.[alg] || ""} label={`Copy ${alg}`} />
               </div>
-              <div className="p-2.5 rounded bg-[#FFFFFF] dark:bg-[#15212C] border border-[#DCE8F1] dark:border-[#24384A] font-mono text-xs break-all min-h-[38px] text-[#283D50] dark:text-[#EAF2F8]">
+              <div className="p-2.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-xs break-all min-h-[38px] text-slate-900 dark:text-slate-100">
                 {hashes ? hashes[alg] : "Click Compute Hashes to generate digest..."}
               </div>
             </div>

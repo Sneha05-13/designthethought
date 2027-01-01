@@ -21,11 +21,11 @@ export default function StatusBanner({ status }: StatusBannerProps) {
     return (
       <div
         role="status"
-        className="flex items-start gap-2.5 px-4 py-3 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] text-xs sm:text-sm text-[#687A89] dark:text-[#9BB0C2]"
+        className="flex items-start gap-2.5 px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 text-xs sm:text-sm text-slate-600 dark:text-slate-400"
       >
-        <Info className="w-4 h-4 text-[#527D9D] dark:text-[#7DAAC9] shrink-0 mt-0.5" aria-hidden="true" />
+        <Info className="w-4 h-4 text-[#2563EB] dark:text-blue-400 shrink-0 mt-0.5" aria-hidden="true" />
         <div>
-          <span className="font-semibold text-[#283D50] dark:text-[#EAF2F8]">
+          <span className="font-semibold text-slate-900 dark:text-slate-100">
             {status.title}
           </span>
           {status.detail && <span className="ml-1.5">{status.detail}</span>}
@@ -38,7 +38,7 @@ export default function StatusBanner({ status }: StatusBannerProps) {
     return (
       <div
         role="status"
-        className="flex items-start gap-2.5 px-4 py-3 rounded-[6px] border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/70 dark:bg-emerald-950/30 text-xs sm:text-sm text-emerald-900 dark:text-emerald-200"
+        className="flex items-start gap-2.5 px-4 py-3 rounded-xl border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/70 dark:bg-emerald-950/30 text-xs sm:text-sm text-emerald-900 dark:text-emerald-200"
       >
         <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
         <div>
@@ -52,7 +52,7 @@ export default function StatusBanner({ status }: StatusBannerProps) {
   return (
     <div
       role="alert"
-      className="flex items-start gap-2.5 px-4 py-3 rounded-[6px] border border-rose-200 dark:border-rose-800/70 bg-rose-50/80 dark:bg-rose-950/30 text-xs sm:text-sm text-rose-900 dark:text-rose-200"
+      className="flex items-start gap-2.5 px-4 py-3 rounded-xl border border-rose-200 dark:border-rose-800/70 bg-rose-50/80 dark:bg-rose-950/30 text-xs sm:text-sm text-rose-900 dark:text-rose-200"
     >
       <AlertCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" aria-hidden="true" />
       <div className="min-w-0 flex-1">

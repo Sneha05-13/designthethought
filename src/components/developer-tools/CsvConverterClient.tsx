@@ -143,7 +143,7 @@ export default function CsvConverterClient({
             <div className="flex items-center gap-1.5">
               <label
                 htmlFor="json-csv-delimiter"
-                className="text-xs font-heading font-semibold text-[#687A89] dark:text-[#9BB0C2]"
+                className="text-xs font-heading font-semibold text-slate-600 dark:text-slate-400"
               >
                 Delimiter:
               </label>
@@ -155,7 +155,7 @@ export default function CsvConverterClient({
                   setCsvDelimiter(next);
                   if (input.trim()) runConversion(input, { delimiter: next });
                 }}
-                className="h-8 px-2.5 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] text-xs font-mono text-[#283D50] dark:text-[#EAF2F8]"
+                className="h-8 px-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-mono text-slate-900 dark:text-slate-100"
               >
                 <option value=",">Comma (,)</option>
                 <option value=";">Semicolon (;)</option>
@@ -166,7 +166,7 @@ export default function CsvConverterClient({
             <div className="flex items-center gap-1.5">
               <label
                 htmlFor="json-csv-nested"
-                className="text-xs font-heading font-semibold text-[#687A89] dark:text-[#9BB0C2]"
+                className="text-xs font-heading font-semibold text-slate-600 dark:text-slate-400"
               >
                 Nested Objects:
               </label>
@@ -178,7 +178,7 @@ export default function CsvConverterClient({
                   setNestedStrategy(next);
                   if (input.trim()) runConversion(input, { nested: next });
                 }}
-                className="h-8 px-2.5 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] text-xs font-heading text-[#283D50] dark:text-[#EAF2F8]"
+                className="h-8 px-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-heading text-slate-900 dark:text-slate-100"
               >
                 <option value="flatten">Dot-Notation Flatten</option>
                 <option value="json-string">JSON Stringify</option>
@@ -190,7 +190,7 @@ export default function CsvConverterClient({
             <div className="flex items-center gap-1.5">
               <label
                 htmlFor="csv-json-delimiter"
-                className="text-xs font-heading font-semibold text-[#687A89] dark:text-[#9BB0C2]"
+                className="text-xs font-heading font-semibold text-slate-600 dark:text-slate-400"
               >
                 Delimiter:
               </label>
@@ -202,7 +202,7 @@ export default function CsvConverterClient({
                   setAutoDelimiter(next);
                   if (input.trim()) runConversion(input, { autoDelim: next });
                 }}
-                className="h-8 px-2.5 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] text-xs font-mono text-[#283D50] dark:text-[#EAF2F8]"
+                className="h-8 px-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-mono text-slate-900 dark:text-slate-100"
               >
                 <option value="auto">Auto-detect</option>
                 <option value=",">Comma (,)</option>
@@ -211,7 +211,7 @@ export default function CsvConverterClient({
               </select>
             </div>
 
-            <label className="inline-flex items-center gap-2 text-xs font-heading font-semibold text-[#283D50] dark:text-[#EAF2F8] cursor-pointer">
+            <label className="inline-flex items-center gap-2 text-xs font-heading font-semibold text-slate-900 dark:text-slate-100 cursor-pointer">
               <input
                 type="checkbox"
                 checked={inferTypes}
@@ -220,7 +220,7 @@ export default function CsvConverterClient({
                   setInferTypes(next);
                   if (input.trim()) runConversion(input, { infer: next });
                 }}
-                className="rounded border-[#A9CCE5] text-[#527D9D] focus:ring-[#527D9D]"
+                className="rounded border-blue-200 text-[#2563EB] focus:ring-[#2563EB]"
               />
               <span>Auto-detect numbers &amp; booleans</span>
             </label>

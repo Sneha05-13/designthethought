@@ -111,58 +111,58 @@ export default async function CategoryPage({
   };
 
   return (
-    <div className="min-h-screen w-full overflow-x-clip flex flex-col bg-[#F4F9FD] dark:bg-[#0F1821] text-[#283D50] dark:text-[#EAF2F8] transition-colors">
+    <div className="min-h-screen w-full overflow-x-clip flex flex-col bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors">
       <JsonLd data={[breadcrumbsSchema, collectionSchema]} />
       <Navbar />
 
       <main className="flex-1 w-full">
         {/* Category Hero & Editorial Introduction */}
-        <section className="w-full bg-[#F4F9FD] dark:bg-[#0F1821] py-12 sm:py-16">
+        <section className="w-full dtt-hero-glow py-12 sm:py-16">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
             <nav
-              className="flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-[0.08em] text-[#687A89] dark:text-[#9BB0C2] mb-6"
+              className="flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-[0.08em] text-slate-600 dark:text-slate-400 mb-6"
               aria-label="Breadcrumb"
             >
-              <Link href="/" className="hover:text-[#527D9D] transition-colors">
+              <Link href="/" className="hover:text-[#2563EB] transition-colors">
                 Home
               </Link>
-              <span className="text-[#A9CCE5]">/</span>
-              <Link href="/tech-articles" className="hover:text-[#527D9D] transition-colors">
+              <span className="text-slate-300">/</span>
+              <Link href="/tech-articles" className="hover:text-[#2563EB] transition-colors">
                 Tech Articles
               </Link>
-              <span className="text-[#A9CCE5]">/</span>
-              <span className="text-[#283D50] dark:text-[#EAF2F8] font-bold">
+              <span className="text-slate-300">/</span>
+              <span className="text-slate-900 dark:text-slate-100 font-bold">
                 {categoryMeta.label}
               </span>
             </nav>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
               <div className="lg:col-span-8">
-                <span className="inline-block font-mono text-[11px] uppercase tracking-[0.14em] text-[#527D9D] dark:text-[#7DAAC9] font-semibold mb-3">
+                <span className="inline-block font-mono text-[11px] uppercase tracking-[0.14em] text-[#2563EB] dark:text-blue-400 font-semibold mb-3">
                   {categoryMeta.eyebrow} · Editorial Desk
                 </span>
-                <h1 className="font-heading text-3xl sm:text-5xl font-extrabold tracking-[-0.025em] text-[#283D50] dark:text-[#EAF2F8] leading-[1.1] mb-5">
+                <h1 className="font-heading text-3xl sm:text-5xl font-extrabold tracking-[-0.025em] text-slate-900 dark:text-slate-100 leading-[1.1] mb-5">
                   {seoMeta.headline}
                 </h1>
-                <div className="space-y-4 text-base sm:text-[17px] text-[#687A89] dark:text-[#9BB0C2] leading-[1.72] max-w-3xl">
+                <div className="space-y-4 text-base sm:text-[17px] text-slate-600 dark:text-slate-400 leading-[1.72] max-w-3xl">
                   {seoMeta.introParagraphs.map((paragraph, idx) => (
                     <p key={idx}>{paragraph}</p>
                   ))}
                 </div>
               </div>
 
-              <aside className="lg:col-span-4 rounded-[8px] bg-[#EAF3FA] dark:bg-[#13222F] border border-[#DCE8F1] dark:border-[#24384A] border-t-4 border-t-[#527D9D] p-6">
-                <span className="font-mono text-[11px] uppercase tracking-[0.12em] font-semibold text-[#527D9D] dark:text-[#7DAAC9] block pb-3 mb-4 border-b border-[#DCE8F1] dark:border-[#24384A]">
+              <aside className="lg:col-span-4 rounded-2xl bg-slate-50/80 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 border-t-4 border-t-[#2563EB] p-6">
+                <span className="font-mono text-[11px] uppercase tracking-[0.12em] font-semibold text-[#2563EB] dark:text-blue-400 block pb-3 mb-4 border-b border-slate-200 dark:border-slate-800">
                   Desk Scope &amp; Navigation
                 </span>
-                <p className="text-sm text-[#687A89] dark:text-[#9BB0C2] leading-[1.65] mb-4">
+                <p className="text-sm text-slate-600 dark:text-slate-400 leading-[1.65] mb-4">
                   {categoryMeta.description}
                 </p>
                 <div className="flex flex-wrap gap-1.5 mb-5">
                   {categoryMeta.topics.map((topic) => (
                     <span
                       key={topic}
-                      className="text-xs font-medium px-2.5 py-0.5 rounded-[4px] bg-[#FFFFFF] dark:bg-[#15212C] border border-[#DCE8F1] dark:border-[#24384A] text-[#283D50] dark:text-[#EAF2F8]"
+                      className="text-xs font-medium px-2.5 py-0.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100"
                     >
                       {topic}
                     </span>
@@ -170,7 +170,7 @@ export default async function CategoryPage({
                 </div>
                 <Link
                   href="/tech-articles"
-                  className="font-heading text-xs font-bold text-[#527D9D] dark:text-[#7DAAC9] hover:underline inline-flex items-center gap-1"
+                  className="font-heading text-xs font-bold text-[#2563EB] dark:text-blue-400 hover:underline inline-flex items-center gap-1"
                 >
                   <span>&larr; All Tech Articles Desks</span>
                 </Link>
@@ -180,13 +180,13 @@ export default async function CategoryPage({
         </section>
 
         {/* Subtopics & Contextual Internal Links */}
-        <section className="w-full border-t border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C]">
+        <section className="w-full border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-16">
-            <div className="pb-4 mb-8 border-b border-[#DCE8F1] dark:border-[#24384A]">
-              <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#527D9D] dark:text-[#7DAAC9] font-semibold block mb-1">
+            <div className="pb-4 mb-8 border-b border-slate-200 dark:border-slate-800">
+              <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#2563EB] dark:text-blue-400 font-semibold block mb-1">
                 Key Subtopics
               </span>
-              <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#283D50] dark:text-[#EAF2F8]">
+              <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-slate-100">
                 Core Focus Areas &amp; Recommended Entry Points
               </h2>
             </div>
@@ -196,17 +196,17 @@ export default async function CategoryPage({
                 <Link
                   key={subtopic.title}
                   href={subtopic.href}
-                  className="group p-6 rounded-[8px] bg-[#F4F9FD] dark:bg-[#0F1821] border border-[#DCE8F1] dark:border-[#24384A] hover:border-[#A9CCE5] editorial-card flex flex-col justify-between"
+                  className="group p-6 rounded-2xl bg-slate-50/70 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-blue-200 editorial-card flex flex-col justify-between"
                 >
                   <div>
-                    <h3 className="font-heading text-lg font-bold text-[#283D50] dark:text-[#EAF2F8] group-hover:text-[#527D9D] dark:group-hover:text-[#7DAAC9] transition-colors mb-2">
+                    <h3 className="font-heading text-lg font-bold text-slate-900 dark:text-slate-100 group-hover:text-[#2563EB] dark:group-hover:text-blue-400 transition-colors mb-2">
                       {subtopic.title}
                     </h3>
-                    <p className="text-sm text-[#687A89] dark:text-[#9BB0C2] leading-[1.65] mb-4">
+                    <p className="text-sm text-slate-600 dark:text-slate-400 leading-[1.65] mb-4">
                       {subtopic.summary}
                     </p>
                   </div>
-                  <span className="font-heading text-xs font-bold text-[#527D9D] dark:text-[#7DAAC9] inline-flex items-center gap-1">
+                  <span className="font-heading text-xs font-bold text-[#2563EB] dark:text-blue-400 inline-flex items-center gap-1">
                     <span>Explore guide</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </span>
@@ -217,20 +217,20 @@ export default async function CategoryPage({
         </section>
 
         {/* Published Dispatches in This Category */}
-        <section className="w-full border-t border-[#DCE8F1] dark:border-[#24384A] bg-[#EAF3FA] dark:bg-[#13222F]">
+        <section className="w-full border-t border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-16">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-4 mb-8 border-b border-[#DCE8F1] dark:border-[#24384A] gap-3">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-4 mb-8 border-b border-slate-200 dark:border-slate-800 gap-3">
               <div>
-                <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#527D9D] dark:text-[#7DAAC9] font-semibold block mb-1">
+                <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#2563EB] dark:text-blue-400 font-semibold block mb-1">
                   Published Archive
                 </span>
-                <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#283D50] dark:text-[#EAF2F8]">
+                <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-slate-100">
                   {categoryMeta.label} Articles ({articles.length})
                 </h2>
               </div>
               <Link
                 href={`/tech-articles?category=${slug}#articles`}
-                className="font-heading text-xs font-bold text-[#527D9D] dark:text-[#7DAAC9] hover:underline inline-flex items-center gap-1"
+                className="font-heading text-xs font-bold text-[#2563EB] dark:text-blue-400 hover:underline inline-flex items-center gap-1"
               >
                 <span>Filter interactively in Tech Articles</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -256,13 +256,13 @@ export default async function CategoryPage({
         />
 
         {/* Related Categories Navigation */}
-        <section className="w-full border-t border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821]">
+        <section className="w-full border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-16">
-            <div className="pb-4 mb-8 border-b border-[#DCE8F1] dark:border-[#24384A]">
-              <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#527D9D] dark:text-[#7DAAC9] font-semibold block mb-1">
+            <div className="pb-4 mb-8 border-b border-slate-200 dark:border-slate-800">
+              <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#2563EB] dark:text-blue-400 font-semibold block mb-1">
                 Continue Exploring
               </span>
-              <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#283D50] dark:text-[#EAF2F8]">
+              <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-slate-100">
                 Other Tech Articles Categories &amp; Hubs
               </h2>
             </div>
@@ -272,15 +272,15 @@ export default async function CategoryPage({
                 <Link
                   key={rel.slug}
                   href={`/category/${rel.slug}`}
-                  className="group p-6 rounded-[8px] bg-[#FFFFFF] dark:bg-[#15212C] border border-[#DCE8F1] dark:border-[#24384A] hover:border-[#A9CCE5] editorial-card"
+                  className="group p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-200 editorial-card"
                 >
-                  <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#527D9D] dark:text-[#7DAAC9] font-semibold block mb-2">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#2563EB] dark:text-blue-400 font-semibold block mb-2">
                     Category Hub
                   </span>
-                  <h3 className="font-heading text-xl font-bold text-[#283D50] dark:text-[#EAF2F8] group-hover:text-[#527D9D] transition-colors mb-2">
+                  <h3 className="font-heading text-xl font-bold text-slate-900 dark:text-slate-100 group-hover:text-[#2563EB] transition-colors mb-2">
                     {rel.label} &rarr;
                   </h3>
-                  <p className="text-sm text-[#687A89] dark:text-[#9BB0C2] leading-[1.65]">
+                  <p className="text-sm text-slate-600 dark:text-slate-400 leading-[1.65]">
                     {rel.summary}
                   </p>
                 </Link>
@@ -288,15 +288,15 @@ export default async function CategoryPage({
 
               <Link
                 href="/ai-hub"
-                className="group p-6 rounded-[8px] bg-[#E5F1FA] dark:bg-[#172837] border border-[#DCE8F1] dark:border-[#24384A] hover:border-[#A9CCE5] editorial-card"
+                className="group p-6 rounded-2xl bg-blue-50 dark:bg-blue-950/60 border border-slate-200 dark:border-slate-800 hover:border-blue-200 editorial-card"
               >
-                <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#527D9D] dark:text-[#7DAAC9] font-semibold block mb-2">
+                <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#2563EB] dark:text-blue-400 font-semibold block mb-2">
                   Platform Section
                 </span>
-                <h3 className="font-heading text-xl font-bold text-[#283D50] dark:text-[#EAF2F8] group-hover:text-[#527D9D] transition-colors mb-2">
+                <h3 className="font-heading text-xl font-bold text-slate-900 dark:text-slate-100 group-hover:text-[#2563EB] transition-colors mb-2">
                   AI Hub &amp; Tools Directory &rarr;
                 </h3>
-                <p className="text-sm text-[#687A89] dark:text-[#9BB0C2] leading-[1.65]">
+                <p className="text-sm text-slate-600 dark:text-slate-400 leading-[1.65]">
                   Browse honest AI tool reviews, plain-English primers, and workflow guides.
                 </p>
               </Link>

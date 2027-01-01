@@ -67,12 +67,12 @@ export default function ToolActionBar({
   };
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821]">
+    <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950">
       <div className="flex flex-wrap items-center gap-2.5">
         <button
           type="button"
           onClick={onPrimaryAction}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-[6px] bg-[#283D50] dark:bg-[#527D9D] text-white font-heading text-xs sm:text-[13px] font-semibold hover:bg-[#527D9D] dark:hover:bg-[#7DAAC9] transition-colors cursor-pointer"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-[#2563EB] text-white font-heading text-xs sm:text-[13px] font-semibold hover:bg-[#1D4ED8] transition-colors cursor-pointer"
         >
           <span>{primaryLabel}</span>
         </button>
@@ -80,16 +80,16 @@ export default function ToolActionBar({
         <button
           type="button"
           onClick={onLoadExample}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] text-xs font-heading font-semibold text-[#283D50] dark:text-[#EAF2F8] hover:border-[#A9CCE5] hover:text-[#527D9D] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-heading font-semibold text-slate-900 dark:text-slate-100 hover:border-blue-200 hover:text-[#2563EB] transition-colors cursor-pointer"
         >
-          <Sparkles className="w-3.5 h-3.5 text-[#527D9D] dark:text-[#7DAAC9]" aria-hidden="true" />
+          <Sparkles className="w-3.5 h-3.5 text-[#2563EB] dark:text-blue-400" aria-hidden="true" />
           <span>Load Example</span>
         </button>
 
         <button
           type="button"
           onClick={onClear}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] text-xs font-heading font-semibold text-[#687A89] dark:text-[#9BB0C2] hover:border-[#A9CCE5] hover:text-[#283D50] dark:hover:text-[#EAF2F8] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-heading font-semibold text-slate-600 dark:text-slate-400 hover:border-blue-200 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
         >
           <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
           <span>Clear</span>
@@ -103,7 +103,7 @@ export default function ToolActionBar({
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] text-xs font-heading font-semibold text-[#283D50] dark:text-[#EAF2F8] hover:border-[#527D9D] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-heading font-semibold text-slate-900 dark:text-slate-100 hover:border-[#2563EB] transition-colors cursor-pointer"
           >
             {copied ? (
               <>
@@ -112,7 +112,7 @@ export default function ToolActionBar({
               </>
             ) : (
               <>
-                <Copy className="w-3.5 h-3.5 text-[#527D9D] dark:text-[#7DAAC9]" aria-hidden="true" />
+                <Copy className="w-3.5 h-3.5 text-[#2563EB] dark:text-blue-400" aria-hidden="true" />
                 <span>{copyLabel}</span>
               </>
             )}
@@ -123,9 +123,9 @@ export default function ToolActionBar({
           <button
             type="button"
             onClick={handleDownload}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#E5F1FA] dark:bg-[#172837] text-xs font-heading font-semibold text-[#283D50] dark:text-[#EAF2F8] hover:border-[#527D9D] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-blue-50 dark:bg-blue-950/60 text-xs font-heading font-semibold text-slate-900 dark:text-slate-100 hover:border-[#2563EB] transition-colors cursor-pointer"
           >
-            <Download className="w-3.5 h-3.5 text-[#527D9D] dark:text-[#7DAAC9]" aria-hidden="true" />
+            <Download className="w-3.5 h-3.5 text-[#2563EB] dark:text-blue-400" aria-hidden="true" />
             <span>Download</span>
           </button>
         )}

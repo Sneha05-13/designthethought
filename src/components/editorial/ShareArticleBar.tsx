@@ -23,14 +23,14 @@ export default function ShareArticleBar({ shareUrl, title }: ShareArticleBarProp
 
   return (
     <div className="flex flex-wrap items-center gap-2.5">
-      <span className="text-[11px] font-mono uppercase tracking-[0.1em] text-[#687A89] mr-1">
+      <span className="text-[11px] font-mono uppercase tracking-[0.1em] text-slate-600 mr-1">
         Share Story:
       </span>
       <a
         href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(title)}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="px-3.5 py-1.5 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] text-xs font-heading font-semibold text-[#283D50] dark:text-[#EAF2F8] hover:border-[#A9CCE5] hover:text-[#527D9D] transition-colors"
+        className="px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 text-xs font-heading font-semibold text-slate-900 dark:text-slate-100 hover:border-blue-200 hover:text-[#2563EB] transition-colors"
       >
         X / Twitter
       </a>
@@ -38,18 +38,18 @@ export default function ShareArticleBar({ shareUrl, title }: ShareArticleBarProp
         href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="px-3.5 py-1.5 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] text-xs font-heading font-semibold text-[#283D50] dark:text-[#EAF2F8] hover:border-[#A9CCE5] hover:text-[#527D9D] transition-colors"
+        className="px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 text-xs font-heading font-semibold text-slate-900 dark:text-slate-100 hover:border-blue-200 hover:text-[#2563EB] transition-colors"
       >
         LinkedIn
       </a>
       <button
         type="button"
         onClick={handleCopy}
-        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] text-xs font-heading font-semibold text-[#283D50] dark:text-[#EAF2F8] hover:border-[#A9CCE5] hover:text-[#527D9D] transition-colors cursor-pointer"
+        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 text-xs font-heading font-semibold text-slate-900 dark:text-slate-100 hover:border-blue-200 hover:text-[#2563EB] transition-colors cursor-pointer"
       >
         {copied ? (
           <>
-            <Check className="w-3.5 h-3.5 text-[#527D9D]" />
+            <Check className="w-3.5 h-3.5 text-[#2563EB]" />
             <span>Copied</span>
           </>
         ) : (

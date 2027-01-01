@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 const GuideContent = ({ slug }: { slug: string }) => {
   const baseClasses =
-    "[&>h2]:font-heading [&>h2]:text-2xl [&>h2]:font-bold [&>h2]:text-[#283D50] dark:[&>h2]:text-[#EAF2F8] [&>h2]:mt-10 [&>h2]:mb-4 [&>p]:text-[#283D50]/90 dark:[&>p]:text-[#EAF2F8]/90 [&>p]:leading-[1.75] [&>p]:mb-5 [&>p]:text-base sm:[&>p]:text-[17px] [&>ul]:list-disc [&>ul]:pl-6 [&>ul]:mb-6 [&>ul>li]:mb-2.5 [&>ul>li]:text-[#283D50]/90 dark:[&>ul>li]:text-[#EAF2F8]/90 [&>ul>li]:text-base sm:[&>ul>li]:text-[17px] [&>ol]:list-decimal [&>ol]:pl-6 [&>ol]:mb-6 [&>ol>li]:mb-2.5 [&>ol>li]:text-[#283D50]/90 dark:[&>ol>li]:text-[#EAF2F8]/90 [&>ol>li]:text-base sm:[&>ol>li]:text-[17px] [&>strong]:font-semibold";
+    "[&>h2]:font-heading [&>h2]:text-2xl [&>h2]:font-bold [&>h2]:text-slate-900 dark:[&>h2]:text-white [&>h2]:mt-10 [&>h2]:mb-4 [&>p]:text-slate-700 dark:[&>p]:text-slate-300 [&>p]:leading-[1.75] [&>p]:mb-5 [&>p]:text-base sm:[&>p]:text-[17px] [&>ul]:list-disc [&>ul]:pl-6 [&>ul]:mb-6 [&>ul>li]:mb-2.5 [&>ul>li]:text-slate-700 dark:[&>ul>li]:text-slate-300 [&>ul>li]:text-base sm:[&>ul>li]:text-[17px] [&>ol]:list-decimal [&>ol]:pl-6 [&>ol]:mb-6 [&>ol>li]:mb-2.5 [&>ol>li]:text-slate-700 dark:[&>ol>li]:text-slate-300 [&>ol>li]:text-base sm:[&>ol>li]:text-[17px] [&>strong]:font-semibold [&>strong]:text-slate-900 dark:[&>strong]:text-white [&_a]:text-[#2563EB] dark:[&_a]:text-blue-400";
 
   switch (slug) {
     case "ai-for-beginners":
@@ -53,7 +53,7 @@ const GuideContent = ({ slug }: { slug: string }) => {
             conceptual look, see{" "}
             <Link
               href="/ai-hub/basics/what-is-artificial-intelligence"
-              className="text-[#527D9D] dark:text-[#7DAAC9] font-medium underline underline-offset-2"
+              className="text-[#2563EB] dark:text-blue-400 font-medium underline underline-offset-2"
             >
               What Is Artificial Intelligence?
             </Link>
@@ -61,16 +61,16 @@ const GuideContent = ({ slug }: { slug: string }) => {
           </p>
 
           <h2>Four Everyday AI Categories Worth Knowing</h2>
-          <div className="my-6 overflow-x-auto rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A]">
+          <div className="my-6 overflow-x-auto rounded-[8px] border border-slate-200 dark:border-slate-800">
             <table className="w-full text-left text-sm border-collapse">
-              <thead className="bg-[#EAF3FA] dark:bg-[#13222F] text-[#283D50] dark:text-[#EAF2F8] font-heading">
+              <thead className="bg-blue-50/60 dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-heading">
                 <tr>
-                  <th className="p-3.5 border-b border-[#DCE8F1] dark:border-[#24384A]">Category</th>
-                  <th className="p-3.5 border-b border-[#DCE8F1] dark:border-[#24384A]">Common Examples</th>
-                  <th className="p-3.5 border-b border-[#DCE8F1] dark:border-[#24384A]">Best First Task</th>
+                  <th className="p-3.5 border-b border-slate-200 dark:border-slate-800">Category</th>
+                  <th className="p-3.5 border-b border-slate-200 dark:border-slate-800">Common Examples</th>
+                  <th className="p-3.5 border-b border-slate-200 dark:border-slate-800">Best First Task</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DCE8F1] dark:divide-[#24384A] text-[#283D50]/90 dark:text-[#EAF2F8]/90">
+              <tbody className="divide-y divide-slate-200/80 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
                 <tr>
                   <td className="p-3.5 font-semibold">Conversational Chatbots</td>
                   <td className="p-3.5">ChatGPT, Claude, Gemini</td>
@@ -117,11 +117,11 @@ const GuideContent = ({ slug }: { slug: string }) => {
           </ul>
 
           <h2>Important Limitations &amp; Safety Rules</h2>
-          <div className="bg-[#EAF3FA] dark:bg-[#13222F] p-6 sm:p-7 rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] my-6">
-            <h3 className="text-[#283D50] dark:text-[#EAF2F8] font-heading font-bold text-lg mb-3">
+          <div className="bg-blue-50/60 dark:bg-slate-900 p-6 sm:p-7 rounded-[8px] border border-slate-200 dark:border-slate-800 my-6">
+            <h3 className="text-slate-900 dark:text-slate-100 font-heading font-bold text-lg mb-3">
               What AI Still Gets Wrong
             </h3>
-            <ul className="mb-0 space-y-2 text-sm sm:text-base text-[#283D50]/90 dark:text-[#EAF2F8]/90 list-disc pl-5">
+            <ul className="mb-0 space-y-2 text-sm sm:text-base text-slate-700 dark:text-slate-300 list-disc pl-5">
               <li>
                 <strong>Hallucinations:</strong> Models generate plausible text, not guaranteed truth.
                 Always verify statistics, legal terms, medical facts, and software API names directly.
@@ -140,14 +140,14 @@ const GuideContent = ({ slug }: { slug: string }) => {
             Continue into{" "}
             <Link
               href="/ai-hub/basics/what-is-generative-ai"
-              className="text-[#527D9D] dark:text-[#7DAAC9] font-medium underline underline-offset-2"
+              className="text-[#2563EB] dark:text-blue-400 font-medium underline underline-offset-2"
             >
               What Is Generative AI?
             </Link>{" "}
             or browse the{" "}
             <Link
               href="/ai-hub/tools"
-              className="text-[#527D9D] dark:text-[#7DAAC9] font-medium underline underline-offset-2"
+              className="text-[#2563EB] dark:text-blue-400 font-medium underline underline-offset-2"
             >
               AI Tools Directory
             </Link>
@@ -198,14 +198,14 @@ const GuideContent = ({ slug }: { slug: string }) => {
             palette contrast beforehand (see our{" "}
             <Link
               href="/articles/canva-magic-studio-review"
-              className="text-[#527D9D] dark:text-[#7DAAC9] font-medium underline underline-offset-2"
+              className="text-[#2563EB] dark:text-blue-400 font-medium underline underline-offset-2"
             >
               Canva AI &amp; Magic Studio guide
             </Link>{" "}
             and{" "}
             <Link
               href="/articles/personal-branding-ui-design-systems"
-              className="text-[#527D9D] dark:text-[#7DAAC9] font-medium underline underline-offset-2"
+              className="text-[#2563EB] dark:text-blue-400 font-medium underline underline-offset-2"
             >
               Personal Design Systems guide
             </Link>
@@ -213,11 +213,11 @@ const GuideContent = ({ slug }: { slug: string }) => {
           </p>
 
           <h2>Mandatory Final Checks Before Publishing</h2>
-          <div className="bg-[#EAF3FA] dark:bg-[#13222F] p-6 sm:p-7 rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] my-6">
-            <h3 className="text-[#283D50] dark:text-[#EAF2F8] font-heading font-bold text-lg mb-3">
+          <div className="bg-blue-50/60 dark:bg-slate-900 p-6 sm:p-7 rounded-[8px] border border-slate-200 dark:border-slate-800 my-6">
+            <h3 className="text-slate-900 dark:text-slate-100 font-heading font-bold text-lg mb-3">
               Editorial Verification Checklist
             </h3>
-            <ul className="mb-0 space-y-2 text-sm sm:text-base text-[#283D50]/90 dark:text-[#EAF2F8]/90 list-disc pl-5">
+            <ul className="mb-0 space-y-2 text-sm sm:text-base text-slate-700 dark:text-slate-300 list-disc pl-5">
               <li>Remove any invented statistics, study percentages, or unverified quotes.</li>
               <li>Ensure every code snippet, tool link, or menu instruction matches current reality.</li>
               <li>Check that examples reflect practical value readers cannot get from a 2-sentence generic overview.</li>
@@ -253,7 +253,7 @@ const GuideContent = ({ slug }: { slug: string }) => {
               or SQL generators (such as our{" "}
               <Link
                 href="/developer-tools/mock-json-generator"
-                className="text-[#527D9D] dark:text-[#7DAAC9] font-medium underline underline-offset-2"
+                className="text-[#2563EB] dark:text-blue-400 font-medium underline underline-offset-2"
               >
                 Mock JSON Generator
               </Link>
@@ -274,7 +274,7 @@ const GuideContent = ({ slug }: { slug: string }) => {
             yourself (explore{" "}
             <Link
               href="/articles/freelance-digital-toolkit"
-              className="text-[#527D9D] dark:text-[#7DAAC9] font-medium underline underline-offset-2"
+              className="text-[#2563EB] dark:text-blue-400 font-medium underline underline-offset-2"
             >
               the Freelancer Digital Toolkit
             </Link>{" "}
@@ -324,14 +324,14 @@ const GuideContent = ({ slug }: { slug: string }) => {
             and institutional academic policies—and explore{" "}
             <Link
               href="/articles/how-is-ai-changing-education"
-              className="text-[#527D9D] dark:text-[#7DAAC9] font-medium underline underline-offset-2"
+              className="text-[#2563EB] dark:text-blue-400 font-medium underline underline-offset-2"
             >
               How AI Is Changing Education
             </Link>{" "}
             or our{" "}
             <Link
               href="/tech-articles"
-              className="text-[#527D9D] dark:text-[#7DAAC9] font-medium underline underline-offset-2"
+              className="text-[#2563EB] dark:text-blue-400 font-medium underline underline-offset-2"
             >
               Tech Articles archive
             </Link>
@@ -375,63 +375,63 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
   });
 
   return (
-    <div className="min-h-screen w-full overflow-x-clip flex flex-col bg-[#F4F9FD] dark:bg-[#0F1821] text-[#283D50] dark:text-[#EAF2F8] transition-colors">
+    <div className="min-h-screen w-full overflow-x-clip flex flex-col bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-50 transition-colors">
       <JsonLd data={[breadcrumbsSchema, articleSchema]} />
       <Navbar />
       <AIHubSubnav />
       <main className="flex-1 w-full">
         {/* Guide Header */}
-        <section className="w-full bg-[#F4F9FD] dark:bg-[#0F1821] py-12 sm:py-14">
-          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-10">
+        <section className="w-full dtt-hero-glow border-b border-slate-200/80 dark:border-slate-800 py-12 sm:py-14">
+          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
             <Link
               href="/ai-hub/guides"
-              className="inline-flex items-center gap-2 font-heading text-xs font-semibold text-[#687A89] hover:text-[#527D9D] dark:text-[#9BB0C2] transition-colors mb-6"
+              className="inline-flex items-center gap-2 font-heading text-xs font-semibold text-slate-500 hover:text-[#2563EB] dark:text-slate-400 transition-colors mb-6"
             >
               <ChevronLeft className="w-4 h-4" /> Back to AI Guides
             </Link>
 
             <nav
-              className="flex flex-wrap items-center font-heading text-xs uppercase tracking-[0.08em] text-[#687A89] dark:text-[#9BB0C2] font-medium mb-8"
+              className="flex flex-wrap items-center font-heading text-xs text-slate-500 dark:text-slate-400 font-medium mb-8"
               aria-label="Breadcrumb"
             >
-              <Link href="/" className="hover:text-[#527D9D] transition-colors">
+              <Link href="/" className="hover:text-[#2563EB] transition-colors">
                 Home
               </Link>
-              <ChevronRight className="w-3.5 h-3.5 mx-2 text-[#A9CCE5]" />
-              <Link href="/ai-hub" className="hover:text-[#527D9D] transition-colors">
+              <ChevronRight className="w-3.5 h-3.5 mx-2 text-slate-300 dark:text-slate-600" />
+              <Link href="/ai-hub" className="hover:text-[#2563EB] transition-colors">
                 AI Hub
               </Link>
-              <ChevronRight className="w-3.5 h-3.5 mx-2 text-[#A9CCE5]" />
-              <Link href="/ai-hub/guides" className="hover:text-[#527D9D] transition-colors">
+              <ChevronRight className="w-3.5 h-3.5 mx-2 text-slate-300 dark:text-slate-600" />
+              <Link href="/ai-hub/guides" className="hover:text-[#2563EB] transition-colors">
                 AI Guides
               </Link>
-              <ChevronRight className="w-3.5 h-3.5 mx-2 text-[#A9CCE5]" />
-              <span className="text-[#283D50] dark:text-[#EAF2F8] truncate font-semibold">
+              <ChevronRight className="w-3.5 h-3.5 mx-2 text-slate-300 dark:text-slate-600" />
+              <span className="text-slate-900 dark:text-white truncate font-semibold">
                 {guide.title}
               </span>
             </nav>
 
             <div className="flex items-center gap-3 mb-5">
-              <span className="inline-block px-2.5 py-0.5 rounded-[4px] font-heading text-xs uppercase tracking-[0.08em] font-semibold border border-[#DCE8F1] dark:border-[#24384A] text-[#527D9D] dark:text-[#7DAAC9] bg-[#E5F1FA] dark:bg-[#172837]">
+              <span className="inline-block px-3 py-1 rounded-full font-heading text-xs font-semibold border border-blue-200/80 dark:border-blue-800/70 text-[#2563EB] dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60">
                 {guide.category}
               </span>
-              <span className="flex items-center gap-1 text-xs font-heading font-medium text-[#687A89] dark:text-[#9BB0C2]">
+              <span className="flex items-center gap-1 text-xs font-heading font-medium text-slate-500 dark:text-slate-400">
                 <Clock className="w-3 h-3" /> {guide.readTime}
               </span>
             </div>
 
-            <h1 className="font-heading text-3xl md:text-4xl lg:text-[44px] font-bold tracking-tight text-[#283D50] dark:text-[#EAF2F8] mb-5 leading-[1.14]">
+            <h1 className="font-heading text-3xl md:text-4xl lg:text-[44px] font-extrabold tracking-tight text-slate-900 dark:text-white mb-5 leading-[1.12]">
               {guide.title}
             </h1>
-            <p className="text-lg sm:text-xl text-[#687A89] dark:text-[#9BB0C2] leading-[1.68]">
+            <p className="text-lg sm:text-xl text-slate-600 dark:text-slate-400 leading-[1.68]">
               {guide.description}
             </p>
           </div>
         </section>
 
         {/* Article Content Panel */}
-        <article className="w-full border-t border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C]">
-          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-16">
+        <article className="w-full bg-white dark:bg-slate-950">
+          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
             <GuideContent slug={guide.slug} />
           </div>
         </article>
@@ -442,20 +442,20 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
         />
 
         {/* CTA */}
-        <section className="w-full border-t border-[#DCE8F1] dark:border-[#24384A] bg-[#EAF3FA] dark:bg-[#13222F] py-14 px-6 text-center">
+        <section className="w-full border-t border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 py-14 px-6 text-center">
           <div className="max-w-4xl mx-auto">
-            <span className="font-mono text-xs uppercase tracking-[0.08em] text-[#527D9D] dark:text-[#7DAAC9] font-semibold block mb-2">
+            <span className="inline-block px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 text-xs font-semibold text-[#2563EB] dark:text-blue-300 mb-3">
               Curated Directory
             </span>
-            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#283D50] dark:text-[#EAF2F8] mb-4">
+            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-4">
               Discover AI Tools
             </h2>
-            <p className="text-base text-[#687A89] dark:text-[#9BB0C2] mb-7 max-w-xl mx-auto">
+            <p className="text-base text-slate-600 dark:text-slate-400 mb-7 max-w-xl mx-auto">
               Explore curated AI tools for writing, research, design, and development.
             </p>
             <Link
               href="/ai-hub/tools"
-              className="inline-flex px-6 py-3 rounded-[6px] bg-[#283D50] dark:bg-[#527D9D] text-white font-heading text-sm font-semibold hover:bg-[#527D9D] dark:hover:bg-[#7DAAC9] transition-colors"
+              className="inline-flex px-6 py-3 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-heading text-sm font-semibold shadow-sm shadow-blue-600/20 transition-all"
             >
               Explore Directory &rarr;
             </Link>

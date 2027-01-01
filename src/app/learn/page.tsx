@@ -57,27 +57,27 @@ export default function LearnPage() {
   );
 
   return (
-    <div className="min-h-screen w-full overflow-x-clip flex flex-col bg-[#F4F9FD] dark:bg-[#0F1821] text-[#283D50] dark:text-[#EAF2F8] transition-colors">
+    <div className="min-h-screen w-full overflow-x-clip flex flex-col bg-slate-50/70 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors">
       <JsonLd data={breadcrumbsSchema} />
       <Navbar />
 
       <main className="flex-1 w-full">
 
         {/* Section 1: Editorial Platform Hero */}
-        <section className="w-full bg-[#F4F9FD] dark:bg-[#0F1821] py-12 sm:py-16 transition-colors">
+        <section className="w-full bg-slate-50/70 dark:bg-slate-950 py-12 sm:py-16 transition-colors">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-[#DCE8F1] dark:border-[#24384A]">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-slate-200 dark:border-slate-800">
               <div className="max-w-3xl">
                 <div className="flex items-center gap-2 mb-3">
                   <span className="w-1.5 h-1.5 bg-[#527D9D]" />
-                  <span className="text-xs font-heading uppercase tracking-[0.08em] font-semibold text-[#527D9D]">
+                  <span className="text-xs font-heading uppercase tracking-[0.08em] font-semibold text-[#2563EB]">
                     Open Study Library · Clear &amp; Practical Guides
                   </span>
                 </div>
-                <h1 className="font-heading text-4xl sm:text-5xl lg:text-[54px] font-bold tracking-tight text-[#283D50] dark:text-[#EAF2F8] leading-[1.12] mb-5">
+                <h1 className="font-heading text-4xl sm:text-5xl lg:text-[54px] font-bold tracking-tight text-slate-900 dark:text-slate-100 leading-[1.12] mb-5">
                   Learn Technology Without the Jargon
                 </h1>
-                <p className="text-base sm:text-lg text-[#687A89] dark:text-[#9BB0C2] leading-[1.7] font-normal max-w-2xl">
+                <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-[1.7] font-normal max-w-2xl">
                   Step-by-step study guides covering Computer Science, Cloud Computing, Machine Learning, Web Development, and Digital Skills. Written in plain English with everyday examples so beginners and self-learners can follow comfortably.
                 </p>
               </div>
@@ -86,31 +86,31 @@ export default function LearnPage() {
               <div className="flex flex-wrap items-center gap-2 lg:justify-end shrink-0">
                 <a
                   href="#primary-guides"
-                  className="px-3 py-2 border border-[#DCE8F1] dark:border-neutral-700 hover:border-neutral-900 dark:hover:border-neutral-100 bg-[#E5F1FA] dark:bg-[#172837] text-xs font-mono uppercase tracking-wider font-semibold text-[#283D50] dark:text-[#EAF2F8] transition-colors"
+                  className="px-3 py-2 border border-slate-200 dark:border-neutral-700 hover:border-neutral-900 dark:hover:border-neutral-100 bg-blue-50 dark:bg-blue-950/60 text-xs font-mono uppercase tracking-wider font-semibold text-slate-900 dark:text-slate-100 transition-colors"
                 >
                   Featured Tracks &darr;
                 </a>
                 <a
                   href="#cs-systems"
-                  className="px-3 py-2 border border-[#DCE8F1] dark:border-neutral-700 hover:border-neutral-900 dark:hover:border-neutral-100 bg-[#E5F1FA] dark:bg-[#172837] text-xs font-mono uppercase tracking-wider font-semibold text-[#283D50] dark:text-[#EAF2F8] transition-colors"
+                  className="px-3 py-2 border border-slate-200 dark:border-neutral-700 hover:border-neutral-900 dark:hover:border-neutral-100 bg-blue-50 dark:bg-blue-950/60 text-xs font-mono uppercase tracking-wider font-semibold text-slate-900 dark:text-slate-100 transition-colors"
                 >
                   CS &amp; Systems &darr;
                 </a>
                 <a
                   href="#ai-data"
-                  className="px-3 py-2 border border-[#DCE8F1] dark:border-neutral-700 hover:border-neutral-900 dark:hover:border-neutral-100 bg-[#E5F1FA] dark:bg-[#172837] text-xs font-mono uppercase tracking-wider font-semibold text-[#283D50] dark:text-[#EAF2F8] transition-colors"
+                  className="px-3 py-2 border border-slate-200 dark:border-neutral-700 hover:border-neutral-900 dark:hover:border-neutral-100 bg-blue-50 dark:bg-blue-950/60 text-xs font-mono uppercase tracking-wider font-semibold text-slate-900 dark:text-slate-100 transition-colors"
                 >
                   AI &amp; Data &darr;
                 </a>
                 <a
                   href="#software-dev"
-                  className="px-3 py-2 border border-[#DCE8F1] dark:border-neutral-700 hover:border-neutral-900 dark:hover:border-neutral-100 bg-[#E5F1FA] dark:bg-[#172837] text-xs font-mono uppercase tracking-wider font-semibold text-[#283D50] dark:text-[#EAF2F8] transition-colors"
+                  className="px-3 py-2 border border-slate-200 dark:border-neutral-700 hover:border-neutral-900 dark:hover:border-neutral-100 bg-blue-50 dark:bg-blue-950/60 text-xs font-mono uppercase tracking-wider font-semibold text-slate-900 dark:text-slate-100 transition-colors"
                 >
                   Web &amp; Software &darr;
                 </a>
                 <a
                   href="#applied-careers"
-                  className="px-3 py-2 border border-[#DCE8F1] dark:border-neutral-700 hover:border-neutral-900 dark:hover:border-neutral-100 bg-[#E5F1FA] dark:bg-[#172837] text-xs font-mono uppercase tracking-wider font-semibold text-[#283D50] dark:text-[#EAF2F8] transition-colors"
+                  className="px-3 py-2 border border-slate-200 dark:border-neutral-700 hover:border-neutral-900 dark:hover:border-neutral-100 bg-blue-50 dark:bg-blue-950/60 text-xs font-mono uppercase tracking-wider font-semibold text-slate-900 dark:text-slate-100 transition-colors"
                 >
                   Projects &amp; Careers &darr;
                 </a>
@@ -119,21 +119,21 @@ export default function LearnPage() {
 
             {/* Quick Metrics Bar */}
             <div className="pt-8 grid grid-cols-2 md:grid-cols-4 gap-4 text-xs font-mono">
-              <div className="p-3 border border-[#DCE8F1] dark:border-[#24384A] bg-[#E5F1FA]/50 dark:bg-[#172837]/30">
+              <div className="p-3 border border-slate-200 dark:border-slate-800 bg-blue-50/50 dark:bg-blue-950/60/30">
                 <span className="text-neutral-400 block mb-0.5">Library Catalog</span>
-                <span className="font-semibold text-[#283D50] dark:text-white">18 Clear Subjects</span>
+                <span className="font-semibold text-slate-900 dark:text-white">18 Clear Subjects</span>
               </div>
-              <div className="p-3 border border-[#DCE8F1] dark:border-[#24384A] bg-[#E5F1FA]/50 dark:bg-[#172837]/30">
+              <div className="p-3 border border-slate-200 dark:border-slate-800 bg-blue-50/50 dark:bg-blue-950/60/30">
                 <span className="text-neutral-400 block mb-0.5">Writing Style</span>
-                <span className="font-semibold text-[#283D50] dark:text-white">Plain-English Lessons</span>
+                <span className="font-semibold text-slate-900 dark:text-white">Plain-English Lessons</span>
               </div>
-              <div className="p-3 border border-[#DCE8F1] dark:border-[#24384A] bg-[#E5F1FA]/50 dark:bg-[#172837]/30">
+              <div className="p-3 border border-slate-200 dark:border-slate-800 bg-blue-50/50 dark:bg-blue-950/60/30">
                 <span className="text-neutral-400 block mb-0.5">Code &amp; Exercises</span>
-                <span className="font-semibold text-[#283D50] dark:text-white">Practice &amp; Diagrams</span>
+                <span className="font-semibold text-slate-900 dark:text-white">Practice &amp; Diagrams</span>
               </div>
-              <div className="p-3 border border-[#DCE8F1] dark:border-[#24384A] bg-[#E5F1FA]/50 dark:bg-[#172837]/30">
+              <div className="p-3 border border-slate-200 dark:border-slate-800 bg-blue-50/50 dark:bg-blue-950/60/30">
                 <span className="text-neutral-400 block mb-0.5">Access</span>
-                <span className="font-semibold text-[#283D50] dark:text-white">100% Free to Read</span>
+                <span className="font-semibold text-slate-900 dark:text-white">100% Free to Read</span>
               </div>
             </div>
 
@@ -141,17 +141,17 @@ export default function LearnPage() {
         </section>
 
         {/* Section 2: Premier Flagship Study Guides */}
-        <section id="primary-guides" className="w-full border-t border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C]">
+        <section id="primary-guides" className="w-full border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-4 mb-8 border-b border-[#DCE8F1] dark:border-[#24384A]">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-4 mb-8 border-b border-slate-200 dark:border-slate-800">
             <div>
               <span className="text-2xs font-mono uppercase tracking-widest font-bold text-amber-600 dark:text-amber-400 block mb-1">
                 Featured Flagship Curricula
               </span>
-              <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-[#283D50] dark:text-white tracking-tight">
+              <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 dark:text-white tracking-tight">
                 Premier Study Guides
               </h2>
-              <p className="text-xs sm:text-sm text-[#687A89] dark:text-[#9BB0C2] mt-1 max-w-xl font-normal">
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1 max-w-xl font-normal">
                 Complete multi-chapter guides built from the ground up with real-world examples, visual diagrams, code samples, and practice exercises.
               </p>
             </div>
@@ -169,17 +169,17 @@ export default function LearnPage() {
         </section>
 
         {/* Section 3: Domain Track 1 - Computer Science & Systems */}
-        <section id="cs-systems" className="w-full border-t border-[#DCE8F1] dark:border-[#24384A] bg-[#EAF3FA] dark:bg-[#13222F] py-12 sm:py-16 transition-colors">
+        <section id="cs-systems" className="w-full border-t border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900 py-12 sm:py-16 transition-colors">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-4 mb-8 border-b border-[#DCE8F1] dark:border-[#24384A]">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-4 mb-8 border-b border-slate-200 dark:border-slate-800">
               <div>
                 <span className="text-2xs font-mono uppercase tracking-widest font-bold text-blue-600 dark:text-blue-400 block mb-1">
                   Core Foundations
                 </span>
-                <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-[#283D50] dark:text-white tracking-tight">
+                <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 dark:text-white tracking-tight">
                   Computer Science &amp; Systems
                 </h2>
-                <p className="text-xs sm:text-sm text-[#687A89] dark:text-[#9BB0C2] mt-1 max-w-xl font-normal">
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1 max-w-xl font-normal">
                   Cloud computing, operating systems kernels, networking protocols, database management, and algorithmic complexity.
                 </p>
               </div>
@@ -197,17 +197,17 @@ export default function LearnPage() {
         </section>
 
         {/* Section 4: Domain Track 2 - Artificial Intelligence & Data */}
-        <section id="ai-data" className="w-full border-t border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C]">
+        <section id="ai-data" className="w-full border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-4 mb-8 border-b border-[#DCE8F1] dark:border-[#24384A]">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-4 mb-8 border-b border-slate-200 dark:border-slate-800">
             <div>
               <span className="text-2xs font-mono uppercase tracking-widest font-bold text-purple-600 dark:text-purple-400 block mb-1">
                 Intelligent Systems
               </span>
-              <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-[#283D50] dark:text-white tracking-tight">
+              <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 dark:text-white tracking-tight">
                 Artificial Intelligence &amp; Data
               </h2>
-              <p className="text-xs sm:text-sm text-[#687A89] dark:text-[#9BB0C2] mt-1 max-w-xl font-normal">
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1 max-w-xl font-normal">
                 Machine learning engineering, deep neural networks, transformer foundations, and statistical inference.
               </p>
             </div>
@@ -225,17 +225,17 @@ export default function LearnPage() {
         </section>
 
         {/* Section 5: Domain Track 3 - Software & Web Development */}
-        <section id="software-dev" className="w-full border-t border-[#DCE8F1] dark:border-[#24384A] bg-[#EAF3FA] dark:bg-[#13222F] py-12 sm:py-16 transition-colors">
+        <section id="software-dev" className="w-full border-t border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900 py-12 sm:py-16 transition-colors">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-4 mb-8 border-b border-[#DCE8F1] dark:border-[#24384A]">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-4 mb-8 border-b border-slate-200 dark:border-slate-800">
               <div>
                 <span className="text-2xs font-mono uppercase tracking-widest font-bold text-emerald-600 dark:text-emerald-400 block mb-1">
                   Production Engineering
                 </span>
-                <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-[#283D50] dark:text-white tracking-tight">
+                <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 dark:text-white tracking-tight">
                   Software &amp; Web Development
                 </h2>
-                <p className="text-xs sm:text-sm text-[#687A89] dark:text-[#9BB0C2] mt-1 max-w-xl font-normal">
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1 max-w-xl font-normal">
                   Full-stack architecture, clean design patterns, language compilation, and browser rendering engines.
                 </p>
               </div>
@@ -253,17 +253,17 @@ export default function LearnPage() {
         </section>
 
         {/* Section 6: Domain Track 4 - Applied Engineering & Careers */}
-        <section id="applied-careers" className="w-full border-t border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C]">
+        <section id="applied-careers" className="w-full border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-4 mb-8 border-b border-[#DCE8F1] dark:border-[#24384A]">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-4 mb-8 border-b border-slate-200 dark:border-slate-800">
             <div>
               <span className="text-2xs font-mono uppercase tracking-widest font-bold text-amber-600 dark:text-amber-400 block mb-1">
                 Practical Execution
               </span>
-              <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-[#283D50] dark:text-white tracking-tight">
+              <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 dark:text-white tracking-tight">
                 Applied Engineering, Projects &amp; Careers
               </h2>
-              <p className="text-xs sm:text-sm text-[#687A89] dark:text-[#9BB0C2] mt-1 max-w-xl font-normal">
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1 max-w-xl font-normal">
                 Self-taught developer career roadmaps, portfolio project tutorials, IoT edge systems, and digital leverage.
               </p>
             </div>
@@ -281,26 +281,26 @@ export default function LearnPage() {
         </section>
 
         {/* Section 7: Connected Discovery Cards */}
-        <section className="w-full border-t border-[#DCE8F1] dark:border-[#24384A] bg-[#EAF3FA] dark:bg-[#13222F] py-12 sm:py-16 transition-colors">
+        <section className="w-full border-t border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900 py-12 sm:py-16 transition-colors">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
 
               {/* AI Hub */}
-              <div className="p-8 border border-[#DCE8F1]/90 dark:border-[#24384A]/80 bg-[#E5F1FA]/50 dark:bg-[#15212C] flex flex-col justify-between">
+              <div className="p-8 border border-slate-200/90 dark:border-slate-800/80 bg-blue-50/50 dark:bg-slate-900 flex flex-col justify-between">
                 <div>
                   <span className="text-2xs font-mono uppercase tracking-widest font-bold text-purple-600 dark:text-purple-400 block mb-2">
                     Frontier Tooling
                   </span>
-                  <h3 className="font-heading text-2xl font-bold text-[#283D50] dark:text-white mb-3">
+                  <h3 className="font-heading text-2xl font-bold text-slate-900 dark:text-white mb-3">
                     AI Hub Directory &amp; Evaluator
                   </h3>
-                  <p className="text-sm text-[#687A89] dark:text-[#9BB0C2] leading-relaxed font-normal mb-6">
+                  <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-normal mb-6">
                     Structured reviews and engineering evaluations of Claude, ChatGPT, Cursor, and Gemini. Discover how modern software engineers integrate AI into coding workflows.
                   </p>
                 </div>
                 <Link
                   href="/ai-hub"
-                  className="text-xs font-mono uppercase tracking-wider font-bold text-[#283D50] dark:text-white hover:text-purple-600 dark:hover:text-purple-400 flex items-center gap-1.5 transition-colors"
+                  className="text-xs font-mono uppercase tracking-wider font-bold text-slate-900 dark:text-white hover:text-purple-600 dark:hover:text-purple-400 flex items-center gap-1.5 transition-colors"
                 >
                   <span>Explore AI Directory</span>
                   <span>&rarr;</span>
@@ -308,29 +308,29 @@ export default function LearnPage() {
               </div>
 
               {/* My Journey & Tech Articles Cross-Link */}
-              <div className="p-8 border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] flex flex-col justify-between">
+              <div className="p-8 border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 flex flex-col justify-between">
                 <div>
-                  <span className="text-xs font-heading uppercase tracking-[0.08em] font-medium text-[#527D9D] block mb-2">
+                  <span className="text-xs font-heading uppercase tracking-[0.08em] font-medium text-[#2563EB] block mb-2">
                     Notes &amp; Experiments
                   </span>
-                  <h3 className="font-heading text-2xl font-medium text-[#283D50] dark:text-[#EAF2F8] mb-3">
+                  <h3 className="font-heading text-2xl font-medium text-slate-900 dark:text-slate-100 mb-3">
                     My Journey &amp; Build Notes
                   </h3>
-                  <p className="text-sm text-[#687A89] dark:text-[#9BB0C2] leading-relaxed font-normal mb-6">
+                  <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-normal mb-6">
                     Read authentic developer reflections, AI workflow tests, and real lessons from building this platform in public.
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-5">
                   <Link
                     href="/my-journey"
-                    className="text-xs font-heading font-medium text-[#283D50] dark:text-[#EAF2F8] hover:text-[#527D9D] flex items-center gap-1.5 transition-colors"
+                    className="text-xs font-heading font-medium text-slate-900 dark:text-slate-100 hover:text-[#2563EB] flex items-center gap-1.5 transition-colors"
                   >
                     <span>Read My Journey</span>
                     <span>&rarr;</span>
                   </Link>
                   <Link
                     href="/tech-articles"
-                    className="text-xs font-heading font-medium text-[#687A89] hover:text-[#527D9D] flex items-center gap-1.5 transition-colors"
+                    className="text-xs font-heading font-medium text-slate-600 hover:text-[#2563EB] flex items-center gap-1.5 transition-colors"
                   >
                     <span>Browse Tech Articles</span>
                     <span>&rarr;</span>

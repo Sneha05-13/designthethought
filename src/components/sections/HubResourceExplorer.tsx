@@ -50,20 +50,20 @@ export default function HubResourceExplorer({
   return (
     <div className="space-y-8">
       {/* Header + Filter Controls */}
-      <div className="p-5 sm:p-6 rounded-[8px] bg-[#FFFFFF] dark:bg-[#15212C] border border-[#DCE8F1] dark:border-[#24384A] space-y-5">
+      <div className="p-6 sm:p-7 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-5">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <span className="font-mono text-[11px] uppercase tracking-[0.12em] font-semibold text-[#527D9D] dark:text-[#7DAAC9] block mb-1">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#2563EB] dark:text-blue-400 block mb-1">
               {eyebrow}
             </span>
-            <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#283D50] dark:text-[#EAF2F8]">
+            <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
               {heading}
             </h2>
           </div>
 
           <div className="relative w-full md:w-80">
             <Search
-              className="w-4 h-4 text-[#687A89] dark:text-[#9BB0C2] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+              className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
               aria-hidden="true"
             />
             <input
@@ -72,14 +72,14 @@ export default function HubResourceExplorer({
               onChange={(e) => setQuery(e.target.value)}
               placeholder={searchPlaceholder}
               aria-label={searchPlaceholder}
-              className="w-full h-10 pl-10 pr-9 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] text-sm text-[#283D50] dark:text-[#EAF2F8] placeholder:text-[#687A89]/70 focus:outline-none focus:border-[#527D9D] transition-colors"
+              className="w-full h-11 pl-10 pr-9 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/40 transition-all"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery("")}
                 aria-label="Clear filter search"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#687A89] hover:text-[#283D50] dark:hover:text-[#EAF2F8] cursor-pointer"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
@@ -87,14 +87,14 @@ export default function HubResourceExplorer({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 pt-4 border-t border-[#DCE8F1] dark:border-[#24384A]">
+        <div className="flex flex-wrap items-center gap-2 pt-4 border-t border-slate-200/80 dark:border-slate-800">
           <button
             type="button"
             onClick={() => setSelectedCategory("All")}
-            className={`px-3.5 py-1.5 rounded-[6px] font-heading text-xs font-semibold transition-colors cursor-pointer ${
+            className={`px-3.5 py-1.5 rounded-full font-heading text-xs font-semibold transition-all cursor-pointer ${
               selectedCategory === "All"
-                ? "bg-[#283D50] dark:bg-[#527D9D] text-white"
-                : "bg-[#F4F9FD] dark:bg-[#0F1821] text-[#687A89] dark:text-[#9BB0C2] border border-[#DCE8F1] dark:border-[#24384A] hover:border-[#A9CCE5] hover:text-[#283D50] dark:hover:text-[#EAF2F8]"
+                ? "bg-[#2563EB] text-white shadow-xs shadow-blue-600/20"
+                : "bg-slate-50 dark:bg-slate-950 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-blue-300 dark:hover:border-blue-700 hover:text-[#2563EB] dark:hover:text-blue-400"
             }`}
           >
             All ({items.length})
@@ -108,10 +108,10 @@ export default function HubResourceExplorer({
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(active ? "All" : cat)}
-                className={`px-3.5 py-1.5 rounded-[6px] font-heading text-xs font-semibold transition-colors cursor-pointer ${
+                className={`px-3.5 py-1.5 rounded-full font-heading text-xs font-semibold transition-all cursor-pointer ${
                   active
-                    ? "bg-[#283D50] dark:bg-[#527D9D] text-white"
-                    : "bg-[#F4F9FD] dark:bg-[#0F1821] text-[#687A89] dark:text-[#9BB0C2] border border-[#DCE8F1] dark:border-[#24384A] hover:border-[#A9CCE5] hover:text-[#283D50] dark:hover:text-[#EAF2F8]"
+                    ? "bg-[#2563EB] text-white shadow-xs shadow-blue-600/20"
+                    : "bg-slate-50 dark:bg-slate-950 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-blue-300 dark:hover:border-blue-700 hover:text-[#2563EB] dark:hover:text-blue-400"
                 }`}
               >
                 {cat} ({count})
@@ -128,40 +128,42 @@ export default function HubResourceExplorer({
             <Link
               key={item.id}
               href={item.href}
-              className="group rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] p-6 editorial-card flex flex-col justify-between h-full"
+              className="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 dtt-card flex flex-col justify-between h-full"
             >
               <div>
-                <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[#687A89] dark:text-[#9BB0C2] mb-3">
-                  <span className="px-2.5 py-0.5 rounded-[4px] bg-[#E5F1FA] dark:bg-[#172837] text-[#527D9D] dark:text-[#7DAAC9] font-semibold">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs mb-3.5">
+                  <span className="px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200/70 dark:border-blue-800/70 text-[#2563EB] dark:text-blue-300 font-semibold">
                     {item.topic}
                   </span>
-                  <span>{item.badge}</span>
+                  <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                    {item.badge}
+                  </span>
                 </div>
 
-                <h3 className="font-heading text-lg font-bold text-[#283D50] dark:text-[#EAF2F8] group-hover:text-[#527D9D] dark:group-hover:text-[#7DAAC9] leading-snug mb-2 transition-colors">
+                <h3 className="font-heading text-lg font-bold text-slate-900 dark:text-white group-hover:text-[#2563EB] dark:group-hover:text-blue-400 leading-snug mb-2 transition-colors">
                   {item.title}
                 </h3>
 
-                <p className="text-sm text-[#687A89] dark:text-[#9BB0C2] leading-[1.68] line-clamp-3 mb-5">
+                <p className="text-sm text-slate-600 dark:text-slate-400 leading-[1.68] line-clamp-3 mb-5">
                   {item.description}
                 </p>
               </div>
 
-              <div className="pt-3.5 border-t border-[#DCE8F1] dark:border-[#24384A] flex items-center justify-between text-xs">
-                <span className="font-mono text-[#687A89] dark:text-[#9BB0C2]">
+              <div className="pt-3.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+                <span className="font-mono text-slate-500 dark:text-slate-400">
                   {item.meta}
                 </span>
-                <span className="font-heading font-bold text-[#283D50] dark:text-[#EAF2F8] group-hover:text-[#527D9D] dark:group-hover:text-[#7DAAC9] inline-flex items-center gap-1 transition-colors">
+                <span className="font-heading font-semibold text-[#2563EB] dark:text-blue-400 inline-flex items-center gap-1 transition-colors">
                   <span>Open</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                 </span>
               </div>
             </Link>
           ))}
         </div>
       ) : (
-        <div className="p-8 rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] text-center">
-          <p className="text-sm text-[#687A89] dark:text-[#9BB0C2] mb-3">
+        <div className="p-10 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-center">
+          <p className="text-sm text-slate-600 dark:text-slate-400 mb-4">
             No matching resources found for your current filter.
           </p>
           <button
@@ -170,7 +172,7 @@ export default function HubResourceExplorer({
               setSelectedCategory("All");
               setQuery("");
             }}
-            className="px-4 py-2 rounded-[6px] bg-[#283D50] dark:bg-[#527D9D] text-white font-heading text-xs font-semibold cursor-pointer"
+            className="px-5 py-2.5 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-heading text-xs font-semibold cursor-pointer shadow-sm shadow-blue-600/20"
           >
             Reset Filters
           </button>

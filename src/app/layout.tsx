@@ -31,8 +31,8 @@ const geistMono = localFont({
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F4F9FD" },
-    { media: "(prefers-color-scheme: dark)", color: "#0F1821" },
+    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
+    { media: "(prefers-color-scheme: dark)", color: "#020617" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -130,10 +130,10 @@ export default function RootLayout({
       lang="en"
       suppressHydrationWarning
       data-scroll-behavior="smooth"
-      className={`${manrope.variable} ${inter.variable} ${geistMono.variable} w-full h-full overflow-x-clip bg-[#F4F9FD] dark:bg-[#0F1821] antialiased`}
+      className={`${manrope.variable} ${inter.variable} ${geistMono.variable} w-full h-full overflow-x-clip bg-white dark:bg-slate-950 antialiased`}
     >
       <body
-        className={`${manrope.variable} ${inter.variable} ${geistMono.variable} w-full min-h-full overflow-x-clip flex flex-col bg-[#F4F9FD] dark:bg-[#0F1821] text-[#283D50] dark:text-[#EAF2F8] selection:bg-[#D3E8F7] selection:text-[#283D50] font-sans antialiased`}
+        className={`${manrope.variable} ${inter.variable} ${geistMono.variable} w-full min-h-full overflow-x-clip flex flex-col bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-50 selection:bg-blue-100 selection:text-blue-900 font-sans antialiased`}
       >
         <script
           dangerouslySetInnerHTML={{

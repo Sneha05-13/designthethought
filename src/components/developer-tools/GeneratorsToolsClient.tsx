@@ -77,7 +77,7 @@ export function UuidGeneratorClient() {
               setCount(next);
               regenerate(next, uppercase, withHyphens);
             }}
-            className="w-20 h-8 px-2.5 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] font-mono text-xs"
+            className="w-20 h-8 px-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 font-mono text-xs"
           />
           <label className="inline-flex items-center gap-1.5 text-xs font-heading font-semibold cursor-pointer">
             <input
@@ -87,7 +87,7 @@ export function UuidGeneratorClient() {
                 setUppercase(e.target.checked);
                 regenerate(count, e.target.checked, withHyphens);
               }}
-              className="accent-[#527D9D]"
+              className="accent-[#2563EB]"
             />
             <span>Uppercase</span>
           </label>
@@ -99,16 +99,16 @@ export function UuidGeneratorClient() {
                 setWithHyphens(e.target.checked);
                 regenerate(count, uppercase, e.target.checked);
               }}
-              className="accent-[#527D9D]"
+              className="accent-[#2563EB]"
             />
             <span>Hyphens</span>
           </label>
         </div>
       </ToolActionBar>
 
-      <div className="rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] p-4">
+      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 p-4">
         {uuids.length === 0 ? (
-          <div className="py-8 text-center text-sm text-[#687A89] dark:text-[#9BB0C2]">
+          <div className="py-8 text-center text-sm text-slate-600 dark:text-slate-400">
             Cleared. Click <strong>Regenerate UUIDs</strong> to create fresh RFC 4122 v4 identifiers.
           </div>
         ) : (
@@ -116,14 +116,14 @@ export function UuidGeneratorClient() {
             {uuids.map((idVal, idx) => (
               <div
                 key={`${idVal}-${idx}`}
-                className="flex items-center justify-between gap-2 px-3 py-2 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] font-mono text-xs sm:text-[13px]"
+                className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 font-mono text-xs sm:text-[13px]"
               >
                 <span className="truncate">{idVal}</span>
                 <button
                   type="button"
                   onClick={() => void copyOne(idVal, idx)}
                   aria-label={`Copy UUID ${idx + 1}`}
-                  className="p-1.5 rounded hover:bg-[#E5F1FA] dark:hover:bg-[#172837] text-[#527D9D] shrink-0 cursor-pointer"
+                  className="p-1.5 rounded hover:bg-blue-50 dark:hover:bg-blue-950/50 text-[#2563EB] shrink-0 cursor-pointer"
                 >
                   {copiedIdx === idx ? (
                     <Check className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
@@ -163,7 +163,7 @@ export function EnvFormatterClient({ exampleInput }: { exampleInput: string }) {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-start gap-2.5 p-3.5 rounded-[6px] border border-amber-200 dark:border-amber-800/60 bg-amber-50/70 dark:bg-amber-950/30 text-xs text-amber-950 dark:text-amber-200">
+      <div className="flex items-start gap-2.5 p-3.5 rounded-xl border border-amber-200 dark:border-amber-800/60 bg-amber-50/70 dark:bg-amber-950/30 text-xs text-amber-950 dark:text-amber-200">
         <AlertTriangle className="w-4 h-4 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5" aria-hidden="true" />
         <span>
           <strong>Security reminder:</strong> Never paste real production API secrets, private tokens, or database passwords into shared or public devices. Format non-sensitive template keys here and fill real secrets offline in your local terminal.
@@ -193,7 +193,7 @@ export function EnvFormatterClient({ exampleInput }: { exampleInput: string }) {
             type="checkbox"
             checked={sortAlpha}
             onChange={(e) => setSortAlpha(e.target.checked)}
-            className="accent-[#527D9D]"
+            className="accent-[#2563EB]"
           />
           <span>Sort keys A–Z</span>
         </label>
@@ -201,7 +201,7 @@ export function EnvFormatterClient({ exampleInput }: { exampleInput: string }) {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <div className="lg:col-span-6 space-y-4">
-          <div className="p-4 rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] space-y-3">
+          <div className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 space-y-3">
             <div className="flex items-center justify-between">
               <span className="font-heading text-xs uppercase tracking-[0.08em] font-bold">
                 Key / Value Pairs
@@ -209,7 +209,7 @@ export function EnvFormatterClient({ exampleInput }: { exampleInput: string }) {
               <button
                 type="button"
                 onClick={() => setPairs((p) => [...p, { key: "", value: "" }])}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] text-xs font-heading font-semibold cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-heading font-semibold cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Add Variable</span>
@@ -229,7 +229,7 @@ export function EnvFormatterClient({ exampleInput }: { exampleInput: string }) {
                       )
                     }
                     placeholder="KEY_NAME"
-                    className="w-5/12 h-8 px-2.5 rounded border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] font-mono text-xs"
+                    className="w-5/12 h-8 px-2.5 rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 font-mono text-xs"
                   />
                   <input
                     type="text"
@@ -241,7 +241,7 @@ export function EnvFormatterClient({ exampleInput }: { exampleInput: string }) {
                       )
                     }
                     placeholder="value"
-                    className="w-7/12 h-8 px-2.5 rounded border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] font-mono text-xs"
+                    className="w-7/12 h-8 px-2.5 rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 font-mono text-xs"
                   />
                   <button
                     type="button"
@@ -251,7 +251,7 @@ export function EnvFormatterClient({ exampleInput }: { exampleInput: string }) {
                       )
                     }
                     aria-label="Remove variable"
-                    className="p-1 text-[#687A89] hover:text-rose-600 cursor-pointer"
+                    className="p-1 text-slate-600 hover:text-rose-600 cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                   </button>
@@ -260,7 +260,7 @@ export function EnvFormatterClient({ exampleInput }: { exampleInput: string }) {
             </div>
           </div>
 
-          <div className="p-4 rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] space-y-2">
+          <div className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 space-y-2">
             <div className="flex items-center justify-between">
               <label htmlFor="env-import-box" className="font-heading text-xs uppercase tracking-[0.08em] font-bold">
                 Import Existing .env Text
@@ -268,7 +268,7 @@ export function EnvFormatterClient({ exampleInput }: { exampleInput: string }) {
               <button
                 type="button"
                 onClick={() => handleImport(importText)}
-                className="px-2.5 py-1 rounded bg-[#283D50] dark:bg-[#527D9D] text-white text-xs font-heading font-semibold cursor-pointer"
+                className="px-2.5 py-1 rounded bg-[#2563EB] text-white text-xs font-heading font-semibold cursor-pointer"
               >
                 Import into Pairs
               </button>
@@ -279,7 +279,7 @@ export function EnvFormatterClient({ exampleInput }: { exampleInput: string }) {
               value={importText}
               onChange={(e) => setImportText(e.target.value)}
               placeholder={"PORT=3000\nSITE_TITLE=Design The Thought"}
-              className="w-full p-3 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] font-mono text-xs"
+              className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 font-mono text-xs"
             />
           </div>
         </div>
@@ -382,10 +382,10 @@ export function RandomDataGeneratorClient() {
             max={200}
             value={count}
             onChange={(e) => setCount(Math.max(1, Math.min(200, Number(e.target.value) || 1)))}
-            className="w-20 h-8 px-2.5 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] font-mono text-xs"
+            className="w-20 h-8 px-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 font-mono text-xs"
           />
 
-          <div className="inline-flex rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] overflow-hidden">
+          <div className="inline-flex rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
             {(["json", "csv"] as const).map((formatTab) => (
               <button
                 key={formatTab}
@@ -393,8 +393,8 @@ export function RandomDataGeneratorClient() {
                 onClick={() => setTab(formatTab)}
                 className={`px-3 py-1 text-xs font-heading font-bold uppercase cursor-pointer ${
                   tab === formatTab
-                    ? "bg-[#283D50] dark:bg-[#527D9D] text-white"
-                    : "bg-[#FFFFFF] dark:bg-[#15212C]"
+                    ? "bg-[#2563EB] text-white"
+                    : "bg-white dark:bg-slate-900"
                 }`}
               >
                 {formatTab}
@@ -407,7 +407,7 @@ export function RandomDataGeneratorClient() {
       <StatusBanner status={status} />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div className="lg:col-span-5 p-4 rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] space-y-3">
+        <div className="lg:col-span-5 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 space-y-3">
           <div className="flex items-center justify-between">
             <span className="font-heading text-xs uppercase tracking-[0.08em] font-bold">
               Field Selection
@@ -425,7 +425,7 @@ export function RandomDataGeneratorClient() {
                   },
                 ])
               }
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] text-xs font-heading font-semibold cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-heading font-semibold cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Add Field</span>
@@ -446,7 +446,7 @@ export function RandomDataGeneratorClient() {
                       )
                     )
                   }
-                  className="accent-[#527D9D]"
+                  className="accent-[#2563EB]"
                 />
                 <input
                   type="text"
@@ -459,7 +459,7 @@ export function RandomDataGeneratorClient() {
                       )
                     )
                   }
-                  className="w-5/12 h-8 px-2 rounded border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] font-mono text-xs"
+                  className="w-5/12 h-8 px-2 rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 font-mono text-xs"
                 />
                 <select
                   aria-label={`Type for ${field.key}`}
@@ -471,7 +471,7 @@ export function RandomDataGeneratorClient() {
                       )
                     )
                   }
-                  className="w-7/12 h-8 px-2 rounded border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] font-mono text-xs"
+                  className="w-7/12 h-8 px-2 rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 font-mono text-xs"
                 >
                   {MOCK_FIELD_TYPES.map((ft) => (
                     <option key={ft.id} value={ft.id}>
@@ -541,7 +541,7 @@ export function HtmlBoilerplateClient() {
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div className="lg:col-span-5 p-4 rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] space-y-3">
+        <div className="lg:col-span-5 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 space-y-3">
           <div>
             <label htmlFor="html-title" className="block text-xs font-heading font-semibold mb-1">
               Page Title
@@ -551,7 +551,7 @@ export function HtmlBoilerplateClient() {
               type="text"
               value={opts.title}
               onChange={(e) => setOpts((p) => ({ ...p, title: e.target.value }))}
-              className="w-full h-9 px-3 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] text-sm"
+              className="w-full h-9 px-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-sm"
             />
           </div>
 
@@ -565,7 +565,7 @@ export function HtmlBoilerplateClient() {
                 type="text"
                 value={opts.description}
                 onChange={(e) => setOpts((p) => ({ ...p, description: e.target.value }))}
-                className="w-full h-9 px-3 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] text-xs"
+                className="w-full h-9 px-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs"
               />
             </div>
             <div>
@@ -577,18 +577,18 @@ export function HtmlBoilerplateClient() {
                 type="text"
                 value={opts.lang}
                 onChange={(e) => setOpts((p) => ({ ...p, lang: e.target.value }))}
-                className="w-full h-9 px-3 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] font-mono text-xs"
+                className="w-full h-9 px-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 font-mono text-xs"
               />
             </div>
           </div>
 
-          <div className="space-y-2 pt-2 border-t border-[#DCE8F1] dark:border-[#24384A] text-xs font-heading font-semibold">
+          <div className="space-y-2 pt-2 border-t border-slate-200 dark:border-slate-800 text-xs font-heading font-semibold">
             <label className="flex items-center gap-2 cursor-pointer">
               <input
                 type="checkbox"
                 checked={opts.includeViewport}
                 onChange={(e) => setOpts((p) => ({ ...p, includeViewport: e.target.checked }))}
-                className="accent-[#527D9D]"
+                className="accent-[#2563EB]"
               />
               <span>Include responsive viewport meta</span>
             </label>
@@ -597,7 +597,7 @@ export function HtmlBoilerplateClient() {
                 type="checkbox"
                 checked={opts.includeLandmarks}
                 onChange={(e) => setOpts((p) => ({ ...p, includeLandmarks: e.target.checked }))}
-                className="accent-[#527D9D]"
+                className="accent-[#2563EB]"
               />
               <span>Include semantic header, main &amp; footer</span>
             </label>
@@ -607,7 +607,7 @@ export function HtmlBoilerplateClient() {
                 type="checkbox"
                 checked={opts.includeStylesheet}
                 onChange={(e) => setOpts((p) => ({ ...p, includeStylesheet: e.target.checked }))}
-                className="accent-[#527D9D]"
+                className="accent-[#2563EB]"
               />
               <label htmlFor="html-css-check" className="cursor-pointer">
                 Stylesheet:
@@ -617,7 +617,7 @@ export function HtmlBoilerplateClient() {
                 aria-label="Stylesheet path"
                 value={opts.stylesheetHref}
                 onChange={(e) => setOpts((p) => ({ ...p, stylesheetHref: e.target.value }))}
-                className="flex-1 h-7 px-2 rounded border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] font-mono text-xs font-normal"
+                className="flex-1 h-7 px-2 rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 font-mono text-xs font-normal"
               />
             </div>
             <div className="flex items-center gap-2">
@@ -626,7 +626,7 @@ export function HtmlBoilerplateClient() {
                 type="checkbox"
                 checked={opts.includeScript}
                 onChange={(e) => setOpts((p) => ({ ...p, includeScript: e.target.checked }))}
-                className="accent-[#527D9D]"
+                className="accent-[#2563EB]"
               />
               <label htmlFor="html-js-check" className="cursor-pointer">
                 Script (defer):
@@ -636,7 +636,7 @@ export function HtmlBoilerplateClient() {
                 aria-label="Script path"
                 value={opts.scriptSrc}
                 onChange={(e) => setOpts((p) => ({ ...p, scriptSrc: e.target.value }))}
-                className="flex-1 h-7 px-2 rounded border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] font-mono text-xs font-normal"
+                className="flex-1 h-7 px-2 rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 font-mono text-xs font-normal"
               />
             </div>
           </div>
@@ -690,8 +690,8 @@ export function CssBoilerplateClient() {
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div className="lg:col-span-4 p-4 rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] space-y-3 text-xs font-heading font-semibold">
-          <span className="uppercase tracking-[0.08em] font-bold text-[#527D9D] dark:text-[#7DAAC9] block">
+        <div className="lg:col-span-4 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 space-y-3 text-xs font-heading font-semibold">
+          <span className="uppercase tracking-[0.08em] font-bold text-[#2563EB] dark:text-blue-400 block">
             Stylesheet Sections
           </span>
           {[
@@ -701,12 +701,12 @@ export function CssBoilerplateClient() {
             { key: "includeContainer" as const, label: "Centered .container utility" },
             { key: "includeResponsive" as const, label: "Responsive grid & reduced motion" },
           ].map((item) => (
-            <label key={item.key} className="flex items-center gap-2.5 p-2 rounded bg-[#FFFFFF] dark:bg-[#15212C] border border-[#DCE8F1] dark:border-[#24384A] cursor-pointer">
+            <label key={item.key} className="flex items-center gap-2.5 p-2 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 cursor-pointer">
               <input
                 type="checkbox"
                 checked={opts[item.key]}
                 onChange={(e) => setOpts((p) => ({ ...p, [item.key]: e.target.checked }))}
-                className="accent-[#527D9D]"
+                className="accent-[#2563EB]"
               />
               <span>{item.label}</span>
             </label>
@@ -761,8 +761,8 @@ export function JsBoilerplateClient() {
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div className="lg:col-span-4 p-4 rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] space-y-3 text-xs font-heading font-semibold">
-          <span className="uppercase tracking-[0.08em] font-bold text-[#527D9D] dark:text-[#7DAAC9] block">
+        <div className="lg:col-span-4 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 space-y-3 text-xs font-heading font-semibold">
+          <span className="uppercase tracking-[0.08em] font-bold text-[#2563EB] dark:text-blue-400 block">
             Script Modules
           </span>
           {[
@@ -772,12 +772,12 @@ export function JsBoilerplateClient() {
             { key: "includeEventListener" as const, label: "Click event listener example" },
             { key: "moduleExports" as const, label: "ES module export statement" },
           ].map((item) => (
-            <label key={item.key} className="flex items-center gap-2.5 p-2 rounded bg-[#FFFFFF] dark:bg-[#15212C] border border-[#DCE8F1] dark:border-[#24384A] cursor-pointer">
+            <label key={item.key} className="flex items-center gap-2.5 p-2 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 cursor-pointer">
               <input
                 type="checkbox"
                 checked={opts[item.key]}
                 onChange={(e) => setOpts((p) => ({ ...p, [item.key]: e.target.checked }))}
-                className="accent-[#527D9D]"
+                className="accent-[#2563EB]"
               />
               <span>{item.label}</span>
             </label>

@@ -4,37 +4,37 @@ import { siteConfig } from "@/lib/siteConfig";
 
 export default function Footer() {
   return (
-    <footer className="w-full bg-[#EAF3FA] dark:bg-[#13222F] border-t border-[#DCE8F1] dark:border-[#24384A] text-[#687A89] dark:text-[#9BB0C2] pt-14 pb-10 mt-auto transition-colors">
+    <footer className="w-full bg-slate-50/90 dark:bg-slate-950 border-t border-slate-200/80 dark:border-slate-800/80 text-slate-600 dark:text-slate-400 pt-14 pb-10 mt-auto transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top Branding & Editorial Identity */}
-        <div className="pb-9 mb-9 border-b border-[#DCE8F1] dark:border-[#24384A] flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div className="pb-9 mb-9 border-b border-slate-200/80 dark:border-slate-800 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div>
-            <span className="font-heading text-xs uppercase tracking-[0.12em] font-semibold text-[#527D9D] dark:text-[#7DAAC9] block mb-2">
-              Independent Digital Publication
+            <span className="inline-flex items-center px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200/80 dark:border-blue-800/70 text-[11px] font-semibold text-[#2563EB] dark:text-blue-300 mb-3">
+              Independent Technology &amp; Digital Resource Platform
             </span>
             <Link
               href="/"
-              className="font-heading text-2xl sm:text-3xl font-extrabold tracking-tight text-[#283D50] dark:text-[#EAF2F8] hover:text-[#527D9D] dark:hover:text-[#7DAAC9] transition-colors inline-block"
+              className="font-heading text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white hover:text-[#2563EB] dark:hover:text-blue-400 transition-colors block w-fit"
             >
               Design The Thought
             </Link>
           </div>
-          <p className="text-sm sm:text-base text-[#687A89] dark:text-[#9BB0C2] max-w-md leading-relaxed">
+          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-md leading-relaxed">
             {siteConfig.description}
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-[#DCE8F1] dark:border-[#24384A]">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-slate-200/80 dark:border-slate-800">
           {/* Publication Summary & Social Links */}
           <div className="md:col-span-4 flex flex-col gap-4">
-            <div className="inline-flex items-center gap-2.5 text-[#283D50] dark:text-[#EAF2F8] w-fit">
-              <span className="w-7 h-7 rounded-[6px] bg-[#283D50] dark:bg-[#7DAAC9] text-[#F4F9FD] dark:text-[#0F1821] font-heading font-extrabold text-[11px] flex items-center justify-center">
+            <div className="inline-flex items-center gap-2.5 text-slate-900 dark:text-white w-fit">
+              <span className="w-8 h-8 rounded-lg bg-[#2563EB] text-white font-heading font-extrabold text-xs flex items-center justify-center shadow-xs shadow-blue-600/20">
                 DT
               </span>
               <span className="font-heading text-sm font-bold">{siteConfig.tagline}</span>
             </div>
 
-            <p className="text-sm text-[#687A89] dark:text-[#9BB0C2] leading-[1.7]">
+            <p className="text-sm text-slate-600 dark:text-slate-400 leading-[1.7]">
               {siteConfig.subTagline} Practical guides, clear tech explainers, free browser
               developer tools, design workflows, and real builder logs.
             </p>
@@ -45,7 +45,7 @@ export default function Footer() {
                 href={siteConfig.mediumUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] hover:border-[#527D9D] hover:text-[#527D9D] text-xs font-heading font-semibold text-[#283D50] dark:text-[#EAF2F8] transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-blue-300 dark:hover:border-blue-700 hover:text-[#2563EB] dark:hover:text-blue-400 text-xs font-heading font-semibold text-slate-900 dark:text-white transition-colors shadow-2xs"
                 aria-label="Follow Design The Thought on Medium"
               >
                 <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
@@ -58,15 +58,15 @@ export default function Footer() {
 
           {/* Main Navigation */}
           <div className="md:col-span-3 flex flex-col gap-3">
-            <h3 className="font-heading text-xs uppercase tracking-[0.1em] font-bold text-[#283D50] dark:text-[#EAF2F8]">
-              Sections
+            <h3 className="font-heading text-xs uppercase tracking-wider font-bold text-slate-900 dark:text-white">
+              Platform
             </h3>
-            <ul className="flex flex-col gap-2.5 text-sm font-heading font-semibold text-[#283D50] dark:text-[#EAF2F8]">
+            <ul className="flex flex-col gap-2.5 text-sm font-medium text-slate-700 dark:text-slate-300">
               {siteConfig.navLinks.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="hover:text-[#527D9D] dark:hover:text-[#7DAAC9] transition-colors"
+                    className="hover:text-[#2563EB] dark:hover:text-blue-400 transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -77,14 +77,14 @@ export default function Footer() {
 
           {/* Topics & Resources */}
           <div className="md:col-span-3 flex flex-col gap-3">
-            <h3 className="font-heading text-xs uppercase tracking-[0.1em] font-bold text-[#283D50] dark:text-[#EAF2F8]">
+            <h3 className="font-heading text-xs uppercase tracking-wider font-bold text-slate-900 dark:text-white">
               Explore More
             </h3>
             <ul className="flex flex-col gap-2.5 text-sm font-medium">
               <li>
                 <Link
                   href="/tech-articles"
-                  className="hover:text-[#283D50] dark:hover:text-[#EAF2F8] transition-colors"
+                  className="hover:text-[#2563EB] dark:hover:text-blue-400 transition-colors"
                 >
                   All Articles
                 </Link>
@@ -92,7 +92,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/category/ai-tech"
-                  className="hover:text-[#283D50] dark:hover:text-[#EAF2F8] transition-colors"
+                  className="hover:text-[#2563EB] dark:hover:text-blue-400 transition-colors"
                 >
                   AI &amp; Tech
                 </Link>
@@ -100,7 +100,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/category/startups-biz"
-                  className="hover:text-[#283D50] dark:hover:text-[#EAF2F8] transition-colors"
+                  className="hover:text-[#2563EB] dark:hover:text-blue-400 transition-colors"
                 >
                   Startups &amp; Biz
                 </Link>
@@ -108,7 +108,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/category/design-growth"
-                  className="hover:text-[#283D50] dark:hover:text-[#EAF2F8] transition-colors"
+                  className="hover:text-[#2563EB] dark:hover:text-blue-400 transition-colors"
                 >
                   Design &amp; Growth
                 </Link>
@@ -116,7 +116,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/my-journey"
-                  className="hover:text-[#283D50] dark:hover:text-[#EAF2F8] transition-colors"
+                  className="hover:text-[#2563EB] dark:hover:text-blue-400 transition-colors"
                 >
                   My Journey
                 </Link>
@@ -124,7 +124,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/services"
-                  className="hover:text-[#283D50] dark:hover:text-[#EAF2F8] transition-colors"
+                  className="hover:text-[#2563EB] dark:hover:text-blue-400 transition-colors"
                 >
                   Services
                 </Link>
@@ -134,7 +134,7 @@ export default function Footer() {
 
           {/* Information Pages */}
           <div className="md:col-span-2 flex flex-col gap-3">
-            <h3 className="font-heading text-xs uppercase tracking-[0.1em] font-bold text-[#283D50] dark:text-[#EAF2F8]">
+            <h3 className="font-heading text-xs uppercase tracking-wider font-bold text-slate-900 dark:text-white">
               Information
             </h3>
             <ul className="flex flex-col gap-2.5 text-sm font-medium">
@@ -142,7 +142,7 @@ export default function Footer() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="hover:text-[#283D50] dark:hover:text-[#EAF2F8] transition-colors"
+                    className="hover:text-[#2563EB] dark:hover:text-blue-400 transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -151,7 +151,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/disclosure"
-                  className="hover:text-[#283D50] dark:hover:text-[#EAF2F8] transition-colors"
+                  className="hover:text-[#2563EB] dark:hover:text-blue-400 transition-colors"
                 >
                   Disclosure
                 </Link>
@@ -161,9 +161,9 @@ export default function Footer() {
         </div>
 
         {/* Bottom Copyright */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#687A89] dark:text-[#9BB0C2]">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
           <p>&copy; {new Date().getFullYear()} Design The Thought. All rights reserved.</p>
-          <span className="font-mono text-[#527D9D] dark:text-[#7DAAC9] font-semibold">
+          <span className="font-mono text-[#2563EB] dark:text-blue-400 font-semibold">
             designthethought.com
           </span>
         </div>

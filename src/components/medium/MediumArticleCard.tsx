@@ -65,9 +65,9 @@ export default function MediumArticleCard({
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`Read "${article.title}" on Medium (opens in a new tab)`}
-        className="group rounded-[8px] bg-[#FFFFFF] dark:bg-[#15212C] border border-[#DCE8F1] dark:border-[#24384A] hover:border-[#A9CCE5] dark:hover:border-[#33536D] overflow-hidden editorial-card grid grid-cols-1 lg:grid-cols-12 transition-colors"
+        className="group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-200 dark:hover:border-[#33536D] overflow-hidden editorial-card grid grid-cols-1 lg:grid-cols-12 transition-colors"
       >
-        <div className="relative lg:col-span-6 w-full aspect-[16/10] lg:aspect-auto lg:min-h-[300px] bg-[#EAF3FA] dark:bg-[#13222F] overflow-hidden border-b lg:border-b-0 lg:border-r border-[#DCE8F1] dark:border-[#24384A]">
+        <div className="relative lg:col-span-6 w-full aspect-[16/10] lg:aspect-auto lg:min-h-[300px] bg-slate-50/80 dark:bg-slate-900 overflow-hidden border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-slate-800">
           <CoverImage
             src={imgSrc}
             alt={`${article.title} — cover image`}
@@ -78,8 +78,8 @@ export default function MediumArticleCard({
 
         <div className="lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[#687A89] dark:text-[#9BB0C2] mb-4">
-              <span className="px-2.5 py-0.5 rounded-[4px] bg-[#E5F1FA] dark:bg-[#172837] border border-[#DCE8F1] dark:border-[#24384A] text-[#527D9D] dark:text-[#7DAAC9] font-semibold truncate max-w-[200px]">
+            <div className="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-slate-600 dark:text-slate-400 mb-4">
+              <span className="px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-slate-200 dark:border-slate-800 text-[#2563EB] dark:text-blue-400 font-semibold truncate max-w-[200px]">
                 {primaryTag}
               </span>
               <time dateTime={article.isoDate} className="shrink-0">
@@ -87,22 +87,22 @@ export default function MediumArticleCard({
               </time>
             </div>
 
-            <h3 className="font-heading text-2xl sm:text-[28px] font-extrabold text-[#283D50] dark:text-[#EAF2F8] group-hover:text-[#527D9D] dark:group-hover:text-[#7DAAC9] transition-colors leading-[1.2] tracking-[-0.02em] mb-3">
+            <h3 className="font-heading text-2xl sm:text-[28px] font-extrabold text-slate-900 dark:text-slate-100 group-hover:text-[#2563EB] dark:group-hover:text-blue-400 transition-colors leading-[1.2] tracking-[-0.02em] mb-3">
               {article.title}
             </h3>
 
             {article.subtitle && (
-              <p className="text-[15px] text-[#687A89] dark:text-[#9BB0C2] leading-[1.7] line-clamp-3">
+              <p className="text-[15px] text-slate-600 dark:text-slate-400 leading-[1.7] line-clamp-3">
                 {article.subtitle}
               </p>
             )}
           </div>
 
-          <div className="pt-6 mt-6 border-t border-[#DCE8F1] dark:border-[#24384A] flex items-center justify-between text-xs">
-            <span className="font-mono text-[11px] text-[#687A89] dark:text-[#9BB0C2]">
+          <div className="pt-6 mt-6 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
+            <span className="font-mono text-[11px] text-slate-600 dark:text-slate-400">
               Medium · {article.author}
             </span>
-            <span className="font-heading font-bold text-[#283D50] dark:text-[#EAF2F8] group-hover:text-[#527D9D] dark:group-hover:text-[#7DAAC9] inline-flex items-center gap-1 transition-colors">
+            <span className="font-heading font-bold text-slate-900 dark:text-slate-100 group-hover:text-[#2563EB] dark:group-hover:text-blue-400 inline-flex items-center gap-1 transition-colors">
               <span>Read on Medium</span>
               <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </span>
@@ -118,11 +118,11 @@ export default function MediumArticleCard({
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`Read "${article.title}" on Medium (opens in a new tab)`}
-      className="group rounded-[8px] bg-[#FFFFFF] dark:bg-[#15212C] border border-[#DCE8F1] dark:border-[#24384A] hover:border-[#A9CCE5] dark:hover:border-[#33536D] overflow-hidden editorial-card flex flex-col justify-between h-full transition-colors"
+      className="group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-200 dark:hover:border-[#33536D] overflow-hidden editorial-card flex flex-col justify-between h-full transition-colors"
     >
       <div>
         {/* Cover Image (Consistent 16:9 Ratio with Graceful Fallback) */}
-        <div className="relative w-full aspect-[16/9] bg-[#EAF3FA] dark:bg-[#13222F] overflow-hidden border-b border-[#DCE8F1] dark:border-[#24384A]">
+        <div className="relative w-full aspect-[16/9] bg-slate-50/80 dark:bg-slate-900 overflow-hidden border-b border-slate-200 dark:border-slate-800">
           <CoverImage
             src={imgSrc}
             alt={`${article.title} — cover image`}
@@ -133,8 +133,8 @@ export default function MediumArticleCard({
 
         {/* Content Body */}
         <div className="p-5 sm:p-6">
-          <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.08em] text-[#687A89] dark:text-[#9BB0C2] mb-3">
-            <span className="px-2.5 py-0.5 rounded-[4px] bg-[#E5F1FA] dark:bg-[#172837] border border-[#DCE8F1] dark:border-[#24384A] text-[#527D9D] dark:text-[#7DAAC9] font-semibold truncate max-w-[180px]">
+          <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.08em] text-slate-600 dark:text-slate-400 mb-3">
+            <span className="px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-slate-200 dark:border-slate-800 text-[#2563EB] dark:text-blue-400 font-semibold truncate max-w-[180px]">
               {primaryTag}
             </span>
             <time dateTime={article.isoDate} className="shrink-0">
@@ -142,12 +142,12 @@ export default function MediumArticleCard({
             </time>
           </div>
 
-          <h3 className="font-heading text-lg sm:text-[19px] font-bold text-[#283D50] dark:text-[#EAF2F8] group-hover:text-[#527D9D] dark:group-hover:text-[#7DAAC9] transition-colors leading-snug mb-2 line-clamp-2">
+          <h3 className="font-heading text-lg sm:text-[19px] font-bold text-slate-900 dark:text-slate-100 group-hover:text-[#2563EB] dark:group-hover:text-blue-400 transition-colors leading-snug mb-2 line-clamp-2">
             {article.title}
           </h3>
 
           {article.subtitle && (
-            <p className="text-sm text-[#687A89] dark:text-[#9BB0C2] leading-[1.65] line-clamp-2">
+            <p className="text-sm text-slate-600 dark:text-slate-400 leading-[1.65] line-clamp-2">
               {article.subtitle}
             </p>
           )}
@@ -155,11 +155,11 @@ export default function MediumArticleCard({
       </div>
 
       {/* Action Strip */}
-      <div className="px-5 sm:px-6 pb-5 pt-3.5 border-t border-[#DCE8F1] dark:border-[#24384A] flex items-center justify-between text-xs">
-        <span className="font-mono text-[11px] text-[#687A89] dark:text-[#9BB0C2]">
+      <div className="px-5 sm:px-6 pb-5 pt-3.5 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
+        <span className="font-mono text-[11px] text-slate-600 dark:text-slate-400">
           Medium · {article.author}
         </span>
-        <span className="font-heading font-bold text-[#283D50] dark:text-[#EAF2F8] group-hover:text-[#527D9D] dark:group-hover:text-[#7DAAC9] inline-flex items-center gap-1 transition-colors">
+        <span className="font-heading font-bold text-slate-900 dark:text-slate-100 group-hover:text-[#2563EB] dark:group-hover:text-blue-400 inline-flex items-center gap-1 transition-colors">
           <span>Read on Medium</span>
           <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </span>

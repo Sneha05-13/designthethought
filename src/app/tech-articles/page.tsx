@@ -1,9 +1,10 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, BookOpen } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import PageHero from "@/components/common/PageHero";
 import TechTopicsCatalog from "@/components/tech/TechTopicsCatalog";
 import AsyncMediumFeed from "@/components/medium/AsyncMediumFeed";
 import JsonLd, { buildBreadcrumbSchema } from "@/components/seo/JsonLd";
@@ -35,88 +36,65 @@ export default function TechArticlesPage() {
   );
 
   return (
-    <div className="min-h-screen w-full overflow-x-clip flex flex-col bg-[#F4F9FD] dark:bg-[#0F1821] text-[#283D50] dark:text-[#EAF2F8] transition-colors">
+    <div className="min-h-screen w-full overflow-x-clip flex flex-col bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-50 transition-colors">
       <JsonLd data={breadcrumbsSchema} />
       <Navbar />
 
       <main className="flex-1 w-full">
-        {/* Publication Masthead */}
-        <section className="w-full bg-[#F4F9FD] dark:bg-[#0F1821] py-12 sm:py-16">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-8 border-b border-[#DCE8F1] dark:border-[#24384A] text-xs font-mono uppercase tracking-[0.12em] font-semibold">
-              <span className="text-[#527D9D] dark:text-[#7DAAC9]">
-                Tech Articles Archive · Vol. 04
-              </span>
-              <span className="text-[#687A89] dark:text-[#9BB0C2]">
-                {editorialArticles.length} Published Dispatches
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-              <div className="lg:col-span-8">
-                <h1 className="font-heading text-4xl sm:text-5xl lg:text-[52px] font-extrabold tracking-[-0.025em] text-[#283D50] dark:text-[#EAF2F8] leading-[1.08] mb-5">
-                  AI &amp; Tech, Startups &amp;
-                  <br />
-                  <span className="text-[#527D9D] dark:text-[#7DAAC9]">Design Thinking.</span>
-                </h1>
-                <p className="text-base sm:text-[17px] text-[#687A89] dark:text-[#9BB0C2] leading-[1.72] max-w-2xl mb-8">
-                  Question-driven technology reporting, research-backed startup playbooks, and practical design and digital growth essays—organized across three editorial desks.
-                </p>
-
-                <div className="flex flex-wrap items-center gap-3.5">
-                  <a
-                    href="#articles"
-                    className="px-5 py-2.5 rounded-[6px] bg-[#283D50] dark:bg-[#527D9D] text-white font-heading text-xs uppercase tracking-[0.08em] font-bold hover:bg-[#527D9D] dark:hover:bg-[#7DAAC9] transition-colors"
-                  >
-                    Browse All {editorialArticles.length} Articles &darr;
-                  </a>
-                  <Link
-                    href="/ai-hub"
-                    className="px-5 py-2.5 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] font-heading text-xs uppercase tracking-[0.08em] font-bold text-[#283D50] dark:text-[#EAF2F8] hover:border-[#A9CCE5] hover:text-[#527D9D] transition-colors inline-flex items-center gap-1.5"
-                  >
-                    <span>Visit AI Hub</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
-              </div>
-
-              {/* Typographic Desk Directory Card */}
-              <aside className="lg:col-span-4 rounded-[8px] bg-[#EAF3FA] dark:bg-[#13222F] border border-[#DCE8F1] dark:border-[#24384A] border-t-4 border-t-[#527D9D] p-6">
-                <span className="font-mono text-[11px] uppercase tracking-[0.12em] font-semibold text-[#527D9D] dark:text-[#7DAAC9] block pb-3 mb-3 border-b border-[#DCE8F1] dark:border-[#24384A]">
-                  Desks at a Glance
-                </span>
-                <div className="divide-y divide-[#DCE8F1] dark:divide-[#24384A]">
-                  {TECH_ARTICLE_SUBCATEGORIES.map((cat, idx) => {
-                    const count = getArticlesByTechSubcategory(cat.id).length;
-                    return (
-                      <Link
-                        key={cat.id}
-                        href={`/category/${cat.id}`}
-                        className="group py-3 first:pt-0 last:pb-0 flex items-baseline justify-between gap-3"
-                      >
-                        <div>
-                          <span className="font-mono text-[10px] uppercase tracking-[0.1em] font-semibold text-[#687A89] dark:text-[#9BB0C2] block">
-                            0{idx + 1} · {cat.eyebrow}
-                          </span>
-                          <span className="font-heading text-base font-bold text-[#283D50] dark:text-[#EAF2F8] group-hover:text-[#527D9D] dark:group-hover:text-[#7DAAC9] transition-colors">
-                            {cat.label}
-                          </span>
-                        </div>
-                        <span className="font-heading text-xs font-bold text-[#527D9D] dark:text-[#7DAAC9]">
-                          {count} &rarr;
-                        </span>
-                      </Link>
-                    );
-                  })}
-                </div>
-              </aside>
-            </div>
+        <PageHero
+          breadcrumbs={[
+            { label: "Home", href: "/" },
+            { label: "Tech Articles" },
+          ]}
+          badge={
+            <>
+              <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Resource Library · {editorialArticles.length} Published Dispatches</span>
+            </>
+          }
+          title="AI &amp; Tech, Startups &"
+          titleAccent="Design Thinking."
+          subtitle="Question-driven technology reporting, research-backed startup playbooks, and practical design and digital growth essays—organized across three editorial desks."
+          primaryCta={{
+            label: `Browse All ${editorialArticles.length} Articles`,
+            href: "#articles",
+            icon: <ArrowRight className="w-4 h-4" aria-hidden="true" />,
+          }}
+          secondaryCta={{
+            label: "Visit AI Hub",
+            href: "/ai-hub",
+          }}
+        >
+          {/* Three Editorial Desks Overview Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-5xl mx-auto text-left">
+            {TECH_ARTICLE_SUBCATEGORIES.map((cat, idx) => {
+              const count = getArticlesByTechSubcategory(cat.id).length;
+              return (
+                <Link
+                  key={cat.id}
+                  href={`/category/${cat.id}`}
+                  className="group p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 dtt-card flex items-center justify-between gap-3"
+                >
+                  <div>
+                    <span className="text-[11px] font-semibold text-[#2563EB] dark:text-blue-400 block mb-0.5">
+                      0{idx + 1} · {cat.eyebrow}
+                    </span>
+                    <span className="font-heading text-base font-bold text-slate-900 dark:text-white group-hover:text-[#2563EB] dark:group-hover:text-blue-400 transition-colors">
+                      {cat.label}
+                    </span>
+                  </div>
+                  <span className="px-2.5 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 text-xs font-semibold text-[#2563EB] dark:text-blue-300 shrink-0">
+                    {count}
+                  </span>
+                </Link>
+              );
+            })}
           </div>
-        </section>
+        </PageHero>
 
         {/* Three Categories & Complete Collection */}
-        <section className="w-full border-t border-[#DCE8F1] dark:border-[#24384A] bg-[#EAF3FA] dark:bg-[#13222F]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-16">
+        <section className="w-full bg-slate-50/70 dark:bg-slate-950/60">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
             <TechTopicsCatalog articles={editorialArticles} />
           </div>
         </section>

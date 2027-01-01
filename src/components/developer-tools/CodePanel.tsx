@@ -27,15 +27,15 @@ export default function CodePanel({
   const charCount = value.length;
 
   return (
-    <div className="flex flex-col rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] overflow-hidden">
-      <div className="px-4 py-2.5 bg-[#EAF3FA] dark:bg-[#13222F] border-b border-[#DCE8F1] dark:border-[#24384A] flex flex-wrap items-center justify-between gap-2">
+    <div className="flex flex-col rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 overflow-hidden">
+      <div className="px-4 py-2.5 bg-blue-50/60 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
         <label
           htmlFor={id}
-          className="font-heading text-xs uppercase tracking-[0.08em] font-bold text-[#283D50] dark:text-[#EAF2F8]"
+          className="font-heading text-xs uppercase tracking-[0.08em] font-bold text-slate-900 dark:text-slate-100"
         >
           {label}
         </label>
-        <div className="flex items-center gap-3 text-[11px] font-mono text-[#687A89] dark:text-[#9BB0C2]">
+        <div className="flex items-center gap-3 text-[11px] font-mono text-slate-600 dark:text-slate-400">
           <span>{lineCount} lines</span>
           <span>·</span>
           <span>{charCount} chars</span>
@@ -53,7 +53,7 @@ export default function CodePanel({
         spellCheck={false}
         autoCapitalize="off"
         autoCorrect="off"
-        className={`w-full flex-1 min-h-[300px] sm:min-h-[360px] p-4 font-mono text-[13px] leading-[1.6] bg-[#FFFFFF] dark:bg-[#15212C] text-[#283D50] dark:text-[#EAF2F8] placeholder:text-[#687A89]/55 dark:placeholder:text-[#9BB0C2]/45 resize-y border-0 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[#527D9D] ${
+        className={`w-full flex-1 min-h-[300px] sm:min-h-[360px] p-4 font-mono text-[13px] leading-[1.6] bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder:text-slate-600/55 dark:placeholder:text-slate-500 resize-y border-0 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[#2563EB] ${
           readOnly ? "cursor-text" : ""
         }`}
       />

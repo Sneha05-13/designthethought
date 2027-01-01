@@ -63,7 +63,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full bg-[#FFFFFF]/95 dark:bg-[#15212C]/95 backdrop-blur-xs border-b border-[#DCE8F1] dark:border-[#24384A] transition-colors">
+      <header className="sticky top-0 z-40 w-full bg-white/95 dark:bg-slate-950/95 backdrop-blur-xs border-b border-slate-200/80 dark:border-slate-800 transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex h-16 lg:h-[74px] items-center justify-between gap-4">
             {/* Left: Design The Thought Wordmark */}
@@ -72,10 +72,10 @@ export default function Navbar() {
               onClick={() => setIsMobileMenuOpen(false)}
               className="flex items-center gap-2.5 group shrink-0"
             >
-              <span className="w-8 h-8 rounded-[8px] bg-[#2563EB] text-white font-heading font-extrabold text-xs flex items-center justify-center tracking-tight shadow-xs transition-colors group-hover:bg-[#1D4ED8]">
+              <span className="w-8 h-8 rounded-lg bg-[#2563EB] text-white font-heading font-extrabold text-xs flex items-center justify-center tracking-tight shadow-xs shadow-blue-600/20 transition-colors group-hover:bg-[#1D4ED8]">
                 DT
               </span>
-              <span className="font-heading text-base sm:text-[17px] font-bold tracking-[-0.02em] text-[#0F172A] dark:text-[#EAF2F8] leading-none transition-colors group-hover:text-[#2563EB] dark:group-hover:text-[#7DAAC9] whitespace-nowrap">
+              <span className="font-heading text-base sm:text-[17px] font-bold tracking-[-0.02em] text-slate-900 dark:text-white leading-none transition-colors group-hover:text-[#2563EB] dark:group-hover:text-blue-400 whitespace-nowrap">
                 Design The Thought
               </span>
             </Link>
@@ -83,7 +83,7 @@ export default function Navbar() {
             {/* Center: Home | AI Hub | Build & Code | Tech Explained | Free Tools | Design Studio */}
             <nav
               aria-label="Primary navigation"
-              className="hidden lg:flex items-center gap-5 xl:gap-6 text-[13.5px] xl:text-[14px] font-heading font-medium text-[#475569] dark:text-[#9BB0C2]"
+              className="hidden lg:flex items-center gap-5 xl:gap-6 text-[13.5px] xl:text-[14px] font-heading font-medium text-slate-600 dark:text-slate-400"
             >
               {siteConfig.navLinks.map((link) => {
                 const active = isActive(link.label, link.href);
@@ -94,8 +94,8 @@ export default function Navbar() {
                     aria-current={active ? "page" : undefined}
                     className={`py-2 relative inline-flex items-center transition-colors whitespace-nowrap ${
                       active
-                        ? "text-[#2563EB] dark:text-[#7DAAC9] font-semibold"
-                        : "hover:text-[#0F172A] dark:hover:text-[#EAF2F8]"
+                        ? "text-[#2563EB] dark:text-blue-400 font-semibold"
+                        : "hover:text-slate-900 dark:hover:text-white"
                     }`}
                   >
                     <span>{link.label}</span>
@@ -109,7 +109,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setIsSearchOpen(true)}
-                className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#E2E8F0] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#0F1821] text-[#475569] dark:text-[#9BB0C2] hover:text-[#2563EB] hover:border-[#BFDBFE] transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:text-[#2563EB] dark:hover:text-blue-400 hover:border-blue-300 dark:hover:border-blue-700 transition-colors cursor-pointer"
                 aria-label="Search articles and tools (Ctrl+K)"
                 title="Search (⌘K / Ctrl+K)"
               >
@@ -120,7 +120,7 @@ export default function Navbar() {
 
               <Link
                 href="/tech-articles"
-                className="inline-flex items-center justify-center h-9 px-4 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-heading text-[13px] font-semibold shadow-xs transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center h-9 px-4 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-heading text-[13px] font-semibold shadow-xs shadow-blue-600/20 transition-colors whitespace-nowrap"
               >
                 Explore
               </Link>
@@ -131,7 +131,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setIsSearchOpen(true)}
-                className="p-2 rounded-[6px] text-[#687A89] dark:text-[#9BB0C2] hover:text-[#283D50] dark:hover:text-[#EAF2F8] hover:bg-[#EAF3FA] dark:hover:bg-[#13222F] transition-colors cursor-pointer"
+                className="p-2 rounded-full text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                 aria-label="Search"
               >
                 <Search className="w-5 h-5" />
@@ -142,7 +142,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="p-2 rounded-[6px] text-[#283D50] dark:text-[#EAF2F8] hover:bg-[#EAF3FA] dark:hover:bg-[#13222F] transition-colors cursor-pointer"
+                className="p-2 rounded-full text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                 aria-label="Toggle navigation menu"
                 aria-expanded={isMobileMenuOpen}
               >
@@ -156,7 +156,7 @@ export default function Navbar() {
         {isMobileMenuOpen && (
           <nav
             aria-label="Mobile navigation"
-            className="lg:hidden border-t border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] px-4 py-4 space-y-1"
+            className="lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-4 space-y-1"
           >
             {siteConfig.navLinks.map((link) => {
               const active = isActive(link.label, link.href);
@@ -166,10 +166,10 @@ export default function Navbar() {
                   href={link.href}
                   aria-current={active ? "page" : undefined}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className={`flex items-center justify-between px-4 py-3 rounded-[6px] font-heading text-base font-semibold transition-colors ${
+                  className={`flex items-center justify-between px-4 py-3 rounded-xl font-heading text-base font-semibold transition-colors ${
                     active
-                      ? "bg-[#EFF6FF] dark:bg-[#1E3346] text-[#2563EB] dark:text-[#EAF2F8]"
-                      : "text-[#475569] dark:text-[#9BB0C2] hover:bg-[#EAF3FA] dark:hover:bg-[#13222F] hover:text-[#0F172A] dark:hover:text-[#EAF2F8]"
+                      ? "bg-blue-50 dark:bg-blue-950/60 text-[#2563EB] dark:text-blue-300"
+                      : "text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-900 hover:text-slate-900 dark:hover:text-white"
                   }`}
                 >
                   <span>{link.label}</span>
@@ -177,11 +177,11 @@ export default function Navbar() {
                 </Link>
               );
             })}
-            <div className="pt-3 mt-2 border-t border-[#DCE8F1] dark:border-[#24384A]">
+            <div className="pt-3 mt-2 border-t border-slate-200 dark:border-slate-800">
               <Link
                 href="/tech-articles"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="flex items-center justify-center w-full py-2.5 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-heading text-sm font-semibold transition-colors"
+                className="flex items-center justify-center w-full py-2.5 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-heading text-sm font-semibold shadow-sm shadow-blue-600/20 transition-colors"
               >
                 Explore
               </Link>

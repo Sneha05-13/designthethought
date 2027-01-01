@@ -145,8 +145,8 @@ export default function MockJsonGeneratorClient({
   return (
     <div className="space-y-4">
       {/* Ready-Made Presets Bar */}
-      <div className="p-3.5 rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <span className="font-heading text-xs uppercase tracking-[0.08em] font-bold text-[#527D9D] dark:text-[#7DAAC9] shrink-0">
+      <div className="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <span className="font-heading text-xs uppercase tracking-[0.08em] font-bold text-[#2563EB] dark:text-blue-400 shrink-0">
           Schema Presets
         </span>
 
@@ -158,10 +158,10 @@ export default function MockJsonGeneratorClient({
                 key={preset.id}
                 type="button"
                 onClick={() => handleSelectPreset(preset)}
-                className={`px-3 py-1.5 rounded-[6px] border text-xs font-heading font-semibold transition-colors cursor-pointer ${
+                className={`px-3 py-1.5 rounded-xl border text-xs font-heading font-semibold transition-colors cursor-pointer ${
                   isSelected
-                    ? "border-[#527D9D] bg-[#283D50] dark:bg-[#527D9D] text-white"
-                    : "border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] text-[#283D50] dark:text-[#EAF2F8] hover:border-[#A9CCE5] hover:text-[#527D9D]"
+                    ? "border-[#2563EB] bg-[#2563EB] text-white"
+                    : "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 hover:border-blue-200 hover:text-[#2563EB]"
                 }`}
               >
                 {preset.label}
@@ -187,7 +187,7 @@ export default function MockJsonGeneratorClient({
           <div className="flex items-center gap-1.5">
             <label
               htmlFor="mock-record-count"
-              className="text-xs font-heading font-semibold text-[#687A89] dark:text-[#9BB0C2]"
+              className="text-xs font-heading font-semibold text-slate-600 dark:text-slate-400"
             >
               Records:
             </label>
@@ -198,7 +198,7 @@ export default function MockJsonGeneratorClient({
               max={MAX_MOCK_RECORD_COUNT}
               value={recordCountInput}
               onChange={(e) => setRecordCountInput(e.target.value)}
-              className="w-20 h-8 px-2.5 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] text-xs font-mono text-[#283D50] dark:text-[#EAF2F8] focus:outline-none focus:ring-2 focus:ring-[#527D9D]"
+              className="w-20 h-8 px-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-mono text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
             />
             <div className="hidden sm:flex items-center gap-1">
               {QUICK_COUNTS.map((presetCount) => (
@@ -212,10 +212,10 @@ export default function MockJsonGeneratorClient({
                       runGeneration(schemaText, nextVal, indent, wrapperKey);
                     }
                   }}
-                  className={`px-2 py-1 rounded-[4px] text-[11px] font-mono border transition-colors cursor-pointer ${
+                  className={`px-2 py-1 rounded-full text-[11px] font-mono border transition-colors cursor-pointer ${
                     recordCountInput === String(presetCount)
-                      ? "border-[#527D9D] bg-[#E5F1FA] dark:bg-[#172837] text-[#283D50] dark:text-[#EAF2F8] font-bold"
-                      : "border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] text-[#687A89] dark:text-[#9BB0C2] hover:border-[#A9CCE5]"
+                      ? "border-[#2563EB] bg-blue-50 dark:bg-blue-950/60 text-slate-900 dark:text-slate-100 font-bold"
+                      : "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:border-blue-200"
                   }`}
                 >
                   {presetCount}
@@ -227,7 +227,7 @@ export default function MockJsonGeneratorClient({
           <div className="flex items-center gap-1.5">
             <label
               htmlFor="mock-output-indent"
-              className="text-xs font-heading font-semibold text-[#687A89] dark:text-[#9BB0C2]"
+              className="text-xs font-heading font-semibold text-slate-600 dark:text-slate-400"
             >
               Format:
             </label>
@@ -243,7 +243,7 @@ export default function MockJsonGeneratorClient({
                   runGeneration(schemaText, recordCountInput, nextIndent, wrapperKey);
                 }
               }}
-              className="h-8 px-2.5 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] text-xs font-mono text-[#283D50] dark:text-[#EAF2F8]"
+              className="h-8 px-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-mono text-slate-900 dark:text-slate-100"
             >
               <option value="2">Pretty (2 spaces)</option>
               <option value="4">Pretty (4 spaces)</option>
@@ -254,7 +254,7 @@ export default function MockJsonGeneratorClient({
           <div className="flex items-center gap-1.5">
             <label
               htmlFor="mock-wrapper-key"
-              className="text-xs font-heading font-semibold text-[#687A89] dark:text-[#9BB0C2]"
+              className="text-xs font-heading font-semibold text-slate-600 dark:text-slate-400"
             >
               Root Key:
             </label>
@@ -264,7 +264,7 @@ export default function MockJsonGeneratorClient({
               value={wrapperKey}
               onChange={(e) => setWrapperKey(e.target.value)}
               placeholder="Optional (e.g. data)"
-              className="w-32 h-8 px-2.5 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] text-xs font-mono text-[#283D50] dark:text-[#EAF2F8] placeholder:text-[#687A89]/55 focus:outline-none focus:ring-2 focus:ring-[#527D9D]"
+              className="w-32 h-8 px-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-mono text-slate-900 dark:text-slate-100 placeholder:text-slate-600/55 focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
             />
           </div>
         </div>
@@ -287,12 +287,12 @@ export default function MockJsonGeneratorClient({
           />
 
           {/* Interactive Built-In Field Type Picker */}
-          <div className="p-4 rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821]">
+          <div className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h2 className="font-heading text-xs uppercase tracking-[0.08em] font-bold text-[#283D50] dark:text-[#EAF2F8]">
+              <h2 className="font-heading text-xs uppercase tracking-[0.08em] font-bold text-slate-900 dark:text-slate-100">
                 Built-In Field Types (Click to Add)
               </h2>
-              <span className="font-mono text-[11px] text-[#687A89] dark:text-[#9BB0C2]">
+              <span className="font-mono text-[11px] text-slate-600 dark:text-slate-400">
                 {MOCK_FIELD_TYPES.length} types · Nested objects supported
               </span>
             </div>
@@ -304,13 +304,13 @@ export default function MockJsonGeneratorClient({
                   type="button"
                   onClick={() => handleInsertFieldType(field)}
                   title={`Insert "${field.defaultKey}": "${field.id}"`}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[4px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] hover:border-[#527D9D] hover:bg-[#E5F1FA] dark:hover:bg-[#172837] text-xs transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-[#2563EB] hover:bg-blue-50 dark:hover:bg-blue-950/50 text-xs transition-colors cursor-pointer"
                 >
-                  <Plus className="w-3 h-3 text-[#527D9D] dark:text-[#7DAAC9]" aria-hidden="true" />
-                  <span className="font-heading font-semibold text-[#283D50] dark:text-[#EAF2F8]">
+                  <Plus className="w-3 h-3 text-[#2563EB] dark:text-blue-400" aria-hidden="true" />
+                  <span className="font-heading font-semibold text-slate-900 dark:text-slate-100">
                     {field.label}
                   </span>
-                  <span className="font-mono text-[10px] text-[#687A89] dark:text-[#9BB0C2]">
+                  <span className="font-mono text-[10px] text-slate-600 dark:text-slate-400">
                     {field.id}
                   </span>
                 </button>

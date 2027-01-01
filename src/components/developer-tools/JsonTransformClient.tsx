@@ -143,7 +143,7 @@ export default function JsonTransformClient({
           <div className="flex items-center gap-1.5 pl-1">
             <label
               htmlFor="json-indent-select"
-              className="text-xs font-heading font-semibold text-[#687A89] dark:text-[#9BB0C2]"
+              className="text-xs font-heading font-semibold text-slate-600 dark:text-slate-400"
             >
               Indent:
             </label>
@@ -159,7 +159,7 @@ export default function JsonTransformClient({
                   runAction(input, nextIndent);
                 }
               }}
-              className="h-8 px-2.5 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] text-xs font-mono text-[#283D50] dark:text-[#EAF2F8] focus:outline-none focus:ring-2 focus:ring-[#527D9D]"
+              className="h-8 px-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-mono text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
             >
               <option value="2">2 spaces</option>
               <option value="4">4 spaces</option>
@@ -184,9 +184,9 @@ export default function JsonTransformClient({
           </div>
 
           <div className="lg:col-span-4">
-            <div className="rounded-[8px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] h-full flex flex-col">
-              <div className="px-4 py-2.5 bg-[#EAF3FA] dark:bg-[#13222F] border-b border-[#DCE8F1] dark:border-[#24384A]">
-                <h2 className="font-heading text-xs uppercase tracking-[0.08em] font-bold text-[#283D50] dark:text-[#EAF2F8]">
+            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 h-full flex flex-col">
+              <div className="px-4 py-2.5 bg-blue-50/60 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+                <h2 className="font-heading text-xs uppercase tracking-[0.08em] font-bold text-slate-900 dark:text-slate-100">
                   Validation Report
                 </h2>
               </div>
@@ -194,45 +194,45 @@ export default function JsonTransformClient({
               <div className="p-5 flex-1 space-y-4 text-sm">
                 {validationStats ? (
                   <dl className="space-y-3">
-                    <div className="flex items-center justify-between py-2 border-b border-[#DCE8F1] dark:border-[#24384A]">
-                      <dt className="text-[#687A89] dark:text-[#9BB0C2]">Syntax Status</dt>
+                    <div className="flex items-center justify-between py-2 border-b border-slate-200 dark:border-slate-800">
+                      <dt className="text-slate-600 dark:text-slate-400">Syntax Status</dt>
                       <dd className="font-mono font-semibold text-emerald-700 dark:text-emerald-300">
                         Valid
                       </dd>
                     </div>
-                    <div className="flex items-center justify-between py-2 border-b border-[#DCE8F1] dark:border-[#24384A]">
-                      <dt className="text-[#687A89] dark:text-[#9BB0C2]">Root Type</dt>
-                      <dd className="font-mono font-semibold text-[#283D50] dark:text-[#EAF2F8]">
+                    <div className="flex items-center justify-between py-2 border-b border-slate-200 dark:border-slate-800">
+                      <dt className="text-slate-600 dark:text-slate-400">Root Type</dt>
+                      <dd className="font-mono font-semibold text-slate-900 dark:text-slate-100">
                         {validationStats.rootType}
                       </dd>
                     </div>
-                    <div className="flex items-center justify-between py-2 border-b border-[#DCE8F1] dark:border-[#24384A]">
-                      <dt className="text-[#687A89] dark:text-[#9BB0C2]">Top-Level Items</dt>
-                      <dd className="font-mono font-semibold text-[#283D50] dark:text-[#EAF2F8]">
+                    <div className="flex items-center justify-between py-2 border-b border-slate-200 dark:border-slate-800">
+                      <dt className="text-slate-600 dark:text-slate-400">Top-Level Items</dt>
+                      <dd className="font-mono font-semibold text-slate-900 dark:text-slate-100">
                         {validationStats.topLevelCount}
                       </dd>
                     </div>
-                    <div className="flex items-center justify-between py-2 border-b border-[#DCE8F1] dark:border-[#24384A]">
-                      <dt className="text-[#687A89] dark:text-[#9BB0C2]">Total Nodes</dt>
-                      <dd className="font-mono font-semibold text-[#283D50] dark:text-[#EAF2F8]">
+                    <div className="flex items-center justify-between py-2 border-b border-slate-200 dark:border-slate-800">
+                      <dt className="text-slate-600 dark:text-slate-400">Total Nodes</dt>
+                      <dd className="font-mono font-semibold text-slate-900 dark:text-slate-100">
                         {validationStats.totalNodes}
                       </dd>
                     </div>
-                    <div className="flex items-center justify-between py-2 border-b border-[#DCE8F1] dark:border-[#24384A]">
-                      <dt className="text-[#687A89] dark:text-[#9BB0C2]">Max Nesting Depth</dt>
-                      <dd className="font-mono font-semibold text-[#283D50] dark:text-[#EAF2F8]">
+                    <div className="flex items-center justify-between py-2 border-b border-slate-200 dark:border-slate-800">
+                      <dt className="text-slate-600 dark:text-slate-400">Max Nesting Depth</dt>
+                      <dd className="font-mono font-semibold text-slate-900 dark:text-slate-100">
                         {validationStats.maxDepth}
                       </dd>
                     </div>
                     <div className="flex items-center justify-between py-2">
-                      <dt className="text-[#687A89] dark:text-[#9BB0C2]">Payload Size</dt>
-                      <dd className="font-mono font-semibold text-[#283D50] dark:text-[#EAF2F8]">
+                      <dt className="text-slate-600 dark:text-slate-400">Payload Size</dt>
+                      <dd className="font-mono font-semibold text-slate-900 dark:text-slate-100">
                         {formatByteCount(validationStats.bytes)}
                       </dd>
                     </div>
                   </dl>
                 ) : (
-                  <div className="text-xs sm:text-sm text-[#687A89] dark:text-[#9BB0C2] space-y-2 leading-relaxed">
+                  <div className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 space-y-2 leading-relaxed">
                     <p>
                       Click <strong>Validate JSON</strong> to inspect syntax strictness, root type, depth, and node counts.
                     </p>

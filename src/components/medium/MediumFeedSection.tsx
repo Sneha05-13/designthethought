@@ -22,9 +22,9 @@ interface MediumFeedSectionProps {
 }
 
 const bandClasses: Record<NonNullable<MediumFeedSectionProps["band"]>, string> = {
-  white: "bg-[#FFFFFF] dark:bg-[#15212C]",
-  soft: "bg-[#EAF3FA] dark:bg-[#13222F]",
-  pale: "bg-[#F4F9FD] dark:bg-[#0F1821]",
+  white: "bg-white dark:bg-slate-900",
+  soft: "bg-slate-50/80 dark:bg-slate-900",
+  pale: "bg-slate-50/70 dark:bg-slate-950",
 };
 
 export default function MediumFeedSection({
@@ -67,19 +67,19 @@ export default function MediumFeedSection({
   };
 
   return (
-    <section className={`w-full border-t border-[#DCE8F1] dark:border-[#24384A] ${bandClasses[band]} transition-colors`}>
+    <section className={`w-full border-t border-slate-200 dark:border-slate-800 ${bandClasses[band]} transition-colors`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-16">
         {/* Header Row */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-6 mb-8 border-b border-[#DCE8F1] dark:border-[#24384A] gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-6 mb-8 border-b border-slate-200 dark:border-slate-800 gap-4">
           <div>
-            <span className="inline-block font-mono text-[11px] uppercase tracking-[0.12em] text-[#527D9D] dark:text-[#7DAAC9] font-semibold mb-1.5">
+            <span className="inline-block font-mono text-[11px] uppercase tracking-[0.12em] text-[#2563EB] dark:text-blue-400 font-semibold mb-1.5">
               {eyebrow}
             </span>
-            <h2 className="font-heading text-2xl sm:text-3xl lg:text-[34px] font-extrabold text-[#283D50] dark:text-[#EAF2F8] tracking-[-0.02em]">
+            <h2 className="font-heading text-2xl sm:text-3xl lg:text-[34px] font-extrabold text-slate-900 dark:text-slate-100 tracking-[-0.02em]">
               {heading}
             </h2>
             {subheading && (
-              <p className="text-sm sm:text-base text-[#687A89] dark:text-[#9BB0C2] leading-[1.65] mt-1.5 max-w-2xl">
+              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-[1.65] mt-1.5 max-w-2xl">
                 {subheading}
               </p>
             )}
@@ -91,7 +91,7 @@ export default function MediumFeedSection({
               onClick={handleRefresh}
               disabled={isLoading}
               aria-label="Refresh Medium articles"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#F4F9FD] dark:bg-[#0F1821] font-heading text-xs font-semibold text-[#283D50] dark:text-[#EAF2F8] hover:border-[#A9CCE5] hover:text-[#527D9D] dark:hover:text-[#7DAAC9] disabled:opacity-60 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 font-heading text-xs font-semibold text-slate-900 dark:text-slate-100 hover:border-blue-200 hover:text-[#2563EB] dark:hover:text-blue-400 disabled:opacity-60 transition-colors cursor-pointer"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? "animate-spin" : ""}`} />
               <span>{isLoading ? "Syncing..." : "Refresh Feed"}</span>
@@ -101,7 +101,7 @@ export default function MediumFeedSection({
               href={MEDIUM_PROFILE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[6px] bg-[#283D50] dark:bg-[#527D9D] text-white font-heading text-xs font-semibold hover:bg-[#527D9D] dark:hover:bg-[#7DAAC9] transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#2563EB] text-white font-heading text-xs font-semibold hover:bg-[#1D4ED8] transition-colors"
             >
               <span>All Medium Stories</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -115,13 +115,13 @@ export default function MediumFeedSection({
             {[0, 1, 2].map((idx) => (
               <div
                 key={idx}
-                className="rounded-[8px] bg-[#FFFFFF] dark:bg-[#15212C] border border-[#DCE8F1] dark:border-[#24384A] overflow-hidden animate-pulse"
+                className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden animate-pulse"
               >
-                <div className="w-full aspect-[16/9] bg-[#E5F1FA] dark:bg-[#172837]" />
+                <div className="w-full aspect-[16/9] bg-blue-50 dark:bg-blue-950/60" />
                 <div className="p-6 space-y-3">
-                  <div className="h-3 w-24 rounded-[4px] bg-[#E5F1FA] dark:bg-[#172837]" />
-                  <div className="h-5 w-4/5 rounded-[4px] bg-[#E5F1FA] dark:bg-[#172837]" />
-                  <div className="h-4 w-full rounded-[4px] bg-[#EAF3FA] dark:bg-[#13222F]" />
+                  <div className="h-3 w-24 rounded-full bg-blue-50 dark:bg-blue-950/60" />
+                  <div className="h-5 w-4/5 rounded-full bg-blue-50 dark:bg-blue-950/60" />
+                  <div className="h-4 w-full rounded-full bg-slate-50/80 dark:bg-slate-900" />
                 </div>
               </div>
             ))}
@@ -130,21 +130,21 @@ export default function MediumFeedSection({
 
         {/* Error State (Shown if feed failed with no posts to display) */}
         {!isLoading && error && visiblePosts.length === 0 && (
-          <div className="rounded-[8px] bg-[#F4F9FD] dark:bg-[#0F1821] border border-[#DCE8F1] dark:border-[#24384A] p-8 text-center">
-            <div className="w-10 h-10 rounded-[6px] bg-[#E5F1FA] dark:bg-[#172837] text-[#527D9D] dark:text-[#7DAAC9] mx-auto mb-3 flex items-center justify-center">
+          <div className="rounded-2xl bg-slate-50/70 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-8 text-center">
+            <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-[#2563EB] dark:text-blue-400 mx-auto mb-3 flex items-center justify-center">
               <AlertCircle className="w-5 h-5" />
             </div>
-            <h3 className="font-heading text-lg font-bold text-[#283D50] dark:text-[#EAF2F8] mb-1.5">
+            <h3 className="font-heading text-lg font-bold text-slate-900 dark:text-slate-100 mb-1.5">
               Unable to Load Medium Articles Right Now
             </h3>
-            <p className="text-sm text-[#687A89] dark:text-[#9BB0C2] max-w-md mx-auto mb-5">
+            <p className="text-sm text-slate-600 dark:text-slate-400 max-w-md mx-auto mb-5">
               We couldn&apos;t reach Medium&apos;s RSS feed ({error}). You can retry syncing or read all published articles directly on Medium.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3">
               <button
                 type="button"
                 onClick={handleRefresh}
-                className="px-4 py-2 rounded-[6px] bg-[#283D50] dark:bg-[#527D9D] text-white font-heading text-xs font-semibold hover:bg-[#527D9D] transition-colors cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-[#2563EB] text-white font-heading text-xs font-semibold hover:bg-[#1D4ED8] transition-colors cursor-pointer"
               >
                 Try Again
               </button>
@@ -152,7 +152,7 @@ export default function MediumFeedSection({
                 href={MEDIUM_PROFILE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-2 rounded-[6px] border border-[#DCE8F1] dark:border-[#24384A] bg-[#FFFFFF] dark:bg-[#15212C] font-heading text-xs font-semibold text-[#283D50] dark:text-[#EAF2F8] hover:border-[#A9CCE5] inline-flex items-center gap-1.5 transition-colors"
+                className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 font-heading text-xs font-semibold text-slate-900 dark:text-slate-100 hover:border-blue-200 inline-flex items-center gap-1.5 transition-colors"
               >
                 <span>Visit Medium Profile</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -163,18 +163,18 @@ export default function MediumFeedSection({
 
         {/* Empty State */}
         {!isLoading && !error && visiblePosts.length === 0 && (
-          <div className="rounded-[8px] bg-[#F4F9FD] dark:bg-[#0F1821] border border-[#DCE8F1] dark:border-[#24384A] p-8 text-center">
-            <h3 className="font-heading text-lg font-bold text-[#283D50] dark:text-[#EAF2F8] mb-1.5">
+          <div className="rounded-2xl bg-slate-50/70 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-8 text-center">
+            <h3 className="font-heading text-lg font-bold text-slate-900 dark:text-slate-100 mb-1.5">
               No Medium Articles in This Section Yet
             </h3>
-            <p className="text-sm text-[#687A89] dark:text-[#9BB0C2] max-w-md mx-auto mb-5">
+            <p className="text-sm text-slate-600 dark:text-slate-400 max-w-md mx-auto mb-5">
               New articles published on Medium matching this topic will appear here automatically.
             </p>
             <a
               href={MEDIUM_PROFILE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[6px] bg-[#283D50] dark:bg-[#527D9D] text-white font-heading text-xs font-semibold hover:bg-[#527D9D] transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#2563EB] text-white font-heading text-xs font-semibold hover:bg-[#1D4ED8] transition-colors"
             >
               <span>Browse Medium Profile</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -200,7 +200,7 @@ export default function MediumFeedSection({
             )}
 
             {error && (
-              <p className="mt-4 text-xs font-mono text-[#687A89] dark:text-[#9BB0C2] text-right">
+              <p className="mt-4 text-xs font-mono text-slate-600 dark:text-slate-400 text-right">
                 Showing cached stories while feed sync recovers.
               </p>
             )}

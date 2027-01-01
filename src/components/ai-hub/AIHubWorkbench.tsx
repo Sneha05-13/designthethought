@@ -91,12 +91,12 @@ export default function AIHubWorkbench() {
   const active = WORKBENCH_OPTIONS.find((o) => o.id === selectedId) || WORKBENCH_OPTIONS[0];
 
   return (
-    <div className="rounded-[8px] bg-[#FFFFFF] dark:bg-[#15212C] border border-[#DCE8F1] dark:border-[#24384A] p-6 sm:p-8">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-5 border-b border-[#DCE8F1] dark:border-[#24384A]">
-        <span className="font-mono text-xs uppercase tracking-[0.12em] font-semibold text-[#527D9D] dark:text-[#7DAAC9]">
+    <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs p-6 sm:p-8">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100 dark:border-slate-800">
+        <span className="text-xs font-semibold uppercase tracking-wider text-[#2563EB] dark:text-blue-400">
           Interactive Stack Explorer · Pick Your Focus
         </span>
-        <span className="font-mono text-xs text-[#687A89] dark:text-[#9BB0C2]">
+        <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
           Tools + Primers + Workflows
         </span>
       </div>
@@ -112,10 +112,10 @@ export default function AIHubWorkbench() {
               role="tab"
               aria-selected={isSelected}
               onClick={() => setSelectedId(opt.id)}
-              className={`px-4 py-2 rounded-[6px] font-heading text-xs font-bold transition-colors cursor-pointer ${
+              className={`px-4 py-2 rounded-full font-heading text-xs font-semibold transition-all cursor-pointer ${
                 isSelected
-                  ? "bg-[#283D50] dark:bg-[#527D9D] text-white"
-                  : "bg-[#F4F9FD] dark:bg-[#0F1821] text-[#687A89] dark:text-[#9BB0C2] border border-[#DCE8F1] dark:border-[#24384A] hover:border-[#A9CCE5] hover:text-[#283D50] dark:hover:text-[#EAF2F8]"
+                  ? "bg-[#2563EB] text-white shadow-xs shadow-blue-600/20"
+                  : "bg-slate-50 dark:bg-slate-950 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-blue-300 dark:hover:border-blue-700 hover:text-[#2563EB] dark:hover:text-blue-400"
               }`}
             >
               0{idx + 1} · {opt.label}
@@ -125,14 +125,14 @@ export default function AIHubWorkbench() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
-        <div className="md:col-span-6 rounded-[8px] bg-[#F4F9FD] dark:bg-[#0F1821] border border-[#DCE8F1] dark:border-[#24384A] p-6">
-          <span className="font-mono text-[10px] uppercase tracking-[0.12em] font-semibold text-[#527D9D] dark:text-[#7DAAC9] block mb-1.5">
+        <div className="md:col-span-6 rounded-xl bg-slate-50/80 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-6">
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#2563EB] dark:text-blue-400 block mb-1.5">
             Recommended Tools
           </span>
-          <p className="text-sm text-[#687A89] dark:text-[#9BB0C2] mb-5 leading-[1.65]">
+          <p className="text-sm text-slate-600 dark:text-slate-400 mb-5 leading-[1.65]">
             {active.tagline}
           </p>
-          <div className="divide-y divide-[#DCE8F1] dark:divide-[#24384A] border-t border-[#DCE8F1] dark:border-[#24384A]">
+          <div className="divide-y divide-slate-200/70 dark:divide-slate-800 border-t border-slate-200/70 dark:border-slate-800">
             {active.tools.map((tool) => (
               <Link
                 key={tool.slug}
@@ -140,12 +140,12 @@ export default function AIHubWorkbench() {
                 className="group flex items-center justify-between gap-3 py-3.5 hover:pl-1 transition-all"
               >
                 <div>
-                  <span className="font-heading text-base font-bold text-[#283D50] dark:text-[#EAF2F8] group-hover:text-[#527D9D] block">
+                  <span className="font-heading text-base font-bold text-slate-900 dark:text-white group-hover:text-[#2563EB] dark:group-hover:text-blue-400 block">
                     {tool.name}
                   </span>
-                  <span className="text-xs text-[#687A89] dark:text-[#9BB0C2]">{tool.note}</span>
+                  <span className="text-xs text-slate-500 dark:text-slate-400">{tool.note}</span>
                 </div>
-                <ArrowUpRight className="w-4 h-4 text-[#687A89] group-hover:text-[#527D9D] shrink-0" />
+                <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-[#2563EB] dark:group-hover:text-blue-400 shrink-0" />
               </Link>
             ))}
           </div>
@@ -154,31 +154,31 @@ export default function AIHubWorkbench() {
         <div className="md:col-span-6 grid grid-rows-2 gap-4">
           <Link
             href={`/ai-hub/basics/${active.primer.slug}`}
-            className="group p-6 rounded-[8px] bg-[#EAF3FA] dark:bg-[#13222F] border border-[#DCE8F1] dark:border-[#24384A] border-l-4 border-l-[#527D9D] hover:border-[#A9CCE5] transition-colors flex flex-col justify-between"
+            className="group p-6 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/80 dark:border-blue-900/60 hover:border-blue-400 dark:hover:border-blue-700 transition-colors flex flex-col justify-between"
           >
-            <span className="font-mono text-[10px] uppercase tracking-[0.12em] font-semibold text-[#527D9D] dark:text-[#7DAAC9]">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#2563EB] dark:text-blue-400">
               Core Primer
             </span>
             <div className="flex items-center justify-between gap-3 mt-2">
-              <span className="font-heading text-lg font-bold text-[#283D50] dark:text-[#EAF2F8] group-hover:text-[#527D9D] transition-colors">
+              <span className="font-heading text-lg font-bold text-slate-900 dark:text-white group-hover:text-[#2563EB] dark:group-hover:text-blue-400 transition-colors">
                 {active.primer.title}
               </span>
-              <ArrowUpRight className="w-4 h-4 text-[#527D9D] shrink-0" />
+              <ArrowUpRight className="w-4 h-4 text-[#2563EB] dark:text-blue-400 shrink-0" />
             </div>
           </Link>
 
           <Link
             href={active.guide.href}
-            className="group p-6 rounded-[8px] bg-[#FFFFFF] dark:bg-[#15212C] border border-[#DCE8F1] dark:border-[#24384A] border-l-4 border-l-[#A9CCE5] hover:border-[#A9CCE5] transition-colors flex flex-col justify-between"
+            className="group p-6 rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-blue-300 dark:hover:border-blue-700 transition-colors flex flex-col justify-between"
           >
-            <span className="font-mono text-[10px] uppercase tracking-[0.12em] font-semibold text-[#527D9D] dark:text-[#7DAAC9]">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#2563EB] dark:text-blue-400">
               Practical Workflow Guide
             </span>
             <div className="flex items-center justify-between gap-3 mt-2">
-              <span className="font-heading text-lg font-bold text-[#283D50] dark:text-[#EAF2F8] group-hover:text-[#527D9D] transition-colors">
+              <span className="font-heading text-lg font-bold text-slate-900 dark:text-white group-hover:text-[#2563EB] dark:group-hover:text-blue-400 transition-colors">
                 {active.guide.title}
               </span>
-              <ArrowUpRight className="w-4 h-4 text-[#527D9D] shrink-0" />
+              <ArrowUpRight className="w-4 h-4 text-[#2563EB] dark:text-blue-400 shrink-0" />
             </div>
           </Link>
         </div>
