@@ -8,10 +8,10 @@ const defaultSiteUrl = "https://designthethought.com";
 export const siteConfig = {
   name: "Design The Thought",
   shortName: "DesignTheThought",
-  tagline: "From an idea to something that actually works.",
-  subTagline: "AI, Code, Technology & Creativity.",
+  tagline: "From rough idea to working design.",
+  subTagline: "AI, Code & Craft.",
   description:
-    "AI, Code, Technology & Creativity. Learn something useful, understand how technology works, discover practical AI tools, build real digital projects, and use free developer tools.",
+    "AI, Code & Craft. Discover useful tools, creative resources and practical guides to design, build and explore what's possible with technology.",
   url: process.env.NEXT_PUBLIC_SITE_URL || defaultSiteUrl,
   gaMeasurementId: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "G-3C580VTTW3",
   contactEmail: "outofcuriositymind@gmail.com",
@@ -44,11 +44,10 @@ export const siteConfig = {
   ],
   navLinks: [
     { label: "Home", href: "/" },
-    { label: "AI Hub", href: "/ai-hub" },
-    { label: "Build & Code", href: "/build-and-code" },
-    { label: "Tech Explained", href: "/tech-explained" },
-    { label: "Free Tools", href: "/developer-tools" },
-    { label: "Design Studio", href: "/design-studio" },
+    { label: "Tools", href: "/developer-tools" },
+    { label: "Learn", href: "/build-and-code" },
+    { label: "Products", href: "/#featured-products" },
+    { label: "About", href: "/about" },
   ],
   socialLinks: [
     { label: "Medium", href: "https://medium.com/@learnwithme24" },

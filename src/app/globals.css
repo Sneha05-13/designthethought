@@ -15,16 +15,30 @@
   --bg-surface: #FFFFFF;
   --bg-subtle: #F8FAFC;
   --bg-light-blue: #F0F7FF;
-  --bg-powder-blue: #EFF6FF;
+  --bg-powder-blue: #E8F2FF;
   --bg-sky-blue: #DBEAFE;
-  --accent-primary: #2563EB;
-  --accent-hover: #1D4ED8;
+  --accent-primary: #3478D4;
+  --accent-hover: #2563B0;
   --accent-soft: #93C5FD;
-  --accent-muted: #2563EB;
-  --text-primary: #0F172A;
-  --text-secondary: #475569;
+  --accent-muted: #2563B0;
+  --text-primary: #172033;
+  --text-secondary: #64748B;
   --text-muted: #64748B;
   --border-color: #E2E8F0;
+
+  /* Four Section Accent Palettes */
+  --tools-bg: #E8F2FF;
+  --tools-accent: #3478D4;
+  --tools-text: #2563B0;
+  --learn-bg: #E5F7EF;
+  --learn-accent: #32966B;
+  --learn-text: #1F7550;
+  --products-bg: #F2EAFE;
+  --products-accent: #9665C9;
+  --products-text: #7443A8;
+  --ai-bg: #FFF0E5;
+  --ai-accent: #E28B4D;
+  --ai-text: #A8561C;
 }
 
 .dark {
